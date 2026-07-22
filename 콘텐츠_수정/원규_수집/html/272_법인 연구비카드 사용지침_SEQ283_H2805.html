@@ -1,0 +1,1129 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=283&SEQ_HISTORY=2805&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="2805">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">법인 연구비 카드 사용지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="146233" style="border: 0;" title="원규명 선택" /><center>법인 연구비 카드 사용지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 공공연구지원팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="146234">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p146234">
+								<label for="ck146234" title="제1조 (목적) 선택/해제">
+								<input id="ck146234" type="checkbox" name="boxName" value="146234" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('146234');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p146234", "@146233@146234@");
+									thisAddClass("ck146234", "@146233@146234@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=283&SEQ_HISTORY=2805&SEQ_CONTENTS=146234', 'joHistory146234', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(146234);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 한국과학기술원(이하 "과학기술원"라 한다)의 연구비집행ㆍ관리의 투명성 제고를 위한 연구비 카드(이하 "카드"라 한다)의 사용과 관리에 관한 사항을 정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="146235">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p146235">
+								<label for="ck146235" title="제2조 (적용범위) 선택/해제">
+								<input id="ck146235" type="checkbox" name="boxName" value="146235" style="border:0;" title="제2조 (적용범위) 선택/해제" onclick="thisCheckJo('146235');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p146235", "@146233@146235@");
+									thisAddClass("ck146235", "@146233@146235@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=283&SEQ_HISTORY=2805&SEQ_CONTENTS=146235', 'joHistory146235', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(146235);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (적용범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 연구비카드제는 연구원이 연구비 집행 시 현금을 사용하지 않고 신용카드로 결제하는 제도로서, 이 지침은 카드를 사용하는 과학기술원의 학생 및 교직원, 외부참여 연구원에게 적용한다. </span></div><div class="hang level1"><span style="0">② 국가연구개발사업의 연구비는 각 부처 연구비전산종합관리시스템 등과 연계하여 운용하는 신용카드, 기타 연구비는 과학기술원이 발급하는 "KAIST 법인 연구비카드"를 사용한다. <개정 2012. 12. 7.> </span></div><div class="hang level1"><span style="0">③ 지급받은 연구비는 재무담당부서에서 운용하고, 사용한 회계관리사항을 증빙할 수 있도록 별도의 계정을 설정하여 중앙집중 관리한다. <개정 2010. 11. 20.> </span></div><div class="hang level1"><span style="0">④ 연구비카드제는 연구비전산종합관리시스템과 연계하여 연구비 집행내역이 실시간 또는 월별로 종합관리되도록 운영한다. </span></div><div class="hang level1"><span style="0">⑤ 연구비카드제는 과학기술원이 수행하는 모든 연구과제에 대하여 의무적으로 실시한다. 다만, 해외에서 수행하는 연구과제, <a href="javascript:golink('3', '638', '','', '');">국가연구개발사업 보안관리지침</a>에 의하여 연구대외비로 분류된 연구과제는 그 특성을 고려하여 카드의 신청 및 사용에 대한 예외적용을 할 수 있다. <개정 2010. 11. 20.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="146236">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p146236">
+								<label for="ck146236" title="제3조 (카드사용의 제한) 선택/해제">
+								<input id="ck146236" type="checkbox" name="boxName" value="146236" style="border:0;" title="제3조 (카드사용의 제한) 선택/해제" onclick="thisCheckJo('146236');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p146236", "@146233@146236@");
+									thisAddClass("ck146236", "@146233@146236@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=283&SEQ_HISTORY=2805&SEQ_CONTENTS=146236', 'joHistory146236', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(146236);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (카드사용의 제한)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">다음 각 호에 해당되는 장소에서의 카드사용을 제한한다. </span></div><div class="ho level2"><span style="0">1. 정부기관에서 연구비 사용을 제한한 업종으로 등록된 가맹점 <개정 2018. 8. 23.> </span></div><div class="ho level2"><span style="0">2. 연구수행과 직접적으로 관련 없는 업종 <개정 2018. 8. 23.> </span></div><div class="ho level2"><span style="0">3. 입장행위에 대하여 특별소비세가 부과되는 장소(경마장, 경륜장, 카지노 등) </span></div><div class="ho level2"><span style="0">4. 유흥음식 행위에 대하여 특별소비세가 부과되는 장소(유흥주점, 나이트클럽 등) </span></div><div class="ho level2"><span style="0">5. 기타 사행성 오락장소, 향락적 장소 등 사회통념상 도덕적으로 적절하지 않다고 인정되는 장소에서 사용한 제반경비 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="146237">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p146237">
+								<label for="ck146237" title="제4조 (카드발급 대상) 선택/해제">
+								<input id="ck146237" type="checkbox" name="boxName" value="146237" style="border:0;" title="제4조 (카드발급 대상) 선택/해제" onclick="thisCheckJo('146237');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p146237", "@146233@146237@");
+									thisAddClass("ck146237", "@146233@146237@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=283&SEQ_HISTORY=2805&SEQ_CONTENTS=146237', 'joHistory146237', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(146237);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (카드발급 대상)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">연구비 통합카드의 발급 대상은 연구책임자로 하되, 과제별 단년도와 다년도 카드의 경우 해당 과제의 참여연구원인 학생, 외부인 등에게 발급할 수 있다. <개정 2018. 8. 23.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="146238">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p146238">
+								<label for="ck146238" title="제5조 (카드의 발급) 선택/해제">
+								<input id="ck146238" type="checkbox" name="boxName" value="146238" style="border:0;" title="제5조 (카드의 발급) 선택/해제" onclick="thisCheckJo('146238');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p146238", "@146233@146238@");
+									thisAddClass("ck146238", "@146233@146238@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=283&SEQ_HISTORY=2805&SEQ_CONTENTS=146238', 'joHistory146238', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(146238);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (카드의 발급)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 연구비 통합카드의 경우, 이를 필요로 하는 부서에서 연구 관리 담당부서로 협조문을 통해 신청하고 연구관리 담당부서에서 신용카드회사에 일괄적으로 신청하여 발급함을 원칙으로 한다. 다만, 과제별 단년도와 다년도 카드의 경우에는 연구비전산종합관리시스템에서 개별적으로 신청하고 연구관리 담당부서에서 전자승인한다. </span></div><div class="hang level1"><span style="0">② 카드 결제계좌는 연구책임자 별로 한 개의 계좌씩 개설하는 것을 원칙으로 하며 연구관리 담당부서가 재무담당부서에 의뢰하여 개설한다. </span></div><div class="hang level1"><span style="0">③ 연구관리 담당부서장은 카드를 발급받은 즉시 신청자에게 별표 제1호의 인수증을 작성하게 한 후에 카드를 교부하고, 별표 제2호의 카드 관리대장을 기록·유지하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="146239">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p146239">
+								<label for="ck146239" title="제6조 (카드의 관리) 선택/해제">
+								<input id="ck146239" type="checkbox" name="boxName" value="146239" style="border:0;" title="제6조 (카드의 관리) 선택/해제" onclick="thisCheckJo('146239');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p146239", "@146233@146239@");
+									thisAddClass("ck146239", "@146233@146239@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=283&SEQ_HISTORY=2805&SEQ_CONTENTS=146239', 'joHistory146239', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(146239);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (카드의 관리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 과학기술원 전체 카드의 총괄관리는 연구관리 담당부서에서 하며, 개별 카드의 총괄 관리는 연구책임자가 한다. <개정 2018. 8. 23.> </span></div><div class="hang level1"><span style="0">② 일일 인출한도는 2,000만원으로 설정되어 있으며, 타당한 사유가 있을 경우 연구관리 담당부서와 협의 후 기관장 명의의 한도조정 요청서를 신용카드 회사로 보내어 상향조정할 수 있다. <개정 2018. 8. 23.> </span></div><div class="hang level1"><span style="0">③ 카드 수령 후 최초로 사용하기 전에 반드시 카드별 1명 이상의 카드정산자를 내부시스템에 등록하여야 한다. <신설 2018. 8. 23.> </span></div><div class="hang level1"><span style="0">④ 카드의 사용 및 관리에 있어 총괄책임은 연구책임자에게 있으며, 권한을 위임받은 카드정산자도 카드 관리를 함께 한다. <신설 2018. 8. 23.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="146240">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p146240">
+								<label for="ck146240" title="제7조 (카드제의 운용) 선택/해제">
+								<input id="ck146240" type="checkbox" name="boxName" value="146240" style="border:0;" title="제7조 (카드제의 운용) 선택/해제" onclick="thisCheckJo('146240');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p146240", "@146233@146240@");
+									thisAddClass("ck146240", "@146233@146240@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=283&SEQ_HISTORY=2805&SEQ_CONTENTS=146240', 'joHistory146240', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(146240);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (카드제의 운용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">추진단계별로 카드제는 아래와 같이 운용하도록 한다. </span></div><div class="none level0"><table cellpadding="0" cellspacing="0"><tbody><tr><td bgcolor="#ccffff" colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;background-color:#ccffff;text-align:center;" width="132"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:110%;" type="none"><span style="0">추진단계 </span></p></td><td bgcolor="#ccffff" colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;background-color:#ccffff;text-align:center;" width="458"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:110%;" type="none"><span style="0">주요 의무사항 </span></p></td></tr><tr><td bgcolor="#ffe7de" colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;background-color:#ffe7de;text-align:center;" width="131"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">연구비청구 및 카드발급단계 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="458"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">과제별 기본사항을 연구비전산종합관리시스템에 입력 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">연구비 청구 및 카드 발급 신청 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">사용자 등록 등 </span></p></td></tr><tr><td bgcolor="#ffe7de" colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;background-color:#ffe7de;text-align:center;" width="131"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">연구비사용단계 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="458"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">연구비사용내역 입력 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-카드회사와의 데이터 호환을 통한 입력을 원칙으로 하며 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-6pt;margin-left:7pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-데이터 호환이 안 되는 경우, 또는 전산장애 등의 사유 발생시 사용 후 30일 이내에 연구비전산종합관리시스템에 입력 </span></p></td></tr><tr><td bgcolor="#ffe7de" colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;background-color:#ffe7de;text-align:center;" width="131"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">연구비사용내역 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">확인단계 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="458"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">과제별 연구비 사용내역에 대해 자체 모니터링 실시 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-부당사용분 반납, 오류발생분 수정 </span></p></td></tr><tr><td bgcolor="#ffe7de" colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;background-color:#ffe7de;text-align:center;" width="131"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">협약변경단계 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="458"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">협약변경과 관련하여 승인받은 사항을 연구비전산종합관리시스템에 수정 입력 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-연구기관, 연구책임자, 연구기간, 연구비, 연구비목 등 </span></p></td></tr><tr><td bgcolor="#ffe7de" colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;background-color:#ffe7de;text-align:center;" width="131"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">카드관리단계 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="458"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">카드분실 및 협약 해약시 카드사에 즉시 통보 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">카드 관리대장 비치 </span></p></td></tr><tr><td bgcolor="#ffe7de" colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;background-color:#ffe7de;text-align:center;" width="131"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">증빙단계 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="458"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">해당과제가 속한 사업관리 규정 및 지침에 따라 사용실적 보고 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">연구개발비의 사용에 대한 자체회계검사 및 검증을 공정하게 실시하고 그 결과를 매 과제별로 작성 및 제출 </span></p></td></tr><tr><td bgcolor="#ffe7de" colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;background-color:#ffe7de;text-align:center;" width="131"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">정산단계 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="458"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">연구기간 중 발생한 부당사용분은 해당 과제의 연구비 계좌로 입금하고, 연구종료 후 발생한 부당사용분은 집행 잔액계좌로 입금 </span></p></td></tr></tbody></table></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="146241">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p146241">
+								<label for="ck146241" title="제8조 (카드의 정산) 선택/해제">
+								<input id="ck146241" type="checkbox" name="boxName" value="146241" style="border:0;" title="제8조 (카드의 정산) 선택/해제" onclick="thisCheckJo('146241');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p146241", "@146233@146241@");
+									thisAddClass("ck146241", "@146233@146241@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=283&SEQ_HISTORY=2805&SEQ_CONTENTS=146241', 'joHistory146241', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(146241);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (카드의 정산)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">(카드의 정산) ①연구책임자는 총괄 관리 중인 카드의 모든 승인 내역에 대한 비용 처리 결과를 내부시스템을 통해 관리하여야 한다. <개정 2010. 11. 20., 2018. 8. 23.> </span></div><div class="hang level1"><span style="0">②연구책임자는 매월 사용한 카드영수증과 이용대금명세서(영수증이 없는 경우)를 첨부하여 결제일 7일 전까지 비용 지급을 신청하여야 한다. <신설 2018. 8. 23.> </span></div><div class="hang level1"><span style="0">③연구책임자가 결제일 7일 전까지 카드비용 지급 신청을 하지 않을 경우, 과학기술원은 연구책임자의 카드 사용을 제한할 수 있다. <신설 2018. 8. 23.> </span></div><div class="hang level1"><span style="0">④카드의 사용은 연구비 집행을 목적으로 하며, 연구 목적 외의 집행내역 발생 시 결제일 7일 전까지 별도의 대금 지급 결과를 내부시스템을 통해 기관에 보고하여야 한다. <신설 2018. 8. 23.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="146242">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p146242">
+								<label for="ck146242" title="제9조 (카드이용대금 명세확인) 선택/해제">
+								<input id="ck146242" type="checkbox" name="boxName" value="146242" style="border:0;" title="제9조 (카드이용대금 명세확인) 선택/해제" onclick="thisCheckJo('146242');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p146242", "@146233@146242@");
+									thisAddClass("ck146242", "@146233@146242@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=283&SEQ_HISTORY=2805&SEQ_CONTENTS=146242', 'joHistory146242', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(146242);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (카드이용대금 명세확인)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">연구책임자는 연체가 발생하지 않도록 카드사에서 통보된 카드별 이용대금명세서와 카드사용내역을 매월 결제일 7일 전까지 대조·확인하여야 한다. <개정 2010. 11. 20., 2018. 8. 23.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="146243">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p146243">
+								<label for="ck146243" title="제10조 (카드 사용방법) 선택/해제">
+								<input id="ck146243" type="checkbox" name="boxName" value="146243" style="border:0;" title="제10조 (카드 사용방법) 선택/해제" onclick="thisCheckJo('146243');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p146243", "@146233@146243@");
+									thisAddClass("ck146243", "@146233@146243@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=283&SEQ_HISTORY=2805&SEQ_CONTENTS=146243', 'joHistory146243', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(146243);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (카드 사용방법)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 연구비 집행은 카드사용을 원칙으로 한다. 다만, 연구비카드사용이 불가능한 경우에 직접비(위탁연구개발비는 제외) 대비 1% 범위 내에서 현금사용증빙자료 처리를 인정한다. <개정 2012. 12. 7.> </span></div><div class="hang level1"><span style="0">② 학생연구원이 연구비카드 이외의 카드를 사용한 경우에 연구비카드 사용이 객관적으로 불가능한 사유를 기재한 사유서를 첨부하여 소명하고, 이에 대하여 연구책임자와 상급결재권자가 자필서명으로 승인한 경우에는 예외를 인정한다. <신설 2012. 12. 7.> </span></div><div class="hang level1"><span style="0">③ 기관 내에서 이루어지는 시험분석료, 중앙창고구매 등의 내부거래는 계좌이체 방식으로 처리하는 것을 원칙으로 하되 계정대체방식을 허용하며, 직접비 중 회의수당, 전문가 활용비, 연구원 보상ㆍ장려금 등 개인에 대한 지급경비 등은 계좌이체 방식 등으로 사용할 수 있다. <개정 2010. 11. 20., 2012. 12. 7.> </span></div><div class="hang level1"><span style="0">④ <삭제 2012. 12. 7.> </span></div><div class="hang level1"><span style="0">⑤ 비목별 카드 사용원칙은 다음과 같이 한다. <신설 2012. 12. 7.> </span></div><div class="none level0"><table cellpadding="0" cellspacing="0"><tbody><tr><td bgcolor="#ccffff" colspan="2" rowspan="2" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;background-color:#ccffff;text-align:center;" width="114"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">항 목 </span></p></td><td bgcolor="#ccffff" colspan="2" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;background-color:#ccffff;text-align:center;" width="483"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">사 용 방 법 </span></p></td></tr><tr><td bgcolor="#ccffff" colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;background-color:#ccffff;text-align:center;" width="214"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">카드사용원칙 </span></p></td><td bgcolor="#ccffff" colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;background-color:#ccffff;text-align:center;" width="269"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">카드사용 또는 계좌이체 </span></p></td></tr><tr><td bgcolor="#ffe7de" colspan="2" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;background-color:#ffe7de;text-align:center;" width="113"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">연구기자재 및 시설비 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="214"><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-6pt;margin-left:7pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-장기간 사용할 수 있는 기기·장비와 부수기자재 구입비 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-6pt;margin-left:7pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-연구시설의 설치·구입·임차에 관한 경비 및 관련 부대경비 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-6pt;margin-left:7pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-기기제작 및 가공비 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="269"><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-6pt;margin-left:7pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-외국에서 직수입하는 기자재 구입비(국내 수입대행사 경유시 제외) </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td></tr><tr><td bgcolor="#ffe7de" colspan="2" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;background-color:#ffe7de;text-align:center;" width="113"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">재료 및 전산 처리·관리비 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="214"><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-6pt;margin-left:7pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-내구년수 1년 이하의 시약·재료 구입비 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-전산소모품비 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-6pt;margin-left:7pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-외부 컴퓨터 사용료 및 전산처리비 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="269"><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-내부 컴퓨터 사용 및 전산처리비 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-내부시험분석료 </span></p></td></tr><tr><td bgcolor="#ffe7de" colspan="2" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;background-color:#ffe7de;text-align:center;" width="113"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">시작품제작비 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="214"><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-7pt;margin-left:8pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-시제품·시작품·파이롯플랜트 제작경비 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="269"><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td></tr><tr><td bgcolor="#ffe7de" colspan="1" rowspan="3" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;background-color:#ffe7de;text-align:center;" width="57"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">연구활동비 </span></p></td><td bgcolor="#ffe7de" colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;background-color:#ffe7de;text-align:center;" width="57"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">여비 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="214"><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="269"><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-6pt;margin-left:7pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-연구기관이 정한 실소요경비를 해당기관의 규정에 따라 계좌이체 </span></p></td></tr><tr><td bgcolor="#ffe7de" colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;background-color:#ffe7de;text-align:center;" width="57"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">수용비 및 수수료 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="214"><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-6pt;margin-left:7pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-인쇄비, 복사비, 인화비, 슬라이드제작비 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-사무용품비 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="269"><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-공고료 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-제세공과금 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-6pt;margin-left:7pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-당해과제와 직접 관련된 공공요금(우편요금, 전화사용료, 전용회선사용료) 수수료 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-제잡비 </span></p></td></tr><tr><td bgcolor="#ffe7de" colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;background-color:#ffe7de;text-align:center;" width="57"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">기술정보 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">활동비 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="214"><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-회의비 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-세미나개최비 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-도서 등 문헌구입비 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-자료구입비 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-전문학술지 구독료 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="269"><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-학회 및 세미나 참가비 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-국내외 교육훈련비 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-정보DB사용료 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-회의수당 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-과학기술자 유치 및 파견지원금 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-국내외 전문가활용비 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-구독료,원고료,속기료 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-통역료,번역료, </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-기술도입비 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:0pt;margin-left:1pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">-기술정보수집비 </span></p></td></tr></tbody></table></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="146244">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p146244">
+								<label for="ck146244" title="제11조 (카드의 반납) 선택/해제">
+								<input id="ck146244" type="checkbox" name="boxName" value="146244" style="border:0;" title="제11조 (카드의 반납) 선택/해제" onclick="thisCheckJo('146244');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p146244", "@146233@146244@");
+									thisAddClass("ck146244", "@146233@146244@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=283&SEQ_HISTORY=2805&SEQ_CONTENTS=146244', 'joHistory146244', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(146244);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조 (카드의 반납)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">카드사용 도중 신청목적 소멸, 신분변동, 카드유효기간 만료 등의 사유가 발생한 경우 연구관리 담당부서장에게 즉시 카드를 반납하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="146245">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p146245">
+								<label for="ck146245" title="제12조 (카드의 관리책임) 선택/해제">
+								<input id="ck146245" type="checkbox" name="boxName" value="146245" style="border:0;" title="제12조 (카드의 관리책임) 선택/해제" onclick="thisCheckJo('146245');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p146245", "@146233@146245@");
+									thisAddClass("ck146245", "@146233@146245@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=283&SEQ_HISTORY=2805&SEQ_CONTENTS=146245', 'joHistory146245', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(146245);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조 (카드의 관리책임)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 연구책임자는 총괄관리 중인 카드의 분실 또는 도난이 발생한 즉시 신용카드회사(거래은행)에 신고하고 연구관리 담당부서장에게 통보하여야 한다. <개정 2018. 8. 23.> </span></div><div class="hang level1"><span style="0">② 카드분실 또는 도난으로 인하여 신용카드회사에서 정한 신고기일을 초과하여 보상되지 않는 대금은 개별 카드 총괄 관리자인 연구책임자가 책임지도록 한다. <개정 2018. 8. 23.> </span></div><div class="hang level1"><span style="0">③ 카드 사용자의 고의 또는 과실로 인하여 사용대금이 미납되어 카드회사로부터 연체통보를 받아 과학기술원의 신용에 영향을 미친 경우에는 연구책임자가 책임지고 연체된 사용대금 및 연체 이자를 변제하여야 한다. <개정 2010. 11. 20., 2018. 8. 23.> </span></div><div class="hang level1"><span style="0">④ 카드를 업무 목적 외 사적인 용도로 사용하거나 예산을 초과하여 사용하여서는 아니 된다.<신설 2019. 7. 29.>,[종전 제4항은 제5항으로 이동<2019. 8. 26.>] </span></div><div class="hang level1"><span style="0">⑤ 본 지침에 부합되지 않는 개인목적 사용액 및 예산초과 사용액은 카드사용자 또는 연구책임자가 책임지도록 한다. <개정 2018. 8. 23.>,[제4항에서 이동<2019. 7. 29.>] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="146246">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p146246">
+								<label for="ck146246" title="제13조 (준용) 선택/해제">
+								<input id="ck146246" type="checkbox" name="boxName" value="146246" style="border:0;" title="제13조 (준용) 선택/해제" onclick="thisCheckJo('146246');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p146246", "@146233@146246@");
+									thisAddClass("ck146246", "@146233@146246@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=283&SEQ_HISTORY=2805&SEQ_CONTENTS=146246', 'joHistory146246', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(146246);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조 (준용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">카드사용에 따른 일반적인 사항 중 이 지침에서 정하지 않은 사항은 관련 규정을 준용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="14"></a>
+				<a name=""></a>
+				<div id="p146247" class="addenda" align="center">
+				<label for ="ck146247" title="   부  칙 선택/해제">
+				<input id="ck146247" type="checkbox" value="146247" style="border: 0;" title="   부  칙 선택/해제" onclick="thisCheckJo('146247');"/>
+				</label>
+				<span class="addenda">   부  칙</span></div>
+				<div id="146247">
+                	<div class="JO"><div class="article">제1조 (시행일)</div><div class="none"><span style="0">이 지침은 2010년 7월 26일부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조 (경과조치)</div><div class="none"><span style="0">이 지침 시행일 이전에 이미 사용된 연구비 신용카드는 이 지침에 의하여 집행된 것으로 본다. </span></div></div><div class="JO"><div class="article">제3조(다른 원규의 개정)</div><div class="none"><span style="0"><a href="javascript:golink('3', '95', '','', '');">원규관리요령</a> 중 일부를 다음과 같이 한다. </span></div><div class="none"><span style="0">별표 제9호 중 일부를 다음과 같이 개정한다. </span></div><div class="none"><table cellpadding="0" cellspacing="0"><tbody><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="120"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">원규주무부서 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="219"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">규정  /  요 령 명 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="257"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">지  침  명 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="120"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">연구관리팀 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="219"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0"><a href="javascript:golink('3', '155', '','', '');">시작품 관리요령</a> </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0"><a href="javascript:golink('3', '40', '','', '');">연구업무 관리규정</a> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="257"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0"><a href="javascript:golink('3', '638', '','', '');">국가연구개발사업보안관리지침</a> </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">연구과제 인센티브 지급지침 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0"><a href="javascript:golink('3', '263', '','', '');">컨소시움 운영지침</a> </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"><a href="javascript:golink('3', '283', '','', '');">법인 연구비 카드 사용지침</a> </span></p></td></tr></tbody></table><span style="0"> </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="18"></a>
+				<a name=""></a>
+				<div id="p146248" class="addenda" align="center">
+				<label for ="ck146248" title="   부 칙 <2010. 11. 20.> 선택/해제">
+				<input id="ck146248" type="checkbox" value="146248" style="border: 0;" title="   부 칙 <2010. 11. 20.> 선택/해제" onclick="thisCheckJo('146248');"/>
+				</label>
+				<span class="addenda">   부 칙 <2010. 11. 20.></span></div>
+				<div id="146248">
+                	<div class="none"><span style="0">이 지침은 2010년 11월 20일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="19"></a>
+				<a name=""></a>
+				<div id="p146249" class="addenda" align="center">
+				<label for ="ck146249" title="   부 칙 <2012. 12. 7.> 선택/해제">
+				<input id="ck146249" type="checkbox" value="146249" style="border: 0;" title="   부 칙 <2012. 12. 7.> 선택/해제" onclick="thisCheckJo('146249');"/>
+				</label>
+				<span class="addenda">   부 칙 <2012. 12. 7.></span></div>
+				<div id="146249">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">이 지침 시행 이전에 처리된 사항은 이 지침에 의하여 처리된 것으로 본다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="22"></a>
+				<a name=""></a>
+				<div id="p146250" class="addenda" align="center">
+				<label for ="ck146250" title="    부 칙 <2018. 8. 23.> 선택/해제">
+				<input id="ck146250" type="checkbox" value="146250" style="border: 0;" title="    부 칙 <2018. 8. 23.> 선택/해제" onclick="thisCheckJo('146250');"/>
+				</label>
+				<span class="addenda">    부 칙 <2018. 8. 23.></span></div>
+				<div id="146250">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="23"></a>
+				<a name=""></a>
+				<div id="p146251" class="addenda" align="center">
+				<label for ="ck146251" title="    부 칙 <2019. 8. 26.> 선택/해제">
+				<input id="ck146251" type="checkbox" value="146251" style="border: 0;" title="    부 칙 <2019. 8. 26.> 선택/해제" onclick="thisCheckJo('146251');"/>
+				</label>
+				<span class="addenda">    부 칙 <2019. 8. 26.></span></div>
+				<div id="146251">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제1호] 법인 연구비카드 인수증.hwp</span>
+						
+	                		<a href="javascript:fileDown('12210', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2019/8/upload_4046830673585578363_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제2호] 법인 연구비카드 관리대장.hwp</span>
+						
+	                		<a href="javascript:fileDown('12212', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2019/8/upload_4046830673585578363_3.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

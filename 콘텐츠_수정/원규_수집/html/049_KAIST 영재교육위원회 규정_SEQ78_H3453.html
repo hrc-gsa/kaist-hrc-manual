@@ -1,0 +1,852 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=78&SEQ_HISTORY=3453&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3453">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">KAIST 영재교육위원회 규정(MR0303)</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="204383" style="border: 0;" title="원규명 선택" /><center>KAIST 영재교육위원회 규정(MR0303)</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 영재정책센터
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="204384" style="border: 0;" title="연혁 선택" />제정 2012.04.09
+						</label>
+					</div>
+					<div class="history" style="display:none;">제정 2012.04.09</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="204385" style="border: 0;" title="연혁 선택" />개정 2013.03.23
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2013.03.23</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="204386" style="border: 0;" title="연혁 선택" />개정 2013.12.17
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2013.12.17</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="204387" style="border: 0;" title="연혁 선택" />개정 2022.12. 2.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2022.12. 2.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="204388">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204388">
+								<label for="ck204388" title="제1조 (목적) 선택/해제">
+								<input id="ck204388" type="checkbox" name="boxName" value="204388" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('204388');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204388", "@204383@204388@");
+									thisAddClass("ck204388", "@204383@204388@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=78&SEQ_HISTORY=3453&SEQ_CONTENTS=204388', 'joHistory204388', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204388);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정은 한국과학기술원 부설 한국과학영재학교(이하 "KSA"라 한다.) 학칙 제48조에 의하여 설치된 KAIST 영재교육위원회(이하"위원회"라 한다)의 기능, 구성 및 운영 등에 관하여 필요한 사항을 규정함을 목적으로 한다. <개정 2013.12.17> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="204389">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204389">
+								<label for="ck204389" title="제2조 (기능) 선택/해제">
+								<input id="ck204389" type="checkbox" name="boxName" value="204389" style="border:0;" title="제2조 (기능) 선택/해제" onclick="thisCheckJo('204389');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204389", "@204383@204389@");
+									thisAddClass("ck204389", "@204383@204389@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=78&SEQ_HISTORY=3453&SEQ_CONTENTS=204389', 'joHistory204389', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204389);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (기능)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">위원회는 다음 각 호의 사항을 심의한다. </span></div><div class="ho level2"><span style="0">1. KSA의 중ㆍ장기 발전목표 및 정책 방향의 설정에 관한 사항 </span></div><div class="ho level2"><span style="0">2. KSA의 학칙 및 주요 규정의 제정 및 개폐에 관한 사항 </span></div><div class="ho level2"><span style="0">3. 조직 및 정원에 관한 주요사항 </span></div><div class="ho level2"><span style="0">4. 당해 연도 업무계획에 관한 주요사항 </span></div><div class="ho level2"><span style="0">5. 기타 위원장이 필요하다고 인정하는 기관의 주요 정책에 관한 사항 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="204390">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204390">
+								<label for="ck204390" title="제3조 (구성) 선택/해제">
+								<input id="ck204390" type="checkbox" name="boxName" value="204390" style="border:0;" title="제3조 (구성) 선택/해제" onclick="thisCheckJo('204390');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204390", "@204383@204390@");
+									thisAddClass("ck204390", "@204383@204390@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=78&SEQ_HISTORY=3453&SEQ_CONTENTS=204390', 'joHistory204390', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204390);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (구성)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">①위원회는 위원장 및 부위원장 각 1인을 포함한 15인 내외의 위원으로 구성한다. </span></div><div class="hang level1"><span style="0">②위원장은 교학부총장이 되고 부위원장은 과학영재교육원장이 된다. <개정 2022. 12. 2.> </span></div><div class="hang level1"><span style="0">③위원은 당연직 위원과 선임직 위원으로 구성하며, 당연직 위원은 학생정책처장, 기획처장, 입학처장, 교무처장, KSA 교장, 교감 및 주무부처 장관이 추천하는 주무부처 소속 직원 1인으로 하고 선임직 위원은 교내외전문가 중에서 총장이 임명한다. <개정 2013. 3.23, 2013. 9. 1., 2022. 12. 2.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="204391">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204391">
+								<label for="ck204391" title="제4조 (임기) 선택/해제">
+								<input id="ck204391" type="checkbox" name="boxName" value="204391" style="border:0;" title="제4조 (임기) 선택/해제" onclick="thisCheckJo('204391');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204391", "@204383@204391@");
+									thisAddClass("ck204391", "@204383@204391@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=78&SEQ_HISTORY=3453&SEQ_CONTENTS=204391', 'joHistory204391', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204391);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (임기)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①선임직 위원의 임기는 3년 이내로 하되 연임할 수 있다. </span></div><div class="hang level1"><span style="0">②선임직 위원의 사임이나 기타사유로 결원이 생긴 때에 임명된 후임자의 임기는 전임자의 잔여기간으로 한다. </span></div><div class="hang level1"><span style="0">③임기만료된 위원의 임기는 후임자가 선임될 때까지 기한이 연장된 것으로 본다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="204392">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204392">
+								<label for="ck204392" title="제5조 (위원장의 직무) 선택/해제">
+								<input id="ck204392" type="checkbox" name="boxName" value="204392" style="border:0;" title="제5조 (위원장의 직무) 선택/해제" onclick="thisCheckJo('204392');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204392", "@204383@204392@");
+									thisAddClass("ck204392", "@204383@204392@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=78&SEQ_HISTORY=3453&SEQ_CONTENTS=204392', 'joHistory204392', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204392);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (위원장의 직무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">①위원장은 위원회를 대표하고, 위원회의 직무를 통할한다. </span></div><div class="hang level1"><span style="0">②위원장의 유고시에는 부위원장이 그 직무를 대행한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="204393">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204393">
+								<label for="ck204393" title="제6조 (소집 및 의결) 선택/해제">
+								<input id="ck204393" type="checkbox" name="boxName" value="204393" style="border:0;" title="제6조 (소집 및 의결) 선택/해제" onclick="thisCheckJo('204393');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204393", "@204383@204393@");
+									thisAddClass("ck204393", "@204383@204393@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=78&SEQ_HISTORY=3453&SEQ_CONTENTS=204393', 'joHistory204393', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204393);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (소집 및 의결)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">①위원회는 위원장이 필요하다고 인정할 때 또는 KSA 학교장의 요청이 있을 때 위원장이 소집한다. </span></div><div class="hang level1"><span style="0">②위원회는 위원장을 포함한 재적위원 과반수의 출석과 출석위원 과반수의 찬성으로 의결한다. 다만, 가부동수일 경우에는 위원장이 결정한다. </span></div><div class="hang level1"><span style="0">③위원장은 위원회의 심의사항 중 긴급한 사항 또는 경미한 사항에 대해서는 서면결의에 부의할 수 있다. </span></div><div class="hang level1"><span style="0">④제3항의 경우 차기위원회에 그 결과를 보고하여야 한다. </span></div><div class="hang level1"><span style="0">⑤위원장은 불가피한 경우 화상회의를 통한 회의를 개최할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="204394">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204394">
+								<label for="ck204394" title="제7조 (간사) 선택/해제">
+								<input id="ck204394" type="checkbox" name="boxName" value="204394" style="border:0;" title="제7조 (간사) 선택/해제" onclick="thisCheckJo('204394');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204394", "@204383@204394@");
+									thisAddClass("ck204394", "@204383@204394@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=78&SEQ_HISTORY=3453&SEQ_CONTENTS=204394', 'joHistory204394', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204394);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (간사)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">①위원회에 간사 1인을 두며, 간사는 KSA 기획연구부장이 된다. <개정 2013.12.17> </span></div><div class="hang level1"><span style="0">②간사는 위원장의 명을 받아 위원회의 활동을 위한 제반서무를 처리하고 회의록을 작성한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="204395">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204395">
+								<label for="ck204395" title="제8조 (회의록) 선택/해제">
+								<input id="ck204395" type="checkbox" name="boxName" value="204395" style="border:0;" title="제8조 (회의록) 선택/해제" onclick="thisCheckJo('204395');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204395", "@204383@204395@");
+									thisAddClass("ck204395", "@204383@204395@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=78&SEQ_HISTORY=3453&SEQ_CONTENTS=204395', 'joHistory204395', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204395);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (회의록)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">위원회의 의사에 관하여는 회의록을 작성하여 위원장 및 출석위원 2인 이상의 기명날인을 받아 보존하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="204396">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204396">
+								<label for="ck204396" title="제9조 (사무처리) 선택/해제">
+								<input id="ck204396" type="checkbox" name="boxName" value="204396" style="border:0;" title="제9조 (사무처리) 선택/해제" onclick="thisCheckJo('204396');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204396", "@204383@204396@");
+									thisAddClass("ck204396", "@204383@204396@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=78&SEQ_HISTORY=3453&SEQ_CONTENTS=204396', 'joHistory204396', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204396);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (사무처리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">위원회의 사무처리에 관하여 필요한 사항은 위원장이 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="10"></a>
+				<a name=""></a>
+				<div id="p204397" class="addenda" align="center">
+				<label for ="ck204397" title="부   칙 <2012. 4. 9> 선택/해제">
+				<input id="ck204397" type="checkbox" value="204397" style="border: 0;" title="부   칙 <2012. 4. 9> 선택/해제" onclick="thisCheckJo('204397');"/>
+				</label>
+				<span class="addenda">부   칙 <2012. 4. 9></span></div>
+				<div id="204397">
+                	<div class="none"><span style="font-weight:bold;">제1조 </span><span style="0">(시행일) 이 규정은 총장의 승인을 받은 날부터 시행한다. </span></div><div class="none"><span style="font-weight:bold;">제2조 </span><span style="0">(경과조치) 이 규정 시행 이전에 처리된 사항은 이 규정에 의하여 처리된 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="11"></a>
+				<a name=""></a>
+				<div id="p204398" class="addenda" align="center">
+				<label for ="ck204398" title="부   칙 <법률 제11690호,  2013.3.23>  (정부조직법)   선택/해제">
+				<input id="ck204398" type="checkbox" value="204398" style="border: 0;" title="부   칙 <법률 제11690호,  2013.3.23>  (정부조직법)   선택/해제" onclick="thisCheckJo('204398');"/>
+				</label>
+				<span class="addenda">부   칙 <법률 제11690호,  2013.3.23>  (정부조직법)  </span></div>
+				<div id="204398">
+                	<div class="none"><span style="0">이 규정은 2013년 3월 23일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="12"></a>
+				<a name=""></a>
+				<div id="p204399" class="addenda" align="center">
+				<label for ="ck204399" title="부   칙 <2013. 9. 1>  (직제규정 시행요령)   선택/해제">
+				<input id="ck204399" type="checkbox" value="204399" style="border: 0;" title="부   칙 <2013. 9. 1>  (직제규정 시행요령)   선택/해제" onclick="thisCheckJo('204399');"/>
+				</label>
+				<span class="addenda">부   칙 <2013. 9. 1>  (직제규정 시행요령)  </span></div>
+				<div id="204399">
+                	<div class="none"><span style="0">이 규정은 2013년 9월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="13"></a>
+				<a name=""></a>
+				<div id="p204400" class="addenda" align="center">
+				<label for ="ck204400" title="부   칙 <2013.12.17>  선택/해제">
+				<input id="ck204400" type="checkbox" value="204400" style="border: 0;" title="부   칙 <2013.12.17>  선택/해제" onclick="thisCheckJo('204400');"/>
+				</label>
+				<span class="addenda">부   칙 <2013.12.17> </span></div>
+				<div id="204400">
+                	<div class="none"><span style="0">이 규정은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="14"></a>
+				<a name=""></a>
+				<div id="p204401" class="addenda" align="center">
+				<label for ="ck204401" title="부  칙 <2022. 12. 2.> 선택/해제">
+				<input id="ck204401" type="checkbox" value="204401" style="border: 0;" title="부  칙 <2022. 12. 2.> 선택/해제" onclick="thisCheckJo('204401');"/>
+				</label>
+				<span class="addenda">부  칙 <2022. 12. 2.></span></div>
+				<div id="204401">
+                	<div class="none"><span style="0">제1조(시행일) 이 규정은 2022년 12월 1일부터 시행한다. </span></div><div class="none"><span style="0">제2조(다른 원규의 개정) <a href="javascript:golink('3', '95', '','', '');">원규관리요령</a> 중 일부를 다음과 같이 개정한다. 별표 제9호 중 "<a href="javascript:golink('3', '78', '','', '');">KAIST 영재교육위원회 규정</a>"의 원규주무부서를 "교학기획팀"에서 "영재정책센터"로 한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

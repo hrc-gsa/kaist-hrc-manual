@@ -1,0 +1,1321 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=224&SEQ_HISTORY=3088&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3088">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">전문가 활용지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="168896" style="border: 0;" title="원규명 선택" /><center>전문가 활용지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 교무팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="168897">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p168897">
+								<label for="ck168897" title="제1조 (목적) 선택/해제">
+								<input id="ck168897" type="checkbox" name="boxName" value="168897" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('168897');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p168897", "@168896@168897@");
+									thisAddClass("ck168897", "@168896@168897@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=224&SEQ_HISTORY=3088&SEQ_CONTENTS=168897', 'joHistory168897', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(168897);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 한국과학기술원(이하 "과학기술원"이라 한다)이 단기간 활용하는 전문가 및 초빙강사의 임용 및 처우에 관하여 필요한 사항을 규정함을 목적으로 한다. <개정 2017. 2. 14.> </span></div><div class="none level0"><span style="font-weight:bold;">제2조 </span><span style="0">삭제 <2017. 2. 14.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="168898">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p168898">
+								<label for="ck168898" title="제3조 (용어의 정의) 선택/해제">
+								<input id="ck168898" type="checkbox" name="boxName" value="168898" style="border:0;" title="제3조 (용어의 정의) 선택/해제" onclick="thisCheckJo('168898');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p168898", "@168896@168898@");
+									thisAddClass("ck168898", "@168896@168898@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=224&SEQ_HISTORY=3088&SEQ_CONTENTS=168898', 'joHistory168898', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(168898);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (용어의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①‘전문가'라 함은 해당 분야의 전문 지식을 가진 자로서 정책ㆍ연구ㆍ기술 자문 및 진료 등을 위하여 활용되는 사람을 말하며, 거주 지역에 따라 ‘국내 전문가'와 ‘국외 전문가'로 구분한다. <개정 2011. 7. 26., 2017. 2. 14.> </span></div><div class="hang level1"><span style="0">②‘초빙강사'라 함은 세미나, 학술강연회, 교양강좌(이하 ‘세미나'라 한다), 학위과정 및 비학위과정의 교과과목 또는 연구과목 등에 연사로 활용되는 사람을 말한다. <개정 2017. 2. 14., 2020. 12. 1., 2021. 1. 11.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="168899">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p168899">
+								<label for="ck168899" title="제4조 (자격기준) 선택/해제">
+								<input id="ck168899" type="checkbox" name="boxName" value="168899" style="border:0;" title="제4조 (자격기준) 선택/해제" onclick="thisCheckJo('168899');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p168899", "@168896@168899@");
+									thisAddClass("ck168899", "@168896@168899@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=224&SEQ_HISTORY=3088&SEQ_CONTENTS=168899', 'joHistory168899', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(168899);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (자격기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①전문가의 직급 및 자격기준은 다음과 같다. <개정 2009. 12. 2.> </span></div><div class="none level0"><table cellpadding="0" cellspacing="0"><tbody><tr><td colspan="1" rowspan="2" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:center;" width="45"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:180%;" type="none"><span style="0">직 급 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">구 분 </span></p></td><td colspan="4" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:center;" width="432"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">자     격     기     준 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="162"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">소속기관의직급 </span></p><p class="none level0" level="0" ordinal="(" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">(기준Ⅰ) </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="90"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">교육ㆍ연구경력 </span></p><p class="none level0" level="0" ordinal="(" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">(기준Ⅱ) </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="90"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">교육ㆍ연구경력 </span></p><p class="none level0" level="0" ordinal="(" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">(기준Ⅲ) </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="90"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">전문가 경력 </span></p><p class="none level0" level="0" ordinal="(" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">(기준Ⅳ) </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="45"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">A급 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="162"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">교수, 책임급연구원(8호 이상), </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">Research Leader </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="90"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">박사학위취득후 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">10년 이상 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="90"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">석사학위취득후 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">16년 이상 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="90"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">16년 이상 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="45"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">B급 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="162"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">부교수, 책임급연구원(7호 이하) </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">Senior Researcher </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="90"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">박사학위취득후 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">4년 이상 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="90"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">석사학위취득후 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">10년 이상 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="90"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">10년 이상 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:center;" width="45"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">C급 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:center;" width="162"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">조교수, 선임급연구원, </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">Researcher </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:center;" width="90"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">박사학위취득후 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">즉시(박사학위취득예정자포함) </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:center;" width="90"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">석사학위취득후 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">5년 이상 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:center;" width="90"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">5년 이상 </span></p></td></tr></tbody></table></div><div class="hang level1"><span style="0">②전문가의 직급은 제1항의 자격기준에 따라 A급, B급, C급으로 구분하며, 원칙적으로 기준Ⅰ에 따라 구분하되, 이로써 구분하기 곤란한 경우에는 기준Ⅱ, 기준Ⅲ 또는 기준Ⅳ에 따라 구분한다. 다만, 특별히 교학부총장이 예외적으로 인정하는 경우 S급으로 구분한다. <개정 2003. 7. 25., 2009. 4. 27., 2017. 2. 14.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="168900">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p168900">
+								<label for="ck168900" title="제5조 (활용절차) 선택/해제">
+								<input id="ck168900" type="checkbox" name="boxName" value="168900" style="border:0;" title="제5조 (활용절차) 선택/해제" onclick="thisCheckJo('168900');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p168900", "@168896@168900@");
+									thisAddClass("ck168900", "@168896@168900@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=224&SEQ_HISTORY=3088&SEQ_CONTENTS=168900', 'joHistory168900', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(168900);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (활용절차)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①전문가를 활용하고자 하는 부서는 ‘별표 제2호'의 국내(국외)전문가 활용신청서를 작성하여 활용예정일 2주전에 소속 단과대학장 또는 처장급 부서장의 승인을 얻어야 한다. 다만 S급의 전문가를 활용하고자 할 경우에는 교학부총장의 승인을 얻어야 한다. <개정 2003. 7. 25., 2009. 4. 27.> </span></div><div class="hang level1"><span style="0">②초빙강사를 활용하고자 하는 부서는 세미나 개최일전에 ‘별표 제3호'의 세미나 개최신청서를 작성하여 ‘별표 제1호'의 전결범위에 따른 전결권자의 승인을 얻어야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="168901">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p168901">
+								<label for="ck168901" title="제6조 (활용기간) 선택/해제">
+								<input id="ck168901" type="checkbox" name="boxName" value="168901" style="border:0;" title="제6조 (활용기간) 선택/해제" onclick="thisCheckJo('168901');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p168901", "@168896@168901@");
+									thisAddClass("ck168901", "@168896@168901@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=224&SEQ_HISTORY=3088&SEQ_CONTENTS=168901', 'joHistory168901', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(168901);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (활용기간)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">전문가 활용은 활용 기간이 1개월 미만인 단기 자문과 1개월 이상인 장기 자문으로 구분한다. <개정 2017. 2. 14.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="168902">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p168902">
+								<label for="ck168902" title="제7조 (급여체계) 선택/해제">
+								<input id="ck168902" type="checkbox" name="boxName" value="168902" style="border:0;" title="제7조 (급여체계) 선택/해제" onclick="thisCheckJo('168902');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p168902", "@168896@168902@");
+									thisAddClass("ck168902", "@168896@168902@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=224&SEQ_HISTORY=3088&SEQ_CONTENTS=168902', 'joHistory168902', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(168902);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (급여체계)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">단기자문은 일급제로 하며, 장기자문은 월급제로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="168903">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p168903">
+								<label for="ck168903" title="제8조 (선지급) 선택/해제">
+								<input id="ck168903" type="checkbox" name="boxName" value="168903" style="border:0;" title="제8조 (선지급) 선택/해제" onclick="thisCheckJo('168903');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p168903", "@168896@168903@");
+									thisAddClass("ck168903", "@168896@168903@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=224&SEQ_HISTORY=3088&SEQ_CONTENTS=168903', 'joHistory168903', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(168903);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (선지급)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">단기자문에 대하여는 급여전액을, 장기자문에 대하여는 1개월의 급여를 선지급할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="168904">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p168904">
+								<label for="ck168904" title="제9조 (처우) 선택/해제">
+								<input id="ck168904" type="checkbox" name="boxName" value="168904" style="border:0;" title="제9조 (처우) 선택/해제" onclick="thisCheckJo('168904');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p168904", "@168896@168904@");
+									thisAddClass("ck168904", "@168896@168904@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=224&SEQ_HISTORY=3088&SEQ_CONTENTS=168904', 'joHistory168904', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(168904);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (처우)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①전문가 자문료 및 초빙 강사료 등은 다음 각 호에 따라 지급한다. <개정 2011. 7. 26., 2017. 2. 14.> </span></div><div class="ho level2"><span style="0">1. 전문가는 실제활용기간에 한하여 "별표 제1호"에 의한 자문료를 지급한다. </span></div><div class="ho level2"><span style="0">2. 초빙강사는 해당 세미나에 대하여 "별표 제1호"에 의한 초빙강사료를 지급하며, 필요한 경우 과학기술원 <a href="javascript:golink('3', '122', '','', '');">여비 규정</a>에 따라 기타 소요경비(교통비, 숙박비, 식비)를 따로 지급할 수 있다. 이 경우 소요경비 지급을 위한 초빙강사의 지급 기준은 제4조의 규정을 준용한다. <개정 2017. 2. 14.> </span></div><div class="ho level2"><span style="0">3. KAIST 클리닉에서 활용하는 의료진의 경우 진료수당을 총장이 따로 정하여 지급할 수 있다. <신설 2011. 7. 26.> </span></div><div class="hang level1"><span style="0">②전문가는 실제 활용기간에 한하여 다음 각 호에 따라 여비를 지급할 수 있다. <개정 2017. 2. 14.> </span></div><div class="ho level2"><span style="0">1. 국내 전문가는 필요한 경우 과학기술원 <a href="javascript:golink('3', '122', '','', '');">여비 규정</a>에 따라 기타 소요경비(교통비, 숙박비, 식비)를 따로 지급할 수 있다. <개정 2017. 2. 14.> </span></div><div class="ho level2"><span style="0">2. 국외 전문가는 필요한 경우 다음 기준에 따라 기타 소용경비(교통비, 숙박비, 식비)를 정액으로 따로 지급할 수 있다. <개정 2012. 6. 8., 2017. 2. 14.> </span></div><div class="none level0"><span style="0">가)교통비 : 과학기술원 <a href="javascript:golink('3', '122', '','', '');">여비 규정</a>에 따른 해당 직급별 항공운임(S급은 비즈니스 클래스 이상도 가능) 및 국내 교통비 <신설 2017. 2. 14.> </span></div><div class="none level0"><span style="0">나) 숙박비 : USD 150 이내/일 <신설 2017. 2. 14.> </span></div><div class="none level0"><span style="0">다) 식  비 : USD 50 이내/일 <신설 2017. 2. 14.> </span></div><div class="ho level2"><span style="0">3. 국내외 전문가 중 자문업무 외에 제3조 제2항의 세미나를 추가로 수행한 경우에는 제2호의 금액 외에 별표 제1호에 따른 초빙강사료를 지급할 수 있다. <신설 2017. 2. 14., 개정 2017. 8. 28.> </span></div><div class="hang level1"><span style="0">③ 삭제 <2017. 2. 14.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="168905">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p168905">
+								<label for="ck168905" title="제10조 (지급의 배제) 선택/해제">
+								<input id="ck168905" type="checkbox" name="boxName" value="168905" style="border:0;" title="제10조 (지급의 배제) 선택/해제" onclick="thisCheckJo('168905');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p168905", "@168896@168905@");
+									thisAddClass("ck168905", "@168896@168905@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=224&SEQ_HISTORY=3088&SEQ_CONTENTS=168905', 'joHistory168905', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(168905);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (지급의 배제)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 과학기술원 소속 교직원 중 전일제로 급여를 지급받는 사람에게는 자문료를 지급하지 아니한다. 다만, 수탁연구과제(특정과제는 연구과제 비참여자)에서 자문료를 지급할 수 있으나 월 총 자문료는 수탁연구조사비 지급범위를 초과할 수 없다. <개정 2011. 7. 26., 개정 2013. 1. 18., 2017. 2. 14.> </span></div><div class="hang level1"><span style="0">② 과학기술원 소속 교직원 중 전일제로 급여를 지급 받는 사람에게는 초빙강사료를 지급하지 아니한다. 다만, 동일 학과(부서)이외의 타 학과(부서) 세미나 등에서 강의를 하는 경우에는 별표 1의 일반기준에 따라 초빙강사료를 지급할 수 있다. <개정 2013. 1. 18., 2017. 2. 14.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="10"></a>
+				<a name=""></a>
+				<div id="p168906" class="addenda" align="center">
+				<label for ="ck168906" title="부 칙 <2002. 9. 2.> 선택/해제">
+				<input id="ck168906" type="checkbox" value="168906" style="border: 0;" title="부 칙 <2002. 9. 2.> 선택/해제" onclick="thisCheckJo('168906');"/>
+				</label>
+				<span class="addenda">부 칙 <2002. 9. 2.></span></div>
+				<div id="168906">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(폐지지침) ‘<a href="javascript:golink('3', '614', '','', '');">국내 전문가 활용지침</a>', ‘<a href="javascript:golink('3', '616', '','', '');">초빙강사료 지급지침</a>'은 이 지침의 시행일로부터 폐지한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="11"></a>
+				<a name=""></a>
+				<div id="p168907" class="addenda" align="center">
+				<label for ="ck168907" title="부 칙 <2003. 7. 25.> 선택/해제">
+				<input id="ck168907" type="checkbox" value="168907" style="border: 0;" title="부 칙 <2003. 7. 25.> 선택/해제" onclick="thisCheckJo('168907');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7. 25.></span></div>
+				<div id="168907">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="12"></a>
+				<a name=""></a>
+				<div id="p168908" class="addenda" align="center">
+				<label for ="ck168908" title="부 칙 (직무권한위임규칙) <2003. 8. 28.> 선택/해제">
+				<input id="ck168908" type="checkbox" value="168908" style="border: 0;" title="부 칙 (직무권한위임규칙) <2003. 8. 28.> 선택/해제" onclick="thisCheckJo('168908');"/>
+				</label>
+				<span class="addenda">부 칙 (직무권한위임규칙) <2003. 8. 28.></span></div>
+				<div id="168908">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2003년 9월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="13"></a>
+				<a name=""></a>
+				<div id="p168909" class="addenda" align="center">
+				<label for ="ck168909" title="부 칙 (직무권한위임규칙) <2004. 10. 8.> 선택/해제">
+				<input id="ck168909" type="checkbox" value="168909" style="border: 0;" title="부 칙 (직무권한위임규칙) <2004. 10. 8.> 선택/해제" onclick="thisCheckJo('168909');"/>
+				</label>
+				<span class="addenda">부 칙 (직무권한위임규칙) <2004. 10. 8.></span></div>
+				<div id="168909">
+                	<div class="none"><span style="0">(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="14"></a>
+				<a name=""></a>
+				<div id="p168910" class="addenda" align="center">
+				<label for ="ck168910" title="    부 칙 <2009. 4. 27.> 선택/해제">
+				<input id="ck168910" type="checkbox" value="168910" style="border: 0;" title="    부 칙 <2009. 4. 27.> 선택/해제" onclick="thisCheckJo('168910');"/>
+				</label>
+				<span class="addenda">    부 칙 <2009. 4. 27.></span></div>
+				<div id="168910">
+                	<div class="none"><span style="0">(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="15"></a>
+				<a name=""></a>
+				<div id="p168911" class="addenda" align="center">
+				<label for ="ck168911" title="    부 칙 <2009. 9. 29.> 선택/해제">
+				<input id="ck168911" type="checkbox" value="168911" style="border: 0;" title="    부 칙 <2009. 9. 29.> 선택/해제" onclick="thisCheckJo('168911');"/>
+				</label>
+				<span class="addenda">    부 칙 <2009. 9. 29.></span></div>
+				<div id="168911">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 얻은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="16"></a>
+				<a name=""></a>
+				<div id="p168912" class="addenda" align="center">
+				<label for ="ck168912" title="    부 칙 <2009. 12. 2.> 선택/해제">
+				<input id="ck168912" type="checkbox" value="168912" style="border: 0;" title="    부 칙 <2009. 12. 2.> 선택/해제" onclick="thisCheckJo('168912');"/>
+				</label>
+				<span class="addenda">    부 칙 <2009. 12. 2.></span></div>
+				<div id="168912">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 얻은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="17"></a>
+				<a name=""></a>
+				<div id="p168913" class="addenda" align="center">
+				<label for ="ck168913" title="    부 칙 <2011. 7. 26.> 선택/해제">
+				<input id="ck168913" type="checkbox" value="168913" style="border: 0;" title="    부 칙 <2011. 7. 26.> 선택/해제" onclick="thisCheckJo('168913');"/>
+				</label>
+				<span class="addenda">    부 칙 <2011. 7. 26.></span></div>
+				<div id="168913">
+                	<div class="none"><span style="0">제1조(시행일) 이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div><div class="none"><span style="0">제2조(경과조치) 이 지침 시행 전에 처리된 사항은 이 지침에 의한 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="18"></a>
+				<a name=""></a>
+				<div id="p168914" class="addenda" align="center">
+				<label for ="ck168914" title="    부 칙 <2012. 6. 8.> 선택/해제">
+				<input id="ck168914" type="checkbox" value="168914" style="border: 0;" title="    부 칙 <2012. 6. 8.> 선택/해제" onclick="thisCheckJo('168914');"/>
+				</label>
+				<span class="addenda">    부 칙 <2012. 6. 8.></span></div>
+				<div id="168914">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="19"></a>
+				<a name=""></a>
+				<div id="p168915" class="addenda" align="center">
+				<label for ="ck168915" title="부  칙 <2013. 1. 18.> 선택/해제">
+				<input id="ck168915" type="checkbox" value="168915" style="border: 0;" title="부  칙 <2013. 1. 18.> 선택/해제" onclick="thisCheckJo('168915');"/>
+				</label>
+				<span class="addenda">부  칙 <2013. 1. 18.></span></div>
+				<div id="168915">
+                	<div class="none"><span style="0">제1조(시행일) 이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div><div class="none"><span style="0">제2조 (경과조치) 이 지침 시행 이전에 처리된 사항은 이 지침에 의하여 처리된 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="20"></a>
+				<a name=""></a>
+				<div id="p168916" class="addenda" align="center">
+				<label for ="ck168916" title="부  칙 <2014. 4. 1.> 선택/해제">
+				<input id="ck168916" type="checkbox" value="168916" style="border: 0;" title="부  칙 <2014. 4. 1.> 선택/해제" onclick="thisCheckJo('168916');"/>
+				</label>
+				<span class="addenda">부  칙 <2014. 4. 1.></span></div>
+				<div id="168916">
+                	<div class="none"><span style="0">제1조(시행일) 이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div><div class="none"><span style="0">제2조 (경과조치) 이 지침 시행 이전에 처리된 사항은 이 지침에 의하여 처리된 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="21"></a>
+				<a name=""></a>
+				<div id="p168917" class="addenda" align="center">
+				<label for ="ck168917" title="부 칙 <2017. 2. 14.> 선택/해제">
+				<input id="ck168917" type="checkbox" value="168917" style="border: 0;" title="부 칙 <2017. 2. 14.> 선택/해제" onclick="thisCheckJo('168917');"/>
+				</label>
+				<span class="addenda">부 칙 <2017. 2. 14.></span></div>
+				<div id="168917">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="22"></a>
+				<a name=""></a>
+				<div id="p168918" class="addenda" align="center">
+				<label for ="ck168918" title="부 칙 <2017 .8 .28.> 선택/해제">
+				<input id="ck168918" type="checkbox" value="168918" style="border: 0;" title="부 칙 <2017 .8 .28.> 선택/해제" onclick="thisCheckJo('168918');"/>
+				</label>
+				<span class="addenda">부 칙 <2017 .8 .28.></span></div>
+				<div id="168918">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="23"></a>
+				<a name=""></a>
+				<div id="p168919" class="addenda" align="center">
+				<label for ="ck168919" title="부 칙<2021. 1. 11.> 선택/해제">
+				<input id="ck168919" type="checkbox" value="168919" style="border: 0;" title="부 칙<2021. 1. 11.> 선택/해제" onclick="thisCheckJo('168919');"/>
+				</label>
+				<span class="addenda">부 칙<2021. 1. 11.></span></div>
+				<div id="168919">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제1호]자문료 및 초빙 강사료 지급기준.hwp</span>
+						
+	                		<a href="javascript:fileDown('14190', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2021/1/upload_7447039380243462947_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제2호]국내(국외)전문가 활용신청서.hwp</span>
+						
+	                		<a href="javascript:fileDown('14192', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2021/1/upload_7447039380243462947_3.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제3호]세미나 개최 신청서.hwp</span>
+						
+	                		<a href="javascript:fileDown('14194', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X5','on'); return false;"  id="X5_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X5','off'); return false;" id="X5_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X5" style="display: none;">
+								<td><img src="/lmxdata/attach/2021/1/upload_7447039380243462947_6.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

@@ -1,0 +1,2003 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=270&SEQ_HISTORY=2037&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="2037">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">민원사무 처리지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="122220" style="border: 0;" title="원규명 선택" /><center>민원사무 처리지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 고객경영팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="122221">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122221">
+								<label for="ck122221" title="제1조 (목적) 선택/해제">
+								<input id="ck122221" type="checkbox" name="boxName" value="122221" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('122221');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122221", "@122220@122221@");
+									thisAddClass("ck122221", "@122220@122221@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=270&SEQ_HISTORY=2037&SEQ_CONTENTS=122221', 'joHistory122221', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122221);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 한국과학기술원(이하 "과학기술원"이라 한다)에서 행하는 민원사무를 신속, 친절, 공정, 정확히 처리함으로써 국민에게 최대한으로 봉사하게 함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="122222">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122222">
+								<label for="ck122222" title="제2조 (용어의 정의) 선택/해제">
+								<input id="ck122222" type="checkbox" name="boxName" value="122222" style="border:0;" title="제2조 (용어의 정의) 선택/해제" onclick="thisCheckJo('122222');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122222", "@122220@122222@");
+									thisAddClass("ck122222", "@122220@122222@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=270&SEQ_HISTORY=2037&SEQ_CONTENTS=122222', 'joHistory122222', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122222);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (용어의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①이 지침에서 "민원인"이라 함은 과학기술원에 대하여 어떠한 특정행위를 요구하는 개인 또는 단체를 말한다. 다만, 다음 각호의 1에 해당하는 경우에는 민원인으로 보지 아니한다. </span></div><div class="ho level2"><span style="0">1. 행정기관 또는 공법인이 과학기술원에 대하여 어떠한 특정행위를 요구하는 경우 </span></div><div class="ho level2"><span style="0">2. 과학기술원과 사법상의 계약관계자가 사법적 효과를 발생시키기 위하여 과학기술원에 어떠한 특정행위를 요구하는 행위 </span></div><div class="ho level2"><span style="0">3. 성명, 주소 등이 분명하지 아니한 자가 과학기술원에 특정한 행위를 요구하는 경우 </span></div><div class="hang level1"><span style="0">②이 지침에서 "민원사무"라 함은 민원인이 과학기술원에 제출하는 다음 사항(이하 "민원사항"이라 한다)에 관한 사무를 말한다. </span></div><div class="ho level2"><span style="0">1. 제증명 또는 확인의 경우 </span></div><div class="ho level2"><span style="0">2. 진정, 건의 또는 질의 </span></div><div class="ho level2"><span style="0">3. 기타 과학기술원에 특정행위를 요구하는 의사표시 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="122223">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122223">
+								<label for="ck122223" title="제3조 (적용범위) 선택/해제">
+								<input id="ck122223" type="checkbox" name="boxName" value="122223" style="border:0;" title="제3조 (적용범위) 선택/해제" onclick="thisCheckJo('122223');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122223", "@122220@122223@");
+									thisAddClass("ck122223", "@122220@122223@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=270&SEQ_HISTORY=2037&SEQ_CONTENTS=122223', 'joHistory122223', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122223);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (적용범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">민원사무의 처리에 관하여는 다른 특별한 규정이 없는 한 이 지침에서 정하는 바에 의한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="122224">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122224">
+								<label for="ck122224" title="제4조 (기간의 계산) 선택/해제">
+								<input id="ck122224" type="checkbox" name="boxName" value="122224" style="border:0;" title="제4조 (기간의 계산) 선택/해제" onclick="thisCheckJo('122224');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122224", "@122220@122224@");
+									thisAddClass("ck122224", "@122220@122224@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=270&SEQ_HISTORY=2037&SEQ_CONTENTS=122224', 'joHistory122224', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122224);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (기간의 계산)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①민원사무의 처리기간 계산에 있어서는 초일을 산입하되, 공휴일은 산입하지 아니하며, 처리기간이 3일이상인 경우에는 "일"단위로 계산하고, 3일미만인 경우에는 1일을 과학기술원 <a href="javascript:golink('1', '136', 'c005000000', '', '');">취업규칙 제5조</a>에 의한 평일의 근무시간으로 계산한다. </span></div><div class="hang level1"><span style="0">②민원사무의 처리가간 계산에 있어서 "즉시"라 함은 정당한 사유가 있는 경우를 제외하고는 근무시간이내를 말한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="122225">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122225">
+								<label for="ck122225" title="제5조 (민원서류 접수) 선택/해제">
+								<input id="ck122225" type="checkbox" name="boxName" value="122225" style="border:0;" title="제5조 (민원서류 접수) 선택/해제" onclick="thisCheckJo('122225');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122225", "@122220@122225@");
+									thisAddClass("ck122225", "@122220@122225@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=270&SEQ_HISTORY=2037&SEQ_CONTENTS=122225', 'joHistory122225', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122225);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (민원서류 접수)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①민원사항에 관한 서류(이하 "민원서류"라 한다)는 총무팀에서 접수한다. <개정 2000. 2. 1> </span></div><div class="hang level1"><span style="0">②정당한 사유없이 민원처리의 접수를 보류하거나 거부할 수 없으며, 고의로 접수시간을 지연시키거나 접수된 민원서류를 부당하게 반려해서는 안된다. </span></div><div class="hang level1"><span style="0">③민원서류를 접수한 때에는 민원사무처리부(별표 제1호 서식)에 기록하여야 하며, 접수된 서류중 접수부서에서 처리되지 아니하는 사항은 다른 문서에 우선하여 처리주관부서에 이송하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="122226">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122226">
+								<label for="ck122226" title="제6조 (구술 또는 전통신에 의한 접수) 선택/해제">
+								<input id="ck122226" type="checkbox" name="boxName" value="122226" style="border:0;" title="제6조 (구술 또는 전통신에 의한 접수) 선택/해제" onclick="thisCheckJo('122226');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122226", "@122220@122226@");
+									thisAddClass("ck122226", "@122220@122226@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=270&SEQ_HISTORY=2037&SEQ_CONTENTS=122226', 'joHistory122226', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122226);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (구술 또는 전통신에 의한 접수)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①민원사항이 사후에 서류로 보존할 필요가 없는 것은 구술 또는 전통신으로 접수ㆍ처리할 수 있다. </span></div><div class="hang level1"><span style="0">②제1항의 민원사무처리부는 별표 제2호 서식에 의한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="122227">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122227">
+								<label for="ck122227" title="제7조 (서류의 보완 등) 선택/해제">
+								<input id="ck122227" type="checkbox" name="boxName" value="122227" style="border:0;" title="제7조 (서류의 보완 등) 선택/해제" onclick="thisCheckJo('122227');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122227", "@122220@122227@");
+									thisAddClass("ck122227", "@122220@122227@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=270&SEQ_HISTORY=2037&SEQ_CONTENTS=122227', 'joHistory122227', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122227);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (서류의 보완 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①민원서류에 결함이 있다고 인정한 때에는 상당한 기간을 정하여 보완을 요구하여야 한다. 다만, 보완요구를 구술, 전통신 또는 문서로 할 수 있다. </span></div><div class="hang level1"><span style="0">②원인이 제1항의 기간내에 서류의 보완을 하지 아니한 때에는 다시 보완을 요구하여야 한다. 이 경우 보완기간을 7일로 하되, 민원인이 국외에 거주하는 경우에는 그 거주지에 송달되고 보완되어 국내에 도달될 상당한 기간을 고려하여 그 기간을 정하여야 한다. </span></div><div class="hang level1"><span style="0">③민원인이 제2항 후단의 기간내에 민원서류의 보완을 하지 아니한 때에는 그 이유를 명시하여 반려할 수 있다. </span></div><div class="hang level1"><span style="0">④민원인의 소재가 분명하지 아니하여 보완요구가 2회에 걸쳐 반려되었을 경우에는 이를 취하한 것으로 보고 처리할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="122228">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122228">
+								<label for="ck122228" title="제8조 (민원사항의 처리) 선택/해제">
+								<input id="ck122228" type="checkbox" name="boxName" value="122228" style="border:0;" title="제8조 (민원사항의 처리) 선택/해제" onclick="thisCheckJo('122228');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122228", "@122220@122228@");
+									thisAddClass("ck122228", "@122220@122228@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=270&SEQ_HISTORY=2037&SEQ_CONTENTS=122228', 'joHistory122228', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122228);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (민원사항의 처리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①민원사항은 다른 업무에 우선하여 이를 처리하여야 하며, 처리기간이 남아 있음을 이유로 그 처리를 지연시켜서는 아니된다. </span></div><div class="hang level1"><span style="0">②처리주무부서는 동일한 민원인이 제2조 2항의 제2호에 해당하는 민원사항에 관하여 정당한 사유없이 3회이상 반복하여 동일한 내용으로 작성한(복사의 경우를 포함한다) 민원서류를 제출한 경우에 2회이상 처리결과를 통지한 후에 접수되는 민원서류에 대하여는 총장의 결재를 받아 이를 내부적으로 종결처리할 수 있다. <개정 2003. 7.25> </span></div><div class="hang level1"><span style="0">③민원서류를 제출한 민원인이 민원을 철회하여 종결처리된 민원서류의 반환을 요청할 경우에는 특별한 사유가 있는 경우를 제외하고는 이를 민원인에게 되돌려 줄 수 있다. </span></div><div class="hang level1"><span style="0">④총장은 5세대이상의 공동이해와 관련되어 5인이상이 연명으로 제출하는 다수인관련 민원의 발생방지를 위하여 사전예방대책을 강구하여야 하며, 다수인관련 민원이 발생한 경우에는 신속, 공정하게 해결될 수 있도록 적극적으로 조치하여야 한다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="122229">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122229">
+								<label for="ck122229" title="제9조 (부서간의 협조) 선택/해제">
+								<input id="ck122229" type="checkbox" name="boxName" value="122229" style="border:0;" title="제9조 (부서간의 협조) 선택/해제" onclick="thisCheckJo('122229');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122229", "@122220@122229@");
+									thisAddClass("ck122229", "@122220@122229@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=270&SEQ_HISTORY=2037&SEQ_CONTENTS=122229', 'joHistory122229', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122229);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (부서간의 협조)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①처리 주무부서는 민원사항을 처리함에 있어 타 부서의 협조를 필요로 하는 경우에 정당한 사유가 있는 경우를 제외하고는 민원서류를 접수한 후 지체없이 처리기간을 명시하여 협조를 요청하여야 하며, 요청받은 부서는 협조를 요청한 부서에서 정한 처리기간내에 이를 처리하여야 한다. </span></div><div class="hang level1"><span style="0">②협조를 요청받은 부서가 제1항의 처리기간내에 민원사항을 처리할 수 없을 때에는 그 처리기간의 범위내에서 1회에 한하여 처리기간을 연장할 수 있다. </span></div><div class="hang level1"><span style="0">③협조를 요청받은 부서에서 제2항의 처리기간을 연장하고자 할 경우에는 제1항에 의한 처리기간이 만료되기 전에 그 연장사유, 진행상황 및 회신예정일 등을 협조요청한 부서에 통보하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="122230">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122230">
+								<label for="ck122230" title="제10조 (처리기간 및 구비서류) 선택/해제">
+								<input id="ck122230" type="checkbox" name="boxName" value="122230" style="border:0;" title="제10조 (처리기간 및 구비서류) 선택/해제" onclick="thisCheckJo('122230');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122230", "@122220@122230@");
+									thisAddClass("ck122230", "@122220@122230@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=270&SEQ_HISTORY=2037&SEQ_CONTENTS=122230', 'joHistory122230', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122230);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (처리기간 및 구비서류)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①민원처리담당자로 하여금 민원사무를 신속히 처리하게 하고, 업무처리의 책임한계를 명확히 하기 위하여 민원사무의 종류별 처리기간 및 구비서류를 별표 제3호와 같이 정한다. </span></div><div class="hang level1"><span style="0">②다음 각호의 1에 해당하는 기간은 이를 제1항의 처리기간에 산입하지 아니한다. </span></div><div class="ho level2"><span style="0">1. 보안상 필요한 조치로 인하여 지연되는 기간 </span></div><div class="ho level2"><span style="0">2. 서류의 보완에 소요되는 기간 </span></div><div class="ho level2"><span style="0">3. 실험 및 검사에 소요되는 기간 </span></div><div class="ho level2"><span style="0">4. 현지조사에 소요되는 기간 </span></div><div class="ho level2"><span style="0">5. 처리단계에 있어서 민원인의 귀책사유로 인하여 지연되는 기간 </span></div><div class="ho level2"><span style="0">6. 접수, 경유 및 처리부서가 각각 상당히 떨어져 있는 경우 문서의 우송에 소요되는 기간 </span></div><div class="hang level1"><span style="0">③제2항 제3호 내지 제6호의 사유로 인하여 처리가 지연되는 경우에는 이를 민원인에게 통보하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="122231">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122231">
+								<label for="ck122231" title="제11조 (민원사무 통제) 선택/해제">
+								<input id="ck122231" type="checkbox" name="boxName" value="122231" style="border:0;" title="제11조 (민원사무 통제) 선택/해제" onclick="thisCheckJo('122231');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122231", "@122220@122231@");
+									thisAddClass("ck122231", "@122220@122231@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=270&SEQ_HISTORY=2037&SEQ_CONTENTS=122231', 'joHistory122231', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122231);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조 (민원사무 통제)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①행정처장은 민원사무에 관한 업무를 통제ㆍ총괄한다. </span></div><div class="hang level1"><span style="0">②행정처장은 민원사무 처리상황을 수시로 점검하여 처리기간이 경과한 민원사무를 발견한 때에는 지체없이 처리주무부서장에게 독촉장을 발부하고, 처리기간의 경과 등 지침 위반사항과 민원사무의 처리에 있어서 부당하다고 민원인이 신고한 사항에 관하여는 그 조치사항과 함께 총장에게 수시로 이를 보고하여야 한다. <개정 2003. 7.25> </span></div><div class="hang level1"><span style="0">③제2항의 규정에 의한 독촉장은 행정처장의 명의로 발부한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="122232">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122232">
+								<label for="ck122232" title="제12조 (처리기간의 연장) 선택/해제">
+								<input id="ck122232" type="checkbox" name="boxName" value="122232" style="border:0;" title="제12조 (처리기간의 연장) 선택/해제" onclick="thisCheckJo('122232');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122232", "@122220@122232@");
+									thisAddClass("ck122232", "@122220@122232@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=270&SEQ_HISTORY=2037&SEQ_CONTENTS=122232', 'joHistory122232', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122232);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조 (처리기간의 연장)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①민원사무 처리에 있어서 부득이한 사유로 인하여 처리기간내에 서류를 처리하기 곤란한 경우에는 그 소정의 처리기간 범위내에서 1회에 한하여 처리기간을 연장할 수 있다. </span></div><div class="hang level1"><span style="0">②제1항에 의하여 처리기간을 연장하였을 경우에는 민원인에게 처리지연사유와 처리예정기한을 통보하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="122233">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122233">
+								<label for="ck122233" title="제13조 (처리상황의 통보) 선택/해제">
+								<input id="ck122233" type="checkbox" name="boxName" value="122233" style="border:0;" title="제13조 (처리상황의 통보) 선택/해제" onclick="thisCheckJo('122233');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122233", "@122220@122233@");
+									thisAddClass("ck122233", "@122220@122233@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=270&SEQ_HISTORY=2037&SEQ_CONTENTS=122233', 'joHistory122233', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122233);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조 (처리상황의 통보)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">처리기간이 30일이상인 민원사항에 대하여는 그 처리상황을 민원인에게 통보하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="14"></a>
+				<a name=""></a>
+				<div id="p122234" class="addenda" align="center">
+				<label for ="ck122234" title="부 칙  선택/해제">
+				<input id="ck122234" type="checkbox" value="122234" style="border: 0;" title="부 칙  선택/해제" onclick="thisCheckJo('122234');"/>
+				</label>
+				<span class="addenda">부 칙 </span></div>
+				<div id="122234">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 지침 시행전에 접수한 민원서류의 처리에 관하여는 정부민원사무처리규정을 준용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="15"></a>
+				<a name=""></a>
+				<div id="p122235" class="addenda" align="center">
+				<label for ="ck122235" title="부 칙 <2000. 2. 1> 선택/해제">
+				<input id="ck122235" type="checkbox" value="122235" style="border: 0;" title="부 칙 <2000. 2. 1> 선택/해제" onclick="thisCheckJo('122235');"/>
+				</label>
+				<span class="addenda">부 칙 <2000. 2. 1></span></div>
+				<div id="122235">
+                	<div class="none"><span style="0">(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="16"></a>
+				<a name=""></a>
+				<div id="p122236" class="addenda" align="center">
+				<label for ="ck122236" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck122236" type="checkbox" value="122236" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('122236');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="122236">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제1호]민원사무처리부.hwp</span>
+						
+	                		<a href="javascript:fileDown('9947', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_7657135689647981868_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제2호]구술 및 전통신에 의한 민원 사무처리부.hwp</span>
+						
+	                		<a href="javascript:fileDown('9949', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_7657135689647981868_2.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제3호]민원 사무종류별 처리기간 및 구비서류.hwp</span>
+						
+	                		<a href="javascript:fileDown('9951', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X5','on'); return false;"  id="X5_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X5','off'); return false;" id="X5_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X5" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_7657135689647981868_4.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제4호]민원서류.hwp</span>
+						
+	                		<a href="javascript:fileDown('9953', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X7','on'); return false;"  id="X7_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X7','off'); return false;" id="X7_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X7" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_7657135689647981868_6.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제5호]민원사무.hwp</span>
+						
+	                		<a href="javascript:fileDown('9955', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X9','on'); return false;"  id="X9_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X9','off'); return false;" id="X9_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X9" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_7657135689647981868_8.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제6호]민원서류 처리독촉.hwp</span>
+						
+	                		<a href="javascript:fileDown('9957', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X11','on'); return false;"  id="X11_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X11','off'); return false;" id="X11_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X11" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_7657135689647981868_10.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

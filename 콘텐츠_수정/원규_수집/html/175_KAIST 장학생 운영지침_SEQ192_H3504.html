@@ -1,0 +1,1050 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=192&SEQ_HISTORY=3504&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3504">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">KAIST장학생 운영지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="208839" style="border: 0;" title="원규명 선택" /><center>KAIST장학생 운영지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 교학기획팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="208840">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p208840">
+								<label for="ck208840" title="제1조 (목적) 선택/해제">
+								<input id="ck208840" type="checkbox" name="boxName" value="208840" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('208840');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p208840", "@208839@208840@");
+									thisAddClass("ck208840", "@208839@208840@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=192&SEQ_HISTORY=3504&SEQ_CONTENTS=208840', 'joHistory208840', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(208840);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 <a href="javascript:golink('1', '42', 'c003000000', '', '');">학칙 제3조</a> 제2호의 규정에 정한 과학기술원 장학생(이하 "KAIST장학생"이라 한다)의 교육운영과 교육경비 지원에 관한 사항을 규정함을 목적으로 한다.<개정 2010.04.28> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="208841">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p208841">
+								<label for="ck208841" title="제2조 (용어의 정의) 선택/해제">
+								<input id="ck208841" type="checkbox" name="boxName" value="208841" style="border:0;" title="제2조 (용어의 정의) 선택/해제" onclick="thisCheckJo('208841');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p208841", "@208839@208841@");
+									thisAddClass("ck208841", "@208839@208841@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=192&SEQ_HISTORY=3504&SEQ_CONTENTS=208841', 'joHistory208841', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(208841);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (용어의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침에서 사용하는 용어의 정의는 다음 각호와 같다. </span></div><div class="ho level2"><span style="0">1. "KAIST장학생"이라 함은 학생교육경비의 전부 또는 일부를 과학기술원에서 조성한 장학금, 외부출연기금, 연구비 등에서 부담하는 학생을 말한다.<개정 2000.12.27, 2010.04.28> </span></div><div class="ho level2"><span style="0">2. "학생교육경비"라 함은 납입금, 학자금 등 학생의 교육에 필요한 경비를 말한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="208842">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p208842">
+								<label for="ck208842" title="제3조 (적용범위) 선택/해제">
+								<input id="ck208842" type="checkbox" name="boxName" value="208842" style="border:0;" title="제3조 (적용범위) 선택/해제" onclick="thisCheckJo('208842');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p208842", "@208839@208842@");
+									thisAddClass("ck208842", "@208839@208842@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=192&SEQ_HISTORY=3504&SEQ_CONTENTS=208842', 'joHistory208842', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(208842);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (적용범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①이 지침은 과학기술원에서 조성한 연구비에서 학생교육경비의 전부 또는 일부를 부담하는 KAIST장학생에 대하여 적용한다. <개정 2000.12.27., 2010.04.28> </span></div><div class="hang level1"><span style="0">②과학기술원에서 조성한 장학금, 외부출연기금 등에서 학생교육경비를 부담하는 KAIST장학생에 대하여는 출연자와의 협약내용 등에 따라 총장이 따로 정한다. <개정 2003. 7.25, 2010.04.28> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="208843">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p208843">
+								<label for="ck208843" title="제4조 (처우) 선택/해제">
+								<input id="ck208843" type="checkbox" name="boxName" value="208843" style="border:0;" title="제4조 (처우) 선택/해제" onclick="thisCheckJo('208843');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p208843", "@208839@208843@");
+									thisAddClass("ck208843", "@208839@208843@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=192&SEQ_HISTORY=3504&SEQ_CONTENTS=208843', 'joHistory208843', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(208843);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (처우)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">KAIST장학생은 과학기술원의 예산, 시설 등이 허락하는 범위내에서 국비학생과 동등하게 처우함을 원칙으로 한다.<개정 2010.04.28> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="208844">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p208844">
+								<label for="ck208844" title="제5조 (입학절차 및 정원) 선택/해제">
+								<input id="ck208844" type="checkbox" name="boxName" value="208844" style="border:0;" title="제5조 (입학절차 및 정원) 선택/해제" onclick="thisCheckJo('208844');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p208844", "@208839@208844@");
+									thisAddClass("ck208844", "@208839@208844@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=192&SEQ_HISTORY=3504&SEQ_CONTENTS=208844', 'joHistory208844', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(208844);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (입학절차 및 정원)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①KAIST장학생은 응시자격, 시험시기, 방법, 내용 및 배점 등 국비학생과 동일한 기준에 의하여 선발한다.<개정 2010.04.28.> </span></div><div class="hang level1"><span style="0">②KAIST장학생의 입학정원은 전체학과장회의의 심의를 거쳐 별도로 정한다.<개정 2010.04.28> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="208845">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p208845">
+								<label for="ck208845" title="제6조 (지도교수의 자격과 의무) 선택/해제">
+								<input id="ck208845" type="checkbox" name="boxName" value="208845" style="border:0;" title="제6조 (지도교수의 자격과 의무) 선택/해제" onclick="thisCheckJo('208845');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p208845", "@208839@208845@");
+									thisAddClass("ck208845", "@208839@208845@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=192&SEQ_HISTORY=3504&SEQ_CONTENTS=208845', 'joHistory208845', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(208845);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (지도교수의 자격과 의무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①KAIST장학생을 지도학생으로 선발코자 하는 교원은 해당 학생교육 경비를 부담할 연구비 재원이 확보되어 있어야 한다.<개정 1999. 봄학기, 2010.04.28.> </span></div><div class="hang level1"><span style="0">②KAIST장학생의 지도교수는 학생교육경비 부담서약서를 제출하고 학생교육경비의 전부 또는 일부를 부담하여야 한다. <개정 2000.12.27., 2010.04.28> </span></div><div class="hang level1"><span style="0">③KAIST장학생은 지도학생으로 선발한 교원이 전항의 교육경비를 부담하지 못할 경우 국비학생 및 KAIST장학생의 지도를 제한할 수 있다.<개정 2010.04.28> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="208846">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p208846">
+								<label for="ck208846" title="제7조 (납입금 등 징수) 선택/해제">
+								<input id="ck208846" type="checkbox" name="boxName" value="208846" style="border:0;" title="제7조 (납입금 등 징수) 선택/해제" onclick="thisCheckJo('208846');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p208846", "@208839@208846@");
+									thisAddClass("ck208846", "@208839@208846@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=192&SEQ_HISTORY=3504&SEQ_CONTENTS=208846', 'joHistory208846', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(208846);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (납입금 등 징수)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①KAIST장학생에 대하여 수업료 중 일부는 국비학생과 동일한 수준의 금액을 학생 본인으로부터 징수한다. 다만, 외부기관과 협약에 의한 맞춤형 교육의 학생교육경비 부담방법은 정책.운영위원회 심의를 거쳐 총장이 따로 정한다. <개정 2000.12.27, 2006. 05.17, 2010.04.28., 2023. 2. 28.> </span></div><div class="hang level1"><span style="0">②삭제 <1999. 봄학기> </span></div><div class="hang level1"><span style="0">③지도교수가 부담하는 수업료는 지도교수가 수행중인 연구과제에 편성된 교육훈련비로 납부함을 원칙으로 한다. 다만, 동 교육훈련비가 계상되지 아니한 경우 지도교수의 수탁연구과제에서 지급받은 수탁연구조사비로 납부할 수 있다. <개정 1999. 봄학기, 2000.12.27., 2023. 2. 28.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="208847">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p208847">
+								<label for="ck208847" title="제8조 (기타교육경비 등의 지원) 선택/해제">
+								<input id="ck208847" type="checkbox" name="boxName" value="208847" style="border:0;" title="제8조 (기타교육경비 등의 지원) 선택/해제" onclick="thisCheckJo('208847');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p208847", "@208839@208847@");
+									thisAddClass("ck208847", "@208839@208847@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=192&SEQ_HISTORY=3504&SEQ_CONTENTS=208847', 'joHistory208847', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(208847);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (기타교육경비 등의 지원)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①KAIST장학생에 대하여는 국비학생과 동일하게 학자금/조교수당, 급식보조비를 지도교수의 수탁연구과제에서 수탁연구조사비로 월별로 지급할 수 있다.<개정 2010.04.28.> </span></div><div class="hang level1"><span style="0">②KAIST장학생에 대하여는 기숙사를 제공하되, 기숙사제공이 곤란할 경우에는 지도교수의 수탁연구과제에서 수탁연구조사비로 숙소임대 보조비를 지급할 수 있다.<개정 2010.04.28> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="208848">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p208848">
+								<label for="ck208848" title="제9조 (학위논문연구비의 지원) 선택/해제">
+								<input id="ck208848" type="checkbox" name="boxName" value="208848" style="border:0;" title="제9조 (학위논문연구비의 지원) 선택/해제" onclick="thisCheckJo('208848');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p208848", "@208839@208848@");
+									thisAddClass("ck208848", "@208839@208848@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=192&SEQ_HISTORY=3504&SEQ_CONTENTS=208848', 'joHistory208848', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(208848);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (학위논문연구비의 지원)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">KAIST장학생에 대한 학위논문연구비는 국비학생과 동일하게 지원한다.<개정 2010.04.28> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="208849">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p208849">
+								<label for="ck208849" title="제10조 (지원기간) 선택/해제">
+								<input id="ck208849" type="checkbox" name="boxName" value="208849" style="border:0;" title="제10조 (지원기간) 선택/해제" onclick="thisCheckJo('208849');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p208849", "@208839@208849@");
+									thisAddClass("ck208849", "@208839@208849@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=192&SEQ_HISTORY=3504&SEQ_CONTENTS=208849', 'joHistory208849', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(208849);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (지원기간)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제7조에 정한 수업료 납부는 <a href="javascript:golink('1', '99', 'c004000000', '', '');">납입금징수규정 제4조</a>에 정한 기간에 한하며, 제8조에 정한 지원경비는 석사과정은 2년간, 박사과정은 4년간 지급함을 원칙으로 한다. <개정 1999. 봄학기, 2023. 2. 28.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="208850">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p208850">
+								<label for="ck208850" title="제11조 (수혜경비 상환 등) 선택/해제">
+								<input id="ck208850" type="checkbox" name="boxName" value="208850" style="border:0;" title="제11조 (수혜경비 상환 등) 선택/해제" onclick="thisCheckJo('208850');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p208850", "@208839@208850@");
+									thisAddClass("ck208850", "@208839@208850@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=192&SEQ_HISTORY=3504&SEQ_CONTENTS=208850', 'joHistory208850', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(208850);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조 (수혜경비 상환 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①KAIST장학생이 휴학하는 경우에는 휴학기간동안 제7조 및 제8조에 정한 지원을 하지 아니한다.<개정 2010.04.28.> </span></div><div class="hang level1"><span style="0">②KAIST장학생이 재학중 제7조 및 제8조에 의하여 지원받은 경비는 자퇴, 학생구분변경, 무단취업시 <a href="javascript:golink('3', '195', '','', '');">수혜경비상환지침</a>에 따라 상환하여야 한다.<개정 2010.04.28> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="208851">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p208851">
+								<label for="ck208851" title="제12조 (학생구분의 변경) 선택/해제">
+								<input id="ck208851" type="checkbox" name="boxName" value="208851" style="border:0;" title="제12조 (학생구분의 변경) 선택/해제" onclick="thisCheckJo('208851');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p208851", "@208839@208851@");
+									thisAddClass("ck208851", "@208839@208851@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=192&SEQ_HISTORY=3504&SEQ_CONTENTS=208851', 'joHistory208851', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(208851);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조 (학생구분의 변경)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①KAIST장학생은 지도교수의 사직 등 부득이한 사유가 있는 경우를 제외하고는 국비학생으로 구분 변경할 수 없다. <개정 2010.04.28.> </span></div><div class="hang level1"><span style="0">②KAIST장학생이 부득이한 사유로 일반장학생으로 학생구분을 변경하고자 할 경우에는 소정의 절차를 거쳐 원장의 허가를 받아야 한다.<개정 2010.04.28> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="208852">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p208852">
+								<label for="ck208852" title="제13조 (학사운영에 관한 사항) 선택/해제">
+								<input id="ck208852" type="checkbox" name="boxName" value="208852" style="border:0;" title="제13조 (학사운영에 관한 사항) 선택/해제" onclick="thisCheckJo('208852');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p208852", "@208839@208852@");
+									thisAddClass("ck208852", "@208839@208852@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=192&SEQ_HISTORY=3504&SEQ_CONTENTS=208852', 'joHistory208852', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(208852);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조 (학사운영에 관한 사항)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">KAIST장학생의 학사운영에 관한 사항은 국비학생과 동일하게 적용한다.<개정 2010.04.28> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="208853">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p208853">
+								<label for="ck208853" title="제14조 (적용의 예외) 선택/해제">
+								<input id="ck208853" type="checkbox" name="boxName" value="208853" style="border:0;" title="제14조 (적용의 예외) 선택/해제" onclick="thisCheckJo('208853');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p208853", "@208839@208853@");
+									thisAddClass("ck208853", "@208839@208853@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=192&SEQ_HISTORY=3504&SEQ_CONTENTS=208853', 'joHistory208853', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(208853);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조 (적용의 예외)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">경영대학과 자체적으로 재원을 조성한 전문대학원 및 교육프로그램 소속 KAIST장학생에 대한 처우 및 수혜는 총장의 승인을 얻어 따로 정할 수 있다. <개정 2003. 7.25, 2010. 4.28> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="15"></a>
+				<a name=""></a>
+				<div id="p208854" class="addenda" align="center">
+				<label for ="ck208854" title="부 칙  선택/해제">
+				<input id="ck208854" type="checkbox" value="208854" style="border: 0;" title="부 칙  선택/해제" onclick="thisCheckJo('208854');"/>
+				</label>
+				<span class="addenda">부 칙 </span></div>
+				<div id="208854">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 1997년 3월 1일부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 지침 시행일 이전에 이미 시행된 사항은 이 지침에 의하여 시행된 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="16"></a>
+				<a name=""></a>
+				<div id="p208855" class="addenda" align="center">
+				<label for ="ck208855" title="부 칙  선택/해제">
+				<input id="ck208855" type="checkbox" value="208855" style="border: 0;" title="부 칙  선택/해제" onclick="thisCheckJo('208855');"/>
+				</label>
+				<span class="addenda">부 칙 </span></div>
+				<div id="208855">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 1999학년도 봄학기부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 지침은 1999학년도 입학생부터 적용하며, 이 지침 시행이전에 입학한 재학생에 대하여는 종전 지침에 의한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="17"></a>
+				<a name=""></a>
+				<div id="p208856" class="addenda" align="center">
+				<label for ="ck208856" title="부 칙  선택/해제">
+				<input id="ck208856" type="checkbox" value="208856" style="border: 0;" title="부 칙  선택/해제" onclick="thisCheckJo('208856');"/>
+				</label>
+				<span class="addenda">부 칙 </span></div>
+				<div id="208856">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 제7조 제1항의 개정지침은 2001학년도 입학생부터 적용하며, 이 지침시행 당시의 재학생과 2000학년도 9월 입학생에 대하여는 종전 지침을 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="18"></a>
+				<a name=""></a>
+				<div id="p208857" class="addenda" align="center">
+				<label for ="ck208857" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck208857" type="checkbox" value="208857" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('208857');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="208857">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="19"></a>
+				<a name=""></a>
+				<div id="p208858" class="addenda" align="center">
+				<label for ="ck208858" title="부 칙 <2006. 5.17> 선택/해제">
+				<input id="ck208858" type="checkbox" value="208858" style="border: 0;" title="부 칙 <2006. 5.17> 선택/해제" onclick="thisCheckJo('208858');"/>
+				</label>
+				<span class="addenda">부 칙 <2006. 5.17></span></div>
+				<div id="208858">
+                	<div class="none"><span style="0">(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="20"></a>
+				<a name=""></a>
+				<div id="p208859" class="addenda" align="center">
+				<label for ="ck208859" title="부 칙 <2010. 4.28> 선택/해제">
+				<input id="ck208859" type="checkbox" value="208859" style="border: 0;" title="부 칙 <2010. 4.28> 선택/해제" onclick="thisCheckJo('208859');"/>
+				</label>
+				<span class="addenda">부 칙 <2010. 4.28></span></div>
+				<div id="208859">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 얻은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="21"></a>
+				<a name=""></a>
+				<div id="p208860" class="addenda" align="center">
+				<label for ="ck208860" title="부 칙 <2023. 2. 28.> 선택/해제">
+				<input id="ck208860" type="checkbox" value="208860" style="border: 0;" title="부 칙 <2023. 2. 28.> 선택/해제" onclick="thisCheckJo('208860');"/>
+				</label>
+				<span class="addenda">부 칙 <2023. 2. 28.></span></div>
+				<div id="208860">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

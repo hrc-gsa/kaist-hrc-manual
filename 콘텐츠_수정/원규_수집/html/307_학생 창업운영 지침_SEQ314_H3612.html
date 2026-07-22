@@ -1,0 +1,760 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=314&SEQ_HISTORY=3612&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3612">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">학생 창업운영 지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="220666" style="border: 0;" title="원규명 선택" /><center>학생 창업운영 지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 창업지원센터
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="220667">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p220667">
+								<label for="ck220667" title="제1조(목적) 선택/해제">
+								<input id="ck220667" type="checkbox" name="boxName" value="220667" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('220667');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p220667", "@220666@220667@");
+									thisAddClass("ck220667", "@220666@220667@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=314&SEQ_HISTORY=3612&SEQ_CONTENTS=220667', 'joHistory220667', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(220667);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 한국과학기술원(이하 "과학기술원"이라 한다) <a href="javascript:golink('1', '41', 'c024000000', '', '');">창업규정 제24조</a>의 학생창업에 관한 세부사항을 규정함을 목적으로 한다. <개정 2023. 7. 18.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="220668">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p220668">
+								<label for="ck220668" title="제2조(학생 창업의 정의) 선택/해제">
+								<input id="ck220668" type="checkbox" name="boxName" value="220668" style="border:0;" title="제2조(학생 창업의 정의) 선택/해제" onclick="thisCheckJo('220668');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p220668", "@220666@220668@");
+									thisAddClass("ck220668", "@220666@220668@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=314&SEQ_HISTORY=3612&SEQ_CONTENTS=220668', 'joHistory220668', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(220668);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(학생 창업의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침에서 "학생 창업"이라 함은 각 과정의 학생이 재학 또는 휴학 중에 중소기업 또는 벤처기업을 설립하는 것을 말한다. </span></div><div class="none level0"><span style="0"> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="220669">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p220669">
+								<label for="ck220669" title="제3조(주관부서) 선택/해제">
+								<input id="ck220669" type="checkbox" name="boxName" value="220669" style="border:0;" title="제3조(주관부서) 선택/해제" onclick="thisCheckJo('220669');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p220669", "@220666@220669@");
+									thisAddClass("ck220669", "@220666@220669@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=314&SEQ_HISTORY=3612&SEQ_CONTENTS=220669', 'joHistory220669', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(220669);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(주관부서)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 이 지침의 시행을 위한 주관부서는 창업원 창업지원센터로 하되, 관련 부서에서는 발생할 수 있는 제반사항에 있어서 적극 협조하여야 한다. <개정 2017. 8. 7, 2023. 7. 18.> </span></div><div class="hang level1"><span style="0">② 주관부서는 학생이 창업을 할 때 도움을 받을 수 있는 프로그램을 기획, 운영한다. </span></div><div class="none level0"><span style="font-weight:bold;"> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="220670">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p220670">
+								<label for="ck220670" title="제4조(재학 중 창업) 선택/해제">
+								<input id="ck220670" type="checkbox" name="boxName" value="220670" style="border:0;" title="제4조(재학 중 창업) 선택/해제" onclick="thisCheckJo('220670');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p220670", "@220666@220670@");
+									thisAddClass("ck220670", "@220666@220670@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=314&SEQ_HISTORY=3612&SEQ_CONTENTS=220670', 'joHistory220670', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(220670);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(재학 중 창업)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 각 과정의 학생은 수업에 지장이 없는 범위 내에서 재학 중에 영리활동 승인 절차를 거쳐 창업을 할 수 있다. 다만, 박사과정 학생으로 전문연구요원에 편입된 학생은 제외한다. <개정 2022. 9. 28.> </span></div><div class="hang level1"><span style="0">② 재학 중 창업을 하고자 하는 학생은 <a href="javascript:golink('1', '312', 'c004000000', '', '');">학생영리활동지침 제4조</a>에 따라 학생영리활동신청서 등의 소정 서류를 구비하여 학생지원팀에 제출하여야 한다. <개정 2022. 9. 28.> </span></div><div class="hang level1"><span style="0">③ 석ㆍ박사과정 국비학생 및 KAIST장학생이 재학 중 창업을 하는 경우에는 <a href="javascript:golink('1', '189', 'c003000000', '', '');">학생구분변경지침 제3조</a>제4항에 따라 학생구분변경신청서 대신에 학생영리활동신청서를 제출하여야 한다. <개정 2022. 9. 28.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="220671">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p220671">
+								<label for="ck220671" title="제5조(창업 휴학) 선택/해제">
+								<input id="ck220671" type="checkbox" name="boxName" value="220671" style="border:0;" title="제5조(창업 휴학) 선택/해제" onclick="thisCheckJo('220671');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p220671", "@220666@220671@");
+									thisAddClass("ck220671", "@220666@220671@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=314&SEQ_HISTORY=3612&SEQ_CONTENTS=220671', 'joHistory220671', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(220671);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(창업 휴학)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 학생이 창업으로 인한 휴학을 할 경우 <a href="javascript:golink('1', '42', 'c052000000', '', '');">학칙 제52조</a>에 따라 6학기 이내에서 신청할 수 있으며, 6학기를 초과하여 휴학을 하고자 할 경우에는 지도교수와 학과장 또는 학부장을 거쳐 총장의 허가를 얻어 연장할 수 있다. <개정 2023. 7. 18., 2024. 1. 2.> </span></div><div class="hang level1"><span style="0">② 창업으로 인하여 휴학을 신청하는 학생은 소정의 절차를 거쳐 학적팀에 휴학원을 제출하고 총장의 허가를 받아야 한다. </span></div><div class="hang level1"><span style="0">③ 창업 휴학생에 대하여는 생활관 등 학교의 제반시설을 이용하는데 있어 재학생과 차별을 두지 아니한다. </span></div><div class="none level0"><span style="font-weight:bold;"> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="220672">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p220672">
+								<label for="ck220672" title="제6조(학생창업 지원) 선택/해제">
+								<input id="ck220672" type="checkbox" name="boxName" value="220672" style="border:0;" title="제6조(학생창업 지원) 선택/해제" onclick="thisCheckJo('220672');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p220672", "@220666@220672@");
+									thisAddClass("ck220672", "@220666@220672@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=314&SEQ_HISTORY=3612&SEQ_CONTENTS=220672', 'joHistory220672', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(220672);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(학생창업 지원)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 과학기술원은 창업을 준비 중이거나 기업을 설립하여 운영 중인 학생에 대하여 창업교육 프로그램, 창업 준비 및 기업 운영에 필요한 자금, 보유하고 있는 연구 기자재 및 연구실험시설 사용 등의 창업활동에 필요한 사항을 지원할 수 있다. </span></div><div class="hang level1"><span style="0">② 학교 시설 이용 등 창업 활동에 대하여 지원을 받고자 하는 학생은 창업 활동을 증명할 수 있는 자료를 관련 부서에 별도 제출하여야 한다. </span></div><div class="hang level1"><span style="0">③ 졸업 후 5년 이내의 졸업생에 한하여 창업교육 프로그램 참여 등 창업에 필요한 사항을 지원할 수 있다. <신설 2023. 7. 18.> </span></div><div class="none level0"><span style="0"> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="220673">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p220673">
+								<label for="ck220673" title="제7조(창업보육센터 입주) 선택/해제">
+								<input id="ck220673" type="checkbox" name="boxName" value="220673" style="border:0;" title="제7조(창업보육센터 입주) 선택/해제" onclick="thisCheckJo('220673');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p220673", "@220666@220673@");
+									thisAddClass("ck220673", "@220666@220673@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=314&SEQ_HISTORY=3612&SEQ_CONTENTS=220673', 'joHistory220673', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(220673);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(창업보육센터 입주)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">학생이 창업보육센터에 입주하고자 할 경우 <a href="javascript:golink('3', '71', '','', '');">창업보육센터 운영규정</a>에 따라 입주하여야 한다.<개정 2023. 7. 18.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="220674">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p220674">
+								<label for="ck220674" title="제8조(창업 신고) 선택/해제">
+								<input id="ck220674" type="checkbox" name="boxName" value="220674" style="border:0;" title="제8조(창업 신고) 선택/해제" onclick="thisCheckJo('220674');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p220674", "@220666@220674@");
+									thisAddClass("ck220674", "@220666@220674@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=314&SEQ_HISTORY=3612&SEQ_CONTENTS=220674', 'joHistory220674', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(220674);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(창업 신고)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재(휴)학생 및 졸업생(졸업 후 5년 이내)이 창업원에서 주관하는 프로그램 참여 후 법인 설립 시 법인을 설립한 당해 연도에 주관부서에 신고하여야 한다. </span></div><div class=""><span style="0">[본조신설 2023. 7. 18.] </span></div><div class="none level0"><span style="0">[종전 제8조는 제9조로 이동 2023. 7. 18.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="220675">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p220675">
+								<label for="ck220675" title="제9조(기타) 선택/해제">
+								<input id="ck220675" type="checkbox" name="boxName" value="220675" style="border:0;" title="제9조(기타) 선택/해제" onclick="thisCheckJo('220675');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p220675", "@220666@220675@");
+									thisAddClass("ck220675", "@220666@220675@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=314&SEQ_HISTORY=3612&SEQ_CONTENTS=220675', 'joHistory220675', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(220675);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조(기타)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침에서 정하지 않은 기타 세부사항은 총장의 승인을 거쳐 따로 정할 수 있다. </span></div><div class="none level0"><span style="0">[제8조에서의 이동 2023. 7. 18.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="10"></a>
+				<a name=""></a>
+				<div id="p220676" class="addenda" align="center">
+				<label for ="ck220676" title="부 칙 <2014. 2.27> 선택/해제">
+				<input id="ck220676" type="checkbox" value="220676" style="border: 0;" title="부 칙 <2014. 2.27> 선택/해제" onclick="thisCheckJo('220676');"/>
+				</label>
+				<span class="addenda">부 칙 <2014. 2.27></span></div>
+				<div id="220676">
+                	<div class="JO"><div class="article">제1조 (시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조 (경과조치)</div><div class="none"><span style="0">이 지침 시행 이전에 처리된 사항은 이 지침에 의하여 시행된 것으로 본다. </span></div></div><div class="JO"><div class="article">제3조(다른 원규의 개정)</div><div class="hang"><span style="0">① 학생 과외활동 지침 중 일부를 다음과 같이 개정한다. 제1조 중 "과외활동"을 "과외(영리)활동"으로 하고, 제3조제4호 중 "석사과정 국비학생 및 KAIST장학생이 재학 중 창업을 하는 경우로서, 그 창업 목적이 해당 학과에서 실시하는 교과과정의 실무중심교육에 연계되거나 창업지원대상으로 정부 또는 산업체 등 외부기관에서 선정된 경우"를 "재학 중 창업을 하는 경우. 다만, 박사과정으로 전문연구요원에 편입된 학생은 제외한다."로 한다. </span></div><div class="hang"><span style="0">②<a href="javascript:golink('3', '189', '','', '');">학생 구분변경 지침</a> 중 제3조제4항제2호 중"석사과정 국비학생 및 KAIST장학생이 창업을 하는 경우"를 "석ㆍ박사과정 국비학생 및 KAIST 장학생이 <a href="javascript:golink('3', '41', '','', '');">창업규정</a>에 따라 창업을 하는 경우"로 하고, 제5항을 삭제한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="14"></a>
+				<a name=""></a>
+				<div id="p220677" class="addenda" align="center">
+				<label for ="ck220677" title="부 칙<2017. 8. 7.> 선택/해제">
+				<input id="ck220677" type="checkbox" value="220677" style="border: 0;" title="부 칙<2017. 8. 7.> 선택/해제" onclick="thisCheckJo('220677');"/>
+				</label>
+				<span class="addenda">부 칙<2017. 8. 7.></span></div>
+				<div id="220677">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(다른원규의 개정)</div><div class="none"><span style="0"><a href="javascript:golink('3', '95', '','', '');">원규관리요령</a> 중 일부를 다음과 같이 개정한다. </span></div><div class="none"><span style="0">별표 9호 중 창업보육센터 지침란의"<a href="javascript:golink('3', '314', '','', '');">학생창업운영지침</a>"을 삭제하고, 글로벌확산실 밑에 "창업지원실"을 신설하고 지침란에"<a href="javascript:golink('3', '314', '','', '');">학생창업운영지침</a>"을 신설한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="17"></a>
+				<a name=""></a>
+				<div id="p220678" class="addenda" align="center">
+				<label for ="ck220678" title="부 칙 <2022. 9. 28. > (학생 영리활동 지침)  선택/해제">
+				<input id="ck220678" type="checkbox" value="220678" style="border: 0;" title="부 칙 <2022. 9. 28. > (학생 영리활동 지침)  선택/해제" onclick="thisCheckJo('220678');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 9. 28. > (학생 영리활동 지침) </span></div>
+				<div id="220678">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">이 지침 시행 이전에 처리된 사항은 이 지침에 의거 처리된 것으로 본다. </span></div></div><div class="JO"><div class="article">제3조(다른 원규의 개정)</div><div class="hang"><span style="0">① <a href="javascript:golink('3', '314', '','', '');">학생 창업 운영지침</a> 중 일부를 다음과 같이 개정한다. 제4조 제1항, 제2항, 제3항 중 ‘과외활동'을 ‘영리활동'으로 각 한다. </span></div><div class="hang"><span style="0">② <a href="javascript:golink('3', '654', '','', '');">학연 장려금 운영지침</a> 중 일부를 다음과 같이 개정한다. 제5조 제2항 제2호 중 ‘과외활동'을 ‘영리활동'으로 각 한다. </span></div><div class="hang"><span style="0">③ <a href="javascript:golink('3', '189', '','', '');">학생 구분 변경지침</a> 중 일부를 다음과 같이 개정한다. 제3조 제4항 중 ‘과외'를 ‘영리'로 각 한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="21"></a>
+				<a name=""></a>
+				<div id="p220679" class="addenda" align="center">
+				<label for ="ck220679" title="부 칙 <2023. 7. 18.> 선택/해제">
+				<input id="ck220679" type="checkbox" value="220679" style="border: 0;" title="부 칙 <2023. 7. 18.> 선택/해제" onclick="thisCheckJo('220679');"/>
+				</label>
+				<span class="addenda">부 칙 <2023. 7. 18.></span></div>
+				<div id="220679">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="22"></a>
+				<a name=""></a>
+				<div id="p220680" class="addenda" align="center">
+				<label for ="ck220680" title="부 칙 <2024. 1. 2.> (학칙) 선택/해제">
+				<input id="ck220680" type="checkbox" value="220680" style="border: 0;" title="부 칙 <2024. 1. 2.> (학칙) 선택/해제" onclick="thisCheckJo('220680');"/>
+				</label>
+				<span class="addenda">부 칙 <2024. 1. 2.> (학칙)</span></div>
+				<div id="220680">
+                	<div class="JO"><div class="article">제1조 (시행일)</div><div class="none"><span style="0">이 <a href="javascript:golink('3', '42', '','', '');">학칙</a>은 과학기술정보통신부장관의 승인을 얻어 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조 (다른 원규의 개정)</div><div class="none"><span style="0"><a href="javascript:golink('3', '314', '','', '');">학생 창업운영 지침</a> 중 일부를 다음과 같이 개정한다. 제5조 제1항 중 "지도교수와 학과장 또는 학부장을 거쳐 단과대 심의 후 총장의 허가를 얻어 1학기씩 연장할 수 있다."를 "지도교수와 학과장 또는 학부장을 거쳐 총장의 허가를 얻어 연장할 수 있다."로 한다. </span></div></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

@@ -1,0 +1,745 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=206&SEQ_HISTORY=3352&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3352">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">직무부적격직원 인사관리지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="193526" style="border: 0;" title="원규명 선택" /><center>직무부적격직원 인사관리지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 인사팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="193527">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p193527">
+								<label for="ck193527" title="제1조 (목적) 선택/해제">
+								<input id="ck193527" type="checkbox" name="boxName" value="193527" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('193527');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p193527", "@193526@193527@");
+									thisAddClass("ck193527", "@193526@193527@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=206&SEQ_HISTORY=3352&SEQ_CONTENTS=193527', 'joHistory193527', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(193527);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0"><a href="javascript:golink('1', '127', 'c040000000', '', '');">인사규정 제40조</a> 제1항 제2호의 규정과 관련하여 직무부적격직원에 대한 인사관리에 필요한 사항을 정함을 목적으로 한다. <개정 2022. 4. 5.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="193528">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p193528">
+								<label for="ck193528" title="제2조 (직무부적격직원 대상기준) 선택/해제">
+								<input id="ck193528" type="checkbox" name="boxName" value="193528" style="border:0;" title="제2조 (직무부적격직원 대상기준) 선택/해제" onclick="thisCheckJo('193528');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p193528", "@193526@193528@");
+									thisAddClass("ck193528", "@193526@193528@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=206&SEQ_HISTORY=3352&SEQ_CONTENTS=193528', 'joHistory193528', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(193528);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (직무부적격직원 대상기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">직무부적격직원의 대상기준은 다음 각 호의 1에 해당하는 자로 한다. </span></div><div class="ho level2"><span style="0">1. 직무수행능력이 현저하게 부족하다고 판단되는 자 </span></div><div class="ho level2"><span style="0">2. 근무성적이 극히 불량한 자 </span></div><div class="ho level2"><span style="0">3. 담당직무에 전혀 적응하지 못하는 자 </span></div><div class="ho level2"><span style="0">4. 기타 소속부서장에 의해 상기 제1호, 제2호, 제3호에 준하는 직무부적격직원으로 판단되는 자 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="193529">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p193529">
+								<label for="ck193529" title="제3조 (절차) 선택/해제">
+								<input id="ck193529" type="checkbox" name="boxName" value="193529" style="border:0;" title="제3조 (절차) 선택/해제" onclick="thisCheckJo('193529');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p193529", "@193526@193529@");
+									thisAddClass("ck193529", "@193526@193529@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=206&SEQ_HISTORY=3352&SEQ_CONTENTS=193529', 'joHistory193529', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(193529);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (절차)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①이 지침 제2조의 각 호의 1에 해당하는 직무부적격자에 대하여 해당 소속부서장은 직무변경요청서(별표 제1호)를 작성하여 인사주무부서장에게 제출하여야 한다. </span></div><div class="hang level1"><span style="0">②인사주무부서장은 필요시 직무변경요청대상자로부터 대상자의 진술서(별표 제2호)를 제출받을 수 있다. <신설 2014.12.11.> </span></div><div class="hang level1"><span style="0">③인사주무부서장은 제1항에 의한 직무변경 요청서 및 제2항에 의한 대상자의 진술서를 검토하여 변경요청대상자가 교체, 전보, 대기근무자인지의 여부를 객관적으로 판단하여 교체, 전보대상자인 경우라고 판단될 경우에는 주특기, 적성 등을 고려하여 적재적소에 배치토록 하고 대기근무자라고 판단될 경우에는 직원인사위원회의 심의를 거쳐 결정토록 한다. <개정 2014.12.11> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="193530">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p193530">
+								<label for="ck193530" title="제4조 (대기근무자관리 및 조치) 선택/해제">
+								<input id="ck193530" type="checkbox" name="boxName" value="193530" style="border:0;" title="제4조 (대기근무자관리 및 조치) 선택/해제" onclick="thisCheckJo('193530');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p193530", "@193526@193530@");
+									thisAddClass("ck193530", "@193526@193530@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=206&SEQ_HISTORY=3352&SEQ_CONTENTS=193530', 'joHistory193530', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(193530);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (대기근무자관리 및 조치)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①직무부적격직원으로서 직원인사위원회에서 대기근무자로 결정되면 인사부서에 대기발령하여 직무를 부여치 않고 각종 제반 규정의 숙지 또는 필요한 직무교육을 이수토록 한다. </span></div><div class="hang level1"><span style="0">②직무재부여여부를 판단키 위해 교육결과 또는 적성을 감안하여 적합하다고 판단되는 부서에 잠정배치하여 직무를 수행토록 한다. </span></div><div class="hang level1"><span style="0">③제2항과 관련하여 직무재부여가 불가하다고 판단된 경우에는 인사부서에 3개월 대기발령후 <a href="javascript:golink('1', '127', 'c039000000', '', '');">인사규정 제39조</a> 및 제40조에 의하여 직원인사위원회의 심의ㆍ의결을 거쳐 직권면직조치를 취한다. 이 경우에 직무재부여여부 판단은 잠정배치된 부서의 장 또는 인사주무부서장이 결정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="193531">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p193531">
+								<label for="ck193531" title="제5조 (대기근무기간 처우) 선택/해제">
+								<input id="ck193531" type="checkbox" name="boxName" value="193531" style="border:0;" title="제5조 (대기근무기간 처우) 선택/해제" onclick="thisCheckJo('193531');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p193531", "@193526@193531@");
+									thisAddClass("ck193531", "@193526@193531@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=206&SEQ_HISTORY=3352&SEQ_CONTENTS=193531', 'joHistory193531', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(193531);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (대기근무기간 처우)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">대기근무기간의 처우는 <a href="javascript:golink('1', '116', 'c010000000', '', '');">급여규정 제10조</a> 2 제1호를 따른다. <개정 2013. 5. 16., 2022. 4. 5.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="6"></a>
+				<a name=""></a>
+				<div id="p193532" class="addenda" align="center">
+				<label for ="ck193532" title="부 칙  선택/해제">
+				<input id="ck193532" type="checkbox" value="193532" style="border: 0;" title="부 칙  선택/해제" onclick="thisCheckJo('193532');"/>
+				</label>
+				<span class="addenda">부 칙 </span></div>
+				<div id="193532">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1993년 9월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="7"></a>
+				<a name=""></a>
+				<div id="p193533" class="addenda" align="center">
+				<label for ="ck193533" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck193533" type="checkbox" value="193533" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('193533');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="193533">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="8"></a>
+				<a name=""></a>
+				<div id="p193534" class="addenda" align="center">
+				<label for ="ck193534" title="부 칙 <2013. 5.16> 선택/해제">
+				<input id="ck193534" type="checkbox" value="193534" style="border: 0;" title="부 칙 <2013. 5.16> 선택/해제" onclick="thisCheckJo('193534');"/>
+				</label>
+				<span class="addenda">부 칙 <2013. 5.16></span></div>
+				<div id="193534">
+                	<div class="none"><span style="0">제1조 (시행일) 이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div><div class="none"><span style="0">제2조 (경과조치) 이 지침 시행 이전에 시행된 대기근무기간의 처우는 이 지침에 의하여 처리된 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="9"></a>
+				<a name=""></a>
+				<div id="p193535" class="addenda" align="center">
+				<label for ="ck193535" title="부 칙 <2014.12.11> 선택/해제">
+				<input id="ck193535" type="checkbox" value="193535" style="border: 0;" title="부 칙 <2014.12.11> 선택/해제" onclick="thisCheckJo('193535');"/>
+				</label>
+				<span class="addenda">부 칙 <2014.12.11></span></div>
+				<div id="193535">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="10"></a>
+				<a name=""></a>
+				<div id="p193536" class="addenda" align="center">
+				<label for ="ck193536" title="부 칙 <2022. 4. 5.> 선택/해제">
+				<input id="ck193536" type="checkbox" value="193536" style="border: 0;" title="부 칙 <2022. 4. 5.> 선택/해제" onclick="thisCheckJo('193536');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 4. 5.></span></div>
+				<div id="193536">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file"> 별표 제1호 직무 변경 요청서.hwp</span>
+						
+	                		<a href="javascript:fileDown('16040', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2022/4/upload_5688456162173816725_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file"> 별표 제2호 대상자의 진술서.hwp</span>
+						
+	                		<a href="javascript:fileDown('16042', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2022/4/upload_5688456162173816725_3.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

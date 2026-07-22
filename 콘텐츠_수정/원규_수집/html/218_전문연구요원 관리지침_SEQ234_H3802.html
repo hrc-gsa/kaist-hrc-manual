@@ -1,0 +1,1016 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=234&SEQ_HISTORY=3802&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3802">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">전문연구요원 관리지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="241094" style="border: 0;" title="원규명 선택" /><center>전문연구요원 관리지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="241095">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241095">
+								<label for="ck241095" title="제1조(목적) 선택/해제">
+								<input id="ck241095" type="checkbox" name="boxName" value="241095" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('241095');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241095", "@241094@241095@");
+									thisAddClass("ck241095", "@241094@241095@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=234&SEQ_HISTORY=3802&SEQ_CONTENTS=241095', 'joHistory241095', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241095);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 병역법 제39조(전문연구요원 및 산업기능요원의 복무) 등에 의한 전문연구요원(이하 "연구요원"이라 한다)의 임면과 복무에 관한 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="241096">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241096">
+								<label for="ck241096" title="제2조(정의) 선택/해제">
+								<input id="ck241096" type="checkbox" name="boxName" value="241096" style="border:0;" title="제2조(정의) 선택/해제" onclick="thisCheckJo('241096');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241096", "@241094@241096@");
+									thisAddClass("ck241096", "@241094@241096@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=234&SEQ_HISTORY=3802&SEQ_CONTENTS=241096', 'joHistory241096', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241096);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① "학과 연구요원"이란 병역법 제37조에 의거 박사학위과정을 수료하고 학문과 기술의 연구를 위하여 관할 지방병무청에 편입되어 해당 전문 연구분야의 연구업무에 종사하는 사람을 말한다. <개정 2025. 8. 19.> </span></div><div class="hang level1"><span style="0">② "연구소 연구요원"이란 병역법 제37조에 의거 병역지정업체로 선정된 원내 연구소에 연구원으로 임용 및 관할 지방병무청에 편입되어 해당 전문 연구분야의 연구업무에 종사하는 사람을 말한다. <개정 2025. 8. 19.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="241097">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241097">
+								<label for="ck241097" title="제3조(학과 연구요원의 임용, 전직 및 면직) 선택/해제">
+								<input id="ck241097" type="checkbox" name="boxName" value="241097" style="border:0;" title="제3조(학과 연구요원의 임용, 전직 및 면직) 선택/해제" onclick="thisCheckJo('241097');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241097", "@241094@241097@");
+									thisAddClass("ck241097", "@241094@241097@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=234&SEQ_HISTORY=3802&SEQ_CONTENTS=241097', 'joHistory241097', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241097);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(학과 연구요원의 임용, 전직 및 면직)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 총장은 국비 또는 KAIST장학생으로 박사과정(석·박통합과정의 박사과정 진입자 포함)에 수학중인 자가 박사과정 입학(진입)일로부터 2학기 이상 이수하고 소속 단과대학 학사심의회 심의를 거쳐 박사학위과정 수료(학과 졸업 교과학점 이수)를 확인시, 당해 연도 병무청 배정인원 범위 내에서 다음 각호의 순서로 학과 연구요원 편입대상자를 선발하여 병무청에 통보한다. <개정 2021. 9. 30., 2025. 8. 19.> </span></div><div class="ho level2"><span style="0">1. 입학(진입)일자가 빠른 순 </span></div><div class="ho level2"><span style="0">2. 생년월일이 빠른 순 </span></div><div class="hang level1"><span style="0">② 제1항에도 불구하고 당해연도에 입영연기 제한연령이 도래한 자를 우선 임용할 수 있다. <신설 2020. 8. 14.> </span></div><div class="hang level1"><span style="0">③ 삭제 <2021. 9. 30.> </span></div><div class="hang level1"><span style="0">④ 박사학위과정을 수료하는 자에 대하여는 학과 연구요원 임용신청서(별표 제1호)를 지도교수, 학과장을 경유하여 소속 단과대학장에게 제출하고 단과대학장의 추천으로 총장이 학과 연구요원으로 임용한다. <개정 2020. 8. 14., 2025. 8. 19.> </span></div><div class="hang level1"><span style="0">⑤ 임용시기는 3월 1일자, 9월 1일자로 임용한다.<개정 2020. 8. 14.> </span></div><div class="hang level1"><span style="0">⑥ 연구요원의 의무복무기간은 병역법 제39조에 따라 3년이며, 과학기술원에서의 학과 임용기간은 임용일로부터 2년을 원칙으로 한다. 연구요원은 학과 임용기간 내에 박사학위를 취득해야 하며, 그렇지 못한 경우에는 병역법 제37조에 따라 박사학위 취득을 위한 유예기간을 부여받을 수 있다. 단, 이 경우 유예기간은 의무복무기간에 포함되지 아니한다. <개정 2023. 5. 22., 2025. 8. 19.> </span></div><div class="hang level1"><span style="0">⑦ 학과 연구요원은 박사학위 취득을 위한 유예기간을 부여받거나 기타 다른 사유로 인하여 복무기간이 연장되면 임용기간도 연장된 것으로 본다. <개정 2025. 8. 19.> </span></div><div class="hang level1"><span style="0">⑧ 학과 연구요원이 복무기간 중 박사학위를 취득하거나 전직한 때에는 학과 연구요원은 면직된 것으로 본다. <개정 2023. 5. 22., 2025. 8. 19.> </span></div><div class="none level1"><span style="0">[제목개정 2025. 8. 19.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c003002000" name="c003002000"></a>
+				<div class="JO" id="241098">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241098">
+								<label for="ck241098" title="제3조의 2(연구소 연구요원의 임용 등) 선택/해제">
+								<input id="ck241098" type="checkbox" name="boxName" value="241098" style="border:0;" title="제3조의 2(연구소 연구요원의 임용 등) 선택/해제" onclick="thisCheckJo('241098');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241098", "@241094@241098@");
+									thisAddClass("ck241098", "@241094@241098@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=234&SEQ_HISTORY=3802&SEQ_CONTENTS=241098', 'joHistory241098', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241098);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조의 2(연구소 연구요원의 임용 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 연구소 연구요원의 임용에 관한 사항은 <a href="javascript:golink('3', '231', '','', '');">연수연구원 임용지침</a>을 따른다. </span></div><div class="hang level1"><span style="0">② 연구소장은 임용이 완료된 연구소 연구요원을 병무청에 통보한다. </span></div><div class=""><span style="0">[본조신설 2025. 8. 19.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="241099">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241099">
+								<label for="ck241099" title="제4조(관리 및 감독) 선택/해제">
+								<input id="ck241099" type="checkbox" name="boxName" value="241099" style="border:0;" title="제4조(관리 및 감독) 선택/해제" onclick="thisCheckJo('241099');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241099", "@241094@241099@");
+									thisAddClass("ck241099", "@241094@241099@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=234&SEQ_HISTORY=3802&SEQ_CONTENTS=241099', 'joHistory241099', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241099);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(관리 및 감독)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 총장은 학과 연구요원에 대한 복무관리 감독을 학과장에게 위임하고, 연구소 연구요원의 복무관리 감독은 연구소장에게 위임한다. <개정 2025. 8. 19.> </span></div><div class="hang level1"><span style="0">② 학과장과 연구소장은 각각 소속학과와 소속연구소 연구요원의 복무관리를 총괄하며 다음 각호의 복무상황 변동에 대하여 총장에게 보고하고, 복무관리를 위해 담당 학과·부서 직원을 복무관리 담당자로 지정하여 운영한다. <개정 2025. 8. 19.> </span></div><div class="ho level2"><span style="0">1. 해당분야에 복무하지 않은 경우 </span></div><div class="ho level2"><span style="0">2. 복무기간중 통틀어 8일 이상 무단결근 </span></div><div class="ho level2"><span style="0">3. 연속하여 8일 이상의 국내 교육훈련·파견·출장 <개정 2025. 8. 19.> </span></div><div class="ho level2"><span style="0">4. 질병으로 인하여 통틀어 3개월을 초과하여 휴가를 사용한 경우 </span></div><div class="ho level2"><span style="0">5. 지각, 결근 등 제6조제4항의 사유로 복무기간이 연장되는 경우 <개정 2025. 8. 19.> </span></div><div class="ho level2"><span style="0">6. 전직 </span></div><div class="hang level1"><span style="0">③ 학과장은 학과 연구요원의 지도교수를 복무관리 책임자로 지정하고, 연구소장은 연구소 연구요원의 활용교수를 복무관리 책임자로 지정하여 복무를 관리한다. 다만, 활용교수가 없는 경우에는 연구소장이 그 역할을 대신한다. <개정 2025. 8. 19.> </span></div><div class="hang level1"><span style="0">④ 지도교수는 학과 연구요원을, 활용교수는 연구소 연구요원의 복무를 관리·감독하며, 각 연구요원 편입당시의 연구 분야에 성실히 종사하도록 지도하고, 근무시간 중 개인영리 추구활동 등을 하지 않도록 관리·감독한다. <개정 2025. 8. 19.> </span></div><div class="hang level1"><span style="0">⑤ 지도교수·활용교수는 연구요원의 야간 연구활동 등을 고려하여 주당 근무시간을 준수하도록 관리·감독해야 한다. <개정 2022. 1. 28., 2025. 8. 19.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="241100">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241100">
+								<label for="ck241100" title="제5조(의무) 선택/해제">
+								<input id="ck241100" type="checkbox" name="boxName" value="241100" style="border:0;" title="제5조(의무) 선택/해제" onclick="thisCheckJo('241100');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241100", "@241094@241100@");
+									thisAddClass("ck241100", "@241094@241100@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=234&SEQ_HISTORY=3802&SEQ_CONTENTS=241100', 'joHistory241100', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241100);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(의무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 연구요원은 임용 당시 소속학과·연구소에서 근무해야 하며, 근무시간 중 지정된 연구분야에 성실히 복무하여야 한다. 다만, 학과 연구요원의 경우에는 우리학교 <a href="javascript:golink('3', '226', '','', '');">조교활용지침</a>에 의거 조교로 임용되어 부여된 조교업무에 대하여는 근무시간 중 이를 수행할 수 있다. <개정 2025. 8. 19.> </span></div><div class="hang level1"><span style="0">② 근무시간 중에는 개인영리활동을 일절 할 수 없다. <개정 2025. 8. 19.> </span></div><div class="hang level1"><span style="0">③ 학과 연구요원은 임용 후 매년 1회 이상 인성·리더십 교육을 이수해야 한다. <신설 2022. 1. 28., 개정 2025. 8. 19.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="241101">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241101">
+								<label for="ck241101" title="제6조(복무) 선택/해제">
+								<input id="ck241101" type="checkbox" name="boxName" value="241101" style="border:0;" title="제6조(복무) 선택/해제" onclick="thisCheckJo('241101');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241101", "@241094@241101@");
+									thisAddClass("ck241101", "@241094@241101@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=234&SEQ_HISTORY=3802&SEQ_CONTENTS=241101', 'joHistory241101', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241101);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(복무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 연구요원의 복무에 관한 사항은 병역법 제39조와 우리학교 <a href="javascript:golink('3', '136', '','', '');">취업규칙</a>을 준용하되, 학과 연구요원은 임용일(3월 또는 9월) 기준으로 매 1년마다 15일의 휴가가 부여되며, 경조사 휴가, 병가 및 공가는 따로 사용할 수 있다. <개정 2025. 8. 19.> </span></div><div class="hang level1"><span style="0">② 지도교수·활용교수는 연구요원에게 연구과제를 부여할 수 있으며, 연구요원은 이를 성실하게 수행하여야 한다. <개정 2025. 8. 19.> </span></div><div class="hang level1"><span style="0">③ 학과 연구요원의 복무시간은 주 40시간, 1일 최대 12시간(점심시간은 12:00~13:00, 저녁시간은 18:00~19:00 제외)을 기준으로 오전 6시에서 같은 날 24시 사이에 하여야 하며, 학과 연구요원이 정당한 사유없이 주 40시간 미만을 근무할 때는 부족한 시간은 누계 8시간을 1일로 계산하여 무단결근으로 처리한다. <개정 2021. 1. 11., 2022. 1. 28., 2025. 8. 19.> </span></div><div class="hang level1"><span style="0">④ 연구요원은 개인 사정으로 근무지를 이탈할 때는 반드시 휴가를 사용해야 하며, 지각·결근 등은 누계 8시간을 1일로 계산하여 그 기간만큼 복무기간이 연장된다. <개정 2022. 1. 28., 2025. 8. 19.> </span></div><div class="hang level1"><span style="0">⑤ 복무기간 중 무단결근 누계가 8일 이상 또는 해당 연구 분야에서 복무하지 않을 경우, 복무지 이탈로 처리한다. </span></div><div class="hang level1"><span style="0">⑥ 연구요원은 관련업무 수행 및 연구분야와 관련된 회의 또는 세미나 등 참석 을 위해 국.내외 출장을 실시할 수 있으며, 국외 출장(여행)인 경우에는 사전에 병무청장의 승인을 얻어야 한다. </span></div><div class="hang level1"><span style="0">⑦ 연구요원이 출장, 휴가 등을 실시하는 경우 소정의 절차를 거쳐 사전에 지도교수·활용교수의 승인을 얻어야 한다. 다만, 천재지변, 교통사고나 이에 준하는 사유로 사전 승인을 받기 어려울 때는 지도교수·활용교수나 학과·연구소 담당자에게 발생 사실을 알리고, 그 종료일로부터 7일(공휴일 포함)이내에 그 사유를 소명하는 자료를 지도교수·활용교수의 확인을 거쳐 학과장·연구소장에게 제출하여 인정받은 경우에만 정상으로 간주한다. <개정 2021. 1. 11., 2022. 1. 28., 2025. 8. 19.> </span></div><div class="hang level1"><span style="0">⑧ 삭제 <2025. 8. 19.> </span></div><div class="hang level1"><span style="0">⑨ 정상복무에도 불구하고 출퇴근 등록이 되지 않은 경우에는 사유발생일로부터 7일(공휴일 포함) 이내에 복무내용을 확인할 수 있는 증빙서류를 첨부, 지도교수·활용교수 확인을 거쳐 학과장·연구소장에게 제출하며, 복무사실을 인정받은 범위 내에서 정상 복무로 간주한다. <신설 2025. 8. 19.> </span></div><div class="hang level1"><span style="0">⑩ 연구요원이 정당한 사유 없이 제7항과 제9항의 정해진 기한을 초과하여 복무확인 및 사후처리하거나 복무규정 미준수, 복무점검 불응 및 방해, 기타 전문연구요원 본분에 어긋난 행위를 하는 경우, 경중에 따라 봉사활동 및 교육을 이수하도록 하거나 관련 원규에 따라 징계할 수 있다. <신설 2025. 8. 19.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="241102">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241102">
+								<label for="ck241102" title="제7조(복무관리) 선택/해제">
+								<input id="ck241102" type="checkbox" name="boxName" value="241102" style="border:0;" title="제7조(복무관리) 선택/해제" onclick="thisCheckJo('241102');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241102", "@241094@241102@");
+									thisAddClass("ck241102", "@241094@241102@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=234&SEQ_HISTORY=3802&SEQ_CONTENTS=241102', 'joHistory241102', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241102);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(복무관리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">연구요원의 복무관리는「전자식 복무관리시스템」을 이용하여 근무상황(출·퇴근, 출장, 휴가 등)을 효율적으로 관리한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="241103">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241103">
+								<label for="ck241103" title="제8조(복무위반) 선택/해제">
+								<input id="ck241103" type="checkbox" name="boxName" value="241103" style="border:0;" title="제8조(복무위반) 선택/해제" onclick="thisCheckJo('241103');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241103", "@241094@241103@");
+									thisAddClass("ck241103", "@241094@241103@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=234&SEQ_HISTORY=3802&SEQ_CONTENTS=241103', 'joHistory241103', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241103);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(복무위반)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">연구요원이 제6조 제5항에 해당 될 경우, 총장은 관할 지방병무청장에게 통보한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="241104">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241104">
+								<label for="ck241104" title="제9조(보수 및 경력) 선택/해제">
+								<input id="ck241104" type="checkbox" name="boxName" value="241104" style="border:0;" title="제9조(보수 및 경력) 선택/해제" onclick="thisCheckJo('241104');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241104", "@241094@241104@");
+									thisAddClass("ck241104", "@241094@241104@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=234&SEQ_HISTORY=3802&SEQ_CONTENTS=241104', 'joHistory241104', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241104);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조(보수 및 경력)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 학과 연구요원의 보수는 무급을 원칙으로 하되, 필요한 경우 총장이 따로 정하는 바에 따른다. </span></div><div class="hang level1"><span style="0">② 연구소 연구요원의 보수는 <a href="javascript:golink('3', '116', '','', '');">급여규정</a> 및 <a href="javascript:golink('3', '231', '','', '');">연수연구원 임용지침</a>에 따라 지급하되, 해당 규정에 명시되지 않은 사항은 관련 원규를 따른다. <신설 2025. 8. 19.> </span></div><div class="hang level1"><span style="0">③ 연구요원의 경력은 병역법 제39조와 동법 시행령 제89조 제1항 및 제2항 제4호의 규정에 의한 경력만을 인정한다. <신설 2025. 8. 19.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="241105">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241105">
+								<label for="ck241105" title="제10조(KI, 연구소 등) 선택/해제">
+								<input id="ck241105" type="checkbox" name="boxName" value="241105" style="border:0;" title="제10조(KI, 연구소 등) 선택/해제" onclick="thisCheckJo('241105');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241105", "@241094@241105@");
+									thisAddClass("ck241105", "@241094@241105@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=234&SEQ_HISTORY=3802&SEQ_CONTENTS=241105', 'joHistory241105', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241105);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조(KI, 연구소 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">삭제 <2025. 8. 19.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="241106">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241106">
+								<label for="ck241106" title="제11조(기타) 선택/해제">
+								<input id="ck241106" type="checkbox" name="boxName" value="241106" style="border:0;" title="제11조(기타) 선택/해제" onclick="thisCheckJo('241106');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241106", "@241094@241106@");
+									thisAddClass("ck241106", "@241094@241106@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=234&SEQ_HISTORY=3802&SEQ_CONTENTS=241106', 'joHistory241106', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241106);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조(기타)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침 또는 병역법, 동법 시행령, 동법 시행 규칙 및 병무청 전문연구요원 관리규정에서 정하지 아니한 사항은 총장이 따로 정할 수 있다. <개정 2022. 1. 28.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="14"></a>
+				<a name=""></a>
+				<div id="p241107" class="addenda" align="center">
+				<label for ="ck241107" title="부 칙 <2014. 11. 13.> 선택/해제">
+				<input id="ck241107" type="checkbox" value="241107" style="border: 0;" title="부 칙 <2014. 11. 13.> 선택/해제" onclick="thisCheckJo('241107');"/>
+				</label>
+				<span class="addenda">부 칙 <2014. 11. 13.></span></div>
+				<div id="241107">
+                	<div class="JO"><div class="article">제1조 (시행일)</div><div class="none"><span style="0">이 지침은 2015년 1월 1일부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조 (경과조치)</div><div class="hang"><span style="0">① 이 지침 시행이전에 시행된 사항은 이 지침에 의하여 처리된 것으로 본다. </span></div><div class="hang"><span style="0">② 제6조 제1항 중 휴가일수 부여에 대하여는 3월 임용자는 2014년 3월 1일부터 9월 임용자는 2014년 9월 1일부터 새로이 기산하는 것으로 한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="17"></a>
+				<a name=""></a>
+				<div id="p241108" class="addenda" align="center">
+				<label for ="ck241108" title="부 칙 <2020. 8. 14.> 선택/해제">
+				<input id="ck241108" type="checkbox" value="241108" style="border: 0;" title="부 칙 <2020. 8. 14.> 선택/해제" onclick="thisCheckJo('241108');"/>
+				</label>
+				<span class="addenda">부 칙 <2020. 8. 14.></span></div>
+				<div id="241108">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="18"></a>
+				<a name=""></a>
+				<div id="p241109" class="addenda" align="center">
+				<label for ="ck241109" title="부 칙 <2021. 1. 11.> 선택/해제">
+				<input id="ck241109" type="checkbox" value="241109" style="border: 0;" title="부 칙 <2021. 1. 11.> 선택/해제" onclick="thisCheckJo('241109');"/>
+				</label>
+				<span class="addenda">부 칙 <2021. 1. 11.></span></div>
+				<div id="241109">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="19"></a>
+				<a name=""></a>
+				<div id="p241110" class="addenda" align="center">
+				<label for ="ck241110" title="부 칙 <2021. 9. 30.> 선택/해제">
+				<input id="ck241110" type="checkbox" value="241110" style="border: 0;" title="부 칙 <2021. 9. 30.> 선택/해제" onclick="thisCheckJo('241110');"/>
+				</label>
+				<span class="addenda">부 칙 <2021. 9. 30.></span></div>
+				<div id="241110">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div><div class="none"><span style="0">​제2조(경과조치) 이 지침 시행 이전에 시행된 사항은 이 지침에 의해 처리된 것으로 본다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="21"></a>
+				<a name=""></a>
+				<div id="p241111" class="addenda" align="center">
+				<label for ="ck241111" title="부 칙 <2022. 1. 28.> 선택/해제">
+				<input id="ck241111" type="checkbox" value="241111" style="border: 0;" title="부 칙 <2022. 1. 28.> 선택/해제" onclick="thisCheckJo('241111');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 1. 28.></span></div>
+				<div id="241111">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(적용대상)</div><div class="none"><span style="0">제5조 3항의 개정지침은 2022년 연구요원 임용자부터 적용한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="24"></a>
+				<a name=""></a>
+				<div id="p241112" class="addenda" align="center">
+				<label for ="ck241112" title="부 칙 <2023. 5. 22.> 선택/해제">
+				<input id="ck241112" type="checkbox" value="241112" style="border: 0;" title="부 칙 <2023. 5. 22.> 선택/해제" onclick="thisCheckJo('241112');"/>
+				</label>
+				<span class="addenda">부 칙 <2023. 5. 22.></span></div>
+				<div id="241112">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(적용례)</div><div class="none"><span style="0">제3조 제6항, 제7항, 제8항의 개정지침은 2023년 1월 1일 이후에 연구요원으로 임용되는 사람부터 적용한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="27"></a>
+				<a name=""></a>
+				<div id="p241113" class="addenda" align="center">
+				<label for ="ck241113" title="부 칙 <2025. 8. 19.> 선택/해제">
+				<input id="ck241113" type="checkbox" value="241113" style="border: 0;" title="부 칙 <2025. 8. 19.> 선택/해제" onclick="thisCheckJo('241113');"/>
+				</label>
+				<span class="addenda">부 칙 <2025. 8. 19.></span></div>
+				<div id="241113">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제1호] 학과 연구요원 임용 신청서.hwp</span>
+						
+	                		<a href="javascript:fileDown('19494', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2025/8/upload_1562460959835878630_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

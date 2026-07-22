@@ -1,0 +1,2923 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=140&SEQ_HISTORY=3332&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3332">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">해외파견 관리규정(MR0805)</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="191982" style="border: 0;" title="원규명 선택" /><center>해외파견 관리규정(MR0805)</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 인사팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="191983" style="border: 0;" title="연혁 선택" />제정  2010. 2. 24.
+						</label>
+					</div>
+					<div class="history" style="display:none;">제정  2010. 2. 24.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="191984" style="border: 0;" title="연혁 선택" />개정  2012. 3. 21.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2012. 3. 21.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="191985" style="border: 0;" title="연혁 선택" />개정  2012. 7. 22.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2012. 7. 22.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="191986" style="border: 0;" title="연혁 선택" />개정  2019. 6. 13.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2019. 6. 13.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="191987" style="border: 0;" title="연혁 선택" />개정  2022. 3. 24.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2022. 3. 24.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="1" name="1"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p191988">
+						<label for ="ck191988" title="제 1 장    총    칙 선택/해제">
+						<input id="ck191988" type="checkbox" value="191988" style="border: 0;" title="제 1 장    총    칙 선택/해제" onclick="thisCheckJo('191988');"/>
+						</label>
+					제 1 장    총    칙</div>			
+					<script type="text/javascript">
+						thisAddDapth("p191988", "@191982@191988@@");
+						thisAddClass("ck191988", "@191982@191988@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="191989">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p191989">
+								<label for="ck191989" title="제1조 (목적) 선택/해제">
+								<input id="ck191989" type="checkbox" name="boxName" value="191989" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('191989');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p191989", "@191982@191988@191989@");
+									thisAddClass("ck191989", "@191982@191988@191989@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=140&SEQ_HISTORY=3332&SEQ_CONTENTS=191989', 'joHistory191989', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(191989);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정은 한국과학기술원(이하 "과학기술원"이라 한다)의 업무 수행을 위하여 해외에 파견되는 교직원의 관리에 대한 제반 사항을 정함으로써 관련 업무를 효율적으로 수행하도록 함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="191990">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p191990">
+								<label for="ck191990" title="제2조 (적용범위) 선택/해제">
+								<input id="ck191990" type="checkbox" name="boxName" value="191990" style="border:0;" title="제2조 (적용범위) 선택/해제" onclick="thisCheckJo('191990');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p191990", "@191982@191988@191990@");
+									thisAddClass("ck191990", "@191982@191988@191990@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=140&SEQ_HISTORY=3332&SEQ_CONTENTS=191990', 'joHistory191990', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(191990);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (적용범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정은 과학기술원의 업무를 수행하기 위하여 해외에 파견되는 교직원에 대하여 적용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="191991">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p191991">
+								<label for="ck191991" title="제3조 (용어의 정의) 선택/해제">
+								<input id="ck191991" type="checkbox" name="boxName" value="191991" style="border:0;" title="제3조 (용어의 정의) 선택/해제" onclick="thisCheckJo('191991');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p191991", "@191982@191988@191991@");
+									thisAddClass("ck191991", "@191982@191988@191991@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=140&SEQ_HISTORY=3332&SEQ_CONTENTS=191991', 'joHistory191991', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(191991);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (용어의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정에서 사용하는 용어의 정의는 다음과 같다. </span></div><div class="ho level2"><span style="0">1. "해외파견"이라 함은 다음 각호에 해당되는 경우로서 3개월을 초과하는 기간동안 해외에 출장가는 것을 말한다. </span></div><div class="mok level3"><span style="0">가. 과학기술원 업무 수행을 위한 업무 협의, 자료수집 및 조사, 국제회의 및 학술회의 등을 위한 해외 출장 </span></div><div class="mok level3"><span style="0">나. 국외연수 및 학위과정 수학을 위한 파견 <개정 2012.3.21> </span></div><div class="mok level3"><span style="0">다. 과학기술원과 외국기관과의 국제공동사업(용역 포함) 수행을 위한 해외출장 </span></div><div class="mok level3"><span style="0">라. 기타 과학기술원 업무 수행을 위하여 외국기관 등에 주재근무를 위한 파견 </span></div><div class="ho level2"><span style="0">2. "국외연수"라 함은 과학기술원의 훈련비에 의하여 집행되는 해외파견으로서 전문분야에 대한 교육ㆍ연구활동, 기술 습득 및 실습 등을 목적으로 하는 외국기관에서의 위탁연수를 말한다. </span></div><div class="ho level2"><span style="0">3. "해외파견경비"라 함은 현지체재비 등 해외파견과 관련하여 소요되는 일체의 경비를 말한다. </span></div><div class="ho level2"><span style="0">4. "파견지역"이라 함은 교직원이 해외파견되는 외국의 특정국가, 기관 또는 지역을 말한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="191992">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p191992">
+								<label for="ck191992" title="제4조 (관리부서) 선택/해제">
+								<input id="ck191992" type="checkbox" name="boxName" value="191992" style="border:0;" title="제4조 (관리부서) 선택/해제" onclick="thisCheckJo('191992');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p191992", "@191982@191988@191992@");
+									thisAddClass("ck191992", "@191982@191988@191992@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=140&SEQ_HISTORY=3332&SEQ_CONTENTS=191992', 'joHistory191992', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(191992);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (관리부서)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">해외파견 및 해외파견자 관리업무는 교원의 경우는 교원인사 관리부서, 직원의 경우는 직원인사 관리부서(이하 "관리부서"라 한다)에서 주관한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="6" name="6"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p191993">
+						<label for ="ck191993" title="제 2 장    해외파견 절차 및 기준 선택/해제">
+						<input id="ck191993" type="checkbox" value="191993" style="border: 0;" title="제 2 장    해외파견 절차 및 기준 선택/해제" onclick="thisCheckJo('191993');"/>
+						</label>
+					제 2 장    해외파견 절차 및 기준</div>			
+					<script type="text/javascript">
+						thisAddDapth("p191993", "@191982@191993@@");
+						thisAddClass("ck191993", "@191982@191993@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="191994">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p191994">
+								<label for="ck191994" title="제5조 (자격요건 등) 선택/해제">
+								<input id="ck191994" type="checkbox" name="boxName" value="191994" style="border:0;" title="제5조 (자격요건 등) 선택/해제" onclick="thisCheckJo('191994');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p191994", "@191982@191993@191994@");
+									thisAddClass("ck191994", "@191982@191993@191994@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=140&SEQ_HISTORY=3332&SEQ_CONTENTS=191994', 'joHistory191994', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(191994);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (자격요건 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①해외에 파견되는 자는 다음 각호의 요건을 갖추어야 한다. </span></div><div class="ho level2"><span style="0">1. 입원 후 6개월 이상 근무경력이 있는 자. 다만, 총장이 특별히 필요하다고 인정하는 경우는 예외로 한다. </span></div><div class="ho level2"><span style="0">2. 병역관계법령에 의한 국외여행 제한 대상자가 아닌 자 </span></div><div class="ho level2"><span style="0">3. 교육연구실적 또는 근무성적이 우수한 자 </span></div><div class="ho level2"><span style="0">4. 외국어시험 자격기준(별표 제1호)을 충족하는 자 </span></div><div class="hang level1"><span style="0">② 다음 각 호의 교직원에 대하여는 제1항 제4호의 규정에 의한 외국어시험을 면제할 수 있다. </span></div><div class="ho level2"><span style="0">1. 영어를 공용어로 사용하는 국가 또는 국제기구에 6개월 이상 연속적으로 체류한 사실이 있는 자 </span></div><div class="ho level2"><span style="0">2. 파견지역에서 사용하는 언어권에 6개월 이상 거주한 사실이 있는 자 </span></div><div class="ho level2"><span style="0">3. 파견지역에서의 업무 수행에 필요한 외국어 의사소통 능력을 갖추고 있다고 총장이 인정한 자 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="191995">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p191995">
+								<label for="ck191995" title="제6조 (파견절차) 선택/해제">
+								<input id="ck191995" type="checkbox" name="boxName" value="191995" style="border:0;" title="제6조 (파견절차) 선택/해제" onclick="thisCheckJo('191995');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p191995", "@191982@191993@191995@");
+									thisAddClass("ck191995", "@191982@191993@191995@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=140&SEQ_HISTORY=3332&SEQ_CONTENTS=191995', 'joHistory191995', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(191995);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (파견절차)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①소속 교직원을 해외파견하고자 하는 부서(이하 "파견부서"라 한다)의 장은 해외파견 2주전까지 다음 각호의 서류를 관리부서에 제출하여야 한다. </span></div><div class="ho level2"><span style="0">1. 해외파견신청서(별표 제2호) </span></div><div class="ho level2"><span style="0">2. 해외파견추천서(별표 제3호) </span></div><div class="ho level2"><span style="0">3. 서약서(별표 제4호) <신설 2019. 6. 13.> [종전 제3호는 제4호로 이동 <2019. 6. 13.>] </span></div><div class="ho level2"><span style="0">4. 어학성적증명서(해당자에 한함)[제3호에서 이동, 종전 제4호는 제5호로 이동 <2019. 6. 13.>] </span></div><div class="ho level2"><span style="0">5. 기타 해외파견에 필요한 서류[제4호에서 이동 <2019. 6. 13.>] </span></div><div class="hang level1"><span style="0">②제1항의 규정에 따라 해외파견신청서를 제출받은 관리부서의 장은 해당 인사위원회의 심의를 거쳐 해외파견을 확정한다. 단, 과학기술원의 필요에 따라 해외파견을 실시할 경우 총장의 승인을 얻어 해외파견자를 선정할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="191996">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p191996">
+								<label for="ck191996" title="제7조 (파견기간 연장 및 변경) 선택/해제">
+								<input id="ck191996" type="checkbox" name="boxName" value="191996" style="border:0;" title="제7조 (파견기간 연장 및 변경) 선택/해제" onclick="thisCheckJo('191996');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p191996", "@191982@191993@191996@");
+									thisAddClass("ck191996", "@191982@191993@191996@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=140&SEQ_HISTORY=3332&SEQ_CONTENTS=191996', 'joHistory191996', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(191996);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (파견기간 연장 및 변경)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①해외파견 기간을 연장 또는 변경을 하고자 하는자는 기간만료 30일전에 해외파견 연장신청서(별표 제4호)를 관리부서에 제출하여 총장의 승인을 얻어야 한다. </span></div><div class="hang level1"><span style="0">②일시 귀국기간은 이를 파견기간내에 포함된 것으로 본다. </span></div><div class="hang level1"><span style="0">③해외파견 기간이 만료된 자가 불가피한 사유로 귀국이 지연될 경우에는 지체없이 이를 총장에게 보고하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="191997">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p191997">
+								<label for="ck191997" title="제8조 (국외연수 및 학위과정 수학) 선택/해제">
+								<input id="ck191997" type="checkbox" name="boxName" value="191997" style="border:0;" title="제8조 (국외연수 및 학위과정 수학) 선택/해제" onclick="thisCheckJo('191997');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p191997", "@191982@191993@191997@");
+									thisAddClass("ck191997", "@191982@191993@191997@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=140&SEQ_HISTORY=3332&SEQ_CONTENTS=191997', 'joHistory191997', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(191997);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (국외연수 및 학위과정 수학)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">국외연수와 학위과정 수학 절차 및 그 기준에 대하여는 제5조 및 제6조의 규정에 불구하고 별도의 시행계획에 의하여 국외연수 및 학위과정 수학을 시행할 수 있다.  <개정 2012.3.21> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="11" name="11"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p191998">
+						<label for ="ck191998" title="제 3 장    해외파견 교직원 관리 선택/해제">
+						<input id="ck191998" type="checkbox" value="191998" style="border: 0;" title="제 3 장    해외파견 교직원 관리 선택/해제" onclick="thisCheckJo('191998');"/>
+						</label>
+					제 3 장    해외파견 교직원 관리</div>			
+					<script type="text/javascript">
+						thisAddDapth("p191998", "@191982@191998@@");
+						thisAddClass("ck191998", "@191982@191998@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="191999">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p191999">
+								<label for="ck191999" title="제9조 (의무) 선택/해제">
+								<input id="ck191999" type="checkbox" name="boxName" value="191999" style="border:0;" title="제9조 (의무) 선택/해제" onclick="thisCheckJo('191999');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p191999", "@191982@191998@191999@");
+									thisAddClass("ck191999", "@191982@191998@191999@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=140&SEQ_HISTORY=3332&SEQ_CONTENTS=191999', 'joHistory191999', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(191999);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (의무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">해외출장(파견)된 자는 다음 각호의 사항을 준수하여야 한다. </span></div><div class="ho level2"><span style="0">1. 파견 기간 중 국가의 위신이나 과학기술원의 명예를 손상하는 행위를 하여서는 아니된다. </span></div><div class="ho level2"><span style="0">2. 승인된 파견 목적, 파견지역, 파견기간 등을 임의로 변경하여서는 아니된다. </span></div><div class="ho level2"><span style="0">3. 파견 목적을 수행하였을 때에는 지체없이 귀국하여야 한다. </span></div><div class="ho level2"><span style="0">4. 파견 기간 중일지라도 과학기술원의 필요에 의한 총장의 귀국명령이 있을 때에는 지체없이 귀국하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="192000">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192000">
+								<label for="ck192000" title="제10조 (소환) 선택/해제">
+								<input id="ck192000" type="checkbox" name="boxName" value="192000" style="border:0;" title="제10조 (소환) 선택/해제" onclick="thisCheckJo('192000');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192000", "@191982@191998@192000@");
+									thisAddClass("ck192000", "@191982@191998@192000@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=140&SEQ_HISTORY=3332&SEQ_CONTENTS=192000', 'joHistory192000', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192000);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (소환)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">총장은 해외파견된 자가 다음 각호에 해당될 경우에는 소환할 수 있다. </span></div><div class="ho level2"><span style="0">1. 정당한 사유없이 파견 기간을 경과하였거나 파견 목적, 파견 등을 임의로 변경하였을 경우 </span></div><div class="ho level2"><span style="0">2. 업무수행을 태만히 하여 파견을 계속할 필요가 없다고 인정되었을 경우 </span></div><div class="ho level2"><span style="0">3. 기타 파견된 자로서 현저히 부적당한 자라고 인정되었을 경우 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="192001">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192001">
+								<label for="ck192001" title="제11조 (일시귀국 및 현지출장) 선택/해제">
+								<input id="ck192001" type="checkbox" name="boxName" value="192001" style="border:0;" title="제11조 (일시귀국 및 현지출장) 선택/해제" onclick="thisCheckJo('192001');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192001", "@191982@191998@192001@");
+									thisAddClass("ck192001", "@191982@191998@192001@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=140&SEQ_HISTORY=3332&SEQ_CONTENTS=192001', 'joHistory192001', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192001);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조 (일시귀국 및 현지출장)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①해외파견된 자가 부모, 자녀, 배우자 또는 배우자 부모 사망으로 일시 귀국하여야 할 사유가 발생하였을 때에는 <a href="javascript:golink('3', '136', '','', '');">취업규칙</a>에 정한 바에 따라 휴가를 부여한다. 이 경우 파견자의 왕복항공료는 과학기술원이 부담한다. </span></div><div class="hang level1"><span style="0">②제1항 및 공식휴가의 경우 이외에 해외파견 교직원이 일시 귀국하고자 하는 경우에는 파견부서장의 허가를 받아야 한다. </span></div><div class="hang level1"><span style="0">③과학기술원의 필요에 따라 해외파견 교직원에 대하여 파견지역 내ㆍ외로의 현지출장을 명할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="192002">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192002">
+								<label for="ck192002" title="제12조 (귀국보고서 제출) 선택/해제">
+								<input id="ck192002" type="checkbox" name="boxName" value="192002" style="border:0;" title="제12조 (귀국보고서 제출) 선택/해제" onclick="thisCheckJo('192002');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192002", "@191982@191998@192002@");
+									thisAddClass("ck192002", "@191982@191998@192002@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=140&SEQ_HISTORY=3332&SEQ_CONTENTS=192002', 'joHistory192002', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192002);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조 (귀국보고서 제출)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">해외파견된 자가 귀국하였을 때에는 귀국후 10일 이내에 귀국보고서(별표 제5호)를 총장에게 제출하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="192003">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192003">
+								<label for="ck192003" title="제13조 (귀국후의 복무 의무) 선택/해제">
+								<input id="ck192003" type="checkbox" name="boxName" value="192003" style="border:0;" title="제13조 (귀국후의 복무 의무) 선택/해제" onclick="thisCheckJo('192003');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192003", "@191982@191998@192003@");
+									thisAddClass("ck192003", "@191982@191998@192003@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=140&SEQ_HISTORY=3332&SEQ_CONTENTS=192003', 'joHistory192003', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192003);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조 (귀국후의 복무 의무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">6개월 이상 해외파견된 자는 귀국후 파견기간에 해당하는 기간 이상을 과학기술원에서 복무하여야 한다. 다만, 불가피한 사유로 인하여 총장으로부터 의무이행의 면제를 받는 자는 제외한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="192004">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192004">
+								<label for="ck192004" title="제14조 (의무 위반자에 대한 상환 조치) 선택/해제">
+								<input id="ck192004" type="checkbox" name="boxName" value="192004" style="border:0;" title="제14조 (의무 위반자에 대한 상환 조치) 선택/해제" onclick="thisCheckJo('192004');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192004", "@191982@191998@192004@");
+									thisAddClass("ck192004", "@191982@191998@192004@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=140&SEQ_HISTORY=3332&SEQ_CONTENTS=192004', 'joHistory192004', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192004);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조 (의무 위반자에 대한 상환 조치)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">①해외파견된 자가 제10조의 규정에 의하여 소환되었을 경우에는 파견기간중 과학기술원으로부터 지급받은 경비의 전부 또는 일부를 상환케 할 수 있다. </span></div><div class="none level0"><span style="0">②해외파견된 자가 귀국후 정당한 사유없이 제13조에 규정된 복무의무를 이행하지 않을 때에는 파견 기간중 과학기술원으로부터 지급받은 경비의 전부 또는 일부를 상환하게 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="18" name="18"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p192005">
+						<label for ="ck192005" title="제 4 장    급여 및 해외파견경비 선택/해제">
+						<input id="ck192005" type="checkbox" value="192005" style="border: 0;" title="제 4 장    급여 및 해외파견경비 선택/해제" onclick="thisCheckJo('192005');"/>
+						</label>
+					제 4 장    급여 및 해외파견경비</div>			
+					<script type="text/javascript">
+						thisAddDapth("p192005", "@191982@192005@@");
+						thisAddClass("ck192005", "@191982@192005@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000019" name="000019"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="192006">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192006">
+								<label for="ck192006" title="제15조 (급여) 선택/해제">
+								<input id="ck192006" type="checkbox" name="boxName" value="192006" style="border:0;" title="제15조 (급여) 선택/해제" onclick="thisCheckJo('192006');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192006", "@191982@192005@192006@");
+									thisAddClass("ck192006", "@191982@192005@192006@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=140&SEQ_HISTORY=3332&SEQ_CONTENTS=192006', 'joHistory192006', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192006);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조 (급여)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">해외파견된 자에 대하여는 제규정 및 지침에 특별한 규정이 없는한 과학기술원에서 정상 근무하고 있는 교직원과 동등하게 급여를 지급함을 원칙으로 한다. 다만, 국제협약 또는 협의에 의하여 교환교수 또는 초빙교수로 파견할 경우 별도 약정이 없는 한 급여, 교재연구비, 학생지도비 기타 경비를 지급하지 아니한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000020" name="000020"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="192007">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192007">
+								<label for="ck192007" title="제16조 (해외파견경비) 선택/해제">
+								<input id="ck192007" type="checkbox" name="boxName" value="192007" style="border:0;" title="제16조 (해외파견경비) 선택/해제" onclick="thisCheckJo('192007');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192007", "@191982@192005@192007@");
+									thisAddClass("ck192007", "@191982@192005@192007@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=140&SEQ_HISTORY=3332&SEQ_CONTENTS=192007', 'joHistory192007', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192007);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조 (해외파견경비)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">해외파견경비는 15일까지는 <a href="javascript:golink('3', '122', '','', '');">여비규정</a> 별표 제3호 국외여비 정액표의 일비ㆍ숙박비 및 식비를 일할계산하여 지급하고 16일부터는 별표 제7호 해외파견경비 지급기준에 따라 일할계산하여 지급한다. 단, 총장이 특별히 인정하는 경우 지급기준을 달리 정할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000021" name="000021"></a>
+				<a id="c017000000" name="c017000000"></a>
+				<div class="JO" id="192008">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192008">
+								<label for="ck192008" title="제17조 (국외연수 및 학위과정 수학비용) 선택/해제">
+								<input id="ck192008" type="checkbox" name="boxName" value="192008" style="border:0;" title="제17조 (국외연수 및 학위과정 수학비용) 선택/해제" onclick="thisCheckJo('192008');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192008", "@191982@192005@192008@");
+									thisAddClass("ck192008", "@191982@192005@192008@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=140&SEQ_HISTORY=3332&SEQ_CONTENTS=192008', 'joHistory192008', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192008);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제17조 (국외연수 및 학위과정 수학비용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">훈련비 등 국외연수에 소요되는 국외연수비용은 별도의 시행계획에 의하여 지급한다. 단, 학위과정 수학비용은 지급하지 아니한다. <개정 2012.3.21> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000022" name="000022"></a>
+				<a id="c018000000" name="c018000000"></a>
+				<div class="JO" id="192009">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192009">
+								<label for="ck192009" title="제18조 (적용제외) 선택/해제">
+								<input id="ck192009" type="checkbox" name="boxName" value="192009" style="border:0;" title="제18조 (적용제외) 선택/해제" onclick="thisCheckJo('192009');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192009", "@191982@192005@192009@");
+									thisAddClass("ck192009", "@191982@192005@192009@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=140&SEQ_HISTORY=3332&SEQ_CONTENTS=192009', 'joHistory192009', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192009);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제18조 (적용제외)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">국가연구개발혁신법의 적용을 받는 국가과제에서 3개월을 초과하여 해외에 출장을 가는 경우에는 해외파견으로 보지 않는다. 다만, 여비는 제16조에 따라 지급한다. </span></div><div class=""><span style="0">[본조신설 2022. 3. 24.] </span></div><div class="none level0"><span style="0">[기존 제18조는 제19조로 이동] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000023" name="000023"></a>
+				<a id="c019000000" name="c019000000"></a>
+				<div class="JO" id="192010">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192010">
+								<label for="ck192010" title="제19조 (세부사항) 선택/해제">
+								<input id="ck192010" type="checkbox" name="boxName" value="192010" style="border:0;" title="제19조 (세부사항) 선택/해제" onclick="thisCheckJo('192010');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192010", "@191982@192005@192010@");
+									thisAddClass("ck192010", "@191982@192005@192010@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=140&SEQ_HISTORY=3332&SEQ_CONTENTS=192010', 'joHistory192010', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192010);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제19조 (세부사항)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정에 명시되지 아니한 사항은 관련 규정 또는 총장이 따로 정하는 바에 따른다. </span></div><div class="none level0"><span style="0">[제18조에서 이동] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="24"></a>
+				<a name=""></a>
+				<div id="p192011" class="addenda" align="center">
+				<label for ="ck192011" title="   부  칙 <2010. 2.24> 선택/해제">
+				<input id="ck192011" type="checkbox" value="192011" style="border: 0;" title="   부  칙 <2010. 2.24> 선택/해제" onclick="thisCheckJo('192011');"/>
+				</label>
+				<span class="addenda">   부  칙 <2010. 2.24></span></div>
+				<div id="192011">
+                	<div class="none"><span style="0">(시행일) 이 규정은 총장의 승인을 얻은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="25"></a>
+				<a name=""></a>
+				<div id="p192012" class="addenda" align="center">
+				<label for ="ck192012" title="   부  칙 <2012. 3. 21> 선택/해제">
+				<input id="ck192012" type="checkbox" value="192012" style="border: 0;" title="   부  칙 <2012. 3. 21> 선택/해제" onclick="thisCheckJo('192012');"/>
+				</label>
+				<span class="addenda">   부  칙 <2012. 3. 21></span></div>
+				<div id="192012">
+                	<div class="none"><span style="0">(시행일) 이 규정은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="26"></a>
+				<a name=""></a>
+				<div id="p192013" class="addenda" align="center">
+				<label for ="ck192013" title="   부  칙 <2011.7.21.> (고등교육법) 선택/해제">
+				<input id="ck192013" type="checkbox" value="192013" style="border: 0;" title="   부  칙 <2011.7.21.> (고등교육법) 선택/해제" onclick="thisCheckJo('192013');"/>
+				</label>
+				<span class="addenda">   부  칙 <2011.7.21.> (고등교육법)</span></div>
+				<div id="192013">
+                	<div class="none"><span style="0">이 규정은 2012년 7월 22일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="27"></a>
+				<a name=""></a>
+				<div id="p192014" class="addenda" align="center">
+				<label for ="ck192014" title="   부  칙 <2019. 6. 13.> 선택/해제">
+				<input id="ck192014" type="checkbox" value="192014" style="border: 0;" title="   부  칙 <2019. 6. 13.> 선택/해제" onclick="thisCheckJo('192014');"/>
+				</label>
+				<span class="addenda">   부  칙 <2019. 6. 13.></span></div>
+				<div id="192014">
+                	<div class="none"><span style="0">이 규정은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="28"></a>
+				<a name=""></a>
+				<div id="p192015" class="addenda" align="center">
+				<label for ="ck192015" title="부  칙 <2022. 3. 24.> 선택/해제">
+				<input id="ck192015" type="checkbox" value="192015" style="border: 0;" title="부  칙 <2022. 3. 24.> 선택/해제" onclick="thisCheckJo('192015');"/>
+				</label>
+				<span class="addenda">부  칙 <2022. 3. 24.></span></div>
+				<div id="192015">
+                	<div class="none"><span style="0">제1조(시행일) 이 규칙은 총장이 공포한 날부터 시행한다. </span></div><div class="none"><span style="0">제2조(적용례) 이 개정 규정은 2021년 1월 1일부터 적용되는 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제1호] 외국어시험 자격기준.hwp</span>
+						
+	                		<a href="javascript:fileDown('15840', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2022/3/upload_2602141758137451431_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제2호] 해외파견신청서.hwp</span>
+						
+	                		<a href="javascript:fileDown('15842', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2022/3/upload_2602141758137451431_3.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제3호] 해외파견추천서.hwp</span>
+						
+	                		<a href="javascript:fileDown('15844', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X5','on'); return false;"  id="X5_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X5','off'); return false;" id="X5_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X5" style="display: none;">
+								<td><img src="/lmxdata/attach/2022/3/upload_2602141758137451431_6.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제4호] 서약서.hwp</span>
+						
+	                		<a href="javascript:fileDown('15846', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X7','on'); return false;"  id="X7_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X7','off'); return false;" id="X7_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X7" style="display: none;">
+								<td><img src="/lmxdata/attach/2022/3/upload_2602141758137451431_9.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제5호] 해외파견 연장신청서[별표 제4호에서 이동, 종전 별표 제5호는 별표 제6호로 이동 2019. 6. 13. ].hwp</span>
+						
+	                		<a href="javascript:fileDown('15848', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X9','on'); return false;"  id="X9_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X9','off'); return false;" id="X9_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X9" style="display: none;">
+								<td><img src="/lmxdata/attach/2022/3/upload_2602141758137451431_12.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제6호] 해외파견귀국보고서[별표 제5호에서 이동, 종전 별표 제6호는 별표 제7호로 이동 2019. 6. 13. ].hwp</span>
+						
+	                		<a href="javascript:fileDown('15850', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X11','on'); return false;"  id="X11_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X11','off'); return false;" id="X11_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X11" style="display: none;">
+								<td><img src="/lmxdata/attach/2022/3/upload_2602141758137451431_15.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제7호] 해외파견경비 지급기준.hwp</span>
+						
+	                		<a href="javascript:fileDown('15852', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X13','on'); return false;"  id="X13_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X13','off'); return false;" id="X13_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X13" style="display: none;">
+								<td><img src="/lmxdata/attach/2022/3/upload_2602141758137451431_18.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

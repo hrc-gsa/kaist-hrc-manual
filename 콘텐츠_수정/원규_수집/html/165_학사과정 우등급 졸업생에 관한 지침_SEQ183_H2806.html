@@ -1,0 +1,493 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=183&SEQ_HISTORY=2806&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="2806">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">학사과정 우등급 졸업생에 관한 지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="147077" style="border: 0;" title="원규명 선택" /><center>학사과정 우등급 졸업생에 관한 지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 교학기획팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="147078">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p147078">
+								<label for="ck147078" title="제1조 (목적) 선택/해제">
+								<input id="ck147078" type="checkbox" name="boxName" value="147078" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('147078');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p147078", "@147077@147078@");
+									thisAddClass("ck147078", "@147077@147078@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=183&SEQ_HISTORY=2806&SEQ_CONTENTS=147078', 'joHistory147078', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(147078);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 학칙 제85조의 규정에 의하여 학사과정 졸업생에 대하여 필요한 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="147079">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p147079">
+								<label for="ck147079" title="제2조 (원칙) 선택/해제">
+								<input id="ck147079" type="checkbox" name="boxName" value="147079" style="border:0;" title="제2조 (원칙) 선택/해제" onclick="thisCheckJo('147079');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p147079", "@147077@147079@");
+									thisAddClass("ck147079", "@147077@147079@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=183&SEQ_HISTORY=2806&SEQ_CONTENTS=147079', 'joHistory147079', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(147079);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (원칙)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①학사과정의 졸업대상자로서 재학중 학업성적이 특히 우수하고 품행이 단정한 자에 대하여는 졸업시 우등급으로 구분하여 총장이 이를 표창하고 학적부와 졸업장에 기재한다. </span></div><div class="hang level1"><span style="0">②재학중 징계처분을 받은 자는 표창 대상에서 제외된다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="147080">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p147080">
+								<label for="ck147080" title="제3조 (시기) 선택/해제">
+								<input id="ck147080" type="checkbox" name="boxName" value="147080" style="border:0;" title="제3조 (시기) 선택/해제" onclick="thisCheckJo('147080');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p147080", "@147077@147080@");
+									thisAddClass("ck147080", "@147077@147080@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=183&SEQ_HISTORY=2806&SEQ_CONTENTS=147080', 'joHistory147080', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(147080);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (시기)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">매 학년도 학위수여기간에 실시함을 원칙으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="147081">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p147081">
+								<label for="ck147081" title="제4조 (성적 평점) 선택/해제">
+								<input id="ck147081" type="checkbox" name="boxName" value="147081" style="border:0;" title="제4조 (성적 평점) 선택/해제" onclick="thisCheckJo('147081');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p147081", "@147077@147081@");
+									thisAddClass("ck147081", "@147077@147081@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=183&SEQ_HISTORY=2806&SEQ_CONTENTS=147081', 'joHistory147081', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(147081);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (성적 평점)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">성적평균은 평점을 산술평균의 방법에 의하여 계산하며, 졸업시 최종 총평균평점을 원칙으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="147082">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p147082">
+								<label for="ck147082" title="제5조 (우등급 졸업생의 등급기준표) 선택/해제">
+								<input id="ck147082" type="checkbox" name="boxName" value="147082" style="border:0;" title="제5조 (우등급 졸업생의 등급기준표) 선택/해제" onclick="thisCheckJo('147082');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p147082", "@147077@147082@");
+									thisAddClass("ck147082", "@147077@147082@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=183&SEQ_HISTORY=2806&SEQ_CONTENTS=147082', 'joHistory147082', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(147082);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (우등급 졸업생의 등급기준표)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">학사과정 졸업생에게는 아래 표에 의해 우등급을 줄 수 있다. <개정 2019. 8. 26.> </span></div><div class="none level0"><table cellpadding="0" cellspacing="0"><tbody><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="216"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">구 분 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="216"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">평 점 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="216"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">최우수 등급(summa cum laude) </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="216"><p class="ho level2" level="2" ordinal="4." style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="ho"><span style="0">4.0 이상 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="216"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">준최우수 등급(magna cum laude) </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="216"><p class="ho level2" level="2" ordinal="3." style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="ho"><span style="0">3.85 이상 4.0미만 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="216"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">우수 등급(cum laude) </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="216"><p class="ho level2" level="2" ordinal="3." style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="ho"><span style="0">3.7 이상  3.85미만 </span></p></td></tr></tbody></table></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="6"></a>
+				<a name=""></a>
+				<div id="p147083" class="addenda" align="center">
+				<label for ="ck147083" title="부 칙 <2009. 2.18> 선택/해제">
+				<input id="ck147083" type="checkbox" value="147083" style="border: 0;" title="부 칙 <2009. 2.18> 선택/해제" onclick="thisCheckJo('147083');"/>
+				</label>
+				<span class="addenda">부 칙 <2009. 2.18></span></div>
+				<div id="147083">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 총장의 승인을 받은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 지침은 2009학년도 입학생부터 적용 하며, 2008학년도 이전 입학생은 종전 기준을 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="7"></a>
+				<a name=""></a>
+				<div id="p147084" class="addenda" align="center">
+				<label for ="ck147084" title="부 칙 <2019. 8. 26.> 선택/해제">
+				<input id="ck147084" type="checkbox" value="147084" style="border: 0;" title="부 칙 <2019. 8. 26.> 선택/해제" onclick="thisCheckJo('147084');"/>
+				</label>
+				<span class="addenda">부 칙 <2019. 8. 26.></span></div>
+				<div id="147084">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

@@ -1,0 +1,956 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=669&SEQ_HISTORY=3086&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3086">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">특이점교수 임용규정</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="169377" style="border: 0;" title="원규명 선택" /><center>특이점교수 임용규정</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 교무팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="169378" style="border: 0;" title="연혁 선택" />제정 2020. 4. 8.
+						</label>
+					</div>
+					<div class="history" style="display:none;">제정 2020. 4. 8.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="169379" style="border: 0;" title="연혁 선택" />개정 2021. 1. 11.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2021. 1. 11.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="169380">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p169380">
+								<label for="ck169380" title="제1조(목적) 선택/해제">
+								<input id="ck169380" type="checkbox" name="boxName" value="169380" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('169380');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p169380", "@169377@169380@");
+									thisAddClass("ck169380", "@169377@169380@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=669&SEQ_HISTORY=3086&SEQ_CONTENTS=169380', 'joHistory169380', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(169380);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정은 학칙 제20조 규정에 따라 특이점교수(Singularity Professor)(이하 "Singularity Professor"라 한다.) 임용 및 운영에 관하여 필요한 사항을 정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="169381">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p169381">
+								<label for="ck169381" title="제2조(자격) 선택/해제">
+								<input id="ck169381" type="checkbox" name="boxName" value="169381" style="border:0;" title="제2조(자격) 선택/해제" onclick="thisCheckJo('169381');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p169381", "@169377@169381@");
+									thisAddClass("ck169381", "@169377@169381@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=669&SEQ_HISTORY=3086&SEQ_CONTENTS=169381', 'joHistory169381', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(169381);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(자격)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① Singularity Professor는 새로운 학문분야를 개척하거나 독창적인 과학지식과 이론을 정립할 수 있는 자여야 한다. </span></div><div class="hang level1"><span style="0">② Singularity Professor는 재직 중인 전임직 교원 또는 전임직 교원으로 신규임용 예정인 자 중에서 임용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="169382">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p169382">
+								<label for="ck169382" title="제3조(임용절차) 선택/해제">
+								<input id="ck169382" type="checkbox" name="boxName" value="169382" style="border:0;" title="제3조(임용절차) 선택/해제" onclick="thisCheckJo('169382');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p169382", "@169377@169382@");
+									thisAddClass("ck169382", "@169377@169382@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=669&SEQ_HISTORY=3086&SEQ_CONTENTS=169382', 'joHistory169382', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(169382);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(임용절차)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">Singularity Professor는 소속 학과장 또는 단과대학장이 별표 제1호의 서식에 따라 추천하며, 특별심사위원회 심의와 교원인사위원회 심의를 거쳐 총장이 임용하고 이사회에 보고한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="169383">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p169383">
+								<label for="ck169383" title="제4조(특별심사위원회) 선택/해제">
+								<input id="ck169383" type="checkbox" name="boxName" value="169383" style="border:0;" title="제4조(특별심사위원회) 선택/해제" onclick="thisCheckJo('169383');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p169383", "@169377@169383@");
+									thisAddClass("ck169383", "@169377@169383@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=669&SEQ_HISTORY=3086&SEQ_CONTENTS=169383', 'joHistory169383', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(169383);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(특별심사위원회)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① </span><span style="font-weight:bold;"> </span><span style="0">특별심사위원회는 위원장 1인을 포함해 7인 이내의 위원으로 구성하며, 위원장은 위원 중에서 호선한다. 다만, 필요한 경우 외부위원을 위촉할 수 있다. </span></div><div class="hang level1"><span style="0">② 위원의 임기는 2년으로 하되 연임할 수 있다. </span></div><div class="hang level1"><span style="0">③ 위원의 사임이나 기타의 사유로 결원이 생긴 때에 임명된 보궐위원의 임기는 전임자의 잔임기간으로 한다. </span></div><div class="hang level1"><span style="0">④ 후임자가 임명되기 전에 위원의 임기가 만료된 때에는 후임자가 선임될 때까지 임기가 연장된 것으로 본다. </span></div><div class="hang level1"><span style="0">⑤ 특별심사위원회는 재적위원 과반수의 출석으로 개의하고, 출석위원 과반수의 찬성으로 의결한다. </span></div><div class="hang level1"><span style="0">⑥ 위원은 의결권을 위임할 수 없다. </span></div><div class="hang level1"><span style="0">⑦ 위원회의 심의사항 중 위원장이 경미하다고 인정하는 사항에 관하여는 서면으로 의결할 수 있다. </span></div><div class="hang level1"><span style="0">⑧ 특별심사위원회의 간사는 교무팀장으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="169384">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p169384">
+								<label for="ck169384" title="제5조(임용기간) 선택/해제">
+								<input id="ck169384" type="checkbox" name="boxName" value="169384" style="border:0;" title="제5조(임용기간) 선택/해제" onclick="thisCheckJo('169384');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p169384", "@169377@169384@");
+									thisAddClass("ck169384", "@169377@169384@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=669&SEQ_HISTORY=3086&SEQ_CONTENTS=169384', 'joHistory169384', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(169384);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(임용기간)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① Singularity Professor의 임용기간은 10년으로 하며, 임용일로부터 5년 후에 연구 진행 상황 등에 대한 중간 점검을 실시한다. </span></div><div class="hang level1"><span style="0">② Singularity Professor의 임용기간이 만료되는 때에는 제3조의 절차에 따라 연구 성과를 평가한다. </span></div><div class="hang level1"><span style="0">③ 임용기간 만료에 따른 연구 성과 평가 결과는 다음 각 호와 같이 구분하며, 평가 결과에 따라 연장 임용 여부 등을 결정한다. </span></div><div class="ho level2"><span style="0">1. Very Satisfactory : Singularity Professor로 10년 연장 임용함. </span></div><div class="ho level2"><span style="0">2. Satisfactory : Singularity Professor 임용을 종료함. </span></div><div class="ho level2"><span style="0">3. Unsatisfactory : Singularity Professor 임용을 종료하며, 임용 종료 이후 5년간 승급을 인정하지 아니함(총액연봉제 교원의 경우 연봉을 동결함). </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="169385">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p169385">
+								<label for="ck169385" title="제6조(심사방법) 선택/해제">
+								<input id="ck169385" type="checkbox" name="boxName" value="169385" style="border:0;" title="제6조(심사방법) 선택/해제" onclick="thisCheckJo('169385');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p169385", "@169377@169385@");
+									thisAddClass("ck169385", "@169377@169385@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=669&SEQ_HISTORY=3086&SEQ_CONTENTS=169385', 'joHistory169385', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(169385);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(심사방법)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 특별심사위원회 및 교원인사위원회는 심사 대상자가 제안한 연구분야의 독창성, 혁신성 및 연구계획의 적정성 등에 대해 심사한다. </span></div><div class="hang level1"><span style="0">② Singularity Professor 임용 심사는 별표 제2호의 서식에 따라 평가한다. </span></div><div class="hang level1"><span style="0">③ 제1항부터 제2항의 심사방법 등에 대해 필요한 사항은 총장이 따로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="169386">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p169386">
+								<label for="ck169386" title="제7조(처우) 선택/해제">
+								<input id="ck169386" type="checkbox" name="boxName" value="169386" style="border:0;" title="제7조(처우) 선택/해제" onclick="thisCheckJo('169386');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p169386", "@169377@169386@");
+									thisAddClass("ck169386", "@169377@169386@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=669&SEQ_HISTORY=3086&SEQ_CONTENTS=169386', 'joHistory169386', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(169386);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(처우)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① Singularity Professor로 임용된 교원에게는 지원금액 등 적정성 심사를 거쳐 최초 임용 후 5년간 연구비를 지원할 수 있으며, 필요 시 지원 기간을 연장할 수 있다. </span></div><div class="hang level1"><span style="0">② Singularity Professor로 임용된 교원은 임용기간 중 연봉제 평가, 교수 인센티브 평가 시 최하 3등급 이상을 부여하며, 승급기간 1년 동안 최소 6학점(학기당 3학점)의 책임 강의실적이 있을 때에는 승급을 인정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="169387">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p169387">
+								<label for="ck169387" title="제8조(중복임용) 선택/해제">
+								<input id="ck169387" type="checkbox" name="boxName" value="169387" style="border:0;" title="제8조(중복임용) 선택/해제" onclick="thisCheckJo('169387');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p169387", "@169377@169387@");
+									thisAddClass("ck169387", "@169377@169387@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=669&SEQ_HISTORY=3086&SEQ_CONTENTS=169387', 'joHistory169387', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(169387);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(중복임용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">Singularity Professor 임용시에는 석좌교수 등 다른 특별명예직과 중복하여 임용하지 않음을 원칙으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="169388">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p169388">
+								<label for="ck169388" title="제9조(해임) 선택/해제">
+								<input id="ck169388" type="checkbox" name="boxName" value="169388" style="border:0;" title="제9조(해임) 선택/해제" onclick="thisCheckJo('169388');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p169388", "@169377@169388@");
+									thisAddClass("ck169388", "@169377@169388@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=669&SEQ_HISTORY=3086&SEQ_CONTENTS=169388', 'joHistory169388', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(169388);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조(해임)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">총장은 Singularity Professor가 다음 각 호에 해당할 때에는 교원인사위원회 심의를 거쳐 Singularity Professor 직위를 해임할 수 있으며, 이사회에 보고한다. </span></div><div class="ho level2"><span style="0">1. KAIST의 권위를 손상시키거나 설립취지에 어긋나는 행위를 한때 </span></div><div class="ho level2"><span style="0">2. Singularity Professor로서의 학술ㆍ연구활동이 극히 부진한 때 </span></div><div class="ho level2"><span style="0">3. 사망 또는 기타의 사유로 업무수행이 곤란한 때 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="169389">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p169389">
+								<label for="ck169389" title="제10조(준용규정) 선택/해제">
+								<input id="ck169389" type="checkbox" name="boxName" value="169389" style="border:0;" title="제10조(준용규정) 선택/해제" onclick="thisCheckJo('169389');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p169389", "@169377@169389@");
+									thisAddClass("ck169389", "@169377@169389@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=669&SEQ_HISTORY=3086&SEQ_CONTENTS=169389', 'joHistory169389', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(169389);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조(준용규정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① Singularity Professor로 임용된 교원의 재임용, 승진임용 및 정년보장임용은 교원인사 운영요령 및 정년보장교원 임용규정 중 관련 규정을 따르되, 심사대상 기간 중의 연구 진행과정 등을 중점적으로 평가한다. </span></div><div class="hang level1"><span style="0">② Singularity Professor의 임용, 처우 등에 관하여 이 규정에 규정된 것을 제외하고는 KAIST의 관계규정 및 지침을 준용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="11"></a>
+				<a name=""></a>
+				<div id="p169390" class="addenda" align="center">
+				<label for ="ck169390" title="부 칙 <2020. 4. 8.> 선택/해제">
+				<input id="ck169390" type="checkbox" value="169390" style="border: 0;" title="부 칙 <2020. 4. 8.> 선택/해제" onclick="thisCheckJo('169390');"/>
+				</label>
+				<span class="addenda">부 칙 <2020. 4. 8.></span></div>
+				<div id="169390">
+                	<div class="none"><span style="0">이 규정은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="12"></a>
+				<a name=""></a>
+				<div id="p169391" class="addenda" align="center">
+				<label for ="ck169391" title="  부  칙 <2021. 1. 11.> 선택/해제">
+				<input id="ck169391" type="checkbox" value="169391" style="border: 0;" title="  부  칙 <2021. 1. 11.> 선택/해제" onclick="thisCheckJo('169391');"/>
+				</label>
+				<span class="addenda">  부  칙 <2021. 1. 11.></span></div>
+				<div id="169391">
+                	<div class="none"><span style="0">제1조 (시행일) 이 규정은 총장의 승인을 받은 날부터 시행한다. </span></div><div class="none"><span style="0">제2조 (경과조치) 이 규정 시행 이전에 시행된 사항은 이 지침에 의하여 처리된 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제1호] Singularity Professor 임용 추천서.hwp</span>
+						
+	                		<a href="javascript:fileDown('14230', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2021/1/upload_7035225289684406398_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제2호] Singularity Professor 임용 심의자료.hwp</span>
+						
+	                		<a href="javascript:fileDown('14232', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2021/1/upload_7035225289684406398_3.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

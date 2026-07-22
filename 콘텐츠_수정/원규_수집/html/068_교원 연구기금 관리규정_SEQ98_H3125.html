@@ -1,0 +1,1163 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=98&SEQ_HISTORY=3125&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3125">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">교원연구기금관리규정(RR 1502)</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="173498" style="border: 0;" title="원규명 선택" /><center>교원연구기금관리규정(RR 1502)</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 연구정책전략팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="173499" style="border: 0;" title="연혁 선택" />제정   1989. 9. 1.
+						</label>
+					</div>
+					<div class="history" style="display:none;">제정   1989. 9. 1.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="173500" style="border: 0;" title="연혁 선택" />개정 1995. 10. 25.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1995. 10. 25.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="173501" style="border: 0;" title="연혁 선택" />개정  2003. 7. 25.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2003. 7. 25.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="173502" style="border: 0;" title="연혁 선택" />개정  2021. 3. 11.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2021. 3. 11.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="173503">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p173503">
+								<label for="ck173503" title="제1조 (목적) 선택/해제">
+								<input id="ck173503" type="checkbox" name="boxName" value="173503" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('173503');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p173503", "@173498@173503@");
+									thisAddClass("ck173503", "@173498@173503@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=98&SEQ_HISTORY=3125&SEQ_CONTENTS=173503', 'joHistory173503', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(173503);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정은 한국과학기술원(이하 "과학기술원"이라 한다) 교원연구 기금의 관리운영에 관하여 필요한 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="173504">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p173504">
+								<label for="ck173504" title="제2조 (정의) 선택/해제">
+								<input id="ck173504" type="checkbox" name="boxName" value="173504" style="border:0;" title="제2조 (정의) 선택/해제" onclick="thisCheckJo('173504');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p173504", "@173498@173504@");
+									thisAddClass("ck173504", "@173498@173504@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=98&SEQ_HISTORY=3125&SEQ_CONTENTS=173504', 'joHistory173504', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(173504);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">교원 연구기금(이하"기금"이라 한다)이라 함은 과학기술원 교원의 연구 및 학술활동을 지원하기 위해 외부기관이나 개인이 기부한 출연금품으로 조성된 자금을 말한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="173505">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p173505">
+								<label for="ck173505" title="제3조 (기금의 설치) 선택/해제">
+								<input id="ck173505" type="checkbox" name="boxName" value="173505" style="border:0;" title="제3조 (기금의 설치) 선택/해제" onclick="thisCheckJo('173505');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p173505", "@173498@173505@");
+									thisAddClass("ck173505", "@173498@173505@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=98&SEQ_HISTORY=3125&SEQ_CONTENTS=173505', 'joHistory173505', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(173505);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (기금의 설치)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">기금은 외부기관이나 독지가가 기부한 출연금품으로 설치하되, 교원의 연구 및 학술활동을 실질적으로 지원할 수 있는 규모이어야 한다. </span></div><div class="none level0"><span style="0">국가, 지방자치단체 또는 국가 투자기관으로부터 기부받은 재산 </span></div><div class="none level0"><span style="0">국내.외 단체 또는 개인의 출연금품 </span></div><div class="none level0"><span style="0">기타 수입 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="173506">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p173506">
+								<label for="ck173506" title="제4조 (기금의 재원) 선택/해제">
+								<input id="ck173506" type="checkbox" name="boxName" value="173506" style="border:0;" title="제4조 (기금의 재원) 선택/해제" onclick="thisCheckJo('173506');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p173506", "@173498@173506@");
+									thisAddClass("ck173506", "@173498@173506@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=98&SEQ_HISTORY=3125&SEQ_CONTENTS=173506', 'joHistory173506', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(173506);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (기금의 재원)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">기금은 다음 각호의 재원으로 조성한다. </span></div><div class="none level0"><span style="0">국가, 지방자치단체 또는 국가투자기관으로부터 기부받은 재산 </span></div><div class="none level0"><span style="0">국내.외 단체 또는 개인의 출연금품 </span></div><div class="none level0"><span style="0">기타 수입 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="173507">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p173507">
+								<label for="ck173507" title="제5조 (기금관리에 관한 심의사항) 선택/해제">
+								<input id="ck173507" type="checkbox" name="boxName" value="173507" style="border:0;" title="제5조 (기금관리에 관한 심의사항) 선택/해제" onclick="thisCheckJo('173507');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p173507", "@173498@173507@");
+									thisAddClass("ck173507", "@173498@173507@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=98&SEQ_HISTORY=3125&SEQ_CONTENTS=173507', 'joHistory173507', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(173507);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (기금관리에 관한 심의사항)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①기금관리에 관한 다음 각 호의 사항을 연구위원회에서 심의한다. <개정 1995.10.25> </span></div><div class="none level0"><span style="0">기금운영의 기본방침 </span></div><div class="none level0"><span style="0">기금의 운영방법 </span></div><div class="none level0"><span style="0">기금의 증감 및 해체 </span></div><div class="none level0"><span style="0">기금의 예산 및 결산 </span></div><div class="none level0"><span style="0">기타 기금관리에 관한 중요사항 </span></div><div class="hang level1"><span style="0">②삭제 <1995.10.25> </span></div><div class="hang level1"><span style="0">③삭제 <1995.10.25> </span></div><div class="hang level1"><span style="0">④삭제 <1995.10.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="173508">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p173508">
+								<label for="ck173508" title="제6조 (기금관리 책임자) 선택/해제">
+								<input id="ck173508" type="checkbox" name="boxName" value="173508" style="border:0;" title="제6조 (기금관리 책임자) 선택/해제" onclick="thisCheckJo('173508');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p173508", "@173498@173508@");
+									thisAddClass("ck173508", "@173498@173508@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=98&SEQ_HISTORY=3125&SEQ_CONTENTS=173508', 'joHistory173508', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(173508);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (기금관리 책임자)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">①기금관리 업무를 담당하게 하기 위하여 기금관리 책임자(이하"책임자"라 한다)를 둔다. </span></div><div class="hang level1"><span style="0">②책임자는 교직원중에서 총장이 임명한다. <개정 2003. 7. 25., 2021. 3. 11.> </span></div><div class="hang level1"><span style="0">③책임자는 위원회의 심의를 거쳐 총장의 승인을 받은 기금운용방법에 따라 기금을 관리하여야 한다. <개정 2003. 7.25> </span></div><div class="hang level1"><span style="0">④제3항의 기금운용 방법에 관하여 위원회의 심의를 거칠 때에는 다음 각 호의 서류를 구비하여야 한다. </span></div><div class="none level0"><span style="0">기금의 현황 </span></div><div class="none level0"><span style="0">기금의 운용방법 </span></div><div class="none level0"><span style="0">기금운영에 따른 수익성 및 안전성 검토자료 </span></div><div class="none level0"><span style="0">기타 필요한 사항 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="173509">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p173509">
+								<label for="ck173509" title="제7조 (별도계정) 선택/해제">
+								<input id="ck173509" type="checkbox" name="boxName" value="173509" style="border:0;" title="제7조 (별도계정) 선택/해제" onclick="thisCheckJo('173509');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p173509", "@173498@173509@");
+									thisAddClass("ck173509", "@173498@173509@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=98&SEQ_HISTORY=3125&SEQ_CONTENTS=173509', 'joHistory173509', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(173509);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (별도계정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">기금은 일반회계와 구분하여 별도의 특별계정을 설치하여 총괄, 관리하되, 이 총괄 계정내에 기금출연자의 명칭, 특정교원의 성명등을 사용한 별도의 세부계정(이하"특정연구기금 세부계정"이라 한다)을 설치하거나 일반교원의 연구활동을 지원하기 위한 별도의 세부계정(이하"일반연구기금 세부계정"이라 한다)을 설치하여 관리할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="173510">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p173510">
+								<label for="ck173510" title="제8조 (기금운용원칙) 선택/해제">
+								<input id="ck173510" type="checkbox" name="boxName" value="173510" style="border:0;" title="제8조 (기금운용원칙) 선택/해제" onclick="thisCheckJo('173510');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p173510", "@173498@173510@");
+									thisAddClass("ck173510", "@173498@173510@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=98&SEQ_HISTORY=3125&SEQ_CONTENTS=173510', 'joHistory173510', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(173510);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (기금운용원칙)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">기금은 통상적으로 예측할 수 있는 경제여건, 수익성, 안전도 및 과학기술원의 운용방침 등을 고려하여 수익을 발생하는 가장 효율적인 방법으로 운용하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="173511">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p173511">
+								<label for="ck173511" title="제9조 (기금의 보존) 선택/해제">
+								<input id="ck173511" type="checkbox" name="boxName" value="173511" style="border:0;" title="제9조 (기금의 보존) 선택/해제" onclick="thisCheckJo('173511');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p173511", "@173498@173511@");
+									thisAddClass("ck173511", "@173498@173511@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=98&SEQ_HISTORY=3125&SEQ_CONTENTS=173511', 'joHistory173511', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(173511);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (기금의 보존)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">①책임자는 기금의 실질가치를 유지할 수 있도록 최대의 노력을 경주해야 한다. </span></div><div class="hang level1"><span style="0">②기금의 과실에서 잉여금이 발생할 경우에는 전년도 결손액에 충당하고 그 잔여액중 위원회의 심의를 거쳐 총장이 인정하는 금액은 기금으로 전입한다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="173512">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p173512">
+								<label for="ck173512" title="제10조 (기금의 과실사용) 선택/해제">
+								<input id="ck173512" type="checkbox" name="boxName" value="173512" style="border:0;" title="제10조 (기금의 과실사용) 선택/해제" onclick="thisCheckJo('173512');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p173512", "@173498@173512@");
+									thisAddClass("ck173512", "@173498@173512@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=98&SEQ_HISTORY=3125&SEQ_CONTENTS=173512', 'joHistory173512', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(173512);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (기금의 과실사용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">기금의 과실은 다음 각 호의 범위내에서 사용한다. </span></div><div class="none level0"><span style="0">교원 연구사업 및 학술활동에 소요되는 직.간접 경비 </span></div><div class="none level0"><span style="0">기금운용 관리에 수반되는 경비 </span></div><div class="none level0"><span style="0">기금전입 적립금 </span></div><div class="none level0"><span style="0">기타 총장이 필요하다고 인정하는 경비 <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="173513">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p173513">
+								<label for="ck173513" title="제11조 (기금관리 장부) 선택/해제">
+								<input id="ck173513" type="checkbox" name="boxName" value="173513" style="border:0;" title="제11조 (기금관리 장부) 선택/해제" onclick="thisCheckJo('173513');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p173513", "@173498@173513@");
+									thisAddClass("ck173513", "@173498@173513@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=98&SEQ_HISTORY=3125&SEQ_CONTENTS=173513', 'joHistory173513', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(173513);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조 (기금관리 장부)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">책임자는 기금관리 장부를 작성, 비치하고 기금관리 및 운영상황을 파악할 수 있도록 이를 정리하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="173514">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p173514">
+								<label for="ck173514" title="제12조 (회계년도) 선택/해제">
+								<input id="ck173514" type="checkbox" name="boxName" value="173514" style="border:0;" title="제12조 (회계년도) 선택/해제" onclick="thisCheckJo('173514');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p173514", "@173498@173514@");
+									thisAddClass("ck173514", "@173498@173514@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=98&SEQ_HISTORY=3125&SEQ_CONTENTS=173514', 'joHistory173514', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(173514);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조 (회계년도)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">기금의 회계년도는 과학기술원 회계년도에 따른다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="173515">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p173515">
+								<label for="ck173515" title="제13조 (보고) 선택/해제">
+								<input id="ck173515" type="checkbox" name="boxName" value="173515" style="border:0;" title="제13조 (보고) 선택/해제" onclick="thisCheckJo('173515');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p173515", "@173498@173515@");
+									thisAddClass("ck173515", "@173498@173515@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=98&SEQ_HISTORY=3125&SEQ_CONTENTS=173515', 'joHistory173515', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(173515);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조 (보고)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">총장은 매년 3월에 개최되는 정기 이사회에 기금운용게획 및 예산과 기금운용 결산서를 보고하여야 한다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="173516">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p173516">
+								<label for="ck173516" title="제14조 (기금세부계정의 전용) 선택/해제">
+								<input id="ck173516" type="checkbox" name="boxName" value="173516" style="border:0;" title="제14조 (기금세부계정의 전용) 선택/해제" onclick="thisCheckJo('173516');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p173516", "@173498@173516@");
+									thisAddClass("ck173516", "@173498@173516@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=98&SEQ_HISTORY=3125&SEQ_CONTENTS=173516', 'joHistory173516', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(173516);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조 (기금세부계정의 전용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">①총장은 특정연구기금 세부계정의 설치목적이 달성되었다고 인정될 때에는 해당 교원의 동의를 얻어 위원회의 심의를 거쳐 이 기금의 전부 또는 일부를 일반연구기금 세부계정으로 전용하여 사용할 수 있다. <개정 2003. 7.25> </span></div><div class="hang level1"><span style="0">②총장은 특정연구기금 세부계정의 해당교원이 사망하거나 과학기술원 교원 또는 명예교수의 직을 상실한 때에는 위원회의 심의를 거쳐 이 기금을 일반연구기금 세부계정으로 전용하여 사용할 수 있다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="173517">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p173517">
+								<label for="ck173517" title="제15조 (기금의 해체) 선택/해제">
+								<input id="ck173517" type="checkbox" name="boxName" value="173517" style="border:0;" title="제15조 (기금의 해체) 선택/해제" onclick="thisCheckJo('173517');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p173517", "@173498@173517@");
+									thisAddClass("ck173517", "@173498@173517@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=98&SEQ_HISTORY=3125&SEQ_CONTENTS=173517', 'joHistory173517', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(173517);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조 (기금의 해체)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">①기금을 해체하고자 할 때에는 총장은 위원회의 심의를 거쳐 해체하고 그 결과를 이사회에 보고하여야 한다. <개정 2003. 7.25> </span></div><div class="hang level1"><span style="0">②해체된 기금은 과학기술원에 귀속되며, 그 자금의 처리에 관한 사항은 위원회의 심의를 거쳐 총장이 정한다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="173518">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p173518">
+								<label for="ck173518" title="제16조 (세부시행사항) 선택/해제">
+								<input id="ck173518" type="checkbox" name="boxName" value="173518" style="border:0;" title="제16조 (세부시행사항) 선택/해제" onclick="thisCheckJo('173518');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p173518", "@173498@173518@");
+									thisAddClass("ck173518", "@173498@173518@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=98&SEQ_HISTORY=3125&SEQ_CONTENTS=173518', 'joHistory173518', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(173518);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조 (세부시행사항)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">기금의 관리운영에 관하여 필요한 세부사항은 총장이 따로 정한다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="17"></a>
+				<a name=""></a>
+				<div id="p173519" class="addenda" align="center">
+				<label for ="ck173519" title="부 칙  선택/해제">
+				<input id="ck173519" type="checkbox" value="173519" style="border: 0;" title="부 칙  선택/해제" onclick="thisCheckJo('173519');"/>
+				</label>
+				<span class="addenda">부 칙 </span></div>
+				<div id="173519">
+                	<div class="none"><span style="0">(시행일) 이 규정은 1989년 9월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="18"></a>
+				<a name=""></a>
+				<div id="p173520" class="addenda" align="center">
+				<label for ="ck173520" title="부 칙 <1995.10.25> 선택/해제">
+				<input id="ck173520" type="checkbox" value="173520" style="border: 0;" title="부 칙 <1995.10.25> 선택/해제" onclick="thisCheckJo('173520');"/>
+				</label>
+				<span class="addenda">부 칙 <1995.10.25></span></div>
+				<div id="173520">
+                	<div class="none"><span style="0">(시행일) 이 규정은 원장이 공포한 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="19"></a>
+				<a name=""></a>
+				<div id="p173521" class="addenda" align="center">
+				<label for ="ck173521" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck173521" type="checkbox" value="173521" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('173521');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="173521">
+                	<div class="none"><span style="0">(시행일) 이 규정은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="20"></a>
+				<a name=""></a>
+				<div id="p173522" class="addenda" align="center">
+				<label for ="ck173522" title="부 칙 <2021. 3. 11.> 선택/해제">
+				<input id="ck173522" type="checkbox" value="173522" style="border: 0;" title="부 칙 <2021. 3. 11.> 선택/해제" onclick="thisCheckJo('173522');"/>
+				</label>
+				<span class="addenda">부 칙 <2021. 3. 11.></span></div>
+				<div id="173522">
+                	<div class="none"><span style="0">이 규정은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

@@ -1,0 +1,1933 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="1225">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">전기안전관리규정(TR 22-1)</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="96909" style="border: 0;" title="원규명 선택" /><center>전기안전관리규정(TR 22-1)</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 시설팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="96910" style="border: 0;" title="연혁 선택" />제정 1992. 1. 1
+						</label>
+					</div>
+					<div class="history" style="display:none;">제정 1992. 1. 1</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="96911" style="border: 0;" title="연혁 선택" />개정 1999.12.27
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1999.12.27</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="96912" style="border: 0;" title="연혁 선택" />개정 2003. 7.25
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2003. 7.25</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="96913" style="border: 0;" title="연혁 선택" />개정 2006.12.19
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2006.12.19</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="1" name="1"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p96914">
+						<label for ="ck96914" title="제 1 장  총   칙 선택/해제">
+						<input id="ck96914" type="checkbox" value="96914" style="border: 0;" title="제 1 장  총   칙 선택/해제" onclick="thisCheckJo('96914');"/>
+						</label>
+					제 1 장  총   칙</div>			
+					<script type="text/javascript">
+						thisAddDapth("p96914", "@96909@96914@@");
+						thisAddClass("ck96914", "@96909@96914@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="96915">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96915">
+								<label for="ck96915" title="제1조 (목적) 선택/해제">
+								<input id="ck96915" type="checkbox" name="boxName" value="96915" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('96915');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96915", "@96909@96914@96915@");
+									thisAddClass("ck96915", "@96909@96914@96915@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96915', 'joHistory96915', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96915);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정은 한국과학기술원(이하 "당원"이라 한다)의 전기설비에 대한 공사, 유지, 운용을 확보하기 위하여 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="96916">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96916">
+								<label for="ck96916" title="제2조 (의무) 선택/해제">
+								<input id="ck96916" type="checkbox" name="boxName" value="96916" style="border:0;" title="제2조 (의무) 선택/해제" onclick="thisCheckJo('96916');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96916", "@96909@96914@96916@");
+									thisAddClass("ck96916", "@96909@96914@96916@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96916', 'joHistory96916', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96916);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (의무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①당원의 임원, 교직원(임시직, 별정직, 독립채산제 포함), 학생, 전기종사자는 전기관계법령 및 이 규정을 준수하여야 한다. </span></div><div class="hang level1"><span style="0">②당원의 교직원, 학생은 전기안전관리담당자(이하 "전기담당자와 안전관리자"라 한다)의 허락없이 당원 내 전기설비를 임의로 개선, 신.증설 할 수 없다. <개정 2006.12.19.> </span></div><div class="hang level1"><span style="0">③당원의 교직원 및 학생은 당원에서 사용할 실험용 등 전기기기의 자체 제작시에는 전기안전장치의 적정여부, 안전성 여부를 전기담당자 또는 안전관리자와 사전 협의를 하여야 한다. <개정 2006.12.19> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="96917">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96917">
+								<label for="ck96917" title="제3조 (규정의 개정 및 세칙의 제정, 개정 등) 선택/해제">
+								<input id="ck96917" type="checkbox" name="boxName" value="96917" style="border:0;" title="제3조 (규정의 개정 및 세칙의 제정, 개정 등) 선택/해제" onclick="thisCheckJo('96917');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96917", "@96909@96914@96917@");
+									thisAddClass("ck96917", "@96909@96914@96917@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96917', 'joHistory96917', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96917);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (규정의 개정 및 세칙의 제정, 개정 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①이 규정을 실시하기 위하여 필요하다고 인정할 때는 따로 세칙을 제정할 수 있다. </span></div><div class="hang level1"><span style="0">②이 규정의 개정 및 제1항에서 정한 세칙의 제정 또는 개정시에는 전기담당자와 안전관리자의 참여하에 입안하고 결정하여야 한다. <개정 2006.12.19> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="5" name="5"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p96918">
+						<label for ="ck96918" title="제 2 장  전기안전관리 업무의 운영 체제 선택/해제">
+						<input id="ck96918" type="checkbox" value="96918" style="border: 0;" title="제 2 장  전기안전관리 업무의 운영 체제 선택/해제" onclick="thisCheckJo('96918');"/>
+						</label>
+					제 2 장  전기안전관리 업무의 운영 체제</div>			
+					<script type="text/javascript">
+						thisAddDapth("p96918", "@96909@96918@@");
+						thisAddClass("ck96918", "@96909@96918@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="96919">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96919">
+								<label for="ck96919" title="제4조 (안전관리 업무의 감독 및 조직) 선택/해제">
+								<input id="ck96919" type="checkbox" name="boxName" value="96919" style="border:0;" title="제4조 (안전관리 업무의 감독 및 조직) 선택/해제" onclick="thisCheckJo('96919');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96919", "@96909@96918@96919@");
+									thisAddClass("ck96919", "@96909@96918@96919@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96919', 'joHistory96919', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96919);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (안전관리 업무의 감독 및 조직)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①전기설비의 시설유지 및 운용에 관한 전기담당자와 안전관리자 업무는 시설관리 주무부서장이 총괄 관리한다. <개정 1999.12.27., 2006.12.19> </span></div><div class="hang level1"><span style="0">②전기담당자와 안전관리자의 전기설비 감독직무는 다음과 같다. <개정 2006.12.19.> </span></div><div class="mok level3"><span style="0">가. 전기설비에 종사하는 직원의 안전관리교육에 관한 사항 </span></div><div class="mok level3"><span style="0">나. 전기설비의 공사 및 검사에 관한 사항 <개정 1999.12.27.> </span></div><div class="mok level3"><span style="0">다. 전기설비의 점검 및 보수에 관한 사항 <개정 1999.12.27.> </span></div><div class="mok level3"><span style="0">라. 전기설비의 공사계획서 검토 <개정 1999.12.27.> </span></div><div class="mok level3"><span style="0">마. 전기설비의 운전조작에 관한 사항 </span></div><div class="mok level3"><span style="0">바. 전력기술관리법에 의한 감리업무 <개정 1999.12.27.> </span></div><div class="mok level3"><span style="0">사. 안전관리 업무의 기록에 관한 사항 </span></div><div class="mok level3"><span style="0">아. 기타 전기설비의 안전확보에 관한 점검ㆍ검사 및 감독 <개정 1999.12.27> </span></div><div class="hang level1"><span style="0">③당원 전기설비의 안전관리 업무를 원활히 수행하기 위한 직무권한과 지휘명령 계통의 조직은 총장이 별도로 정한다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="96920">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96920">
+								<label for="ck96920" title="제5조 (설치자의 의무) 선택/해제">
+								<input id="ck96920" type="checkbox" name="boxName" value="96920" style="border:0;" title="제5조 (설치자의 의무) 선택/해제" onclick="thisCheckJo('96920');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96920", "@96909@96918@96920@");
+									thisAddClass("ck96920", "@96909@96918@96920@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96920', 'joHistory96920', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96920);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (설치자의 의무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①전기설비에 관한 안전관리상 중요사항을 결정할 때는 전기담당자와 안전관리자의 의견을 들어야 한다. <개정 2006.12.19.> </span></div><div class="hang level1"><span style="0">②법령에 따라 관할관청에 제출하는 전기관련 서류는 전기담당자와 안전관리자의 참여하에 입안하고 결정하여야 한다. <개정 2006.12.19.> </span></div><div class="hang level1"><span style="0">③관할관청이 법령에 의거 시행하는 검사에는 안전관리자를 입회시켜야 한다. <개정 2006.12.19.> </span></div><div class="hang level1"><span style="0">④제반 전기관계 법령을 준수하여야 한다. </span></div><div class="hang level1"><span style="0">⑤전기담당자 및 안전관리자의 전기설비 안전에 대한 의견을 존중하여야 한다. <개정 2006.12.19> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="96921">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96921">
+								<label for="ck96921" title="제6조 (안전관리자의 의무) 선택/해제">
+								<input id="ck96921" type="checkbox" name="boxName" value="96921" style="border:0;" title="제6조 (안전관리자의 의무) 선택/해제" onclick="thisCheckJo('96921');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96921", "@96909@96918@96921@");
+									thisAddClass("ck96921", "@96909@96918@96921@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96921', 'joHistory96921', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96921);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (안전관리자의 의무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①안전관리자는 시설관리 주무부서장과 전기담당자를 보좌하여 전기시설물의 유지관리 업무를 성실히 수행하여야 한다. <개정 2006.12.19.> </span></div><div class="hang level1"><span style="0">②안전관리자는 법령 및 이 규정을 준수하고, 전기설비의 시설유지 및 운용에 관한 직무를 성실히 수행하여야 한다. <개정 2006.12.19> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="96922">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96922">
+								<label for="ck96922" title="제7조 (전기종사자의 의무) 선택/해제">
+								<input id="ck96922" type="checkbox" name="boxName" value="96922" style="border:0;" title="제7조 (전기종사자의 의무) 선택/해제" onclick="thisCheckJo('96922');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96922", "@96909@96918@96922@");
+									thisAddClass("ck96922", "@96909@96918@96922@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96922', 'joHistory96922', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96922);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (전기종사자의 의무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①당원의 전기원 및 시설관리용역업체 전기원은 전기담당자와 안전관리자의 지시에 따라야 한다. <개정 2006.12.19.> </span></div><div class="hang level1"><span style="0">②당원 전기원 및 시설관리용역업체 전기원은 전기관계 법령 및 이 규정을 준수하여야 한다. <개정 2006.12.19> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="96923">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96923">
+								<label for="ck96923" title="제8조 (안전관리자 부재시의 조치) 선택/해제">
+								<input id="ck96923" type="checkbox" name="boxName" value="96923" style="border:0;" title="제8조 (안전관리자 부재시의 조치) 선택/해제" onclick="thisCheckJo('96923');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96923", "@96909@96918@96923@");
+									thisAddClass("ck96923", "@96909@96918@96923@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96923', 'joHistory96923', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96923);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (안전관리자 부재시의 조치)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①안전관리자가 질병, 기타 부득이한 사정으로 부재할 경우에는 그 업무를 대행할 자(이하 "대무자"라 한다)를 전기안전관리원으로 선임된 자중 1명을 반드시 지명해 두어야 한다. <개정 2006.12.19.> </span></div><div class="hang level1"><span style="0">②대무자는 안전관리자 부재시 안전관리자의 직무를 성실히 수행하여야 한다. <개정 2006.12.19> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="96924">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96924">
+								<label for="ck96924" title="제9조 (안전관리자의 해임) 선택/해제">
+								<input id="ck96924" type="checkbox" name="boxName" value="96924" style="border:0;" title="제9조 (안전관리자의 해임) 선택/해제" onclick="thisCheckJo('96924');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96924", "@96909@96918@96924@");
+									thisAddClass("ck96924", "@96909@96918@96924@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96924', 'joHistory96924', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96924);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (안전관리자의 해임)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①안전관리자가 다음 각호의 1에 해당할 때는 그 직을 해임할 수 있다. <개정 2006.12.19.> </span></div><div class="mok level3"><span style="0">가. 안전관리자가 질병으로 인하여 장기간 결근하거나, 정신장애 등으로 안전확보상 부적당하다고 인정될 때 </span></div><div class="mok level3"><span style="0">나. 안전관리자가 형사사건으로 기소되었을 때 </span></div><div class="mok level3"><span style="0">다. 안전관리자가 법령 또는 규정을 위반하거나 태만하여 당원 전기설비의 유지관리, 운영에 부적당하다고 인정될 때 </span></div><div class="mok level3"><span style="0">라. 안전관리자가 상관의 지시에 잘 따르지 않아 전기설비운영상 부적당하다고 인정될 때 </span></div><div class="hang level1"><span style="0">②제1항 각호에 해당하는 경우 또는 안전관리자가 승진, 전임, 퇴직등의 경우를 제외하고는 그 직을 해임하지 아니한다. <개정 2006.12.19> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="12" name="12"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p96925">
+						<label for ="ck96925" title="제 3 장  안전관리 교육 선택/해제">
+						<input id="ck96925" type="checkbox" value="96925" style="border: 0;" title="제 3 장  안전관리 교육 선택/해제" onclick="thisCheckJo('96925');"/>
+						</label>
+					제 3 장  안전관리 교육</div>			
+					<script type="text/javascript">
+						thisAddDapth("p96925", "@96909@96925@@");
+						thisAddClass("ck96925", "@96909@96925@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="96926">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96926">
+								<label for="ck96926" title="제10조 (안전교육) 선택/해제">
+								<input id="ck96926" type="checkbox" name="boxName" value="96926" style="border:0;" title="제10조 (안전교육) 선택/해제" onclick="thisCheckJo('96926');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96926", "@96909@96925@96926@");
+									thisAddClass("ck96926", "@96909@96925@96926@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96926', 'joHistory96926', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96926);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (안전교육)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">안전관리자는 전기설비의 유지관리에 종사하는 전기원에 대하여 당원 실정에 적합한 안전관리 교육을 계획적으로 실시하여야 한다. <개정 2006.12.19> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="96927">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96927">
+								<label for="ck96927" title="제11조 (비상조치 훈련) 선택/해제">
+								<input id="ck96927" type="checkbox" name="boxName" value="96927" style="border:0;" title="제11조 (비상조치 훈련) 선택/해제" onclick="thisCheckJo('96927');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96927", "@96909@96925@96927@");
+									thisAddClass("ck96927", "@96909@96925@96927@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96927', 'joHistory96927', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96927);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조 (비상조치 훈련)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">안전관리자는 당원 전기원 및 시설관리용역업체 전기원에 대하여 전기사고 발생 및 기타 비상재해 발생시 조치에 대한 훈련을 계획적으로 실시하여야 한다. <개정 2006.12.19> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="15" name="15"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p96928">
+						<label for ="ck96928" title="제 4 장  공사계획과 실시 선택/해제">
+						<input id="ck96928" type="checkbox" value="96928" style="border: 0;" title="제 4 장  공사계획과 실시 선택/해제" onclick="thisCheckJo('96928');"/>
+						</label>
+					제 4 장  공사계획과 실시</div>			
+					<script type="text/javascript">
+						thisAddDapth("p96928", "@96909@96928@@");
+						thisAddClass("ck96928", "@96909@96928@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="96929">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96929">
+								<label for="ck96929" title="제12조 (공사계획) 선택/해제">
+								<input id="ck96929" type="checkbox" name="boxName" value="96929" style="border:0;" title="제12조 (공사계획) 선택/해제" onclick="thisCheckJo('96929');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96929", "@96909@96928@96929@");
+									thisAddClass("ck96929", "@96909@96928@96929@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96929', 'joHistory96929', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96929);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조 (공사계획)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①전기설비의 설치, 개조 등 공사계획 입안시에는 전기담당자 또는 안전관리자의 의견을 들어야 한다. <개정 2006.12.19.> </span></div><div class="hang level1"><span style="0">②전기담당자 또는 안전관리자는 전기설비의 안전관리 및 유지를 위하여 보수공사를 실시할 때에는 보수공사 계획을 수립하여 총장의 승인을 얻어야 한다. <개정 2003. 7.25, 2006.12.19.> </span></div><div class="hang level1"><span style="0">③제1항의 계획은 당해부서와 상호협조하여 수립하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="96930">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96930">
+								<label for="ck96930" title="제13조 (공사실시) 선택/해제">
+								<input id="ck96930" type="checkbox" name="boxName" value="96930" style="border:0;" title="제13조 (공사실시) 선택/해제" onclick="thisCheckJo('96930');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96930", "@96909@96928@96930@");
+									thisAddClass("ck96930", "@96909@96928@96930@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96930', 'joHistory96930', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96930);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조 (공사실시)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①전기설비에 관한 공사실시에 있어서는 총장의 승인을 얻은 후 시행하여야 한다. <개정 2003. 7.25> </span></div><div class="hang level1"><span style="0">②전기공사를 외부업체에 도급하여 시행할 때는 총장으로부터 공사명령을 받은 직원의 감독하에 시공하고, 소규모 자체 영선공사 시공에 있어서는 안전관리자 감독하에 시공하여야 한다. <개정 2003. 7.25, 2006.12.19.> </span></div><div class="hang level1"><span style="0">③공사 실시에 있어서는 따로 정한 설계도서(도면, 시방서, 내역서)에 의하여 실시하여야 한다. </span></div><div class="hang level1"><span style="0">④전기공사를 외부인에게 도급을 주어 시공할 때에는 항상 책임소재를 명확히 하고, 도급자는 안전확보에 만전을 기하여야 하며 시공중 당원에 피해를 입혔을 때는 시공자가 모든 책임을 지고 원상복구 및 피해보상을 하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000018" name="000018"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="96931">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96931">
+								<label for="ck96931" title="제14조 (자체 사용전 검사) 선택/해제">
+								<input id="ck96931" type="checkbox" name="boxName" value="96931" style="border:0;" title="제14조 (자체 사용전 검사) 선택/해제" onclick="thisCheckJo('96931');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96931", "@96909@96928@96931@");
+									thisAddClass("ck96931", "@96909@96928@96931@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96931', 'joHistory96931', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96931);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조 (자체 사용전 검사)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①전기설비의 신.증설공사, 보수공사중 법정사용전 검사대상을 제외한 전기공사 준공시에는 전기담당자 또는 안전관리자로부터 자체 사용전 검사를 받아 합격하여야 한다. <개정 1999.12.27., 2006.12.19> </span></div><div class="hang level1"><span style="0">②삭제 <1999.12.27.> </span></div><div class="hang level1"><span style="0">③자체사용전 검사 결과를 4년간 보존하여야 한다. <개정 2006.12.19> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="19" name="19"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p96932">
+						<label for ="ck96932" title="제 5 장   보   수 선택/해제">
+						<input id="ck96932" type="checkbox" value="96932" style="border: 0;" title="제 5 장   보   수 선택/해제" onclick="thisCheckJo('96932');"/>
+						</label>
+					제 5 장   보   수</div>			
+					<script type="text/javascript">
+						thisAddDapth("p96932", "@96909@96932@@");
+						thisAddClass("ck96932", "@96909@96932@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000020" name="000020"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="96933">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96933">
+								<label for="ck96933" title="제15조 (순시, 점검, 측정, 검사 등) 선택/해제">
+								<input id="ck96933" type="checkbox" name="boxName" value="96933" style="border:0;" title="제15조 (순시, 점검, 측정, 검사 등) 선택/해제" onclick="thisCheckJo('96933');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96933", "@96909@96932@96933@");
+									thisAddClass("ck96933", "@96909@96932@96933@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96933', 'joHistory96933', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96933);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조 (순시, 점검, 측정, 검사 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①전기설비의 순시, 점검, 측정은 별도로 정한 기준에 따라 연간 시설관리계획을 수립하여 총장의 승인을 얻은 후 시행한다. <개정 2003. 7.25> </span></div><div class="hang level1"><span style="0">②전기담당자 또는 안전관리자는 제1항의 작업을 위하여 정전을 실시하여야 할 때는 지급을 요하는 것 외에는 총장의 사전 승인을 얻어 관련부서와 협조하여 실시하여야 한다. <개정 2003. 7.25, 2006.12.19.> </span></div><div class="hang level1"><span style="0">③제1항 점검결과 전기관계 법령에 적합하지 않은 사항이 판명되었을 때에는 당해 전기설비를 수선, 개조, 이설 또는 그 사용을 일시 정지하거나 제한하는 등의 조치를 취하여 항상 기술기준에 적합하도록 유지하여야 하며 해당부서는 이에 최대한 협조하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000021" name="000021"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="96934">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96934">
+								<label for="ck96934" title="제16조 (사고의 재발 방지) 선택/해제">
+								<input id="ck96934" type="checkbox" name="boxName" value="96934" style="border:0;" title="제16조 (사고의 재발 방지) 선택/해제" onclick="thisCheckJo('96934');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96934", "@96909@96932@96934@");
+									thisAddClass("ck96934", "@96909@96932@96934@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96934', 'joHistory96934', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96934);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조 (사고의 재발 방지)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">전기사고 및 기타 이상상태가 발생시에는 필요에 따라 임시 정밀검사를 실시하여 그 원인을 규명하고, 재발 방지를 위한 적절한 조치를 취하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="22" name="22"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p96935">
+						<label for ="ck96935" title="제 6 장  운전과 조작 선택/해제">
+						<input id="ck96935" type="checkbox" value="96935" style="border: 0;" title="제 6 장  운전과 조작 선택/해제" onclick="thisCheckJo('96935');"/>
+						</label>
+					제 6 장  운전과 조작</div>			
+					<script type="text/javascript">
+						thisAddDapth("p96935", "@96909@96935@@");
+						thisAddClass("ck96935", "@96909@96935@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000023" name="000023"></a>
+				<a id="c017000000" name="c017000000"></a>
+				<div class="JO" id="96936">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96936">
+								<label for="ck96936" title="제17조 (운전과 조작) 선택/해제">
+								<input id="ck96936" type="checkbox" name="boxName" value="96936" style="border:0;" title="제17조 (운전과 조작) 선택/해제" onclick="thisCheckJo('96936');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96936", "@96909@96935@96936@");
+									thisAddClass("ck96936", "@96909@96935@96936@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96936', 'joHistory96936', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96936);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제17조 (운전과 조작)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①수배전 설비의 평상시와 이상시 조작순서와 사고발생시 보고경로는 총장이 별도로 정한다. <개정 2003. 7.25> </span></div><div class="hang level1"><span style="0">②안전관리자(또는 대무자) 및 전기종사자는 사고 기타 이상이 발생되었을 때 제1항에서 정한 기준에 의거 관계기관 및 상부에 신속히 보고 또는 연락하고 지시를 받아 적절한 응급조치를 취하여야 한다. <개정 2006.12.19.> </span></div><div class="hang level1"><span style="0">③제1항의 연락 및 보고하여야 할 사항과 경로는 전기실의 보기쉬운 곳에 게시하여 두어야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="24" name="24"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p96937">
+						<label for ="ck96937" title="제 7 장  재해 대책 선택/해제">
+						<input id="ck96937" type="checkbox" value="96937" style="border: 0;" title="제 7 장  재해 대책 선택/해제" onclick="thisCheckJo('96937');"/>
+						</label>
+					제 7 장  재해 대책</div>			
+					<script type="text/javascript">
+						thisAddDapth("p96937", "@96909@96937@@");
+						thisAddClass("ck96937", "@96909@96937@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000025" name="000025"></a>
+				<a id="c018000000" name="c018000000"></a>
+				<div class="JO" id="96938">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96938">
+								<label for="ck96938" title="제18조 (재해 대책) 선택/해제">
+								<input id="ck96938" type="checkbox" name="boxName" value="96938" style="border:0;" title="제18조 (재해 대책) 선택/해제" onclick="thisCheckJo('96938');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96938", "@96909@96937@96938@");
+									thisAddClass("ck96938", "@96909@96937@96938@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96938', 'joHistory96938', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96938);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제18조 (재해 대책)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①당원의 전기설비에 대한 재해발생시 다음 각호에 의하여 신속히 조치를 취하여야 한다. </span></div><div class="none level0"><span style="0">재해발생시 경보전달 및 지휘계통 </span></div><div class="none level0"><span style="0">재해 대책 </span></div><div class="hang level1"><span style="0">②안전관리자는 비상재해 발생시 전기설비에 대한 안전확보를 위하여 지휘감독을 행하여야 한다. <개정 2006.12.19.> </span></div><div class="hang level1"><span style="0">③안전관리자는 재해등의 발생으로 위험하다고 인정될 때에는 즉시 해당 선로에 전기공급을 정지할 수 있다. <개정 2006.12.19.> </span></div><div class="hang level1"><span style="0">④전 교직원 및 학생은 건물 내부에서 전기화재등 기타 재해발생시 전기원이 즉시 출입하여 조치할 수 있도록 적극 협조하여야 하며, 안전관리부서에서는 재해발생시 시설담당부서 직원이 즉시 출입할 수 있도록 관건장치를 개방하여야 한다.  <개정 2006.12.19> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="26" name="26"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p96939">
+						<label for ="ck96939" title="제 8 장  기   록 선택/해제">
+						<input id="ck96939" type="checkbox" value="96939" style="border: 0;" title="제 8 장  기   록 선택/해제" onclick="thisCheckJo('96939');"/>
+						</label>
+					제 8 장  기   록</div>			
+					<script type="text/javascript">
+						thisAddDapth("p96939", "@96909@96939@@");
+						thisAddClass("ck96939", "@96909@96939@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000027" name="000027"></a>
+				<a id="c019000000" name="c019000000"></a>
+				<div class="JO" id="96940">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96940">
+								<label for="ck96940" title="제19조 (기록) 선택/해제">
+								<input id="ck96940" type="checkbox" name="boxName" value="96940" style="border:0;" title="제19조 (기록) 선택/해제" onclick="thisCheckJo('96940');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96940", "@96909@96939@96940@");
+									thisAddClass("ck96940", "@96909@96939@96940@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96940', 'joHistory96940', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96940);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제19조 (기록)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①전기설비의 공사, 유지 및 운용에 관한 기록은 당원에서 정하는 일지에 기록하고, 이를 4년간 보존한다. 다만, 운전일지는 1년으로 한다. </span></div><div class="mok level3"><span style="0">가. 수변전 일지 </span></div><div class="mok level3"><span style="0">나. 전기작업 일지 </span></div><div class="mok level3"><span style="0">다. 전기사고 일지 </span></div><div class="mok level3"><span style="0">라. 전기설비 예방 점검표 </span></div><div class="mok level3"><span style="0">마. 절연저항 및 접지저항 측정표 </span></div><div class="hang level1"><span style="0">②주요 전기기기의 정기점검 및 보수기록은 4년간 보관하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="28" name="28"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p96941">
+						<label for ="ck96941" title="제 9 장  책임 한계 선택/해제">
+						<input id="ck96941" type="checkbox" value="96941" style="border: 0;" title="제 9 장  책임 한계 선택/해제" onclick="thisCheckJo('96941');"/>
+						</label>
+					제 9 장  책임 한계</div>			
+					<script type="text/javascript">
+						thisAddDapth("p96941", "@96909@96941@@");
+						thisAddClass("ck96941", "@96909@96941@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000029" name="000029"></a>
+				<a id="c020000000" name="c020000000"></a>
+				<div class="JO" id="96942">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96942">
+								<label for="ck96942" title="제20조 (한전과 책임한계점) 선택/해제">
+								<input id="ck96942" type="checkbox" name="boxName" value="96942" style="border:0;" title="제20조 (한전과 책임한계점) 선택/해제" onclick="thisCheckJo('96942');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96942", "@96909@96941@96942@");
+									thisAddClass("ck96942", "@96909@96941@96942@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96942', 'joHistory96942', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96942);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제20조 (한전과 책임한계점)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">한국전력공사가 설치한 전기설비와 안전상, 재산상 책임한계점은 다음 각 항과 같이 한다. <개정 1999.12.27.> </span></div><div class="hang level1"><span style="0">①대전본원 : 본원내 한전패드 스위치(본전원, 예비전원용) 2차단자 부하측 접속점 </span></div><div class="hang level1"><span style="0">② 서울분원 : 분원내 한전주 인터럽터스위치 2차단자 부하측 접속점 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000030" name="000030"></a>
+				<a id="c021000000" name="c021000000"></a>
+				<div class="JO" id="96943">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96943">
+								<label for="ck96943" title="제21조 선택/해제">
+								<input id="ck96943" type="checkbox" name="boxName" value="96943" style="border:0;" title="제21조 선택/해제" onclick="thisCheckJo('96943');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96943", "@96909@96941@96943@");
+									thisAddClass("ck96943", "@96909@96941@96943@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96943', 'joHistory96943', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96943);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제21조</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">삭제 <1999.12.27> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000031" name="000031"></a>
+				<a id="c022000000" name="c022000000"></a>
+				<div class="JO" id="96944">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96944">
+								<label for="ck96944" title="제22조 (구내 부하설비) 선택/해제">
+								<input id="ck96944" type="checkbox" name="boxName" value="96944" style="border:0;" title="제22조 (구내 부하설비) 선택/해제" onclick="thisCheckJo('96944');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96944", "@96909@96941@96944@");
+									thisAddClass("ck96944", "@96909@96941@96944@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96944', 'joHistory96944', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96944);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제22조 (구내 부하설비)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①당원내 전기시설물중 각 학과에서 임의로 설치한 시험, 실습용기기 및 실험을 위하여 자체 제작 설치한 실험기기에서 발생한 각종 전기사고에 대해서는 임의로 설치한 자에게 책임이 있다. </span></div><div class="hang level1"><span style="0">②제2조 제1항-제3항을 위반하여 일어나는 감전사고, 전기화재 등의 재해에 대해서는 위반한 자에게 책임이 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="32" name="32"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p96945">
+						<label for ="ck96945" title="제 10 장  정비 기타 선택/해제">
+						<input id="ck96945" type="checkbox" value="96945" style="border: 0;" title="제 10 장  정비 기타 선택/해제" onclick="thisCheckJo('96945');"/>
+						</label>
+					제 10 장  정비 기타</div>			
+					<script type="text/javascript">
+						thisAddDapth("p96945", "@96909@96945@@");
+						thisAddClass("ck96945", "@96909@96945@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000033" name="000033"></a>
+				<a id="c023000000" name="c023000000"></a>
+				<div class="JO" id="96946">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96946">
+								<label for="ck96946" title="제23조 (위험 표시) 선택/해제">
+								<input id="ck96946" type="checkbox" name="boxName" value="96946" style="border:0;" title="제23조 (위험 표시) 선택/해제" onclick="thisCheckJo('96946');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96946", "@96909@96945@96946@");
+									thisAddClass("ck96946", "@96909@96945@96946@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96946', 'joHistory96946', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96946);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제23조 (위험 표시)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">변전실, 배전실 기타 특고압, 고압 전기설비가 설치된 장소는 사람의 주의를 환기하도록 위험 표시를 하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000034" name="000034"></a>
+				<a id="c024000000" name="c024000000"></a>
+				<div class="JO" id="96947">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96947">
+								<label for="ck96947" title="제24조 (측정기기류의 정비) 선택/해제">
+								<input id="ck96947" type="checkbox" name="boxName" value="96947" style="border:0;" title="제24조 (측정기기류의 정비) 선택/해제" onclick="thisCheckJo('96947');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96947", "@96909@96945@96947@");
+									thisAddClass("ck96947", "@96909@96945@96947@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96947', 'joHistory96947', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96947);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제24조 (측정기기류의 정비)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">전기설비의 안전관리상 필요한 측정기구류는 잘 정비하여 이를 전기실에 적정하게 보관하고, 언제든지 사용할 수 있도록 하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000035" name="000035"></a>
+				<a id="c025000000" name="c025000000"></a>
+				<div class="JO" id="96948">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96948">
+								<label for="ck96948" title="제25조 (설계도 및 서류등의 정비) 선택/해제">
+								<input id="ck96948" type="checkbox" name="boxName" value="96948" style="border:0;" title="제25조 (설계도 및 서류등의 정비) 선택/해제" onclick="thisCheckJo('96948');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96948", "@96909@96945@96948@");
+									thisAddClass("ck96948", "@96909@96945@96948@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96948', 'joHistory96948', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96948);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제25조 (설계도 및 서류등의 정비)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">전기설비에 관한 설계도, 시방서, 취급설명서등은 시설관리부서에 영구 보존하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000036" name="000036"></a>
+				<a id="c026000000" name="c026000000"></a>
+				<div class="JO" id="96949">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96949">
+								<label for="ck96949" title="제26조 (수속 서류등의 정비) 선택/해제">
+								<input id="ck96949" type="checkbox" name="boxName" value="96949" style="border:0;" title="제26조 (수속 서류등의 정비) 선택/해제" onclick="thisCheckJo('96949');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96949", "@96909@96945@96949@");
+									thisAddClass("ck96949", "@96909@96945@96949@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=160&SEQ_HISTORY=1225&SEQ_CONTENTS=96949', 'joHistory96949', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96949);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제26조 (수속 서류등의 정비)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">관계관청, 한국전력공사 등에 제출한 서류, 도면, 기타 주요문서에 대한 사본은 시설관리부서에 4년간 보존하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="37"></a>
+				<a name=""></a>
+				<div id="p96950" class="addenda" align="center">
+				<label for ="ck96950" title="부 칙 <1992. 1. 1> 선택/해제">
+				<input id="ck96950" type="checkbox" value="96950" style="border: 0;" title="부 칙 <1992. 1. 1> 선택/해제" onclick="thisCheckJo('96950');"/>
+				</label>
+				<span class="addenda">부 칙 <1992. 1. 1></span></div>
+				<div id="96950">
+                	<div class="none"><span style="0">(시행일) 이 규정은 원장의 승인을 받은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="38"></a>
+				<a name=""></a>
+				<div id="p96951" class="addenda" align="center">
+				<label for ="ck96951" title="부 칙 <1999.12.27> 선택/해제">
+				<input id="ck96951" type="checkbox" value="96951" style="border: 0;" title="부 칙 <1999.12.27> 선택/해제" onclick="thisCheckJo('96951');"/>
+				</label>
+				<span class="addenda">부 칙 <1999.12.27></span></div>
+				<div id="96951">
+                	<div class="none"><span style="0">(시행일) 이 규정은 원장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="39"></a>
+				<a name=""></a>
+				<div id="p96952" class="addenda" align="center">
+				<label for ="ck96952" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck96952" type="checkbox" value="96952" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('96952');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="96952">
+                	<div class="none"><span style="0">(시행일) 이 규정은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="40"></a>
+				<a name=""></a>
+				<div id="p96953" class="addenda" align="center">
+				<label for ="ck96953" title="부 칙 <2006.12.19> 선택/해제">
+				<input id="ck96953" type="checkbox" value="96953" style="border: 0;" title="부 칙 <2006.12.19> 선택/해제" onclick="thisCheckJo('96953');"/>
+				</label>
+				<span class="addenda">부 칙 <2006.12.19></span></div>
+				<div id="96953">
+                	<div class="none"><span style="0">(시행일) 이 규정은 총장의 승인을 받은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

@@ -1,0 +1,1254 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=699&SEQ_HISTORY=3442&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3442">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">KAIST 임직원의 이해충돌 방지제도 운영지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="203843" style="border: 0;" title="원규명 선택" /><center>KAIST 임직원의 이해충돌 방지제도 운영지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 고객경영팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="203844">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203844">
+								<label for="ck203844" title="제1조(목적) 선택/해제">
+								<input id="ck203844" type="checkbox" name="boxName" value="203844" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('203844');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203844", "@203843@203844@");
+									thisAddClass("ck203844", "@203843@203844@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=699&SEQ_HISTORY=3442&SEQ_CONTENTS=203844', 'joHistory203844', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203844);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은「공직자의 이해충돌 방지법」(이하 "법"이라 한다) 및 같은 법 시행령(이하 "영"이라 한다)에서 규정하고 있는 이해충돌 방지 제도를 한국과학기술원(이하 "KAIST"라 한다) 에서 원활하게 운영하기 위해 필요한 사항을 규정하는 것을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="203845">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203845">
+								<label for="ck203845" title="제2조(정의) 선택/해제">
+								<input id="ck203845" type="checkbox" name="boxName" value="203845" style="border:0;" title="제2조(정의) 선택/해제" onclick="thisCheckJo('203845');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203845", "@203843@203845@");
+									thisAddClass("ck203845", "@203843@203845@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=699&SEQ_HISTORY=3442&SEQ_CONTENTS=203845', 'joHistory203845', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203845);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침에서 사용하는 정의는 다음과 같다. </span></div><div class="hang level1"><span style="0">① "임직원"이란 KAIST 이사 및 감사 (상임 ㆍ 비상임)와 KAIST와 직접 근로계약을 체결한 자를 말한다. </span></div><div class="hang level1"><span style="0">② "고위공직자"란 「공직자윤리법 시행령」제24조제4항에 따른 KAIST 총장을 말한다. </span></div><div class="hang level1"><span style="0">③ "직무관련자"란 임직원이 법령(조례·규칙을 포함한다. 이하 같다)·기준(원규 및 기준 등을 포함)에 따라 수행하는 직무와 관련된 자로 각 목의 어느 하나에 해당하는 자를 말한다. </span></div><div class="ho level2"><span style="0">1. 임직원의 직무수행과 관련하여 일정한 행위나 조치를 요구하는 개인이나 법인 또는 단체 </span></div><div class="ho level2"><span style="0">2. 임직원의 직무수행과 관련하여 이익 또는 불이익을 직접적으로 받는 개인이나 법인 또는 단체 </span></div><div class="ho level2"><span style="0">3. KAIST와 계약을 체결하거나 체결하려는 것이 명백한 개인이나 법인 또는 단체 </span></div><div class="ho level2"><span style="0">4. 임직원의 직무수행과 관련하여 이익 또는 불이익을 직접적으로 받는 다른 임직원. 다만, KAIST와 이익 또는 불이익을 직접적으로 받는 경우에는 해당 이익 또는 불이익과 관련된 업무를 담당하는 임직원을 말한다. </span></div><div class="hang level1"><span style="0">④ "사적이해관계자"란 다음 각 목의 어느 하나에 해당하는 자를 말한다. </span></div><div class="ho level2"><span style="0">1. 임직원 자신 또는 그 가족(「민법」 제779조에 따라 배우자, 직계혈족 및 형제자매 또는 생계를 같이하는 경우에 한하여 직계혈족의 배우자, 배우자의 직계혈족 및 배우자의 형제자매를 말한다. 이하 같다) </span></div><div class="ho level2"><span style="0">2. 임직원 자신 또는 그 가족이 임원·대표자·관리자 또는 사외이사로 재직하고 있는 법인 또는 단체 </span></div><div class="ho level2"><span style="0">3. 임직원 자신이나 그 가족이 대리하거나 고문·자문 등을 제공하는 개인이나 법인 또는 단체 </span></div><div class="ho level2"><span style="0">4. 임직원으로 채용·임용되기 전 2년 이내에 임직원 자신이 재직하였던 법인 또는 단체 </span></div><div class="ho level2"><span style="0">5. 임직원으로 채용·임용되기 전 2년 이내에 임직원 자신이 대리하거나 고문·자문 등을 제공하였던 개인이나 법인 또는 단체 </span></div><div class="ho level2"><span style="0">6. 임직원 자신 또는 그 가족이 [별표 1]에서 정하는 일정비율 이상의 주식·지분 또는 자본금 등을 소유하고 있는 법인 또는 단체 </span></div><div class="ho level2"><span style="0">7. 최근 2년 이내에 퇴직한 임직원으로서 퇴직일 전 2년 이내에 법 제5조 제1항 각 호의 어느 하나에 해당하는 직무를 수행하는 임직원과 같은 부서에서 근무하였던 자. 다만, 같은 부서란 법령 및 KAIST 원규 등에 따라 퇴직한 임직원이 지휘 ㆍ 감독하였던 부서를 말한다. </span></div><div class="ho level2"><span style="0">8. 법령 ㆍ KAIST의 원규 등에 따라 임직원을 지휘·감독하는 상급자 </span></div><div class="ho level2"><span style="0">9. 최근 2년간 1회에 100만원, 매 회계연도에 300만원을 초과하는 금전을 빌리거나 빌려주는 행위(「금융실명거래 및 비밀보장에 관한 법률」에 따른 금융회사 등, 「대부업 등의 등록 및 금융이용자 보호에 관한 법률」에 따른 대부업자 등이나 그 밖의 금융회사로부터 통상적인 조건으로 금전을 빌리는 행위는 제외)를 한 임직원의 거래 상대방(「민법」 제777조에 따른 8촌 이내의 혈족, 4촌 이내의 인척, 배우자인 경우는 제외한다) </span></div><div class="hang level1"><span style="0">⑤ "이해충돌"이란 임직원이 직무를 수행할 때에 자신의 사적 이해관계가 관련되어 공정하고 청렴한 직무수행이 저해되거나 저해될 우려가 있는 상황을 말한다. </span></div><div class="hang level1"><span style="0">⑥ "이해충돌방지담당관"(이하"담당관"이라 한다)이란 법 제25조 및 영 제31조에 따라 KAIST 이해충돌 방지 제도의 운영을 담당하는 자로서 총장이 임명한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="203846">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203846">
+								<label for="ck203846" title="제3조(준수의무) 선택/해제">
+								<input id="ck203846" type="checkbox" name="boxName" value="203846" style="border:0;" title="제3조(준수의무) 선택/해제" onclick="thisCheckJo('203846');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203846", "@203843@203846@");
+									thisAddClass("ck203846", "@203843@203846@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=699&SEQ_HISTORY=3442&SEQ_CONTENTS=203846', 'joHistory203846', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203846);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(준수의무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">임직원은 공직자의 이해충돌방지법 및 이 지침을 준수하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="203847">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203847">
+								<label for="ck203847" title="제4조(이해충돌방지위원회 구성·운영) 선택/해제">
+								<input id="ck203847" type="checkbox" name="boxName" value="203847" style="border:0;" title="제4조(이해충돌방지위원회 구성·운영) 선택/해제" onclick="thisCheckJo('203847');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203847", "@203843@203847@");
+									thisAddClass("ck203847", "@203843@203847@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=699&SEQ_HISTORY=3442&SEQ_CONTENTS=203847', 'joHistory203847', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203847);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(이해충돌방지위원회 구성·운영)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 총장은 영 제32조제1항 각 호의 사항에 관하여 KAIST 청렴권익위원회 산하에 이해충돌방지위원회(이하"위원회"라 한다)를 구성해 운영할 수 있다. </span></div><div class="hang level1"><span style="0">② 위원회는 담당관을 포함하여 업무 관련성에 따라 처장급 이상 보직자 중 2명 이상을 위촉하여 구성한다. </span></div><div class="hang level1"><span style="0">③ 담당관은 필요시 KAIST 청렴권익위원장에게 회의 소집을 요청할 수 있고, 관계인은 위원회 요청에 따라 회의에 참석하여 의견을 진술하거나 자료를 제출할 수 있다. </span></div><div class="hang level1"><span style="0">④ 담당관은 신고·조치·위반 사항 중 중요사항에 대해서는 위원회에 보고해야하며, 위원회에서는 보고된 사항에 대해 심의하여야 한다. </span></div><div class="hang level1"><span style="0">⑤ 위원회 구성원 중 외부인에게는 예산의 범위에서 수당, 여비 및 그 밖에 필요한 경비를 지급할 수 있다. </span></div><div class="hang level1"><span style="0">⑥ 위원회 구성원은 법 제16조에 따른 공무수행사인으로서 공무수행과 관련한 행위제한을 준수해야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="203848">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203848">
+								<label for="ck203848" title="제5조(사적이해관계자의 신고와 회피·기피 신청) 선택/해제">
+								<input id="ck203848" type="checkbox" name="boxName" value="203848" style="border:0;" title="제5조(사적이해관계자의 신고와 회피·기피 신청) 선택/해제" onclick="thisCheckJo('203848');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203848", "@203843@203848@");
+									thisAddClass("ck203848", "@203843@203848@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=699&SEQ_HISTORY=3442&SEQ_CONTENTS=203848', 'joHistory203848', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203848);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(사적이해관계자의 신고와 회피·기피 신청)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 임직원이 법 제5조 제1항에 따라 직무관련자가 사적이해관계자라는 사실을 신고하고 회피를 신청하려는 경우에는 별지 제1호 서식을 작성하여 담당관에게 서면(전자문서 및 청렴포털의 이해충돌방지법 표준신고시스템을 통한 신고를 포함한다. 이하 같다)으로 제출해야 한다. </span></div><div class="hang level1"><span style="0">② 담당관은 법 제5조제2항에 따라 기피 신청을 하려는 신청인에게 별지 제2호 서식을 작성하여 서면으로 제출하도록 안내해야 한다. </span></div><div class="hang level1"><span style="0">③ 담당관은 법 제5조제2항에 따라 기피 신청의 대상이 된 임직원에게 그에 대한 의견을 들을 수 있다. 해당 임직원은 담당관이 요구하는 경우 지체 없이 그 사유를 소명한 문서를 별지 제3호 서식에 따라 작성하여 제출해야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="203849">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203849">
+								<label for="ck203849" title="제6조(사적이해관계자의 신고 등에 대한 조치) 선택/해제">
+								<input id="ck203849" type="checkbox" name="boxName" value="203849" style="border:0;" title="제6조(사적이해관계자의 신고 등에 대한 조치) 선택/해제" onclick="thisCheckJo('203849');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203849", "@203843@203849@");
+									thisAddClass("ck203849", "@203843@203849@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=699&SEQ_HISTORY=3442&SEQ_CONTENTS=203849', 'joHistory203849', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203849);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(사적이해관계자의 신고 등에 대한 조치)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 담당관은 법 제5조제1항에 따른 신고 및 회피 신청, 같은 조 제2항에 따른 기피 신청을 받은 날로부터 7일 이내에 법 제7조제1항 및 제2항에 따른 조치가 이행될 수 있도록 신고 내용을 확인하고 필요시 총장에게 신속히 보고해야 한다. </span></div><div class="hang level1"><span style="0">② 제1항에 따른 업무를 수행하는 담당관은 신고·회피 신청을 한 임직원 및 기피 신청의 대상이 된 임직원을 지휘·감독하는 상급자 또는 부서장의 의견을 들을 수 있다. </span></div><div class="hang level1"><span style="0">③ 총장이 임직원에게 법 제7조제1항 또는 제2항에 따른 조치를 한 경우 담당관은 같은 조 제3항에 따라 해당 임직원과 기피를 신청한 자에게 지체 없이 그 내용을 별지 제4호 서식에 따른 서면으로 통보해야 한다. </span></div><div class="hang level1"><span style="0">④ 담당관은 제3항에 따라 통보한 공정한 직무 수행을 위한 조치가 이루어지고 있는지를 확인·점검해야 한다. </span></div><div class="hang level1"><span style="0">⑤ 임직원은 직무관련자(직무관련자의 대리인을 포함한다)가 사적이해관계자가 아닌 경우에도 공정한 직무 수행을 저해할 우려가 있다고 스스로 판단하여 법 제7조제1항 각 호의 조치를 신청하는 경우 별지 제5호 서식을 작성하여 담당관에게 서면으로 제출해야 한다. 이 경우 신청을 위한 조치와 관련하여서는 제1항부터 제4항까지를 준용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="203850">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203850">
+								<label for="ck203850" title="제7조(부동산 보유·매수 신고 및 조치) 선택/해제">
+								<input id="ck203850" type="checkbox" name="boxName" value="203850" style="border:0;" title="제7조(부동산 보유·매수 신고 및 조치) 선택/해제" onclick="thisCheckJo('203850');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203850", "@203843@203850@");
+									thisAddClass("ck203850", "@203843@203850@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=699&SEQ_HISTORY=3442&SEQ_CONTENTS=203850', 'joHistory203850', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203850);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(부동산 보유·매수 신고 및 조치)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 임직원이 법 제6조제1항 및 제2항에 따라 부동산 보유·매수 신고를 하려는 경우 보유하였음을 안 날로부터 또는 매수 후 등기를 완료한 날로부터 14일 이내에 별지 제6호 서식을 작성하여 담당관에게 서면으로 제출해야 한다. </span></div><div class="hang level1"><span style="0">② 제1항에 따른 신고가 있는 경우 신고 사항에 대한 조치에 관하여는 제5조제1항부터 제4항까지를 준용한다. </span></div><div class="none level0"><span style="0"> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="203851">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203851">
+								<label for="ck203851" title="제8조(총장의 민간부문 업무활동 내역 제출·관리) 선택/해제">
+								<input id="ck203851" type="checkbox" name="boxName" value="203851" style="border:0;" title="제8조(총장의 민간부문 업무활동 내역 제출·관리) 선택/해제" onclick="thisCheckJo('203851');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203851", "@203843@203851@");
+									thisAddClass("ck203851", "@203843@203851@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=699&SEQ_HISTORY=3442&SEQ_CONTENTS=203851', 'joHistory203851', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203851);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(총장의 민간부문 업무활동 내역 제출·관리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 총장은 법 제8조제1항에 따라 민간 부문 업무활동 내역을 제출하는 경우 같은 조 제2항과 관련하여 별지 제7호 서식을 작성하여 담당관에게 서면으로 제출하여야 한다. </span></div><div class="hang level1"><span style="0">② 총장(민간 부문 업무활동 내역을 제출해야 하는 사람이 총장인 경우에는 담당관을 말한다)은 법 제8조제4항에 따라 다른 법령에서 정보공개가 금지되지 아니하는 범위에서 민간 부문 기관명, 직위 또는 직급, 주요 업무활동 내역과 활동 기간을 공개할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="203852">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203852">
+								<label for="ck203852" title="제9조(직무관련자와의 거래 신고 및 조치) 선택/해제">
+								<input id="ck203852" type="checkbox" name="boxName" value="203852" style="border:0;" title="제9조(직무관련자와의 거래 신고 및 조치) 선택/해제" onclick="thisCheckJo('203852');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203852", "@203843@203852@");
+									thisAddClass("ck203852", "@203843@203852@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=699&SEQ_HISTORY=3442&SEQ_CONTENTS=203852', 'joHistory203852', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203852);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조(직무관련자와의 거래 신고 및 조치)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 임직원은 법 제9조제1항에 따른 사실을 신고하려는 경우 별지 제8호 서식을 작성하여 담당관에게 서면으로 제출하여야 한다. </span></div><div class="hang level1"><span style="0">② 제1항에 따른 신고가 있는 경우 신고 사항에 대한 조치에 관하여 제5조제1항부터 제4항까지를 준용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="203853">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203853">
+								<label for="ck203853" title="제10조(가족 채용 제한 대상 확인) 선택/해제">
+								<input id="ck203853" type="checkbox" name="boxName" value="203853" style="border:0;" title="제10조(가족 채용 제한 대상 확인) 선택/해제" onclick="thisCheckJo('203853');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203853", "@203843@203853@");
+									thisAddClass("ck203853", "@203843@203853@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=699&SEQ_HISTORY=3442&SEQ_CONTENTS=203853', 'joHistory203853', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203853);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조(가족 채용 제한 대상 확인)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">KAIST의 채용 업무를 담당하는 임직원은 법 제11조 제1항 각 호에 해당하는 가족 채용 제한 대상인지를 확인하기 위해 채용대상자(법 제11조제2항 각 호에 해당하는 사람은 제외한다)로부터 별지 제9호 서식에 따른 확인서를 제출받아야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="203854">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203854">
+								<label for="ck203854" title="제11조(수의계약 체결 제한 대상 확인) 선택/해제">
+								<input id="ck203854" type="checkbox" name="boxName" value="203854" style="border:0;" title="제11조(수의계약 체결 제한 대상 확인) 선택/해제" onclick="thisCheckJo('203854');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203854", "@203843@203854@");
+									thisAddClass("ck203854", "@203843@203854@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=699&SEQ_HISTORY=3442&SEQ_CONTENTS=203854', 'joHistory203854', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203854);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조(수의계약 체결 제한 대상 확인)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">KAIST의 계약 업무를 담당하는 임직원은 물품ㆍ용역ㆍ공사 등의 수의계약을 체결하려는 경우 법 제12조 제1항 각 호에 해당하는 수의계약 체결 제한 대상인지를 확인하기 위해 계약의 상대방으로부터 별지 제10호 서식에 따른 확인서를 제출받아야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="203855">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203855">
+								<label for="ck203855" title="제12조(퇴직자 사적 접촉 신고 방법) 선택/해제">
+								<input id="ck203855" type="checkbox" name="boxName" value="203855" style="border:0;" title="제12조(퇴직자 사적 접촉 신고 방법) 선택/해제" onclick="thisCheckJo('203855');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203855", "@203843@203855@");
+									thisAddClass("ck203855", "@203843@203855@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=699&SEQ_HISTORY=3442&SEQ_CONTENTS=203855', 'joHistory203855', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203855);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조(퇴직자 사적 접촉 신고 방법)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">임직원은 법 제15조제1항에 따라 직무관련자인 소속기관의 퇴직자와 사적 접촉을 신고하려는 경우 별지 제11호 서식을 작성하여 담당관에게 서면으로 제출해야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="203856">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203856">
+								<label for="ck203856" title="제13조(신고·신청의 기록·관리) 선택/해제">
+								<input id="ck203856" type="checkbox" name="boxName" value="203856" style="border:0;" title="제13조(신고·신청의 기록·관리) 선택/해제" onclick="thisCheckJo('203856');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203856", "@203843@203856@");
+									thisAddClass("ck203856", "@203843@203856@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=699&SEQ_HISTORY=3442&SEQ_CONTENTS=203856', 'joHistory203856', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203856);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조(신고·신청의 기록·관리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">담당관은 법 제5조부터 제9조까지 및 제15조에 따른 신고ㆍ회피ㆍ기피ㆍ조치ㆍ점검ㆍ통보ㆍ고발ㆍ업무활동 내역 등에 관한 사항을 전자적 처리가 불가능한 특별한 사유가 없으면 청렴포털의 이해충돌방지법 표준신고시스템을 통해 전자적 처리가 가능한 방법으로 기록ㆍ관리해야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="203857">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203857">
+								<label for="ck203857" title="제14조(위반행위 신고) 선택/해제">
+								<input id="ck203857" type="checkbox" name="boxName" value="203857" style="border:0;" title="제14조(위반행위 신고) 선택/해제" onclick="thisCheckJo('203857');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203857", "@203843@203857@");
+									thisAddClass("ck203857", "@203843@203857@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=699&SEQ_HISTORY=3442&SEQ_CONTENTS=203857', 'joHistory203857', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203857);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조(위반행위 신고)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 임직원은 법 제18조제1항에 따라 이 법의 위반행위가 발생하였거나 발생하고 있다는 사실을 신고하려는 경우 KAIST, 과학기술정보통신부, 국민권익위원회, 감사원, 수사기관에 별지 제12호 서식을 작성하여 서면으로 제출해야 한다. </span></div><div class="hang level1"><span style="0">② 담당관은 소속 임직원이 아닌 국민이 제1항의 신고를 하려는 경우 별지 제12호 서식을 작성하여 서면으로 제출하도록 안내해야 한다. </span></div><div class="hang level1"><span style="0">③ 제1항에 따른 신고를 받은 총장 또는 담당관은 신고자의 인적사항이나 신고내용이 외부에 알려지지 않도록 하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="203858">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203858">
+								<label for="ck203858" title=" 제15조(위반행위 신고의 처리) 선택/해제">
+								<input id="ck203858" type="checkbox" name="boxName" value="203858" style="border:0;" title=" 제15조(위반행위 신고의 처리) 선택/해제" onclick="thisCheckJo('203858');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203858", "@203843@203858@");
+									thisAddClass("ck203858", "@203843@203858@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=699&SEQ_HISTORY=3442&SEQ_CONTENTS=203858', 'joHistory203858', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203858);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp; 제15조(위반행위 신고의 처리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">담당관은 법 제18조제1항에 따른 신고를 받은 경우 법 제19조제4항에 따라 조사·감사 또는 수사(이하 "조사등"이라 한다)를 마친 날부터 10일 이내에 그 결과를 신고자에게 별지 제13호 서식에 따른 서면으로 통보해야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="203859">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203859">
+								<label for="ck203859" title="제16조(이첩·송부의 처리) 선택/해제">
+								<input id="ck203859" type="checkbox" name="boxName" value="203859" style="border:0;" title="제16조(이첩·송부의 처리) 선택/해제" onclick="thisCheckJo('203859');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203859", "@203843@203859@");
+									thisAddClass("ck203859", "@203843@203859@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=699&SEQ_HISTORY=3442&SEQ_CONTENTS=203859', 'joHistory203859', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203859);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조(이첩·송부의 처리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">담당관은 법 제19조제2항에 따라 국민권익위원회로부터 이첩 또는 송부 받은 경우 법 제19조제4항에 따라 조사등을 마친 날부터 10일 이내에 그 결과를 신고자(신고자가 신분공개에 동의하지 아니하여 신고자의 인적사항을 제외하고 신고를 이첩 또는 송부받은 경우는 제외한다. 이하 같다.) 및 국민권익위원회에 별지 제13호에 따른 서면으로 통보해야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c017000000" name="c017000000"></a>
+				<div class="JO" id="203860">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203860">
+								<label for="ck203860" title="제17조(종결처리) 선택/해제">
+								<input id="ck203860" type="checkbox" name="boxName" value="203860" style="border:0;" title="제17조(종결처리) 선택/해제" onclick="thisCheckJo('203860');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203860", "@203843@203860@");
+									thisAddClass("ck203860", "@203843@203860@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=699&SEQ_HISTORY=3442&SEQ_CONTENTS=203860', 'joHistory203860', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203860);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제17조(종결처리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">담당관은 영 제24조제1항 각 호의 어느 하나에 해당하여 법 제18조제1항에 따라 접수받은 신고 또는 법 제19조제2항에 따라 이첩ㆍ송부 받은 신고를 종결하는 경우 신고자와 국민권익위원회(국민권익위원회로부터 이첩·송부받은 경우만 해당한다)에 별지 제14호에 따른 서면으로 통보해야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000018" name="000018"></a>
+				<a id="c018000000" name="c018000000"></a>
+				<div class="JO" id="203861">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203861">
+								<label for="ck203861" title="제18조(위반행위의 신고처리 결과에 대한 이의신청) 선택/해제">
+								<input id="ck203861" type="checkbox" name="boxName" value="203861" style="border:0;" title="제18조(위반행위의 신고처리 결과에 대한 이의신청) 선택/해제" onclick="thisCheckJo('203861');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203861", "@203843@203861@");
+									thisAddClass("ck203861", "@203843@203861@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=699&SEQ_HISTORY=3442&SEQ_CONTENTS=203861', 'joHistory203861', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203861);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제18조(위반행위의 신고처리 결과에 대한 이의신청)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">담당관은 신고자가 법 제19조제6항에 따른 이의신청을 하려는 경우 같은 조 제4항 또는 제5항에 따라 조사 등에 대한 결과를 통보받은 날부터 7일 이내에 별지 제15호 서식을 작성하여 서면으로 신청할 수 있음을 안내해야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000019" name="000019"></a>
+				<a id="c019000000" name="c019000000"></a>
+				<div class="JO" id="203862">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203862">
+								<label for="ck203862" title="제19조(교육) 선택/해제">
+								<input id="ck203862" type="checkbox" name="boxName" value="203862" style="border:0;" title="제19조(교육) 선택/해제" onclick="thisCheckJo('203862');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203862", "@203843@203862@");
+									thisAddClass("ck203862", "@203843@203862@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=699&SEQ_HISTORY=3442&SEQ_CONTENTS=203862', 'joHistory203862', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203862);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제19조(교육)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 담당관은 법 제24조제1항에 따라 이해충돌 방지에 관한 교육계획을 수립하고 매년 1회 이상 교육을 실시해야 한다. </span></div><div class="hang level1"><span style="0">② 담당관은 제1항에 따라 실시한 교육 결과를 기록·관리해야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000020" name="000020"></a>
+				<a id="c020000000" name="c020000000"></a>
+				<div class="JO" id="203863">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203863">
+								<label for="ck203863" title="제20조(위반여부에 대한 상담) 선택/해제">
+								<input id="ck203863" type="checkbox" name="boxName" value="203863" style="border:0;" title="제20조(위반여부에 대한 상담) 선택/해제" onclick="thisCheckJo('203863');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203863", "@203843@203863@");
+									thisAddClass("ck203863", "@203843@203863@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=699&SEQ_HISTORY=3442&SEQ_CONTENTS=203863', 'joHistory203863', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203863);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제20조(위반여부에 대한 상담)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">공직자는 이 법에 따른 의무와 관련하여 상담이 필요한 경우 담당관과 상담할 수 있고 담당관은 별지 제16호 서식에 따라 상담 내용을 관리해야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="21"></a>
+				<a name=""></a>
+				<div id="p203864" class="addenda" align="center">
+				<label for ="ck203864" title="부 칙 <2022. 9. 28.> 선택/해제">
+				<input id="ck203864" type="checkbox" value="203864" style="border: 0;" title="부 칙 <2022. 9. 28.> 선택/해제" onclick="thisCheckJo('203864');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 9. 28.></span></div>
+				<div id="203864">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 1].hwp</span>
+						
+	                		<a href="javascript:fileDown('16624', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2022/10/upload_7371561879530549418_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

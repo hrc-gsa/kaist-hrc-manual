@@ -1,0 +1,1077 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=686&SEQ_HISTORY=3903&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3903">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">학위기 표기에 관한 지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="255225" style="border: 0;" title="원규명 선택" /><center>학위기 표기에 관한 지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 학적팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="255226">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255226">
+								<label for="ck255226" title="제1조 (목적) 선택/해제">
+								<input id="ck255226" type="checkbox" name="boxName" value="255226" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('255226');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255226", "@255225@255226@");
+									thisAddClass("ck255226", "@255225@255226@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=686&SEQ_HISTORY=3903&SEQ_CONTENTS=255226', 'joHistory255226', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255226);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">본 지침은 한국과학기술원 <a href="javascript:golink('1', '104', 'c002000000', '', '');">학위수여규정 제2조</a>에 명시된 학위 종류별 국문 및 영문 학위명칭과 학사조직의 국문 및 영문 전공명칭의 학위기 표기에 관하여 필요한 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="255227">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255227">
+								<label for="ck255227" title="제2조 (국문 학위명칭 표기) 선택/해제">
+								<input id="ck255227" type="checkbox" name="boxName" value="255227" style="border:0;" title="제2조 (국문 학위명칭 표기) 선택/해제" onclick="thisCheckJo('255227');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255227", "@255225@255227@");
+									thisAddClass("ck255227", "@255225@255227@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=686&SEQ_HISTORY=3903&SEQ_CONTENTS=255227', 'joHistory255227', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255227);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (국문 학위명칭 표기)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① <a href="javascript:golink('3', '104', '','', '');">학위수여규정</a>에 따라 표기함을 원칙으로 한다. </span></div><div class="hang level1"><span style="0">② 각 학위과정의 국문 학위명칭은 다음 각 호와 같다. </span></div><div class="ho level2"><span style="0">1. 학사학위 : 이학사, 공학사, 경영학사, 융합이학사 또는 융합공학사 </span></div><div class="ho level2"><span style="0">2. 석사학위 : 이학석사, 공학석사 또는 경영학석사 </span></div><div class="ho level2"><span style="0">3. 전문석사학위: 이학전문석사, 공학전문석사, 경영학전문석사 또는 창업융합전문석사 </span></div><div class="ho level2"><span style="0">4. 박사학위 : 이학박사, 공학박사 또는 경영학박사 </span></div><div class="ho level2"><span style="0">5. 명예박사학위 : 명예이학박사, 명예공학박사, 명예과학기술학박사 또는 명예경영학박사 </span></div><div class="hang level1"><span style="0">③ 전문학위에 대하여는 국문 학위명칭과 함께 전문분야를 표기하며, 전문분야명은 별표 제3호의 학사조직별 전문학위과정 국문표기에 따라 표기한다. 다만, 창업융합전문석사는 전문분야를 표기하지 않을 수 있다. </span></div><div class="hang level1"><span style="0">④ 제2항과 제3항에도 불구하고, 전문대학원 등 전문학위만 운영하는 학사조직은 전문학위의 국문 학위명칭 표기를 학술학위와 동일하게 표기할 수 있다. 다만, 이 경우 영문 학위명칭 약어와 함께 기재한다. </span></div><div class="hang level1"><span style="0">⑤ <a href="javascript:golink('1', '42', 'c066002000', '', '');">학칙 제66조의2</a> 및 제81조에 따라 복수전공 이수요건을 충족하거나 <a href="javascript:golink('1', '101', 'c029000000', '', '');">학사조직 시행요령 제29조</a>에 따라 학제전공 및 학과(급) 이수요건을 충족한 경우, 해당 학사조직의 국문 학위명칭을 추가로 표기하며, 표기방식은 제1항 내지 제4항에 따른다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="255228">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255228">
+								<label for="ck255228" title="제3조 (영문 학위명칭 표기) 선택/해제">
+								<input id="ck255228" type="checkbox" name="boxName" value="255228" style="border:0;" title="제3조 (영문 학위명칭 표기) 선택/해제" onclick="thisCheckJo('255228');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255228", "@255225@255228@");
+									thisAddClass("ck255228", "@255225@255228@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=686&SEQ_HISTORY=3903&SEQ_CONTENTS=255228', 'joHistory255228', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255228);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (영문 학위명칭 표기)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① <a href="javascript:golink('3', '104', '','', '');">학위수여규정</a>에 따라 표기함을 원칙으로 한다. </span></div><div class="hang level1"><span style="0">② 각 학위과정의 영문 학위명칭 표기방법은 다음 각 호와 같다. </span></div><div class="ho level2"><span style="0">1. 학사학위 </span></div><div class="mok level3"><span style="0">가. 이학사, 공학사, 융합이학사 또는 융합공학사 : Bachelor of Science </span></div><div class="mok level3"><span style="0">나. 경영학사 : Bachelor of Arts </span></div><div class="ho level2"><span style="0">2. 석사학위 </span></div><div class="mok level3"><span style="0">가. 이학석사 또는 공학석사 : Master of Science </span></div><div class="mok level3"><span style="0">나. 경영학석사 : Master of Arts 또는 Master of Science </span></div><div class="ho level2"><span style="0">3. 전문석사학위 </span></div><div class="mok level3"><span style="0">가. 이학전문석사 : Master of 전문분야 </span></div><div class="mok level3"><span style="0">나. 공학전문석사 : Master of Engineering in 전문분야 </span></div><div class="mok level3"><span style="0">다. 경영학전문석사 : Master of 전문분야, Master of Business Administration </span></div><div class="mok level3"><span style="0">라. 창업융합전문석사 : Master of Entrepreneurship & Innovation </span></div><div class="ho level2"><span style="0">4. 박사학위 </span></div><div class="mok level3"><span style="0">가. 이학박사, 공학박사 또는 경영학박사 : Doctor of Philosophy </span></div><div class="ho level2"><span style="0">5. 명예박사학위 </span></div><div class="mok level3"><span style="0">가. 명예이학박사 : The Honorary Doctor of Science </span></div><div class="mok level3"><span style="0">나. 명예공학박사 : The Honorary Doctor of Engineering </span></div><div class="mok level3"><span style="0">다. 명예과학기술학박사 : The Honorary Doctor of Science and Technology </span></div><div class="mok level3"><span style="0">라. 명예경영학박사 : The Honorary Doctor of Business Administration </span></div><div class="hang level1"><span style="0">③ 전문학위에 대하여는 영문 학위명칭과 함께 전문분야를 표기하며, 전문분야명은 별표 제3호의 학사조직별 전문학위과정 영문표기에 따라 표기한다. </span></div><div class="hang level1"><span style="0">④ <a href="javascript:golink('1', '42', 'c066002000', '', '');">학칙 제66조의2</a> 및 제81조에 따라 복수전공 이수요건을 충족하거나 <a href="javascript:golink('1', '101', 'c029000000', '', '');">학사조직 시행요령 제29조</a>에 따라 학제전공 및 학과(급) 이수요건을 충족한 경우, 해당 학사조직의 영문 학위명칭을 추가로 표기하며, 표기방식은 제1항 내지 제3항에 따른다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="255229">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255229">
+								<label for="ck255229" title="제4조 (국문 전공명칭 표기) 선택/해제">
+								<input id="ck255229" type="checkbox" name="boxName" value="255229" style="border:0;" title="제4조 (국문 전공명칭 표기) 선택/해제" onclick="thisCheckJo('255229');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255229", "@255225@255229@");
+									thisAddClass("ck255229", "@255225@255229@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=686&SEQ_HISTORY=3903&SEQ_CONTENTS=255229', 'joHistory255229', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255229);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (국문 전공명칭 표기)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 학사과정의 국문 전공명칭 표기는 별표 제2호의 학사조직별 국문표기에 따라 표기한다. </span></div><div class="hang level1"><span style="0">② 대학원과정의 국문 전공명칭 표기는 별표 제2호의 학사조직별 국문표기에 따라 표기하며, 프로그램급 학사조직의 국문 전공명칭은 상위 학과(부)급 학사조직과 함께 표기할 수 있다. </span></div><div class="hang level1"><span style="0">③ <a href="javascript:golink('1', '42', 'c066002000', '', '');">학칙 제66조의2</a> 및 제81조에 따라 복수전공 이수요건을 충족하거나 <a href="javascript:golink('1', '101', 'c029000000', '', '');">학사조직 시행요령 제29조</a>에 따라 학제전공 및 학과(급) 이수요건을 충족한 경우, 해당 학사조직의 국문 전공명칭을 추가로 표기하며, 표기방식은 제1항 내지 제2항에 따른다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="255230">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255230">
+								<label for="ck255230" title="제5조 (영문 전공명칭 표기) 선택/해제">
+								<input id="ck255230" type="checkbox" name="boxName" value="255230" style="border:0;" title="제5조 (영문 전공명칭 표기) 선택/해제" onclick="thisCheckJo('255230');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255230", "@255225@255230@");
+									thisAddClass("ck255230", "@255225@255230@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=686&SEQ_HISTORY=3903&SEQ_CONTENTS=255230', 'joHistory255230', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255230);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (영문 전공명칭 표기)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 학사과정 영문 전공명칭 표기는 별표 제2호의 학사조직별 영문표기에 따라 표기한다. </span></div><div class="hang level1"><span style="0">② 대학원과정의 영문 전공명칭 표기방법은 다음 각 호와 같다. </span></div><div class="ho level2"><span style="0">1. 별표 제2호의 학사조직별 영문표기에 따라 표기하며, 프로그램급 학사조직의 영문 전공명칭은 상위 학위(부)급 학사조직과 함께 표기할 수 있다. </span></div><div class="ho level2"><span style="0">2. 전문학위에 대하여는 영문 전공명칭을 표기하지 않고 영문 학위명칭만 기재할 수 있다. </span></div><div class="hang level1"><span style="0">③ <a href="javascript:golink('1', '42', 'c066002000', '', '');">학칙 제66조의2</a> 및 제81조에 따라 복수전공 이수요건을 충족하거나 <a href="javascript:golink('1', '101', 'c029000000', '', '');">학사조직 시행요령 제29조</a>에 따라 학제전공 및 학과(급) 이수요건을 충족한 경우, 해당 학사조직의 영문 전공명칭을 추가로 표기하며, 표기방식은 제1항 내지 제2항에 따른다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="255231">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255231">
+								<label for="ck255231" title="제6조 (학사과정 포상 등 표기) 선택/해제">
+								<input id="ck255231" type="checkbox" name="boxName" value="255231" style="border:0;" title="제6조 (학사과정 포상 등 표기) 선택/해제" onclick="thisCheckJo('255231');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255231", "@255225@255231@");
+									thisAddClass("ck255231", "@255225@255231@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=686&SEQ_HISTORY=3903&SEQ_CONTENTS=255231', 'joHistory255231', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255231);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (학사과정 포상 등 표기)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">학사과정에 대해서는 다음 각 호의 사항을 표기할 수 있다. </span></div><div class="ho level2"><span style="0">1. <a href="javascript:golink('3', '183', '','', '');">학사과정 우등급 졸업생에 관한 지침</a>에 따른 우등급 졸업자 </span></div><div class="ho level2"><span style="0">2. <a href="javascript:golink('3', '581', '','', '');">KPF(KAIST Presidential Fellowship) 운영지침</a>에 따른 장학생 </span></div><div class="ho level2"><span style="0">3. <a href="javascript:golink('3', '310', '','', '');">성적 및 봉사활동 우수자 우대지침</a>에 따른 봉사활동 우수자 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="8"></a>
+				<a name=""></a>
+				<div id="p255232" class="addenda" align="center">
+				<label for ="ck255232" title="부 칙 <2021. 12. 31.> 선택/해제">
+				<input id="ck255232" type="checkbox" value="255232" style="border: 0;" title="부 칙 <2021. 12. 31.> 선택/해제" onclick="thisCheckJo('255232');"/>
+				</label>
+				<span class="addenda">부 칙 <2021. 12. 31.></span></div>
+				<div id="255232">
+                	<div class="JO"><div class="article">제1조 (시행일)</div><div class="none"><span style="0">이 지침은 총장이 공포한 날로부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조 (적용례)</div><div class="none"><span style="0">이 지침은 시행일 이후 졸업생부터 적용하되, 전문학위는 시행일 이후 입학생부터 적용하는 것으로 본다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="11"></a>
+				<a name=""></a>
+				<div id="p255233" class="addenda" align="center">
+				<label for ="ck255233" title="부 칙 <2022. 7. 14.> 선택/해제">
+				<input id="ck255233" type="checkbox" value="255233" style="border: 0;" title="부 칙 <2022. 7. 14.> 선택/해제" onclick="thisCheckJo('255233');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 7. 14.></span></div>
+				<div id="255233">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="12"></a>
+				<a name=""></a>
+				<div id="p255234" class="addenda" align="center">
+				<label for ="ck255234" title="부 칙 <2022. 7. 28.> 선택/해제">
+				<input id="ck255234" type="checkbox" value="255234" style="border: 0;" title="부 칙 <2022. 7. 28.> 선택/해제" onclick="thisCheckJo('255234');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 7. 28.></span></div>
+				<div id="255234">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="13"></a>
+				<a name=""></a>
+				<div id="p255235" class="addenda" align="center">
+				<label for ="ck255235" title="부 칙 <2022. 12. 27.> 선택/해제">
+				<input id="ck255235" type="checkbox" value="255235" style="border: 0;" title="부 칙 <2022. 12. 27.> 선택/해제" onclick="thisCheckJo('255235');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 12. 27.></span></div>
+				<div id="255235">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="14"></a>
+				<a name=""></a>
+				<div id="p255236" class="addenda" align="center">
+				<label for ="ck255236" title="부 칙 <2024. 9. 5.> 선택/해제">
+				<input id="ck255236" type="checkbox" value="255236" style="border: 0;" title="부 칙 <2024. 9. 5.> 선택/해제" onclick="thisCheckJo('255236');"/>
+				</label>
+				<span class="addenda">부 칙 <2024. 9. 5.></span></div>
+				<div id="255236">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장이 공포한 날로부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">이 지침 시행 이전에 항공우주공학과(미래항공우주 전문석사과정), 전기및전자공학부(반도체 전문석사과정), 건설및환경공학과 (미래도시 전문석사과정)에 입학한 각 전문석사과정생은 종전 지침에 따라 국문 학위명칭을 표기할 수 있다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="17"></a>
+				<a name=""></a>
+				<div id="p255237" class="addenda" align="center">
+				<label for ="ck255237" title="부 칙 <2025. 4. 11.> 선택/해제">
+				<input id="ck255237" type="checkbox" value="255237" style="border: 0;" title="부 칙 <2025. 4. 11.> 선택/해제" onclick="thisCheckJo('255237');"/>
+				</label>
+				<span class="addenda">부 칙 <2025. 4. 11.></span></div>
+				<div id="255237">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="18"></a>
+				<a name=""></a>
+				<div id="p255238" class="addenda" align="center">
+				<label for ="ck255238" title="부 칙 <2025. 8. 19.> 선택/해제">
+				<input id="ck255238" type="checkbox" value="255238" style="border: 0;" title="부 칙 <2025. 8. 19.> 선택/해제" onclick="thisCheckJo('255238');"/>
+				</label>
+				<span class="addenda">부 칙 <2025. 8. 19.></span></div>
+				<div id="255238">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="19"></a>
+				<a name=""></a>
+				<div id="p255239" class="addenda" align="center">
+				<label for ="ck255239" title="부 칙 <2025. 12. 17.> 선택/해제">
+				<input id="ck255239" type="checkbox" value="255239" style="border: 0;" title="부 칙 <2025. 12. 17.> 선택/해제" onclick="thisCheckJo('255239');"/>
+				</label>
+				<span class="addenda">부 칙 <2025. 12. 17.></span></div>
+				<div id="255239">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="20"></a>
+				<a name=""></a>
+				<div id="p255240" class="addenda" align="center">
+				<label for ="ck255240" title="부 칙 <2026. 4. 6.> 선택/해제">
+				<input id="ck255240" type="checkbox" value="255240" style="border: 0;" title="부 칙 <2026. 4. 6.> 선택/해제" onclick="thisCheckJo('255240');"/>
+				</label>
+				<span class="addenda">부 칙 <2026. 4. 6.></span></div>
+				<div id="255240">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(적용례)</div><div class="none"><span style="0">별표 제2호 기계항공공학부(해양시스템대학원)와 관련된 개정 사항은 2027학년도 가을학기부터 적용한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="23"></a>
+				<a name=""></a>
+				<div id="p255241" class="addenda" align="center">
+				<label for ="ck255241" title="부 칙 <2026. 6. 30.> 선택/해제">
+				<input id="ck255241" type="checkbox" value="255241" style="border: 0;" title="부 칙 <2026. 6. 30.> 선택/해제" onclick="thisCheckJo('255241');"/>
+				</label>
+				<span class="addenda">부 칙 <2026. 6. 30.></span></div>
+				<div id="255241">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">(별표 제1호) 학위명칭별 표기방법.hwp</span>
+						
+	                		<a href="javascript:fileDown('20476', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2026/7/upload_8314062394497954950_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">(별표 제2호) 학사조직별 전공명칭 표기방법.hwp</span>
+						
+	                		<a href="javascript:fileDown('20478', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2026/7/upload_8314062394497954950_3.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">(별표 제3호) 학사조직별 전문학위과정 전문분야 표기방법.hwp</span>
+						
+	                		<a href="javascript:fileDown('20480', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X5','on'); return false;"  id="X5_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X5','off'); return false;" id="X5_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X5" style="display: none;">
+								<td><img src="/lmxdata/attach/2026/7/upload_8314062394497954950_6.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

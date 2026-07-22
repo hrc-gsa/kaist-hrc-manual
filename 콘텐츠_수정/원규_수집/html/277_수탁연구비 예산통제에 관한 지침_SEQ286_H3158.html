@@ -1,0 +1,518 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=286&SEQ_HISTORY=3158&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3158">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">수탁연구비 예산통제에 관한 지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="173191" style="border: 0;" title="원규명 선택" /><center>수탁연구비 예산통제에 관한 지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 자금운용팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="173192">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p173192">
+								<label for="ck173192" title="제1조 (목적) 선택/해제">
+								<input id="ck173192" type="checkbox" name="boxName" value="173192" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('173192');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p173192", "@173191@173192@");
+									thisAddClass("ck173192", "@173191@173192@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=286&SEQ_HISTORY=3158&SEQ_CONTENTS=173192', 'joHistory173192', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(173192);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 수탁연구비의 예산통제에 관한 사항을 규정함으로써 연구비의 적정ㆍ신속한 집행과 이의 합리적 관리를 기함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="173193">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p173193">
+								<label for="ck173193" title="제2조 (예산통제의 의의) 선택/해제">
+								<input id="ck173193" type="checkbox" name="boxName" value="173193" style="border:0;" title="제2조 (예산통제의 의의) 선택/해제" onclick="thisCheckJo('173193');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p173193", "@173191@173193@");
+									thisAddClass("ck173193", "@173191@173193@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=286&SEQ_HISTORY=3158&SEQ_CONTENTS=173193', 'joHistory173193', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(173193);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (예산통제의 의의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">수탁연구비의 예산통제는 각 계정별 연구계약(계획)서에 의하여 비목별 예산을 합리적으로 관리ㆍ집행할 수 있도록 계수적으로 명시하고 계정책임자 및 업무담당자의 권한 및 책임범위를 명확히 하는데 그 의의가 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="173194">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p173194">
+								<label for="ck173194" title="제3조 (권한 및 책임) 선택/해제">
+								<input id="ck173194" type="checkbox" name="boxName" value="173194" style="border:0;" title="제3조 (권한 및 책임) 선택/해제" onclick="thisCheckJo('173194');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p173194", "@173191@173194@");
+									thisAddClass("ck173194", "@173191@173194@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=286&SEQ_HISTORY=3158&SEQ_CONTENTS=173194', 'joHistory173194', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(173194);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (권한 및 책임)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①수탁연구비의 계정책임자는 예산집행의 실질적 내용을 통제하고 예산을 집행하며, 이에따른 정산 및 환수책임을 진다. </span></div><div class="hang level1"><span style="0">②수탁연구비 집행의 업무담당자는 수입ㆍ지출 요령에 따라 예산집행의 형식적 요건을 통제하며, 이에 따른 업무수행 책임 및 외부감사에 대한 수감의무를 진다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="173195">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p173195">
+								<label for="ck173195" title="제4조 (예산통제의 범위 및 한계) 선택/해제">
+								<input id="ck173195" type="checkbox" name="boxName" value="173195" style="border:0;" title="제4조 (예산통제의 범위 및 한계) 선택/해제" onclick="thisCheckJo('173195');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p173195", "@173191@173195@");
+									thisAddClass("ck173195", "@173191@173195@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=286&SEQ_HISTORY=3158&SEQ_CONTENTS=173195', 'joHistory173195', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(173195);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (예산통제의 범위 및 한계)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">수탁연구비 예산통제의 범위 및 한계는 다음과 같다. </span></div><div class="hang level1"><span style="0">①계정책임자(연구계약서에 의한 실질적 내용 통제) </span></div><div class="ho level2"><span style="0">1. 구매요구 및 지급신청시 금액, 비목 및 내용 통제 </span></div><div class="ho level2"><span style="0">2. 학회 참석을 위한 해외출장시 체재비 중복(학회참석 등록비에 체재비 포함유무)여부 판단 </span></div><div class="ho level2"><span style="0">3. 논문게재료 신청시 게개사실 여부 판단 </span></div><div class="ho level2"><span style="0">4. 회의비 집행의 내용 타당성 판단 </span></div><div class="ho level2"><span style="0">5. 연구계약서 및 실행예산상의 비목 부합여부, 집행내용의 타당성 판단 </span></div><div class="hang level1"><span style="0">②업무담당자(서류상의 구비요건 판단 등 형식적 요건 통제) </span></div><div class="ho level2"><span style="0">1. 구매요구 및 지급신청시 금액, 비목, 서류상의 형식적 요건 통제 </span></div><div class="ho level2"><span style="0">2. 영수증 등 회계증빙서류의 하자유무 판단 </span></div><div class="ho level2"><span style="0">3. 예산범위 및 예산기간의 초과여부 판단 </span></div><div class="ho level2"><span style="0">4. 관계법령 및 규정의 위반여부 판단 </span></div><div class="ho level2"><span style="0">5. 실행예산상의 비목 부합여부 판단 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="173196">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p173196">
+								<label for="ck173196" title="제5조 (사후 자체조사) 선택/해제">
+								<input id="ck173196" type="checkbox" name="boxName" value="173196" style="border:0;" title="제5조 (사후 자체조사) 선택/해제" onclick="thisCheckJo('173196');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p173196", "@173191@173196@");
+									thisAddClass("ck173196", "@173191@173196@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=286&SEQ_HISTORY=3158&SEQ_CONTENTS=173196', 'joHistory173196', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(173196);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (사후 자체조사)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①총장은 수탁연구비 집행의 적정여부를 점검하기 위하여 1년에 1회이상 관계교직원으로 구성된 자체 조사반을 편성하여 사후 자체조사를 실시한다. <개정 2003. 7.25, 2021. 3. 11.> </span></div><div class="hang level1"><span style="0">②자체조사반의 책임자는 조사 종료후 지체없이 그 결과를 총장에게 보고한다. <개정 2003. 7.25> </span></div><div class="hang level1"><span style="0">③자체조사반의 책임자는 자체조사결과 위법, 부당하다고 인정되는 사항에 대하여는 총장의 승인을 얻어 그 시정을 요구할 수 있다. <개정 2003. 7.25, 2021. 3. 11.> </span></div><div class="hang level1"><span style="0">④자체조사 실시에 관하여는 <a href="javascript:golink('3', '594', '','', '');">내부감사 규정</a>을 준용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="6"></a>
+				<a name=""></a>
+				<div id="p173197" class="addenda" align="center">
+				<label for ="ck173197" title="부 칙 선택/해제">
+				<input id="ck173197" type="checkbox" value="173197" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('173197');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="173197">
+                	<div class="none"><span style="0">(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="7"></a>
+				<a name=""></a>
+				<div id="p173198" class="addenda" align="center">
+				<label for ="ck173198" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck173198" type="checkbox" value="173198" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('173198');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="173198">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="8"></a>
+				<a name=""></a>
+				<div id="p173199" class="addenda" align="center">
+				<label for ="ck173199" title="부 칙 <2021. 3. 11.> 선택/해제">
+				<input id="ck173199" type="checkbox" value="173199" style="border: 0;" title="부 칙 <2021. 3. 11.> 선택/해제" onclick="thisCheckJo('173199');"/>
+				</label>
+				<span class="addenda">부 칙 <2021. 3. 11.></span></div>
+				<div id="173199">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

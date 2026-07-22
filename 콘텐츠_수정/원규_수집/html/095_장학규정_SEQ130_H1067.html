@@ -1,0 +1,1244 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=130&SEQ_HISTORY=1067&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="1067">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">장 학 규 정(MR 1401)</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="88689" style="border: 0;" title="원규명 선택" /><center>장 학 규 정(MR 1401)</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 인사팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="88690" style="border: 0;" title="연혁 선택" />제정 1981. 3. 1
+						</label>
+					</div>
+					<div class="history" style="display:none;">제정 1981. 3. 1</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="88691" style="border: 0;" title="연혁 선택" />개정 1982.12. 3 
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1982.12. 3 </div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="88692" style="border: 0;" title="연혁 선택" />개정 2003. 7.25
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2003. 7.25</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="88693" style="border: 0;" title="연혁 선택" />개정 2014.10.10
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2014.10.10</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="88694">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88694">
+								<label for="ck88694" title="제1조 (목적) 선택/해제">
+								<input id="ck88694" type="checkbox" name="boxName" value="88694" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('88694');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88694", "@88689@88694@");
+									thisAddClass("ck88694", "@88689@88694@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=130&SEQ_HISTORY=1067&SEQ_CONTENTS=88694', 'joHistory88694', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88694);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정은 한국과학기술원(이하 "과학기술원"이라 한다)의 장학금 지급에 관한 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="88695">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88695">
+								<label for="ck88695" title="제2조 (대상) 선택/해제">
+								<input id="ck88695" type="checkbox" name="boxName" value="88695" style="border:0;" title="제2조 (대상) 선택/해제" onclick="thisCheckJo('88695');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88695", "@88689@88695@");
+									thisAddClass("ck88695", "@88689@88695@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=130&SEQ_HISTORY=1067&SEQ_CONTENTS=88695', 'joHistory88695', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88695);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (대상)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정은 교육법 제81조의 규정에 의한 중학교이상의 학교에 재학중인 학생을 대상으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="88696">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88696">
+								<label for="ck88696" title="제3조 (장학금의 종류) 선택/해제">
+								<input id="ck88696" type="checkbox" name="boxName" value="88696" style="border:0;" title="제3조 (장학금의 종류) 선택/해제" onclick="thisCheckJo('88696');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88696", "@88689@88696@");
+									thisAddClass("ck88696", "@88689@88696@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=130&SEQ_HISTORY=1067&SEQ_CONTENTS=88696', 'joHistory88696', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88696);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (장학금의 종류)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">장학금의 종류는 다음과 같이 구분한다. </span></div><div class="ho level2"><span style="0">1. 일반장학금 </span></div><div class="ho level2"><span style="0">2. 특별장학금 </span></div><div class="mok level3"><span style="0">가. 공로장학금 </span></div><div class="mok level3"><span style="0">나. 삭제 <2014.10.10.> </span></div><div class="mok level3"><span style="0">다. 특대 및 기타장학금 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="88697">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88697">
+								<label for="ck88697" title="제4조 (장학대상자의 자질) 선택/해제">
+								<input id="ck88697" type="checkbox" name="boxName" value="88697" style="border:0;" title="제4조 (장학대상자의 자질) 선택/해제" onclick="thisCheckJo('88697');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88697", "@88689@88697@");
+									thisAddClass("ck88697", "@88689@88697@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=130&SEQ_HISTORY=1067&SEQ_CONTENTS=88697', 'joHistory88697', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88697);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (장학대상자의 자질)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">장학대상자는 사상이 건전하고 품행이 방정하며 장래가 촉망되는 건실한 자이어야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="88698">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88698">
+								<label for="ck88698" title="제5조 (결격사유) 선택/해제">
+								<input id="ck88698" type="checkbox" name="boxName" value="88698" style="border:0;" title="제5조 (결격사유) 선택/해제" onclick="thisCheckJo('88698');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88698", "@88689@88698@");
+									thisAddClass("ck88698", "@88689@88698@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=130&SEQ_HISTORY=1067&SEQ_CONTENTS=88698', 'joHistory88698', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88698);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (결격사유)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">다음 각호의 1에 해당하는 자는 장학대상자로서의 자격을 상실한다. </span></div><div class="ho level2"><span style="0">1. 제8조의 규정에 의한 선발기준에 해당하지 아니한 자. </span></div><div class="ho level2"><span style="0">2. 금고이상의 형을 받은 자. </span></div><div class="ho level2"><span style="0">3. 정학 또는 그에 준한 처분을 받은 사실이 있는 자. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="88699">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88699">
+								<label for="ck88699" title="제6조 (장학수혜신청) 선택/해제">
+								<input id="ck88699" type="checkbox" name="boxName" value="88699" style="border:0;" title="제6조 (장학수혜신청) 선택/해제" onclick="thisCheckJo('88699');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88699", "@88689@88699@");
+									thisAddClass("ck88699", "@88689@88699@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=130&SEQ_HISTORY=1067&SEQ_CONTENTS=88699', 'joHistory88699', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88699);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (장학수혜신청)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">장학수혜를 지원하는 자는 소정의 장학지원신청 서류를 구비하여 과학기술원의 담당주관부서에 제출하여야 하며, 특별장학금중 특대장학 수혜지원자는 학교의 장을 통하여 과학기술원의 담당주관부서에 제출하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="88700">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88700">
+								<label for="ck88700" title="제7조 (위원회) 선택/해제">
+								<input id="ck88700" type="checkbox" name="boxName" value="88700" style="border:0;" title="제7조 (위원회) 선택/해제" onclick="thisCheckJo('88700');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88700", "@88689@88700@");
+									thisAddClass("ck88700", "@88689@88700@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=130&SEQ_HISTORY=1067&SEQ_CONTENTS=88700', 'joHistory88700', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88700);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (위원회)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">장학생의 선발 및 장학금에 관한 사항은 복지위원회(이하 "위원회"라 한다)에서 정한다. <개정 1982.12. 3> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="88701">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88701">
+								<label for="ck88701" title="제8조 (장학생선발의 기준) 선택/해제">
+								<input id="ck88701" type="checkbox" name="boxName" value="88701" style="border:0;" title="제8조 (장학생선발의 기준) 선택/해제" onclick="thisCheckJo('88701');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88701", "@88689@88701@");
+									thisAddClass("ck88701", "@88689@88701@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=130&SEQ_HISTORY=1067&SEQ_CONTENTS=88701', 'joHistory88701', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88701);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (장학생선발의 기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">장학생선발의 일반기준은 다음과 같다. </span></div><div class="ho level2"><span style="0">1. 일반장학생 </span></div><div class="none level0"><span style="0">과학기술원 상근임원 및 직원(여자직원은 세대주인 경우)의 직계 자녀로서 교육법 제81조의 규정에 의한 중학교 이상의 학교(대학원 제외)에 재학중인 학업성적이 양호한 자 </span></div><div class="ho level2"><span style="0">2. 특별장학생 </span></div><div class="mok level3"><span style="0">가. 공로장학생 </span></div><div class="none level0"><span style="0">과학기술원에 공헌이 현저한 자의 자녀로서 교육법 제81조의 규정에 의한 중학교 이상의 학교(대학원 제외)에 재학중인 학업성적이 양호한 자 </span></div><div class="mok level3"><span style="0">나. 삭제 <2014.10.10.> </span></div><div class="mok level3"><span style="0">다. 특대 및 장학생 </span></div><div class="none level0"><span style="0">교육법 제81조의 규정에 의한 고등학교 이상의 학교(대학원 제외)에 재학중인 학업성적이 우수하고 경제적으로 곤란한 자로서 과학기술원이 특히 필요로 하는 전공, 기능을 연수하는 자 및 동법 동조의 규정에 의한 중학교 이상의 학교(대학원 제외)에 재학중인 자로서 과학기술원으로서 특별히 장학의 목적이 있다고 인정되는 자 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="88702">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88702">
+								<label for="ck88702" title="제9조 (장학생의 정원) 선택/해제">
+								<input id="ck88702" type="checkbox" name="boxName" value="88702" style="border:0;" title="제9조 (장학생의 정원) 선택/해제" onclick="thisCheckJo('88702');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88702", "@88689@88702@");
+									thisAddClass("ck88702", "@88689@88702@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=130&SEQ_HISTORY=1067&SEQ_CONTENTS=88702', 'joHistory88702', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88702);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (장학생의 정원)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">장학생의 정원은 재원을 고려하여 장학금의 종류별로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="88703">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88703">
+								<label for="ck88703" title="제10조 (장학금액 및 지급방법) 선택/해제">
+								<input id="ck88703" type="checkbox" name="boxName" value="88703" style="border:0;" title="제10조 (장학금액 및 지급방법) 선택/해제" onclick="thisCheckJo('88703');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88703", "@88689@88703@");
+									thisAddClass("ck88703", "@88689@88703@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=130&SEQ_HISTORY=1067&SEQ_CONTENTS=88703', 'joHistory88703', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88703);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (장학금액 및 지급방법)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①장학금의 종류별 및 각급 학교별 장학금액은 등록금(입학금)을 고려하여 매년 위원회에서 결정한다. </span></div><div class="hang level1"><span style="0">②장학금은 선발 된 장학생이 재학하고 있는 학교의 장을 통하여 또는 본인에게 지급하며 지급시기는 대학교, 교육대학 및 전문대학은 매학년 학기단위로, 고등학교 및 중학교는 매학년 분기단위로 하고 지급기일은 학기 또는 분기 개시전으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="88704">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88704">
+								<label for="ck88704" title="제11조 (장학기간) 선택/해제">
+								<input id="ck88704" type="checkbox" name="boxName" value="88704" style="border:0;" title="제11조 (장학기간) 선택/해제" onclick="thisCheckJo('88704');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88704", "@88689@88704@");
+									thisAddClass("ck88704", "@88689@88704@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=130&SEQ_HISTORY=1067&SEQ_CONTENTS=88704', 'joHistory88704', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88704);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조 (장학기간)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">장학기간은 매년도 단위로 1년간으로 함을 원칙으로 한다. 다만, 특별히 필요하다고 인정될 경우에는 위원회에서 이를 달리 정할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="88705">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88705">
+								<label for="ck88705" title="제12조 (장학중지) 선택/해제">
+								<input id="ck88705" type="checkbox" name="boxName" value="88705" style="border:0;" title="제12조 (장학중지) 선택/해제" onclick="thisCheckJo('88705');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88705", "@88689@88705@");
+									thisAddClass("ck88705", "@88689@88705@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=130&SEQ_HISTORY=1067&SEQ_CONTENTS=88705', 'joHistory88705', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88705);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조 (장학중지)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">장학생으로 다음 각호의 1에 해당하는 경우에는 장학금 지급을 중지할 수 있다. </span></div><div class="ho level2"><span style="0">1. 제5조의 결격사유가 발생하였을 때 </span></div><div class="ho level2"><span style="0">2. 과학기술원의 명예를 손상시켰을 때 </span></div><div class="ho level2"><span style="0">3. 재학중인 학교로부터 정학 또는 이에 준하는 처벌 또는 처분을 받았을 때 </span></div><div class="ho level2"><span style="0">4. 휴학 또는 퇴학하였을 때 </span></div><div class="ho level2"><span style="0">5. 장학수혜지원 신청서류의 기재사항이 허위로 판명되었을 때 </span></div><div class="ho level2"><span style="0">6. 장학생의 의무 또는 준수사항을 이행하지 아니하였을 때 </span></div><div class="ho level2"><span style="0">7. 학업성적이 불량하였을 때 </span></div><div class="ho level2"><span style="0">8. 장학목적 이외에 장학금을 사용하였을 때 </span></div><div class="ho level2"><span style="0">9. 기타 위원회에서 장학목적의 달성이 곤란하다고 인정하였을 때제 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="88706">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88706">
+								<label for="ck88706" title="제13조 (장학생의 의무) 선택/해제">
+								<input id="ck88706" type="checkbox" name="boxName" value="88706" style="border:0;" title="제13조 (장학생의 의무) 선택/해제" onclick="thisCheckJo('88706');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88706", "@88689@88706@");
+									thisAddClass("ck88706", "@88689@88706@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=130&SEQ_HISTORY=1067&SEQ_CONTENTS=88706', 'joHistory88706', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88706);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조 (장학생의 의무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①장학생은 과학기술원의 장학생으로서의 긍지와 자부심을 가지고 타의 모범이 되며 부여된 책임을 준수하여야 한다. </span></div><div class="hang level1"><span style="0">②장학생은 장학수혜에 필요한 자료 및 제출자료의 변동을 지체없이 이를 과학기술원에 제출하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="88707">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88707">
+								<label for="ck88707" title="제14조 (장학지원신청서류) 선택/해제">
+								<input id="ck88707" type="checkbox" name="boxName" value="88707" style="border:0;" title="제14조 (장학지원신청서류) 선택/해제" onclick="thisCheckJo('88707');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88707", "@88689@88707@");
+									thisAddClass("ck88707", "@88689@88707@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=130&SEQ_HISTORY=1067&SEQ_CONTENTS=88707', 'joHistory88707', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88707);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조 (장학지원신청서류)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①장학지원 신청서류는 다음 각호와 같다. </span></div><div class="ho level2"><span style="0">1. 장학지원서 1통(별표 제1호) </span></div><div class="ho level2"><span style="0">2. 서약서 1통(별표 제2호) </span></div><div class="ho level2"><span style="0">3. 재학 및 성적증명서 각 1통 </span></div><div class="ho level2"><span style="0">4. 사진(4cm X 5cm) 3매 </span></div><div class="ho level2"><span style="0">5. 기타 심사에 참고가 될 자료 </span></div><div class="hang level1"><span style="0">②이미 장학수혜를 받은 자로서 계속하여 장학수혜를 지원하는 경우에는 제1항 제1호의 장학지원서 및 제3호의 재학 및 성적증명서 각 1통만을 첨부하여 제7조의 규정에 준하여 신청하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="15"></a>
+				<a name=""></a>
+				<div id="p88708" class="addenda" align="center">
+				<label for ="ck88708" title="부 칙  선택/해제">
+				<input id="ck88708" type="checkbox" value="88708" style="border: 0;" title="부 칙  선택/해제" onclick="thisCheckJo('88708');"/>
+				</label>
+				<span class="addenda">부 칙 </span></div>
+				<div id="88708">
+                	<div class="none"><span style="0">(시행일) 이 규정은 1981년 3월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="16"></a>
+				<a name=""></a>
+				<div id="p88709" class="addenda" align="center">
+				<label for ="ck88709" title="부 칙 <1982.12. 3> 선택/해제">
+				<input id="ck88709" type="checkbox" value="88709" style="border: 0;" title="부 칙 <1982.12. 3> 선택/해제" onclick="thisCheckJo('88709');"/>
+				</label>
+				<span class="addenda">부 칙 <1982.12. 3></span></div>
+				<div id="88709">
+                	<div class="none"><span style="0">(시행일) 이 규정은 원장의 승인을 받은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="17"></a>
+				<a name=""></a>
+				<div id="p88710" class="addenda" align="center">
+				<label for ="ck88710" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck88710" type="checkbox" value="88710" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('88710');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="88710">
+                	<div class="none"><span style="0">(시행일) 이 규정은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="18"></a>
+				<a name=""></a>
+				<div id="p88711" class="addenda" align="center">
+				<label for ="ck88711" title="부 칙 <2014.10.10> 선택/해제">
+				<input id="ck88711" type="checkbox" value="88711" style="border: 0;" title="부 칙 <2014.10.10> 선택/해제" onclick="thisCheckJo('88711');"/>
+				</label>
+				<span class="addenda">부 칙 <2014.10.10></span></div>
+				<div id="88711">
+                	<div class="none"><span style="0">이 규정은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file"> 별표 제1호 장학지원서.hwp</span>
+						
+	                		<a href="javascript:fileDown('4947', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_2606877968231632541_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file"> 별표 제2호 서약서.hwp</span>
+						
+	                		<a href="javascript:fileDown('4949', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_2606877968231632541_2.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

@@ -1,0 +1,1167 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=293&SEQ_HISTORY=3427&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3427">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">특정과제등의 구분경리 시행지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="202713" style="border: 0;" title="원규명 선택" /><center>특정과제등의 구분경리 시행지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 자금운용팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="202714">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p202714">
+								<label for="ck202714" title="제1조 (목적) 선택/해제">
+								<input id="ck202714" type="checkbox" name="boxName" value="202714" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('202714');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p202714", "@202713@202714@");
+									thisAddClass("ck202714", "@202713@202714@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=293&SEQ_HISTORY=3427&SEQ_CONTENTS=202714', 'joHistory202714', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(202714);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 <a href="javascript:golink('1', '148', 'c003000000', '', '');">회계규정 제3조</a>의 규정에 의거, 재원별로 독립된 회계단위를 정하고, 각 회계단위별로 구분경리를 효율적으로 수행키 위한 세부사항을 정하는데 그 목적이 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="202715">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p202715">
+								<label for="ck202715" title="제2조 (회계단위) 선택/해제">
+								<input id="ck202715" type="checkbox" name="boxName" value="202715" style="border:0;" title="제2조 (회계단위) 선택/해제" onclick="thisCheckJo('202715');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p202715", "@202713@202715@");
+									thisAddClass("ck202715", "@202713@202715@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=293&SEQ_HISTORY=3427&SEQ_CONTENTS=202715', 'joHistory202715', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(202715);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (회계단위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">회계단위는 다음 각호와 같이 정한다. </span></div><div class="ho level2"><span style="0">1. 일반회계 : 제2호 내지 제4호를 제외한 과학기술원 회계 </span></div><div class="ho level2"><span style="0">2. 특정(N)회계 : 특정연구개발사업중 1983년도 이후 계약된 정부주도과제 (N)회계 </span></div><div class="ho level2"><span style="0">3. 특정(M)회계 : 특정연구개발사업중 1983년도 이후 계약된 기업주도과제 (M)회계 </span></div><div class="ho level2"><span style="0">4. 수혜경비 : 국비졸업생 수혜경비 회계 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="202716">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p202716">
+								<label for="ck202716" title="제3조 (적용범위) 선택/해제">
+								<input id="ck202716" type="checkbox" name="boxName" value="202716" style="border:0;" title="제3조 (적용범위) 선택/해제" onclick="thisCheckJo('202716');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p202716", "@202713@202716@");
+									thisAddClass("ck202716", "@202713@202716@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=293&SEQ_HISTORY=3427&SEQ_CONTENTS=202716', 'joHistory202716', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(202716);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (적용범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①과학기술원의 회계단위별 사업수행을 함에 있어서 모든 회계거래 및 이에 부수적으로 발생되는 자본 및 손익거래는 지침 제2조 각호의 회계단위에 귀속된 것으로 보아 본 지침이 정하는 바에 의한다. </span></div><div class="hang level1"><span style="0">②본 지침에서 규정하지 아니한 사항은 <a href="javascript:golink('3', '148', '','', '');">회계규정</a>이 정하는 바에 의한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="202717">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p202717">
+								<label for="ck202717" title="제4조 (용어의 정의) 선택/해제">
+								<input id="ck202717" type="checkbox" name="boxName" value="202717" style="border:0;" title="제4조 (용어의 정의) 선택/해제" onclick="thisCheckJo('202717');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p202717", "@202713@202717@");
+									thisAddClass("ck202717", "@202713@202717@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=293&SEQ_HISTORY=3427&SEQ_CONTENTS=202717', 'joHistory202717', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(202717);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (용어의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">본 지침에서 사용하는 용어의 정의는 다음 각호와 같다. </span></div><div class="ho level2"><span style="0">1. "구분경리"라 함은 연구비 등의 수불을 별도 구좌를 설정하여 운영하고, 이에 관련된 증빙서류와 거래일체를 각각 독립된 계정과목 및 장부에 의하여 구분 기장하고 별도 관리함을 말한다. </span></div><div class="ho level2"><span style="0">2. "회계단위"라 함은 한정된 재원하에 대차대조표 계정과 손익계산서 계정을 설정하여 사업활동을 통일적으로 파악하기 위한 대상을 말한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="202718">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p202718">
+								<label for="ck202718" title="제5조 (연구비등의 예탁관리) 선택/해제">
+								<input id="ck202718" type="checkbox" name="boxName" value="202718" style="border:0;" title="제5조 (연구비등의 예탁관리) 선택/해제" onclick="thisCheckJo('202718');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p202718", "@202713@202718@");
+									thisAddClass("ck202718", "@202713@202718@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=293&SEQ_HISTORY=3427&SEQ_CONTENTS=202718', 'joHistory202718', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(202718);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (연구비등의 예탁관리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①연구비등의 수입 및 지불시에는 각 회계단위별로 구분하여 별도의 구좌를 설치 운영하여야 한다. </span></div><div class="hang level1"><span style="0">②자금운용 담당부서의 장은 매일의 회계단위별 및 종합 일일자금 보고서를 작성하고, 매월말의 은행계정 조정표와 동 잔고증명을 비치하여야 한다. <개정 2013. 1.18> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="202719">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p202719">
+								<label for="ck202719" title="제6조 (출납장부) 선택/해제">
+								<input id="ck202719" type="checkbox" name="boxName" value="202719" style="border:0;" title="제6조 (출납장부) 선택/해제" onclick="thisCheckJo('202719');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p202719", "@202713@202719@");
+									thisAddClass("ck202719", "@202713@202719@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=293&SEQ_HISTORY=3427&SEQ_CONTENTS=202719', 'joHistory202719', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(202719);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (출납장부)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">금전등의 출납보관에 따르는 은행장, 수입장, 현금장 및 어음기입장 등의 보조장부는 각 회계단위별로 기록 유지하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="202720">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p202720">
+								<label for="ck202720" title="제7조 (소액전도자금의 운용) 선택/해제">
+								<input id="ck202720" type="checkbox" name="boxName" value="202720" style="border:0;" title="제7조 (소액전도자금의 운용) 선택/해제" onclick="thisCheckJo('202720');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p202720", "@202713@202720@");
+									thisAddClass("ck202720", "@202713@202720@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=293&SEQ_HISTORY=3427&SEQ_CONTENTS=202720', 'joHistory202720', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(202720);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (소액전도자금의 운용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①원인행위부서 및 행정지원부서는 각 회계단위별로 사업수행을 위하여 필요한 소액전도자금을 기 지급된 일반회계의 전도자금으로 운용하고, 세부사항은 동 취급요령이 정하는 바에 의한다. </span></div><div class="hang level1"><span style="0">②자금운용 담당부서의 장은 부득이한 경우에 각 회계단위별 소액지불준비금을 별도 설정하되 동 준비금의 운영한도는 총장이 따로 정한다. <개정 2003. 7.25, 2013. 1.18> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="202721">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p202721">
+								<label for="ck202721" title="제8조 (원인행위서류) 선택/해제">
+								<input id="ck202721" type="checkbox" name="boxName" value="202721" style="border:0;" title="제8조 (원인행위서류) 선택/해제" onclick="thisCheckJo('202721');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p202721", "@202713@202721@");
+									thisAddClass("ck202721", "@202713@202721@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=293&SEQ_HISTORY=3427&SEQ_CONTENTS=202721', 'joHistory202721', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(202721);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (원인행위서류)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①원인행위부서에서 발의되는 모든 회계서류는 지침 제2조에 의한 회계단위별로 구분 작성하여야 한다. </span></div><div class="hang level1"><span style="0">②원인행위 서류의 결재권자는 지침 제10조 및 제13조에 의하여 그 타당성을 검토하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="202722">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p202722">
+								<label for="ck202722" title="제9조 (행정지원부서) 선택/해제">
+								<input id="ck202722" type="checkbox" name="boxName" value="202722" style="border:0;" title="제9조 (행정지원부서) 선택/해제" onclick="thisCheckJo('202722');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p202722", "@202713@202722@");
+									thisAddClass("ck202722", "@202713@202722@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=293&SEQ_HISTORY=3427&SEQ_CONTENTS=202722', 'joHistory202722', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(202722);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (행정지원부서)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①각 행정지원부서는 원인행위 서류에 의거, 구분경리의 목적에 부합되도록 회계서류를 작성, 처리하여야 하며 회계단위별 부속 장부 및 명세서를 기록 유지하여야 한다. </span></div><div class="hang level1"><span style="0">②지침 제10조에 의한 구분작성이 곤란할 경우에는 합리적인 배부명세 및 근거를 명시하여 회계단위별로 각각 사본을 첨부 처리하여야 하고, 사본에는 담당자의 "원본대조필" 확인이 있어야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="202723">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p202723">
+								<label for="ck202723" title="제10조 (공동연수 수행등으로 인한 혼용) 선택/해제">
+								<input id="ck202723" type="checkbox" name="boxName" value="202723" style="border:0;" title="제10조 (공동연수 수행등으로 인한 혼용) 선택/해제" onclick="thisCheckJo('202723');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p202723", "@202713@202723@");
+									thisAddClass("ck202723", "@202713@202723@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=293&SEQ_HISTORY=3427&SEQ_CONTENTS=202723', 'joHistory202723', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(202723);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (공동연수 수행등으로 인한 혼용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①공동구매 또는 공동연수 수행목적으로 부득이 계정별, 회계단위별 구분 작성이 곤란한 경우에는 다음 각호에 한하여 혼용에 의한 사본처리를 할 수 있다. </span></div><div class="ho level2"><span style="0">1. 공공요금 </span></div><div class="ho level2"><span style="0">2. 출장 </span></div><div class="ho level2"><span style="0">3. 공동구매등의 목적으로 분리 작성이 곤란한 경우 </span></div><div class="hang level1"><span style="0">②위 제1항의 경우에는 타당한 사유 또는 근거를 명시하여야 하며, 사본에 의한 처리는 지침 제9조 제2항에 의한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="202724">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p202724">
+								<label for="ck202724" title="제11조 (예산통제) 선택/해제">
+								<input id="ck202724" type="checkbox" name="boxName" value="202724" style="border:0;" title="제11조 (예산통제) 선택/해제" onclick="thisCheckJo('202724');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p202724", "@202713@202724@");
+									thisAddClass("ck202724", "@202713@202724@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=293&SEQ_HISTORY=3427&SEQ_CONTENTS=202724', 'joHistory202724', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(202724);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조 (예산통제)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①자금운용 담당부서의 장은 각 회계단위별로 예산통제 담당자를 배치하여야 한다. 단, 업무의 능률과 정확성 유지를 감안하여 겸무토록 할 수 있다. <개정 2013. 1.18> </span></div><div class="hang level1"><span style="0">②각 회계단위별 예산통제 담당자는 예산통제에 앞서 구분경리의 목적에 부합되는지의 여부를 본 지침에 의거 확인, 검토하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="202725">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p202725">
+								<label for="ck202725" title="제12조 (결의서 작성) 선택/해제">
+								<input id="ck202725" type="checkbox" name="boxName" value="202725" style="border:0;" title="제12조 (결의서 작성) 선택/해제" onclick="thisCheckJo('202725');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p202725", "@202713@202725@");
+									thisAddClass("ck202725", "@202713@202725@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=293&SEQ_HISTORY=3427&SEQ_CONTENTS=202725', 'joHistory202725', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(202725);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조 (결의서 작성)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">결의서는 거래유형별 및 회계단위별로 다음 각호와 같이 분류 작성한다. </span></div><div class="ho level2"><span style="0">1. 지침 제2조 각호의 회계단위별 구분 </span></div><div class="ho level2"><span style="0">2. 수입, 지출, 대체의 거래유형별 구분 기호부여 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="202726">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p202726">
+								<label for="ck202726" title="제13조 (계정대체의 금지) 선택/해제">
+								<input id="ck202726" type="checkbox" name="boxName" value="202726" style="border:0;" title="제13조 (계정대체의 금지) 선택/해제" onclick="thisCheckJo('202726');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p202726", "@202713@202726@");
+									thisAddClass("ck202726", "@202713@202726@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=293&SEQ_HISTORY=3427&SEQ_CONTENTS=202726', 'joHistory202726', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(202726);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조 (계정대체의 금지)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①각 계정 및 회계단위간의 계정대체는 인정치 아니한다. 단, </span></div><div class="ho level2"><span style="0">1. 오류에 의한 계정대체시 오류사실이 객관적으로 입증될 수 있는 경우 </span></div><div class="ho level2"><span style="0">2. 원내지원 및 전표 등에 의한 원내거래의 경우 </span></div><div class="ho level2"><span style="0">3. 부득이한 경우의 계정대체 </span></div><div class="hang level1"><span style="0">②위 제1항 제3호에서 "부득이한 경우"라 함은 당해 계정대체 사유를 기재하여 연구관리부서장의 승인을 득한 경우를 말한다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="202727">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p202727">
+								<label for="ck202727" title="제14조 (대, 차계정의 설치) 선택/해제">
+								<input id="ck202727" type="checkbox" name="boxName" value="202727" style="border:0;" title="제14조 (대, 차계정의 설치) 선택/해제" onclick="thisCheckJo('202727');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p202727", "@202713@202727@");
+									thisAddClass("ck202727", "@202713@202727@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=293&SEQ_HISTORY=3427&SEQ_CONTENTS=202727', 'joHistory202727', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(202727);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조 (대, 차계정의 설치)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①지침 제10조 및 제13조에 의한 경우, 각 회계간의 연결 및 전출입을 위하여 다음과 같이 회계간 대여, 차입계정을 설치한다. </span></div><div class="ho level2"><span style="0">1. 일반회계 : 특정회계(N) 대여 </span></div><div class="none level0"><span style="0">특정회계(M) 대여 </span></div><div class="none level0"><span style="0">수혜경비회계 대여 </span></div><div class="ho level2"><span style="0">2. 특정(N)회계 : 일반회계 차입 </span></div><div class="none level0"><span style="0">특정회계(M) 대여 </span></div><div class="ho level2"><span style="0">3. 특정(M)회계 : 일반회계 차입 </span></div><div class="none level0"><span style="0">특정회계(N) 차입 </span></div><div class="ho level2"><span style="0">4. 수혜경비 : 일반회계 차입 </span></div><div class="none level0"><span style="0">특정회계(N) 차입 </span></div><div class="hang level1"><span style="0">②회계간 대여, 차입계정의 잔액은 수시로 당좌결재를 통하여 상계 처리 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="202728">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p202728">
+								<label for="ck202728" title="제15조 (시정요구) 선택/해제">
+								<input id="ck202728" type="checkbox" name="boxName" value="202728" style="border:0;" title="제15조 (시정요구) 선택/해제" onclick="thisCheckJo('202728');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p202728", "@202713@202728@");
+									thisAddClass("ck202728", "@202713@202728@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=293&SEQ_HISTORY=3427&SEQ_CONTENTS=202728', 'joHistory202728', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(202728);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조 (시정요구)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①정당한 사유 또는 절차에 의하지 아니하고 원인행위서류를 회계 구분없이 혼용하여 작성한 때는 자금운용 담당부서의 장은 분리작성을 요구할 수 있다. <개정 2013. 1.18> </span></div><div class="hang level1"><span style="0">②위 제1항의 시정요구는 서면 또는 구두에 의하고, 이에 응하지 아니할 경우에는 반송할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="202729">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p202729">
+								<label for="ck202729" title="제16조 (주요장부 및 보조부관리) 선택/해제">
+								<input id="ck202729" type="checkbox" name="boxName" value="202729" style="border:0;" title="제16조 (주요장부 및 보조부관리) 선택/해제" onclick="thisCheckJo('202729');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p202729", "@202713@202729@");
+									thisAddClass("ck202729", "@202713@202729@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=293&SEQ_HISTORY=3427&SEQ_CONTENTS=202729', 'joHistory202729', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(202729);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조 (주요장부 및 보조부관리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">각 회계단위별 주요장부 및 보조부는 독립된 계정과목에 의하여 각각 기록, 유지하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c017000000" name="c017000000"></a>
+				<div class="JO" id="202730">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p202730">
+								<label for="ck202730" title="제17조 (증빙서의 보관관리) 선택/해제">
+								<input id="ck202730" type="checkbox" name="boxName" value="202730" style="border:0;" title="제17조 (증빙서의 보관관리) 선택/해제" onclick="thisCheckJo('202730');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p202730", "@202713@202730@");
+									thisAddClass("ck202730", "@202713@202730@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=293&SEQ_HISTORY=3427&SEQ_CONTENTS=202730', 'joHistory202730', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(202730);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제17조 (증빙서의 보관관리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제 증빙서류는 지침 제12조의 회계단위별 및 거래유형별로 각각 구분 편철하여 보관하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000018" name="000018"></a>
+				<a id="c018000000" name="c018000000"></a>
+				<div class="JO" id="202731">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p202731">
+								<label for="ck202731" title="제18조 (결산) 선택/해제">
+								<input id="ck202731" type="checkbox" name="boxName" value="202731" style="border:0;" title="제18조 (결산) 선택/해제" onclick="thisCheckJo('202731');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p202731", "@202713@202731@");
+									thisAddClass("ck202731", "@202713@202731@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=293&SEQ_HISTORY=3427&SEQ_CONTENTS=202731', 'joHistory202731', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(202731);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제18조 (결산)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">각 회계단위별 월차 및 년차결산은 <a href="javascript:golink('1', '148', 'c003000000', '', '');">회계규정 제3조</a>(회계단위) 및 제10장(결산) 각조의 규정에 의거 각각 독립된 회계단위로 결산하고, 각 회계단위를 연결한 종합 재무제표를 작성 보고하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="19"></a>
+				<a name=""></a>
+				<div id="p202732" class="addenda" align="center">
+				<label for ="ck202732" title="부 칙  선택/해제">
+				<input id="ck202732" type="checkbox" value="202732" style="border: 0;" title="부 칙  선택/해제" onclick="thisCheckJo('202732');"/>
+				</label>
+				<span class="addenda">부 칙 </span></div>
+				<div id="202732">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1983년 3월 2일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="20"></a>
+				<a name=""></a>
+				<div id="p202733" class="addenda" align="center">
+				<label for ="ck202733" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck202733" type="checkbox" value="202733" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('202733');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="202733">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="21"></a>
+				<a name=""></a>
+				<div id="p202734" class="addenda" align="center">
+				<label for ="ck202734" title="부 칙(직제규정 시행요령) <2013. 1.18> 선택/해제">
+				<input id="ck202734" type="checkbox" value="202734" style="border: 0;" title="부 칙(직제규정 시행요령) <2013. 1.18> 선택/해제" onclick="thisCheckJo('202734');"/>
+				</label>
+				<span class="addenda">부 칙(직제규정 시행요령) <2013. 1.18></span></div>
+				<div id="202734">
+                	<div class="none"><span style="0">이 지침은 2013년 1월 18일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="22"></a>
+				<a name=""></a>
+				<div id="p202735" class="addenda" align="center">
+				<label for ="ck202735" title="부 칙 <2022. 9.28.> 선택/해제">
+				<input id="ck202735" type="checkbox" value="202735" style="border: 0;" title="부 칙 <2022. 9.28.> 선택/해제" onclick="thisCheckJo('202735');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 9.28.></span></div>
+				<div id="202735">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 폐지한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

@@ -1,0 +1,2600 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3862">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">학생연구자 지원규정</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="249857" style="border: 0;" title="원규명 선택" /><center>학생연구자 지원규정</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 공공연구지원팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="249858" style="border: 0;" title="연혁 선택" />제  정  2021.11.11.
+						</label>
+					</div>
+					<div class="history" style="display:none;">제  정  2021.11.11.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="249859" style="border: 0;" title="연혁 선택" />개  정  2022. 9.28.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개  정  2022. 9.28.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="249860" style="border: 0;" title="연혁 선택" />개  정 2023. 2. 28.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개  정 2023. 2. 28.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="249861" style="border: 0;" title="연혁 선택" />2026. 2. 20.
+						</label>
+					</div>
+					<div class="history" style="display:none;">2026. 2. 20.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="2" name="2"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p249862">
+						<label for ="ck249862" title="제1장 총칙 선택/해제">
+						<input id="ck249862" type="checkbox" value="249862" style="border: 0;" title="제1장 총칙 선택/해제" onclick="thisCheckJo('249862');"/>
+						</label>
+					제1장 총칙</div>			
+					<script type="text/javascript">
+						thisAddDapth("p249862", "@249857@249862@@");
+						thisAddClass("ck249862", "@249857@249862@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="249863">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249863">
+								<label for="ck249863" title="제1조(목적) 선택/해제">
+								<input id="ck249863" type="checkbox" name="boxName" value="249863" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('249863');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249863", "@249857@249862@249863@");
+									thisAddClass("ck249863", "@249857@249862@249863@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249863', 'joHistory249863', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249863);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정은 과학기술정보통신부의「국가연구개발사업 연구개발비 사용 기준」제88조 제1항에 한국과학기술원(이하‘과기원'이라 한다)이 수행하는 국가연구개발과제(이하‘국가과제'라 한다)에 참여하는 과기원 학생에 대한 안정적인 학생인건비 지급과 인권 및 권익 보호를 위해 관련 세부사항을 정하는 것을 목적으로 한다. <개정 2022. 9. 28., 2023. 2. 28.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="249864">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249864">
+								<label for="ck249864" title="제2조(정의) 선택/해제">
+								<input id="ck249864" type="checkbox" name="boxName" value="249864" style="border:0;" title="제2조(정의) 선택/해제" onclick="thisCheckJo('249864');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249864", "@249857@249862@249864@");
+									thisAddClass("ck249864", "@249857@249862@249864@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249864', 'joHistory249864', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249864);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정에서 사용하는 용어의 정의는 다음과 같다. </span></div><div class="ho level2"><span style="0">1. ‘학생연구자'란 학사과정, 석사과정 및 박사과정의 재학생(이하 상위 학위과정 입학예정자 포함)으로서 국가과제에 참여(신규 및 후속 국가과제  준비 업무 수행 포함)하는 학생을 말한다. <개정 2022. 9. 28.> </span></div><div class="ho level2"><span style="0">2. ‘통합관리계정'이란 학생인건비를 적립하여 지속적으로 사용하기 위해 연구책임자 단위 또는 기관 단위(학부 포함, 이하‘학과'라 한다.)로 설정한 계정을 말한다. <개정 2022. 9. 28., 2026. 2. 20.> </span></div><div class="ho level2"><span style="0">3. ‘계정책임자'란 통합관리계정의 책임자를 말한다. </span></div><div class="ho level2"><span style="0">4. ‘연구책임자계정'이란 계정책임자가 연구책임자인 통합관리계정을 말한다. <개정 2026. 2. 20.> </span></div><div class="ho level2"><span style="0">5. ‘연구개발기관계정'은 다음 각 목과 같이 구분한다. <개정 2022. 9. 28., 2026. 2. 20.> </span></div><div class="mok level3"><span style="0">가. 기관 전체계정: 기관 단위로 관리하는 연구개발기관 전체 계정 <신설 2026. 2. 20.> </span></div><div class="mok level3"><span style="0">나. 기관 세부계정: 계정책임자가 학과장(학부장 포함, 이하 ‘학과장'이라 한다.)인 통합관리계정 <신설 2026. 2. 20.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="249865">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249865">
+								<label for="ck249865" title="제3조(과기원의 책임과 의무) 선택/해제">
+								<input id="ck249865" type="checkbox" name="boxName" value="249865" style="border:0;" title="제3조(과기원의 책임과 의무) 선택/해제" onclick="thisCheckJo('249865');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249865", "@249857@249862@249865@");
+									thisAddClass("ck249865", "@249857@249862@249865@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249865', 'joHistory249865', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249865);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(과기원의 책임과 의무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">한국과학기술원(이하 ‘과기원'이라 한다)은 다음 각 호의 책임과 의무를 가진다. </span></div><div class="ho level2"><span style="0">1. 학생연구자의 학업·연구 활동 보장, 처우, 인권 보호 및 관리·감독 등 학생연구자 제도운영에 관한 사항 </span></div><div class="ho level2"><span style="0">2. 통합관리계정 설정 및 관리에 관한 사항 </span></div><div class="ho level2"><span style="0">3. 학생인건비 수입·지출·잔액 관리에 관한 사항 </span></div><div class="ho level2"><span style="0">4. 전산시스템 구축 및 운영에 관한 사항 </span></div><div class="ho level2"><span style="0">5. 학생연구자의 연구참여확약서 체결, 상해·사망에 대비하는 보험 가입에 관한 사항 </span></div><div class="ho level2"><span style="0">6. 학생인건비 유용(이하 학생연구자를 활용한 후 학생 인건비를 지급하지 않는 경우 포함) 방지에 관한 사항 <개정 2022. 9. 28.> </span></div><div class="none level2"><span style="0">[제목 개정 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="249866">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249866">
+								<label for="ck249866" title="제4조(연구책임자의 책임과 의무) 선택/해제">
+								<input id="ck249866" type="checkbox" name="boxName" value="249866" style="border:0;" title="제4조(연구책임자의 책임과 의무) 선택/해제" onclick="thisCheckJo('249866');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249866", "@249857@249862@249866@");
+									thisAddClass("ck249866", "@249857@249862@249866@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249866', 'joHistory249866', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249866);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(연구책임자의 책임과 의무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">연구책임자는 다음 각 호의 책임과 의무를 가진다. </span></div><div class="ho level2"><span style="0">1. 학생연구자와 협의하여 연구 참여 확약을 체결하고 신의와 성실에 따라 준수 </span></div><div class="ho level2"><span style="0">2. 학생연구자를 성실히 지도하고, 연구윤리 및 연구보안을 준수 </span></div><div class="ho level2"><span style="0">3. 학생연구자에 대한 학생인건비ㆍ연구수당 지급, 연구개발성과에 대한 권리 보장 등을 공정하고 투명하게 관리 <개정 2023. 2. 28.> </span></div><div class="none level2"><span style="0">[제목 개정 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="249867">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249867">
+								<label for="ck249867" title="제5조(학생연구자의 책임과 의무) 선택/해제">
+								<input id="ck249867" type="checkbox" name="boxName" value="249867" style="border:0;" title="제5조(학생연구자의 책임과 의무) 선택/해제" onclick="thisCheckJo('249867');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249867", "@249857@249862@249867@");
+									thisAddClass("ck249867", "@249857@249862@249867@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249867', 'joHistory249867', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249867);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(학생연구자의 책임과 의무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">학생연구자는 다음 각 호의 책임과 의무를 가진다. </span></div><div class="ho level2"><span style="0">1. 연구책임자의 지도에 따라 연구참여확약서에서 정한 담당업무를 신의와 성실에 따라 수행 </span></div><div class="ho level2"><span style="0">2. 연구수행 시 연구윤리 및 보안 등 관련 규정을 준수하고, 특이 사항은 연구책임자에게 보고 <개정 2023. 2. 28.> </span></div><div class="ho level2"><span style="0">3. 참여중단, 학적변동 및 취업을 하려고 할 경우에는 연구책임자와 미리 협의하되, 학적변동 및 취업은 과기원의 해당 규정에 따라 승인 신청 </span></div><div class="none level2"><span style="0">[제목 개정 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="249868">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249868">
+								<label for="ck249868" title="제6조(학생인건비 통합관리의 단위 및 대상) 선택/해제">
+								<input id="ck249868" type="checkbox" name="boxName" value="249868" style="border:0;" title="제6조(학생인건비 통합관리의 단위 및 대상) 선택/해제" onclick="thisCheckJo('249868');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249868", "@249857@249862@249868@");
+									thisAddClass("ck249868", "@249857@249862@249868@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249868', 'joHistory249868', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249868);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(학생인건비 통합관리의 단위 및 대상)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">연구개발기관단위 학생인건비 통합관리 대상은 다음 각 호와 같이 한다. <개정 2022. 9. 28., 2026. 2. 20.> </span></div><div class="ho level2"><span style="0">1. 학생인건비 통합관리 단위가 되는 학과는 자연과학대학, 생명과학기술대학, 공과대학 및 AI대학의 각 소속 학과로 하고, 학과 산하 프로그램(급) 학사조직의 학생인건비 통합관리 단위는 상위 소속 학과로 한다. 다만, 필요한 경우에 한하여 해당 학과장 또는 프로그램 책임교수(이하 ‘책임교수'라 한다.)의 요청에 따라 총장의 승인을 받아 별도로 학생인건비 통합관리의 단위가 될 수 있으며, 기관 세부계정의 계정책임자는 ‘프로그램 책임교수'가 될 수 있다. <신설 2026. 2. 20.> </span></div><div class="ho level2"><span style="0">2. 제1항에도 불구하고 단과대학 산하 프로그램(급) 학사조직 및 제1항 이외의 단과대학 소속 학과는 필요한 경우에 한하여 해당 학사조직 장의 요청에 따라 총장의 승인을 받아 별도로 학생인건비 통합관리의 단위가 될 수 있으며, 기관 세부계정의 계정책임자는 ‘프로그램 책임교수'가 될 수 있다. <신설 2026. 2. 20.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="249869">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249869">
+								<label for="ck249869" title="제7조(학생인건비 재원 안정화 노력 등) 선택/해제">
+								<input id="ck249869" type="checkbox" name="boxName" value="249869" style="border:0;" title="제7조(학생인건비 재원 안정화 노력 등) 선택/해제" onclick="thisCheckJo('249869');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249869", "@249857@249862@249869@");
+									thisAddClass("ck249869", "@249857@249862@249869@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249869', 'joHistory249869', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249869);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(학생인건비 재원 안정화 노력 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 과기원은 학생인건비를 안정적으로 지급할 수 있도록 학생인건비 재원 확대 등을 위해 노력하여야 한다. </span></div><div class="hang level1"><span style="0">② 연구책임자는 연구성과에 따라 학생연구자의 연구수당·기술료 보상금을 산정하도록 노력하여야 한다. </span></div><div class=""><span style="0">[본조신설 2022. 9. 28.] </span></div><div class="none level0"><span style="0">[기존 제7조는 제9조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="249870">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249870">
+								<label for="ck249870" title="제8조(연구실 운영기준 마련 노력) 선택/해제">
+								<input id="ck249870" type="checkbox" name="boxName" value="249870" style="border:0;" title="제8조(연구실 운영기준 마련 노력) 선택/해제" onclick="thisCheckJo('249870');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249870", "@249857@249862@249870@");
+									thisAddClass("ck249870", "@249857@249862@249870@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249870', 'joHistory249870', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249870);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(연구실 운영기준 마련 노력)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">연구책임자는 연구실 내 학생연구자의 학업·연구 활동 보장, 처우, 업무량, 휴일 등 연구 환경에 대한 세부 운영기준을 마련하기 위해 노력하여야 한다. </span></div><div class=""><span style="0">[본조신설 2022. 9. 28.] </span></div><div class="none level0"><span style="0">[기존 제8조는 제10조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="249871">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249871">
+								<label for="ck249871" title="제9조(휴학생의 국가과제 참여) 선택/해제">
+								<input id="ck249871" type="checkbox" name="boxName" value="249871" style="border:0;" title="제9조(휴학생의 국가과제 참여) 선택/해제" onclick="thisCheckJo('249871');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249871", "@249857@249862@249871@");
+									thisAddClass("ck249871", "@249857@249862@249871@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249871', 'joHistory249871', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249871);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조(휴학생의 국가과제 참여)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">휴학생이 국가과제에 참여하기 위해서는 별정직 채용 공모에 응시하여 선발되어야 가능하며, 인건비는 연구비의 외부 인건비 또는 내부인건비에서 지급한다. </span></div><div class="none level0"><span style="0">[제7조에서의 이동, 기존 제9조는 제11조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="12" name="12"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p249872">
+						<label for ="ck249872" title="제2장 통합관리계정 운영 선택/해제">
+						<input id="ck249872" type="checkbox" value="249872" style="border: 0;" title="제2장 통합관리계정 운영 선택/해제" onclick="thisCheckJo('249872');"/>
+						</label>
+					제2장 통합관리계정 운영</div>			
+					<script type="text/javascript">
+						thisAddDapth("p249872", "@249857@249872@@");
+						thisAddClass("ck249872", "@249857@249872@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="249873">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249873">
+								<label for="ck249873" title="제10조(통합관리계정의 설정) 선택/해제">
+								<input id="ck249873" type="checkbox" name="boxName" value="249873" style="border:0;" title="제10조(통합관리계정의 설정) 선택/해제" onclick="thisCheckJo('249873');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249873", "@249857@249872@249873@");
+									thisAddClass("ck249873", "@249857@249872@249873@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249873', 'joHistory249873', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249873);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조(통합관리계정의 설정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">➀ 통합관리계정의 설정은 연구지원부서가 한다. <개정 2023. 2. 28.> </span></div><div class="none level0"><span style="0">➁ 연구책임자계정은 연구책임자별로 한 개씩 설정하고, 기관 세부계정은 학과 및 프로그램별로 한 개씩 설정한다. <개정 2026. 2. 20.> </span></div><div class="none level0"><span style="0">[제8조에서의 이동, 기존 제10조는 제12조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="249874">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249874">
+								<label for="ck249874" title="제11조(통합관리계정의 재원) 선택/해제">
+								<input id="ck249874" type="checkbox" name="boxName" value="249874" style="border:0;" title="제11조(통합관리계정의 재원) 선택/해제" onclick="thisCheckJo('249874');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249874", "@249857@249872@249874@");
+									thisAddClass("ck249874", "@249857@249872@249874@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249874', 'joHistory249874', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249874);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조(통합관리계정의 재원)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">➀ 연구책임자계정의 재원은 계정책임자의 국가 과제 학생인건비로 한다. </span></div><div class="none level0"><span style="0">➁ 기관 세부계정의 재원은 제1항의 재원 중 기관 세부계정 계정책임자가 정한 기준에 따라 기관 세부계정으로 이체되는 학생인건비로 한다. <개정 2022. 9. 28., 2023. 2. 28., 2026. 2. 20.> </span></div><div class="none level0"><span style="0">➂ 기관 세부계정 계정책임자는 매학기 시작 전에 제2항의 해당 기준을 마련하여야 한다. <개정 2026. 2. 20.> </span></div><div class="none level0"><span style="0">[제9조에서의 이동, 기존 제11조는 제12조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="249875">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249875">
+								<label for="ck249875" title="제12조(통합관리계정의 이자 사용) 선택/해제">
+								<input id="ck249875" type="checkbox" name="boxName" value="249875" style="border:0;" title="제12조(통합관리계정의 이자 사용) 선택/해제" onclick="thisCheckJo('249875');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249875", "@249857@249872@249875@");
+									thisAddClass("ck249875", "@249857@249872@249875@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249875', 'joHistory249875', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249875);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조(통합관리계정의 이자 사용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">통합관리계정의 이자는 연구개발기관계정에 적립하여 학생인건비로 사용하여야 한다. 다만, 총장이 필요하다고 인정하는 경우에는 통합관리 전용계좌에서 발생한 이자를 특정 통합관리계정에 적립하여 학생인건비로 지급ㆍ관리할 수 있다. </span></div><div class=""><span style="0">[본조 전부개정 2026. 2. 20.] </span></div><div class="none level0"><span style="0">[제11조에서의 이동, 기존 제12조는 제13조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="16" name="16"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p249876">
+						<label for ="ck249876" title="제3장 학생인건비 이체 및 반환 선택/해제">
+						<input id="ck249876" type="checkbox" value="249876" style="border: 0;" title="제3장 학생인건비 이체 및 반환 선택/해제" onclick="thisCheckJo('249876');"/>
+						</label>
+					제3장 학생인건비 이체 및 반환</div>			
+					<script type="text/javascript">
+						thisAddDapth("p249876", "@249857@249876@@");
+						thisAddClass("ck249876", "@249857@249876@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="249877">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249877">
+								<label for="ck249877" title="제13조(학생인건비 이체 선행) 선택/해제">
+								<input id="ck249877" type="checkbox" name="boxName" value="249877" style="border:0;" title="제13조(학생인건비 이체 선행) 선택/해제" onclick="thisCheckJo('249877');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249877", "@249857@249876@249877@");
+									thisAddClass("ck249877", "@249857@249876@249877@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249877', 'joHistory249877', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249877);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조(학생인건비 이체 선행)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">국가과제 연구책임자는 해당 연구비의 사용에 앞서 연구책임자계정으로 학생인건비 이체를 선행하여야 하며, 학생인건비로 사용할 목적의 연구비를 해당 국가과제의 학생인건비 세목에 두고 관리하여서는 안 된다. </span></div><div class="none level0"><span style="0">[제12조에서의 이동, 기존 제13조는 제14조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000018" name="000018"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="249878">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249878">
+								<label for="ck249878" title="제14조(학생인건비 이체 요구) 선택/해제">
+								<input id="ck249878" type="checkbox" name="boxName" value="249878" style="border:0;" title="제14조(학생인건비 이체 요구) 선택/해제" onclick="thisCheckJo('249878');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249878", "@249857@249876@249878@");
+									thisAddClass("ck249878", "@249857@249876@249878@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249878', 'joHistory249878', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249878);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조(학생인건비 이체 요구)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">기관 세부계정 계정책임자는 매학기 시작 전에 해당 학과 또는 프로그램 소속 연구책임자계정 계정책임자에게 제11조 제3항에 따른 학생인건비를 학과계정으로 이체할 것을 요구하여야 하며, 연구책임자계정의 계정책임자는 부득이한 경우를 제외하고는 요구된 학생인건비를 기관 세부계정으로 즉시 이체하여야 한다. <개정 2022. 9. 28., 2026. 2. 20.> </span></div><div class="none level0"><span style="0">[제13조에서의 이동, 기존 제14조는 제15조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000019" name="000019"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="249879">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249879">
+								<label for="ck249879" title="제15조(기관 세부계정 학생인건비 반환 제한) 선택/해제">
+								<input id="ck249879" type="checkbox" name="boxName" value="249879" style="border:0;" title="제15조(기관 세부계정 학생인건비 반환 제한) 선택/해제" onclick="thisCheckJo('249879');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249879", "@249857@249876@249879@");
+									thisAddClass("ck249879", "@249857@249876@249879@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249879', 'joHistory249879', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249879);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조(기관 세부계정 학생인건비 반환 제한)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">연구책임자계정에서 기관 세부계정으로 이체된 학생인건비는 연구책임자계정으로 반환하지 않음을 원칙으로 한다. 다만, 오류 이체인 경우 또는 연구총괄부서장이 부득이하다고 인정하는 경우에 한하여 연구지원부서의 확인을 거쳐 반환할 수 있다. <개정 2026. 2. 20.> </span></div><div class="none level0"><span style="0">[제목 개정 2022. 9. 28.] </span></div><div class="none level0"><span style="0">[제목개정 2026. 2. 20.] </span></div><div class="none level0"><span style="0">[제14조에서의 이동, 기존 제15조는 제16조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="20" name="20"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p249880">
+						<label for ="ck249880" title="제4장 학생연구자 등록 선택/해제">
+						<input id="ck249880" type="checkbox" value="249880" style="border: 0;" title="제4장 학생연구자 등록 선택/해제" onclick="thisCheckJo('249880');"/>
+						</label>
+					제4장 학생연구자 등록</div>			
+					<script type="text/javascript">
+						thisAddDapth("p249880", "@249857@249880@@");
+						thisAddClass("ck249880", "@249857@249880@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000021" name="000021"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="249881">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249881">
+								<label for="ck249881" title="제16조(학생연구자의 등록) 선택/해제">
+								<input id="ck249881" type="checkbox" name="boxName" value="249881" style="border:0;" title="제16조(학생연구자의 등록) 선택/해제" onclick="thisCheckJo('249881');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249881", "@249857@249880@249881@");
+									thisAddClass("ck249881", "@249857@249880@249881@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249881', 'joHistory249881', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249881);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조(학생연구자의 등록)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">➀ 통합관리계정 책임자는 각 학위과정의 재학생을 국가과제에 참여(신규 및  후속 국가과제 준비 업무 수행 포함)시키기 위해서는 해당 재학생을 학생연구자로 통합관리계정 책임자계정에 등록하여야 한다. <개정 2022. 9. 28., 2023. 2. 28.> </span></div><div class="hang level1"><span style="0">② 기관 세부계정 계정책임자는 해당 학과 및 프로그램 소속 재학생을 학과 차원의 국가과제 연구활성화 관련 업무에 활용할 수 있다. 이 경우 해당 재학생을 학생연구자로 기관 세부계정에 등록하여야 한다. <개정 2022. 9. 28., 2023. 2. 28., 2026. 2. 20.> </span></div><div class="none level1"><span style="0">[제15조에서의 이동, 기존 제16조는 제17조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000022" name="000022"></a>
+				<a id="c017000000" name="c017000000"></a>
+				<div class="JO" id="249882">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249882">
+								<label for="ck249882" title="제17조(연간 활용계획 수립) 선택/해제">
+								<input id="ck249882" type="checkbox" name="boxName" value="249882" style="border:0;" title="제17조(연간 활용계획 수립) 선택/해제" onclick="thisCheckJo('249882');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249882", "@249857@249880@249882@");
+									thisAddClass("ck249882", "@249857@249880@249882@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249882', 'joHistory249882', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249882);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제17조(연간 활용계획 수립)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">연구책임자계정 계정책임자는 학생연구자의 운영규모, 구체적 역할 및 처우 등을 포함한 학생연구자의 연간 활용계획을 수립하도록 노력하여야 한다. 이 경우 연구책임자계정 계정책임자는 전년도 활용인원, 국가과제의 규모 및 학생인건비 재원 등을 고려하여 적정 학생연구자가 연구에 참여하도록 하여야 한다. </span></div><div class=""><span style="0">[본조신설 2022. 9. 28.] </span></div><div class="none level0"><span style="0">[기존 제17조는 제18조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="23" name="23"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p249883">
+						<label for ="ck249883" title="제5장 학생인건비 지급 선택/해제">
+						<input id="ck249883" type="checkbox" value="249883" style="border: 0;" title="제5장 학생인건비 지급 선택/해제" onclick="thisCheckJo('249883');"/>
+						</label>
+					제5장 학생인건비 지급</div>			
+					<script type="text/javascript">
+						thisAddDapth("p249883", "@249857@249883@@");
+						thisAddClass("ck249883", "@249857@249883@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000024" name="000024"></a>
+				<a id="c018000000" name="c018000000"></a>
+				<div class="JO" id="249884">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249884">
+								<label for="ck249884" title="제18조(학생인건비 지급방식) 선택/해제">
+								<input id="ck249884" type="checkbox" name="boxName" value="249884" style="border:0;" title="제18조(학생인건비 지급방식) 선택/해제" onclick="thisCheckJo('249884');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249884", "@249857@249883@249884@");
+									thisAddClass("ck249884", "@249857@249883@249884@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249884', 'joHistory249884', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249884);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제18조(학생인건비 지급방식)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">➀ 연구책임자계정의 학생인건비 지급방식은 학생연구자별로 지급금액을 달리할 수 있는 차등지급 방식으로 한다. </span></div><div class="none level0"><span style="0">➁ 기관 세부계정의 학생인건비 지급방식은 동일 학위과정 학생연구자에게 동일 금액을 지급하는 균등지급 방식으로 한다. <개정 2026. 2. 20.> </span></div><div class="none level0"><span style="0">➂ 기관 세부계정 계정책임자는 매학기 시작 전에 학과계정의 학위과정별 균등지급 금액을 정하고, 그 정해진 금액 및 결정 근거를 연구지원부서로 통보하여야 한다. <개정 2022. 9. 28., 2023. 2. 28., 2026. 2. 20.> </span></div><div class="none level0"><span style="0">[제16조에서의 이동, 기존 제18조는 제20조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000025" name="000025"></a>
+				<a id="c019000000" name="c019000000"></a>
+				<div class="JO" id="249885">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249885">
+								<label for="ck249885" title="제19조(학생인건비 지급대상) 선택/해제">
+								<input id="ck249885" type="checkbox" name="boxName" value="249885" style="border:0;" title="제19조(학생인건비 지급대상) 선택/해제" onclick="thisCheckJo('249885');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249885", "@249857@249883@249885@");
+									thisAddClass("ck249885", "@249857@249883@249885@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249885', 'joHistory249885', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249885);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제19조(학생인건비 지급대상)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">➀ 연구책임자계정의 학생인건비 지급대상은 연구책임자계정에 등록된 학생연구자로 한다. <개정 2022. 9. 28.> </span></div><div class="none level0"><span style="0">➁ 기관 세부계정의 학생인건비 지급대상은 기관 세부계정에 등록된 학생연구자를 대상으로 하며 해당 기관 세부계정의 계정책임자는 학생인건비의 형편을 고려하여 지급대상 인원을 조정할 수 있으며, 매학기 시작 전에 확정하고 그 확정된 인원 및 확정 근거를 연구지원부서로 제출하여야 한다. 다만 학기 중 학과계정 학생인건비 잔액, 소속 연구책임자계정 학생인건비 잔액 등을 고려하여 학과 또는 프로그램 내부회의를 거쳐 균등지급 대상자를 조정할 수 있으며 변경사항을 즉시 연구지원부서에 제출하여야 한다. <개정 2022. 9. 28., 2023. 2. 28., 2026. 2. 20.> </span></div><div class="ho level2"><span style="0">1. 삭제 <2023. 2. 28.> </span></div><div class="ho level2"><span style="0">2. 삭제 <2023. 2. 28.> </span></div><div class="none level2"><span style="0">➂ 삭제 <2023. 2. 28.> </span></div><div class="hang level1"><span style="0">④ 기관 세부계정의 학생인건비 재원이 허락하는 경우 제2항의 학생 인건비 지급대상에 동일 조건에 있는 학사과정 학생연구자도 포함시킬 수 있다. <개정 2023. 2. 28., 2026. 2. 20.> </span></div><div class="none level1"><span style="0">➄ 제1항 내지 제4항에 따른 학생인건비 지급대상 중 고용된 소속 기관이 있고 그 소속 기관에서 급여를 받는 학생연구자에 대한 학생인건비 지급 여부는 정부의 규정에 따른다. </span></div><div class="none level1"><span style="0">➅ 연구책임자계정 및 기관 세부계정 계정책임자는 정부 규정 또는 정부 규정을 근거로 마련된 기준에서 정한 경우를 제외하고는 학생인건비 지급 없이 각 학위과정의 재학생을 학생연구자로 활용할 수 없다. <개정 2022. 9. 28., 2026. 2. 20.> </span></div><div class="none level1"><span style="0">[제17조에서의 이동, 기존 제19조는 제21조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000026" name="000026"></a>
+				<a id="c020000000" name="c020000000"></a>
+				<div class="JO" id="249886">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249886">
+								<label for="ck249886" title="제20조(학생인건비 지급금액) 선택/해제">
+								<input id="ck249886" type="checkbox" name="boxName" value="249886" style="border:0;" title="제20조(학생인건비 지급금액) 선택/해제" onclick="thisCheckJo('249886');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249886", "@249857@249883@249886@");
+									thisAddClass("ck249886", "@249857@249883@249886@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249886', 'joHistory249886', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249886);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제20조(학생인건비 지급금액)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">➀ 연구책임자 계정에서 지급하는 학생인건비 금액은 계정책임자가 국가과제 전체에 대한 기여도를 산정하여 지급하되, 학생연구자가 복수의 통합관리계정에서 지급받는 월 학생인건비의 합은 다음 각 호의 금액을 초과할 수 없다. <개정 2022. 9. 28.> </span></div><div class="ho level2"><span style="0">1. 학사과정 : 130만원 <개정 2023. 2. 28.> </span></div><div class="ho level2"><span style="0">2. 석사과정 : 220만원 <개정 2023. 2. 28.> </span></div><div class="ho level2"><span style="0">3. 박사과정 : 300만원 </span></div><div class="none level2"><span style="0">➁ 연구책임자계정 계정책임자는 제1항에 따른 학생인건비 지급 금액 산정 시 학생연구자의 수행업무, 참여기간, 참여시간 등을 고려하여 합리적인 기준에 따라 공정하고 투명하게 산정하여야 한다. <개정 2022. 9. 28.> </span></div><div class="none level2"><span style="0">➂ 기관 세부계정에서 학생연구자에게 지급하는 학생인건비 금액은 제18조 제3항에 따라 해당 기관 세부계정의 계정책임자가 정한 학위과정별 균등지급 금액으로 한다. <개정 2022. 9. 28., 2026. 2. 20.> </span></div><div class="none level2"><span style="0">[제18조에서의 이동, 기존 제20조는 제22조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="27" name="27"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p249887">
+						<label for ="ck249887" title="제6장 연구참여확약서 작성 및 변경 선택/해제">
+						<input id="ck249887" type="checkbox" value="249887" style="border: 0;" title="제6장 연구참여확약서 작성 및 변경 선택/해제" onclick="thisCheckJo('249887');"/>
+						</label>
+					제6장 연구참여확약서 작성 및 변경</div>			
+					<script type="text/javascript">
+						thisAddDapth("p249887", "@249857@249887@@");
+						thisAddClass("ck249887", "@249857@249887@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000028" name="000028"></a>
+				<a id="c021000000" name="c021000000"></a>
+				<div class="JO" id="249888">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249888">
+								<label for="ck249888" title="제21조(연구참여확약서 작성) 선택/해제">
+								<input id="ck249888" type="checkbox" name="boxName" value="249888" style="border:0;" title="제21조(연구참여확약서 작성) 선택/해제" onclick="thisCheckJo('249888');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249888", "@249857@249887@249888@");
+									thisAddClass("ck249888", "@249857@249887@249888@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249888', 'joHistory249888', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249888);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제21조(연구참여확약서 작성)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">➀ 통합관리계정의 계정책임자가 학생인건비  지급대상 학생연구자에게 학생인건비를 지급하기 위해서는 연구참여확약서(붙임1, 이하‘확약서'라 한다)를 작성하여야 하며, 확약서는 학기단위(6개월)로 작성함을 원칙으로 한다. </span></div><div class="none level0"><span style="0">➁ 통합관리 계정의 계정책임자는 확약서 작성 시 학생연구자 및 총장(또는 전결권자)의 동의를 받아 확약서를 작성하여야 한다. <개정 2022. 9. 28., 2023. 2. 28.> </span></div><div class="none level0"><span style="0">➂ 삭제 <2023. 2. 28.> </span></div><div class="none level0"><span style="0">➃ 삭제 <2023. 2. 28.> </span></div><div class="none level0"><span style="0">➄ 기관 세부계정 계정책임자는 확약서 작성 시 기관 세부계정의 지급금액만 기입하되, 1개월 미만 참여(기여) 월에 대해서는 지급금액을 기입할 수 없다. <개정 2026. 2. 20.> </span></div><div class="none level0"><span style="0">➅ 삭제 <2023. 2. 28.> </span></div><div class="none level0"><span style="0">[제19조에서의 이동, 기존 제21조는 제23조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000029" name="000029"></a>
+				<a id="c022000000" name="c022000000"></a>
+				<div class="JO" id="249889">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249889">
+								<label for="ck249889" title="제22조(확약서 변경) 선택/해제">
+								<input id="ck249889" type="checkbox" name="boxName" value="249889" style="border:0;" title="제22조(확약서 변경) 선택/해제" onclick="thisCheckJo('249889');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249889", "@249857@249887@249889@");
+									thisAddClass("ck249889", "@249857@249887@249889@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249889', 'joHistory249889', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249889);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제22조(확약서 변경)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">➀ 모든 동의가 완료된 확약서는 원칙적으로 변경할 수 없다. 다만, 다음 각 호의 경우에는 해당 학생연구자, 해당 통합관리계정 계정책임자 및 총장(또는 전결권자)이 협의하여 변경할 수 있다. <개정 2022. 9. 28.> </span></div><div class="ho level2"><span style="0">1. 연구개발과제 협약 체결·변경·중단·해약 </span></div><div class="ho level2"><span style="0">2. 학생연구자 학적 변동 </span></div><div class="ho level2"><span style="0">3. 학생연구자 개인의 사정 </span></div><div class="ho level2"><span style="0">4. 학생연구자가 질병ㆍ실종ㆍ형사소추 등으로 업무 수행이 불가능한 경우 </span></div><div class="none level2"><span style="0">➁ 확약서 변경 시 당월 기준으로 경과 월의 학생인건비는 변경할 수 없다. 다만, 다음 각 호의 경우에는 경과 월의 학생인건비를 변경할 수 있다. </span></div><div class="ho level2"><span style="0">1. 당월의 학생인건비 지급신청 기간이 마감되지 않은 시점에서 지급신청을 하지 않은 직전 월의 학생인건비를 변경하는 경우 </span></div><div class="ho level2"><span style="0">2. 지급신청을 하지 않은 경과 월의 학생인건비를 0원으로 변경하는 경우 </span></div><div class="none level2"><span style="0">➂ 제1항의 단서조항에 따라 확약서를 변경하거나 제2항 단서조항의 제1호에 따라 학생인건비를 변경하는 경우 기관 세부계정의 학생인건비는 기 신청된 금액에 대해 0원으로 변경하는 것만 가능하고 학생인건비를 신청하지 않은 월에 대한 학생인건비 계상은 할 수 없다. <개정 2026. 2. 20.> </span></div><div class="none level2"><span style="0">[제20조에서의 이동, 기존 제22조는 제24조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="30" name="30"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p249890">
+						<label for ="ck249890" title="제7장 학생인건비 지급신청 및 집행비율 관리 선택/해제">
+						<input id="ck249890" type="checkbox" value="249890" style="border: 0;" title="제7장 학생인건비 지급신청 및 집행비율 관리 선택/해제" onclick="thisCheckJo('249890');"/>
+						</label>
+					제7장 학생인건비 지급신청 및 집행비율 관리</div>			
+					<script type="text/javascript">
+						thisAddDapth("p249890", "@249857@249890@@");
+						thisAddClass("ck249890", "@249857@249890@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000031" name="000031"></a>
+				<a id="c023000000" name="c023000000"></a>
+				<div class="JO" id="249891">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249891">
+								<label for="ck249891" title="제23조(학생인건비 지급) 선택/해제">
+								<input id="ck249891" type="checkbox" name="boxName" value="249891" style="border:0;" title="제23조(학생인건비 지급) 선택/해제" onclick="thisCheckJo('249891');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249891", "@249857@249890@249891@");
+									thisAddClass("ck249891", "@249857@249890@249891@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249891', 'joHistory249891', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249891);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제23조(학생인건비 지급)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 연구지원부서는 연구참여확약서가 적절히 작성되었는지 등을 확인하고 관리하여야 한다. <신설 2022. 9. 28.> </span></div><div class="none level1"><span style="0">➁ 연구책임자계정 및 기관 세부계정 계정책임자는 매월 학생인건비 지급신청 기간 내에 확약서에 명시된 학생연구자의 학생인건비에 대해 지급신청을 완료하여야 한다. <개정 2026. 2. 20.> </span></div><div class="none level1"><span style="0"><제1항에서의 이동, 기존 제2항은 제3항으로 이동 2022. 9. 28.> </span></div><div class="none level1"><span style="0">➂ 학생인건비 지급신청 당월 기준으로 경과 월의 학생인건비에 대해서는 지급신청을 할 수 없다. 다만, 당월의 학생인건비 지급신청 기간이 마감되지 않은 시점에서 지급신청을 하지 않은 직전 월의 학생인건비에 대해서는 지급신청을 할 수 있다. </span></div><div class="none level1"><span style="0"><제2항에서의 이동 2022. 9. 28.> </span></div><div class="none level1"><span style="0">➃ 과기원은 제2항과 제3항의 지급신청에 의해 매월 학생연구자 본인명의 계좌로 학생인건비를 이체한다. <신설 2022. 9. 28.> </span></div><div class="none level1"><span style="0">➄ 학생연구자의 계좌는 1인 1계좌를 원칙으로 한다. <신설 2022. 9. 28.> </span></div><div class="none level1"><span style="0">[제목변경 2022. 9. 28.] </span></div><div class="none level1"><span style="0">[제21조에서의 이동, 기존 제23조는 제25조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000032" name="000032"></a>
+				<a id="c024000000" name="c024000000"></a>
+				<div class="JO" id="249892">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249892">
+								<label for="ck249892" title="제24조(학생인건비 집행비율 관리) 선택/해제">
+								<input id="ck249892" type="checkbox" name="boxName" value="249892" style="border:0;" title="제24조(학생인건비 집행비율 관리) 선택/해제" onclick="thisCheckJo('249892');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249892", "@249857@249890@249892@");
+									thisAddClass("ck249892", "@249857@249890@249892@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249892', 'joHistory249892', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249892);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제24조(학생인건비 집행비율 관리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">➀ 연구책임자계정 및 기관 세부계정의 계정책임자는 해당 계정의 연도별 학생인건비 지급비율이 60% 이상이 되도록 관리하여야 한다. <개정 2026. 2. 20.> </span></div><div class="none level0"><span style="0">➁ 삭제 <2022. 9. 28.> </span></div><div class="none level0"><span style="0">[제22조에서의 이동, 기존 제24조는 제26조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="33" name="33"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p249893">
+						<label for ="ck249893" title="제8장 학생인건비 잔액 처리 선택/해제">
+						<input id="ck249893" type="checkbox" value="249893" style="border: 0;" title="제8장 학생인건비 잔액 처리 선택/해제" onclick="thisCheckJo('249893');"/>
+						</label>
+					제8장 학생인건비 잔액 처리</div>			
+					<script type="text/javascript">
+						thisAddDapth("p249893", "@249857@249893@@");
+						thisAddClass("ck249893", "@249857@249893@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000034" name="000034"></a>
+				<a id="c025000000" name="c025000000"></a>
+				<div class="JO" id="249894">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249894">
+								<label for="ck249894" title="제25조(이직, 퇴직, 소속 변경 등에 따른 학생인건비 잔액 처리) 선택/해제">
+								<input id="ck249894" type="checkbox" name="boxName" value="249894" style="border:0;" title="제25조(이직, 퇴직, 소속 변경 등에 따른 학생인건비 잔액 처리) 선택/해제" onclick="thisCheckJo('249894');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249894", "@249857@249893@249894@");
+									thisAddClass("ck249894", "@249857@249893@249894@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249894', 'joHistory249894', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249894);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제25조(이직, 퇴직, 소속 변경 등에 따른 학생인건비 잔액 처리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">➀ 연구책임자의 이직, 퇴직 및 참여제한, 연구협약의 해약 등에 따른 통합관리계정의 학생인건비 잔액 처리는 정부 규정에 따른다. </span></div><div class="none level0"><span style="0">➁ 학과 및 프로그램이 폐지되어 기관 세부계정을 사용할 수 없게 될 경우에는 단과대학장의 승인을 받아  동일 단과대학 내의 다른 기관 세부계정으로 학생인건비 잔액을 이체하여야 한다. <개정 2026. 2. 20.> </span></div><div class="hang level1"><span style="0">③ 제2항에도 불구하고 총장이 필요하다고 인정하는 경우에는 기관 세부계정 및 소속 연구책임자계정 학생인건비 잔액, 소속 연구책임자의 변경 후 소속 등을 고려하여 특정 통합관리계정으로 학생인건비 잔액을 이체할 수 있다. <신설 2026. 2. 20.> </span></div><div class="none level1"><span style="0">[제목개정 2026. 2. 20.] </span></div><div class="none level1"><span style="0">[제23조에서의 이동, 기존 제25조는 제27조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="35" name="35"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p249895">
+						<label for ="ck249895" title="제9장 학생인건비 유용 금지 선택/해제">
+						<input id="ck249895" type="checkbox" value="249895" style="border: 0;" title="제9장 학생인건비 유용 금지 선택/해제" onclick="thisCheckJo('249895');"/>
+						</label>
+					제9장 학생인건비 유용 금지</div>			
+					<script type="text/javascript">
+						thisAddDapth("p249895", "@249857@249895@@");
+						thisAddClass("ck249895", "@249857@249895@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000036" name="000036"></a>
+				<a id="c026000000" name="c026000000"></a>
+				<div class="JO" id="249896">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249896">
+								<label for="ck249896" title="제26조(학생인건비부당회수 등의 금지) 선택/해제">
+								<input id="ck249896" type="checkbox" name="boxName" value="249896" style="border:0;" title="제26조(학생인건비부당회수 등의 금지) 선택/해제" onclick="thisCheckJo('249896');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249896", "@249857@249895@249896@");
+									thisAddClass("ck249896", "@249857@249895@249896@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249896', 'joHistory249896', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249896);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제26조(학생인건비부당회수 등의 금지)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">➀ 연구책임자 등 누구든지 학생인건비를 학생연구자에게 지급하지 않고 다른 용도로 사용하거나 학생연구자에게 지급된 인건비를 회수하여 관리 및 사용하여서는 안 되며, 과기원은 학생인건비부당회수가 발생하지 않도록 하기 위해 노력하여야 한다. <개정 2022. 9. 28., 2026. 2. 20.> </span></div><div class="none level0"><span style="0">➁ 학생연구자의 경우에도 학생인건비부당회수 행위에 동참하여서는 안 된다. <개정 2026. 2. 20.> </span></div><div class="none level0"><span style="0">[제24조에서의 이동, 기존 제26조는 제28조로 이동 2022. 9. 28.] </span></div><div class="none level0"><span style="0">[제목개정 2026. 2. 20.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="37" name="37"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p249897">
+						<label for ="ck249897" title="제10장 보험가입 선택/해제">
+						<input id="ck249897" type="checkbox" value="249897" style="border: 0;" title="제10장 보험가입 선택/해제" onclick="thisCheckJo('249897');"/>
+						</label>
+					제10장 보험가입</div>			
+					<script type="text/javascript">
+						thisAddDapth("p249897", "@249857@249897@@");
+						thisAddClass("ck249897", "@249857@249897@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000038" name="000038"></a>
+				<a id="c027000000" name="c027000000"></a>
+				<div class="JO" id="249898">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249898">
+								<label for="ck249898" title="제27조(보험가입) 선택/해제">
+								<input id="ck249898" type="checkbox" name="boxName" value="249898" style="border:0;" title="제27조(보험가입) 선택/해제" onclick="thisCheckJo('249898');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249898", "@249857@249897@249898@");
+									thisAddClass("ck249898", "@249857@249897@249898@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249898', 'joHistory249898', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249898);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제27조(보험가입)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">➀학생연구자의 상해·사망에 대비하기 위한「연구실 안전환경 조성에 관한 법률」제26조에 따른 보험가입은 학생의료상조회 운영 부서에서 주관하여 가입한다. <개정 2022. 9. 28.> </span></div><div class="none level0"><span style="0">➁「산업재해보상보험법」제123조의2에 따른 학생연구자에 대한 산업재해보상보험 가입은 인사관리부서에서 주관하여 가입한다. <신설 2022. 9. 28.> </span></div><div class="none level0"><span style="0">[제25조에서의 이동, 기존 제27조는 제30조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="39" name="39"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p249899">
+						<label for ="ck249899" title="제11장 학생연구자 인권 및 권익 보호 선택/해제">
+						<input id="ck249899" type="checkbox" value="249899" style="border: 0;" title="제11장 학생연구자 인권 및 권익 보호 선택/해제" onclick="thisCheckJo('249899');"/>
+						</label>
+					제11장 학생연구자 인권 및 권익 보호</div>			
+					<script type="text/javascript">
+						thisAddDapth("p249899", "@249857@249899@@");
+						thisAddClass("ck249899", "@249857@249899@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000040" name="000040"></a>
+				<a id="c028000000" name="c028000000"></a>
+				<div class="JO" id="249900">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249900">
+								<label for="ck249900" title="제28조(인권 침해 금지) 선택/해제">
+								<input id="ck249900" type="checkbox" name="boxName" value="249900" style="border:0;" title="제28조(인권 침해 금지) 선택/해제" onclick="thisCheckJo('249900');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249900", "@249857@249899@249900@");
+									thisAddClass("ck249900", "@249857@249899@249900@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249900', 'joHistory249900', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249900);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제28조(인권 침해 금지)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">연구책임자는 학생연구자에게 폭언, 폭행, 성추행, 성희롱 등 인간으로서의 존엄을 해치는 행위를 하여서는 안 된다. </span></div><div class="none level0"><span style="0">[제26조에서의 이동, 기존 제28조는 제31조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000041" name="000041"></a>
+				<a id="c029000000" name="c029000000"></a>
+				<div class="JO" id="249901">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249901">
+								<label for="ck249901" title="제29조(연구활동 및 학업 병행 보장) 선택/해제">
+								<input id="ck249901" type="checkbox" name="boxName" value="249901" style="border:0;" title="제29조(연구활동 및 학업 병행 보장) 선택/해제" onclick="thisCheckJo('249901');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249901", "@249857@249899@249901@");
+									thisAddClass("ck249901", "@249857@249899@249901@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249901', 'joHistory249901', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249901);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제29조(연구활동 및 학업 병행 보장)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">연구책임자는 학생연구자가 연구에 참여하는 동안 자율적인 연구활동과 학업을 병행할 수 있도록 노력하여야 한다. </span></div><div class=""><span style="0">[본조신설 2022. 9. 28.] </span></div><div class="none level0"><span style="0">[기존 제29조는 제32조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000042" name="000042"></a>
+				<a id="c030000000" name="c030000000"></a>
+				<div class="JO" id="249902">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249902">
+								<label for="ck249902" title="제30조(휴식보장) 선택/해제">
+								<input id="ck249902" type="checkbox" name="boxName" value="249902" style="border:0;" title="제30조(휴식보장) 선택/해제" onclick="thisCheckJo('249902');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249902", "@249857@249899@249902@");
+									thisAddClass("ck249902", "@249857@249899@249902@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249902', 'joHistory249902', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249902);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제30조(휴식보장)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">연구책임자는 학생연구자의 건강하고 지속적인 연구 활동을 위해 충분하고 적절한 휴식을 제공하여야 한다. </span></div><div class="none level0"><span style="0">[제27조에서의 이동, 기존 제30조는 제34조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000043" name="000043"></a>
+				<a id="c031000000" name="c031000000"></a>
+				<div class="JO" id="249903">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249903">
+								<label for="ck249903" title="제31조(부당업무 지시거부) 선택/해제">
+								<input id="ck249903" type="checkbox" name="boxName" value="249903" style="border:0;" title="제31조(부당업무 지시거부) 선택/해제" onclick="thisCheckJo('249903');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249903", "@249857@249899@249903@");
+									thisAddClass("ck249903", "@249857@249899@249903@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249903', 'joHistory249903', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249903);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제31조(부당업무 지시거부)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">학생연구자는 연구책임자가 연구 내용과 무관한 업무를 지시하거나 확약서에 명시되지 않은 활동이나 사적업무 동원 등 부당 업무를 거부할 수 있다. <개정 2022. 9. 28.> </span></div><div class="none level0"><span style="0">[제목개정 2022. 9. 28.] </span></div><div class="none level0"><span style="0">[제28조에서의 이동, 기존 제31조는 제35조로 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000044" name="000044"></a>
+				<a id="c032000000" name="c032000000"></a>
+				<div class="JO" id="249904">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249904">
+								<label for="ck249904" title="제32조(연구비 정보 공개) 선택/해제">
+								<input id="ck249904" type="checkbox" name="boxName" value="249904" style="border:0;" title="제32조(연구비 정보 공개) 선택/해제" onclick="thisCheckJo('249904');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249904", "@249857@249899@249904@");
+									thisAddClass("ck249904", "@249857@249899@249904@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249904', 'joHistory249904', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249904);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제32조(연구비 정보 공개)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">학생연구자는 자신이 참여하는 국가과제의 연구비 규모, 연구비 집행내역 등의 정보를 연구책임자 또는 과기원에 요청할 수 있으며, 이 경우 연구책임자 또는 과기원은 해당 정보를 공개하여야 한다. </span></div><div class="none level0"><span style="0">다만, 다른 학생연구자에 대한 비용 지출내역 등 개인정보 관련 사항은 제외한다. </span></div><div class="none level0"><span style="0">[제29조에서의 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000045" name="000045"></a>
+				<a id="c033000000" name="c033000000"></a>
+				<div class="JO" id="249905">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249905">
+								<label for="ck249905" title="제33조(학생연구자의 개선요구) 선택/해제">
+								<input id="ck249905" type="checkbox" name="boxName" value="249905" style="border:0;" title="제33조(학생연구자의 개선요구) 선택/해제" onclick="thisCheckJo('249905');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249905", "@249857@249899@249905@");
+									thisAddClass("ck249905", "@249857@249899@249905@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249905', 'joHistory249905', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249905);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제33조(학생연구자의 개선요구)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">학생연구자는 연구책임자 등이 본 규정을 위반한 경우 연구책임자 등에게 개선을 요구할 수 있으며, 필요 시 연구지원부서로 고충처리를 요청할 수 있다. </span></div><div class=""><span style="0">[본조신설 2022. 9. 28] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000046" name="000046"></a>
+				<a id="c034000000" name="c034000000"></a>
+				<div class="JO" id="249906">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249906">
+								<label for="ck249906" title="제34조(고충처리) 선택/해제">
+								<input id="ck249906" type="checkbox" name="boxName" value="249906" style="border:0;" title="제34조(고충처리) 선택/해제" onclick="thisCheckJo('249906');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249906", "@249857@249899@249906@");
+									thisAddClass("ck249906", "@249857@249899@249906@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249906', 'joHistory249906', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249906);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제34조(고충처리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 연구지원부서는 학생연구자로부터 확약서 조건 위반, 인권 및 권익 침해 등과 관련된 고충을 접수받은 경우에는 해당  고충이 비공개 원칙하에 신속히 해결 되도록 노력하여야 한다. <개정 2022. 9. 28.> </span></div><div class="hang level1"><span style="0">② 연구지원부서는 제1항에 따른 노력에도 불구하고 관련 당사자 간에 원만한 해결이 어렵다고 판단될 경우에는 과기원 내 관련 부서 등에 협조를 요청할 수 있다. </span></div><div class="none level1"><span style="0">[제30조에서의 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="47" name="47"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p249907">
+						<label for ="ck249907" title="제12장 운영현황 자체점검 선택/해제">
+						<input id="ck249907" type="checkbox" value="249907" style="border: 0;" title="제12장 운영현황 자체점검 선택/해제" onclick="thisCheckJo('249907');"/>
+						</label>
+					제12장 운영현황 자체점검</div>			
+					<script type="text/javascript">
+						thisAddDapth("p249907", "@249857@249907@@");
+						thisAddClass("ck249907", "@249857@249907@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000048" name="000048"></a>
+				<a id="c035000000" name="c035000000"></a>
+				<div class="JO" id="249908">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p249908">
+								<label for="ck249908" title="제35조(운영현황 자체점검) 선택/해제">
+								<input id="ck249908" type="checkbox" name="boxName" value="249908" style="border:0;" title="제35조(운영현황 자체점검) 선택/해제" onclick="thisCheckJo('249908');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p249908", "@249857@249907@249908@");
+									thisAddClass("ck249908", "@249857@249907@249908@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=685&SEQ_HISTORY=3862&SEQ_CONTENTS=249908', 'joHistory249908', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(249908);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제35조(운영현황 자체점검)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 연구지원부서는 과학기술정보통신부의「국가연구개발사업 연구개발비 사용 기준」제93조 제1항에 따라 학생인건비 통합관리 전반에 대해 연 1회 이상 자체점검을 실시하고 학생인건비 통합관리 운영현황 자체점검 결과표(붙임2)를 작성하여야 한다. </span></div><div class="hang level1"><span style="0">② 연구지원부서는 제1항에 따른 자체점검 결과 필요한 사항은 빠른 시일 내에 조치가 되도록 노력하여야 한다. </span></div><div class="none level1"><span style="0">[제31조에서의 이동 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="49"></a>
+				<a name=""></a>
+				<div id="p249909" class="addenda" align="center">
+				<label for ="ck249909" title="부   칙 <2021. 11. 11.> 선택/해제">
+				<input id="ck249909" type="checkbox" value="249909" style="border: 0;" title="부   칙 <2021. 11. 11.> 선택/해제" onclick="thisCheckJo('249909');"/>
+				</label>
+				<span class="addenda">부   칙 <2021. 11. 11.></span></div>
+				<div id="249909">
+                	<div class="none"><span style="0">이 규정은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="50"></a>
+				<a name=""></a>
+				<div id="p249910" class="addenda" align="center">
+				<label for ="ck249910" title="부   칙 <2022. 09. 28.> 선택/해제">
+				<input id="ck249910" type="checkbox" value="249910" style="border: 0;" title="부   칙 <2022. 09. 28.> 선택/해제" onclick="thisCheckJo('249910');"/>
+				</label>
+				<span class="addenda">부   칙 <2022. 09. 28.></span></div>
+				<div id="249910">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 규정은 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(다른 원규의 개정)</div><div class="none"><span style="0"><a href="javascript:golink('3', '95', '','', '');">원규관리요령</a> 별표 제9호의 연구지원팀 규정/요령명에 ‘<a href="javascript:golink('3', '685', '','', '');">학생연구자 지원규정</a>'을 신설한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="53"></a>
+				<a name=""></a>
+				<div id="p249911" class="addenda" align="center">
+				<label for ="ck249911" title="부 칙 <2023. 2. 28.> 선택/해제">
+				<input id="ck249911" type="checkbox" value="249911" style="border: 0;" title="부 칙 <2023. 2. 28.> 선택/해제" onclick="thisCheckJo('249911');"/>
+				</label>
+				<span class="addenda">부 칙 <2023. 2. 28.></span></div>
+				<div id="249911">
+                	<div class="JO"><div class="article">제1조 (시행일)</div><div class="none"><span style="0">이 규정은 총장이 공포한 날로부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조 (적용례)</div><div class="none"><span style="0">이 개정규정은 2023년 봄학기부터 적용한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="56"></a>
+				<a name=""></a>
+				<div id="p249912" class="addenda" align="center">
+				<label for ="ck249912" title="부 칙 <2026. 2. 20.> 선택/해제">
+				<input id="ck249912" type="checkbox" value="249912" style="border: 0;" title="부 칙 <2026. 2. 20.> 선택/해제" onclick="thisCheckJo('249912');"/>
+				</label>
+				<span class="addenda">부 칙 <2026. 2. 20.></span></div>
+				<div id="249912">
+                	<div class="none"><span style="0">이 규정은 총장이 공포한 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[붙임1] 연구기관(학과)단위 연구참여확약서.hwp</span>
+						
+	                		<a href="javascript:fileDown('20086', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2026/3/upload_2163249297890511932_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[붙임2] 학생인건비 통합관리 운영현황 자체점검 결과표.hwp</span>
+						
+	                		<a href="javascript:fileDown('20088', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2026/3/upload_2163249297890511932_3.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

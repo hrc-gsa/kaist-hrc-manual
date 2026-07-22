@@ -1,0 +1,1375 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="429">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">한국과학기술원 부설 한국과학영재학교 급여규정(ch4-01-289)</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="38055" style="border: 0;" title="원규명 선택" /><center>한국과학기술원 부설 한국과학영재학교 급여규정(ch4-01-289)</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 한국과학영재학교
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="38056" style="border: 0;" title="연혁 선택" />제정 2018.1.12.
+						</label>
+					</div>
+					<div class="history" style="display:none;">제정 2018.1.12.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="1" name="1"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p38057">
+						<label for ="ck38057" title="제 1 장  총 칙 선택/해제">
+						<input id="ck38057" type="checkbox" value="38057" style="border: 0;" title="제 1 장  총 칙 선택/해제" onclick="thisCheckJo('38057');"/>
+						</label>
+					제 1 장  총 칙</div>			
+					<script type="text/javascript">
+						thisAddDapth("p38057", "@38055@38057@@");
+						thisAddClass("ck38057", "@38055@38057@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="38058">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p38058">
+								<label for="ck38058" title="제1조(목적) 선택/해제">
+								<input id="ck38058" type="checkbox" name="boxName" value="38058" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('38058');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p38058", "@38055@38057@38058@");
+									thisAddClass("ck38058", "@38055@38057@38058@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS=38058', 'joHistory38058', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(38058);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정은 한국과학기술원 부설 한국과학영재학교(이하 "본교"라 한다) 교직원의 급여에 관한 사항을 정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="38059">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p38059">
+								<label for="ck38059" title="제2조(용어의 정의) 선택/해제">
+								<input id="ck38059" type="checkbox" name="boxName" value="38059" style="border:0;" title="제2조(용어의 정의) 선택/해제" onclick="thisCheckJo('38059');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p38059", "@38055@38057@38059@");
+									thisAddClass("ck38059", "@38055@38057@38059@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS=38059', 'joHistory38059', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(38059);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(용어의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정에서 사용하는 용어의 정의는 다음 각 호와 같다. </span></div><div class="ho level2"><span style="0">1. "급여"란 연봉과 제수당을 합한 금액을 말한다. </span></div><div class="ho level2"><span style="0">2. "연봉"이란 교직원에게 지급되는 1년 단위의 급여로서 고정급과 성과급으로 구성한다. </span></div><div class="ho level2"><span style="0">3. "고정급"이란 연봉 중 기본급 성격의 누적 급여를 말한다. </span></div><div class="ho level2"><span style="0">4. "성과급"이란 연봉 중 매년 업적평가결과에 따라 개인별로 차등지급하는 보상적 성격의 비 누적 급여를 말한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="38060">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p38060">
+								<label for="ck38060" title="제3조(급여체계) 선택/해제">
+								<input id="ck38060" type="checkbox" name="boxName" value="38060" style="border:0;" title="제3조(급여체계) 선택/해제" onclick="thisCheckJo('38060');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p38060", "@38055@38057@38060@");
+									thisAddClass("ck38060", "@38055@38057@38060@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS=38060', 'joHistory38060', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(38060);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(급여체계)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">교직원의 급여체계는 다음 각 호와 같다. </span></div><div class="ho level2"><span style="0">1. 연봉 </span></div><div class="mok level3"><span style="0">가. 고정급 </span></div><div class="mok level3"><span style="0">나. 성과급 </span></div><div class="ho level2"><span style="0">2. 제수당 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="38061">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p38061">
+								<label for="ck38061" title="제4조(지급제도) 선택/해제">
+								<input id="ck38061" type="checkbox" name="boxName" value="38061" style="border:0;" title="제4조(지급제도) 선택/해제" onclick="thisCheckJo('38061');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p38061", "@38055@38057@38061@");
+									thisAddClass("ck38061", "@38055@38057@38061@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS=38061', 'joHistory38061', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(38061);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(지급제도)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①교장의 연봉은 이사회에서 정하는 바에 따라 지급한다. </span></div><div class="hang level1"><span style="0">②교장을 제외한 교원의 연봉은 호봉제에 의한 고정급과 교원평가에 의한 성과급을 지급한다. </span></div><div class="hang level1"><span style="0">③직원의 급여는 연봉제에 의해 지급하되 직원평가에 의한 성과급을 지급할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="38062">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p38062">
+								<label for="ck38062" title="제5조(임금피크제) 선택/해제">
+								<input id="ck38062" type="checkbox" name="boxName" value="38062" style="border:0;" title="제5조(임금피크제) 선택/해제" onclick="thisCheckJo('38062');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p38062", "@38055@38057@38062@");
+									thisAddClass("ck38062", "@38055@38057@38062@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS=38062', 'joHistory38062', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(38062);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(임금피크제)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①기관 인력 운영의 효율성 제고와 청년 고용 촉진을 위하여 임금피크제를 실시한다. </span></div><div class="hang level1"><span style="0">②전항의 "임금피크제"라 함은 정년에 도달하기 이전 일정기간의 급여를 일정비율 감액하는 제도를 말한다. </span></div><div class="hang level1"><span style="0">③임금피크제 시행에 필요한 세부사항은 교장이 따로 정한다. </span></div><div class="none level0"><span style="0"> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="7" name="7"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p38063">
+						<label for ="ck38063" title="제 2 장 급여의 산정 및 지급 선택/해제">
+						<input id="ck38063" type="checkbox" value="38063" style="border: 0;" title="제 2 장 급여의 산정 및 지급 선택/해제" onclick="thisCheckJo('38063');"/>
+						</label>
+					제 2 장 급여의 산정 및 지급</div>			
+					<script type="text/javascript">
+						thisAddDapth("p38063", "@38055@38063@@");
+						thisAddClass("ck38063", "@38055@38063@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="38064">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p38064">
+								<label for="ck38064" title="제6조(산정방법) 선택/해제">
+								<input id="ck38064" type="checkbox" name="boxName" value="38064" style="border:0;" title="제6조(산정방법) 선택/해제" onclick="thisCheckJo('38064');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p38064", "@38055@38063@38064@");
+									thisAddClass("ck38064", "@38055@38063@38064@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS=38064', 'joHistory38064', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(38064);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(산정방법)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">연봉의 산정은 다음 각 호에 의한다. </span></div><div class="ho level2"><span style="0">1. 연봉의 일할액은 연봉계약액을 365일로 제하여 산출한다. </span></div><div class="ho level2"><span style="0">2. 연봉계산상 원 미만의 액수는 절삭한다. </span></div><div class="ho level2"><span style="0">3. 신규채용자의 연봉은 출근일로부터 일할 계산한다. </span></div><div class="ho level2"><span style="0">4. 승진, 정직, 감봉 또는 복직에 의한 연봉은 발령일로부터 계산한다. </span></div><div class="ho level2"><span style="0">5. 퇴직, 휴직 또는 임용기간이 만료 된 자로서 본교의 업무 처리상 계속 집무할 때에는 그 기간 분은 일할 계산하여 지급한다. </span></div><div class="ho level2"><span style="0">6. 퇴직, 휴직 또는 임용기간이 만료 되었을 때에는 근무일수에 따라 일할 계산하여 지급한다. </span></div><div class="ho level2"><span style="0">7. 장기 해외출장자와 전일제 자질향상 훈련자에 대하여는 교장이 정하는 바에 따라 연봉을 제한할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="38065">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p38065">
+								<label for="ck38065" title="제7조(지급일) 선택/해제">
+								<input id="ck38065" type="checkbox" name="boxName" value="38065" style="border:0;" title="제7조(지급일) 선택/해제" onclick="thisCheckJo('38065');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p38065", "@38055@38063@38065@");
+									thisAddClass("ck38065", "@38055@38063@38065@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS=38065', 'joHistory38065', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(38065);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(지급일)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">교직원의 급여는 월단위로 매월 17일에 지급한다. 다만, 지급일이 토ㆍ일요일 또는 공휴일일 때에는 전일에 지급한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="38066">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p38066">
+								<label for="ck38066" title="제8조(겸무급여) 선택/해제">
+								<input id="ck38066" type="checkbox" name="boxName" value="38066" style="border:0;" title="제8조(겸무급여) 선택/해제" onclick="thisCheckJo('38066');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p38066", "@38055@38063@38066@");
+									thisAddClass("ck38066", "@38055@38063@38066@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS=38066', 'joHistory38066', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(38066);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(겸무급여)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">교직원이 본 직무이외에 다른 직무를 겸할 때에는 겸무에 따른 급여는 지급하지 아니한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="38067">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p38067">
+								<label for="ck38067" title="제9조(휴직자의 급여) 선택/해제">
+								<input id="ck38067" type="checkbox" name="boxName" value="38067" style="border:0;" title="제9조(휴직자의 급여) 선택/해제" onclick="thisCheckJo('38067');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p38067", "@38055@38063@38067@");
+									thisAddClass("ck38067", "@38055@38063@38067@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS=38067', 'joHistory38067', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(38067);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조(휴직자의 급여)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">휴직 교직원에 대하여는 휴직기간 중 다음 각 호의 급여액을 지급한다. </span></div><div class="ho level2"><span style="0">1. 고정급의 100%를 지급할 수 있는 경우는 본교의 직무수행으로 인한 상병으로 장기요양을 위하여 휴직하였을 때 </span></div><div class="ho level2"><span style="0">2. 고정급의 60%를 지급할 수 있는 경우는 직무수행으로 인한 경우를 제외한 신체, 정신상의 장애로 장기휴양 또는 치료를 위하여 휴직하였을 때 </span></div><div class="ho level2"><span style="0">3. 무급으로 할 수 있는 경우는 제1호 및 제2호에 규정된 사유이외에 본인의 사정에 의하여 휴직하였을 때 </span></div><div class="ho level2"><span style="0">4. 육아휴직급여의 지급 등에 관한 세부사항은 고용보험법 시행령을 준용한다. 다만, 자녀 1명에 대한 총 휴직기간이 1년을 넘는 경우에는 지급하지 아니한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="38068">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p38068">
+								<label for="ck38068" title="제10조(급여감액) 선택/해제">
+								<input id="ck38068" type="checkbox" name="boxName" value="38068" style="border:0;" title="제10조(급여감액) 선택/해제" onclick="thisCheckJo('38068');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p38068", "@38055@38063@38068@");
+									thisAddClass("ck38068", "@38055@38063@38068@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS=38068', 'joHistory38068', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(38068);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조(급여감액)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①<a href="javascript:golink('1', '75', 'c039000000', '', '');">한국과학기술원 부설 한국과학영재학교 인사규정 제39조</a>에 의거 대기명령을 받은 교직원에 대하여는 교장이 따로 정하는 바에 따라 급여를 감액 지급할 수 있다. </span></div><div class="hang level1"><span style="0">②징계를 받은 교직원에 대하여는 <a href="javascript:golink('3', '76', '','', '');">한국과학기술원 부설 한국과학영재학교 징계규정</a>에 의거하여 급여를 감액 지급한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="38069">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p38069">
+								<label for="ck38069" title="제11조(선불제도) 선택/해제">
+								<input id="ck38069" type="checkbox" name="boxName" value="38069" style="border:0;" title="제11조(선불제도) 선택/해제" onclick="thisCheckJo('38069');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p38069", "@38055@38063@38069@");
+									thisAddClass("ck38069", "@38055@38063@38069@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS=38069', 'joHistory38069', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(38069);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조(선불제도)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">교직원이 해외파견될 경우 그 기간이 3개월 이상일 때에는 12개월분 내에서 고정급을 선불할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="38070">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p38070">
+								<label for="ck38070" title="제12조(출납 및 위험수당) 선택/해제">
+								<input id="ck38070" type="checkbox" name="boxName" value="38070" style="border:0;" title="제12조(출납 및 위험수당) 선택/해제" onclick="thisCheckJo('38070');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p38070", "@38055@38063@38070@");
+									thisAddClass("ck38070", "@38055@38063@38070@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS=38070', 'joHistory38070', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(38070);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조(출납 및 위험수당)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">현금의 출납업무를 담당하는 직원에 대하여는 출납수당을, 위험지역에 근무하거나 위험물을 취급하는 직원에 대하여는 위험수당을 지급하되, 세부지급기준은 교장이 따로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="38071">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p38071">
+								<label for="ck38071" title="제13조(장기근속수당) 선택/해제">
+								<input id="ck38071" type="checkbox" name="boxName" value="38071" style="border:0;" title="제13조(장기근속수당) 선택/해제" onclick="thisCheckJo('38071');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p38071", "@38055@38063@38071@");
+									thisAddClass("ck38071", "@38055@38063@38071@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS=38071', 'joHistory38071', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(38071);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조(장기근속수당)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">본교 근무년수 10년 이상 된 기능직 직원에게 장기근속수당을 지급하되, 세부지급기준은 교장이 따로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="38072">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p38072">
+								<label for="ck38072" title="제14조(기타 수당) 선택/해제">
+								<input id="ck38072" type="checkbox" name="boxName" value="38072" style="border:0;" title="제14조(기타 수당) 선택/해제" onclick="thisCheckJo('38072');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p38072", "@38055@38063@38072@");
+									thisAddClass("ck38072", "@38055@38063@38072@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS=38072', 'joHistory38072', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(38072);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조(기타 수당)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제12조 및 제13조 외 제3조 제2호에 의거 기타 수당을 지급할 수 있으며 세부지급기준은 교장이 따로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="17" name="17"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p38073">
+						<label for ="ck38073" title="제 3 장  퇴직금 선택/해제">
+						<input id="ck38073" type="checkbox" value="38073" style="border: 0;" title="제 3 장  퇴직금 선택/해제" onclick="thisCheckJo('38073');"/>
+						</label>
+					제 3 장  퇴직금</div>			
+					<script type="text/javascript">
+						thisAddDapth("p38073", "@38055@38073@@");
+						thisAddClass("ck38073", "@38055@38073@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000018" name="000018"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="38074">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p38074">
+								<label for="ck38074" title="제15조(적용대상) 선택/해제">
+								<input id="ck38074" type="checkbox" name="boxName" value="38074" style="border:0;" title="제15조(적용대상) 선택/해제" onclick="thisCheckJo('38074');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p38074", "@38055@38073@38074@");
+									thisAddClass("ck38074", "@38055@38073@38074@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS=38074', 'joHistory38074', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(38074);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조(적용대상)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">본교 별정직 및 임시직에게 적용하며, 정규직 교직원에 대하여는 사립학교교직원연금법이 정하는 바에 의한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000019" name="000019"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="38075">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p38075">
+								<label for="ck38075" title="제16조(퇴직금 지급조건) 선택/해제">
+								<input id="ck38075" type="checkbox" name="boxName" value="38075" style="border:0;" title="제16조(퇴직금 지급조건) 선택/해제" onclick="thisCheckJo('38075');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p38075", "@38055@38073@38075@");
+									thisAddClass("ck38075", "@38055@38073@38075@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS=38075', 'joHistory38075', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(38075);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조(퇴직금 지급조건)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">퇴직금은 만 1년 이상 근속한 교직원이 퇴직할 경우에 지급한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000020" name="000020"></a>
+				<a id="c017000000" name="c017000000"></a>
+				<div class="JO" id="38076">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p38076">
+								<label for="ck38076" title="제17조(퇴직금 지급기준) 선택/해제">
+								<input id="ck38076" type="checkbox" name="boxName" value="38076" style="border:0;" title="제17조(퇴직금 지급기준) 선택/해제" onclick="thisCheckJo('38076');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p38076", "@38055@38073@38076@");
+									thisAddClass("ck38076", "@38055@38073@38076@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS=38076', 'joHistory38076', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(38076);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제17조(퇴직금 지급기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①퇴직금은 근속년수 1년당 1개월(30일)분의 월 평균임금을 지급한다. </span></div><div class="hang level1"><span style="0">②근속년수는 교직원으로 임용된 날로부터 퇴직한 날까지를 계산하되, 1년을 초과하는 기간은 월할 계산하며 1개월 미만의 경우 일할 계산한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000021" name="000021"></a>
+				<a id="c018000000" name="c018000000"></a>
+				<div class="JO" id="38077">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p38077">
+								<label for="ck38077" title="제18조(지급방법) 선택/해제">
+								<input id="ck38077" type="checkbox" name="boxName" value="38077" style="border:0;" title="제18조(지급방법) 선택/해제" onclick="thisCheckJo('38077');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p38077", "@38055@38073@38077@");
+									thisAddClass("ck38077", "@38055@38073@38077@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS=38077', 'joHistory38077', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(38077);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제18조(지급방법)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">퇴직금은 청구시부터 2주일 이내에 총액을 통화로서 지급한다. 다만, 당사자간의 합의에 의하여 기일을 연장할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000022" name="000022"></a>
+				<a id="c019000000" name="c019000000"></a>
+				<div class="JO" id="38078">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p38078">
+								<label for="ck38078" title="제19조(퇴직금의 시효) 선택/해제">
+								<input id="ck38078" type="checkbox" name="boxName" value="38078" style="border:0;" title="제19조(퇴직금의 시효) 선택/해제" onclick="thisCheckJo('38078');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p38078", "@38055@38073@38078@");
+									thisAddClass("ck38078", "@38055@38073@38078@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS=38078', 'joHistory38078', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(38078);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제19조(퇴직금의 시효)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정에 따른 퇴직금을 받을 권리는 3년간 행사하지 아니하면 시효로 인하여 소멸한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="23" name="23"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p38079">
+						<label for ="ck38079" title="제 4 장  보 칙 선택/해제">
+						<input id="ck38079" type="checkbox" value="38079" style="border: 0;" title="제 4 장  보 칙 선택/해제" onclick="thisCheckJo('38079');"/>
+						</label>
+					제 4 장  보 칙</div>			
+					<script type="text/javascript">
+						thisAddDapth("p38079", "@38055@38079@@");
+						thisAddClass("ck38079", "@38055@38079@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000024" name="000024"></a>
+				<a id="c020000000" name="c020000000"></a>
+				<div class="JO" id="38080">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p38080">
+								<label for="ck38080" title="제20조(별정직에 대한 급여) 선택/해제">
+								<input id="ck38080" type="checkbox" name="boxName" value="38080" style="border:0;" title="제20조(별정직에 대한 급여) 선택/해제" onclick="thisCheckJo('38080');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p38080", "@38055@38079@38080@");
+									thisAddClass("ck38080", "@38055@38079@38080@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS=38080', 'joHistory38080', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(38080);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제20조(별정직에 대한 급여)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">별정직에 대한 급여는 교장이 따로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000025" name="000025"></a>
+				<a id="c021000000" name="c021000000"></a>
+				<div class="JO" id="38081">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p38081">
+								<label for="ck38081" title="제21조(위임규정) 선택/해제">
+								<input id="ck38081" type="checkbox" name="boxName" value="38081" style="border:0;" title="제21조(위임규정) 선택/해제" onclick="thisCheckJo('38081');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p38081", "@38055@38079@38081@");
+									thisAddClass("ck38081", "@38055@38079@38081@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=73&SEQ_HISTORY=429&SEQ_CONTENTS=38081', 'joHistory38081', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(38081);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제21조(위임규정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제3조에 규정된 급여로서 이 규정에 정하지 않은 세부사항에 대하여는 교장이 따로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="26"></a>
+				<a name=""></a>
+				<div id="p38082" class="addenda" align="center">
+				<label for ="ck38082" title="부 칙<2018.1.12.>  선택/해제">
+				<input id="ck38082" type="checkbox" value="38082" style="border: 0;" title="부 칙<2018.1.12.>  선택/해제" onclick="thisCheckJo('38082');"/>
+				</label>
+				<span class="addenda">부 칙<2018.1.12.> </span></div>
+				<div id="38082">
+                	<div class="none"><span style="0">이 규정은 이사회 승인을 얻어 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

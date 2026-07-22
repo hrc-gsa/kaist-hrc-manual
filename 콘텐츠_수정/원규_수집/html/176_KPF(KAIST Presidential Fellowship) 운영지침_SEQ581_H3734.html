@@ -1,0 +1,831 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=581&SEQ_HISTORY=3734&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3734">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">KPF(KAIST Presidential Fellowship) 운영지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="232614" style="border: 0;" title="원규명 선택" /><center>KPF(KAIST Presidential Fellowship) 운영지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 글로벌리더십센터
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="232615">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p232615">
+								<label for="ck232615" title="제1조 (목적) 선택/해제">
+								<input id="ck232615" type="checkbox" name="boxName" value="232615" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('232615');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p232615", "@232614@232615@");
+									thisAddClass("ck232615", "@232614@232615@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=581&SEQ_HISTORY=3734&SEQ_CONTENTS=232615', 'joHistory232615', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(232615);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 한국과학기술원(이하 "과학기술원"이라 한다)의 KAIST Presidential Fellowship(이하 KPF) 운영에 관한 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="232616">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p232616">
+								<label for="ck232616" title="제2조 (KPF의 종류) 선택/해제">
+								<input id="ck232616" type="checkbox" name="boxName" value="232616" style="border:0;" title="제2조 (KPF의 종류) 선택/해제" onclick="thisCheckJo('232616');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p232616", "@232614@232616@");
+									thisAddClass("ck232616", "@232614@232616@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=581&SEQ_HISTORY=3734&SEQ_CONTENTS=232616', 'joHistory232616', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(232616);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (KPF의 종류)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">KPF의 종류는 다음과 같이 구분한다. </span></div><div class="ho level2"><span style="0">1. 신입생 KPF: 제 7조 제1항에 따라 선발된 자 </span></div><div class="ho level2"><span style="0">2. 재학생 KPF: 제 7조 제2항에 따라 선발된 자 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="232617">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p232617">
+								<label for="ck232617" title="제3조 (장학대상자의 자질) 선택/해제">
+								<input id="ck232617" type="checkbox" name="boxName" value="232617" style="border:0;" title="제3조 (장학대상자의 자질) 선택/해제" onclick="thisCheckJo('232617');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p232617", "@232614@232617@");
+									thisAddClass("ck232617", "@232614@232617@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=581&SEQ_HISTORY=3734&SEQ_CONTENTS=232617', 'joHistory232617', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(232617);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (장학대상자의 자질)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">KPF 장학대상자는 사상이 건전하고 품행이 단정하며 장래가 촉망되는 건실한 자이어야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="232618">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p232618">
+								<label for="ck232618" title="제4조 (결격사유) 선택/해제">
+								<input id="ck232618" type="checkbox" name="boxName" value="232618" style="border:0;" title="제4조 (결격사유) 선택/해제" onclick="thisCheckJo('232618');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p232618", "@232614@232618@");
+									thisAddClass("ck232618", "@232614@232618@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=581&SEQ_HISTORY=3734&SEQ_CONTENTS=232618', 'joHistory232618', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(232618);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (결격사유)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">KPF로 선발되어 재학 중인 학생은 매년 초 KPF 수혜자격을 갱신하며, 다음 각 호 중 하나 이상에 해당하는 자는 KPF 수혜자격 재심사의 대상이 되고, 글로벌리더십센터 운영위원회(이하 "위원회"라 한다)에서 종합적으로 판단하여 장학대상자로서의 자격을 박탈할 수 있다. </span></div><div class="ho level2"><span style="0">1. 특별한 사유 없이 직전 두 학기 평균 학점이 KPF 타 학생들의 평균에 현저히 못 미치는 경우 </span></div><div class="ho level2"><span style="0">2. 사회 윤리에 반하는 부적절한 행동이나 발언으로 과학기술원 학생으로서의 품위를 심각하게 손상시킨 경우 </span></div><div class="ho level2"><span style="0">3. KPF로서 경비 지원 혹은 선발 혜택을 받은 프로그램에 참여하면서 정당한 사유 없이 프로그램을 성실하게 끝마치지 못한 경우 </span></div><div class="ho level2"><span style="0">4. 퇴학이나 정학 또는 이에 준하는 처벌이나 처분을 받았을 때 </span></div><div class="ho level2"><span style="0">5. 장학수혜지원 신청 서류의 기재사항이 허위로 판명되었을 때 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="232619">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p232619">
+								<label for="ck232619" title="제5조 (장학수혜 신청) 선택/해제">
+								<input id="ck232619" type="checkbox" name="boxName" value="232619" style="border:0;" title="제5조 (장학수혜 신청) 선택/해제" onclick="thisCheckJo('232619');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p232619", "@232614@232619@");
+									thisAddClass("ck232619", "@232614@232619@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=581&SEQ_HISTORY=3734&SEQ_CONTENTS=232619', 'joHistory232619', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(232619);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (장학수혜 신청)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재학생 KPF에 지원하는 자는 장학지원신청 서류를 구비하여 글로벌리더십센터에 제출하여야 하며, 이후 서류심사 및 면접심사에 응시해야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="232620">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p232620">
+								<label for="ck232620" title="제6조 (위원회) 선택/해제">
+								<input id="ck232620" type="checkbox" name="boxName" value="232620" style="border:0;" title="제6조 (위원회) 선택/해제" onclick="thisCheckJo('232620');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p232620", "@232614@232620@");
+									thisAddClass("ck232620", "@232614@232620@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=581&SEQ_HISTORY=3734&SEQ_CONTENTS=232620', 'joHistory232620', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(232620);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (위원회)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">장학생의 선발 및 프로그램 운영에 관한 사항은 위원회에서 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="232621">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p232621">
+								<label for="ck232621" title="제7조 (장학생 선정) 선택/해제">
+								<input id="ck232621" type="checkbox" name="boxName" value="232621" style="border:0;" title="제7조 (장학생 선정) 선택/해제" onclick="thisCheckJo('232621');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p232621", "@232614@232621@");
+									thisAddClass("ck232621", "@232614@232621@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=581&SEQ_HISTORY=3734&SEQ_CONTENTS=232621', 'joHistory232621', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(232621);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (장학생 선정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 신입생 KPF 장학생 선발기준 및 심사방법은 다음 각 호와 같다. </span></div><div class="ho level2"><span style="0">1. 선발기준 </span></div><div class="none level2"><span style="0">신입생 KPF는 학업능력, 도전ㆍ창의ㆍ배려의 정신, 과학기술원 진학의지 등을 종합적으로 고려하여 입학처에서 선정한다. 세부적인 선정기준에 대해서는 입학처장이 별도로 정한다. </span></div><div class="ho level2"><span style="0">2. 심사방법 </span></div><div class="mok level3"><span style="0">가. 신입생 KPF는 신입생 KPF 선정위원회를 구성하여 선정하며, 심사위원장은 입학처장으로 하고 심사위원은 KPF 책임교수와 멘토교수, 글로벌리더십센터장 등으로 임명한다. </span></div><div class="mok level3"><span style="0">나. 신입생 KPF는 다음의 방법에 따라 선정한다. </span></div><div class="dann level4"><span style="0">1) 과학기술원에서 제시하는 추천 기준에 따라 각 고등학교에서 추천한 학생에 대해 신입생 KPF 선정위원회의 심사를 거쳐 KPF 후보자 선정 </span></div><div class="dann level4"><span style="0">2) 학사과정 입학전형 과정에서 신입생 KPF 선정기준에 적합하다고 판단되는 지원자가 있는 경우, 평가위원 또는 입학처장의 추천에 따라 신입생 KPF 선정위원회의 심사를 거쳐 KPF 후보자 선정 <개정 2022. 6. 20.> </span></div><div class="mok level3"><span style="0">다. 신입생 KPF 선정위원회는 심사를 통과하여 KPF 후보자로 선정된 자에 대해서 학사과정 입학전형 최종 합격 시 주요 결격사항이 발생하지 않는 한 KPF 학생으로 선정될 것임을 확인하는 증서를 발급할 수 있다. </span></div><div class="hang level1"><span style="0">② 재학생 KPF 장학생 선발기준 및 심사방법은 다음 각 호와 같다. </span></div><div class="ho level2"><span style="0">1. 선발기준 </span></div><div class="none level2"><span style="0">다음의 기준에 의해 당해연도 예산에 따라 선발하며, 3회 이상 지원할 수 없다. </span></div><div class="mok level3"><span style="0">가. 3학기 이상 6학기 미만 이수한 과학기술원학부 재학생 중 학업성적 및 연구 실적이 탁월한 자 </span></div><div class="mok level3"><span style="0">나. 미래 글로벌 과학기술인재상에 걸맞은 인성 및 리더십을 갖춘 자 </span></div><div class="mok level3"><span style="0">다. 연구 희망 분야에서의 높은 성장 잠재력을 갖춘 자 </span></div><div class="ho level2"><span style="0">2. 심사방법 </span></div><div class="mok level3"><span style="0">가. 매년 초 모집공고하여 서류심사 및 면접을 진행 후 선발한다. </span></div><div class="mok level3"><span style="0">나. 글로벌리더십센터장을 심사위원장으로 하며, 심사위원은 입학처장, KPF 책임교수 및 멘토교수 등으로 구성한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="232622">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p232622">
+								<label for="ck232622" title="제8조 (멘토교수단 운영) 선택/해제">
+								<input id="ck232622" type="checkbox" name="boxName" value="232622" style="border:0;" title="제8조 (멘토교수단 운영) 선택/해제" onclick="thisCheckJo('232622');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p232622", "@232614@232622@");
+									thisAddClass("ck232622", "@232614@232622@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=581&SEQ_HISTORY=3734&SEQ_CONTENTS=232622', 'joHistory232622', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(232622);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (멘토교수단 운영)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①뛰어난 연구역량과 인품을 겸비한 교수들을 봄 학기 시작 전 임명하여 멘토교수단을 구성한다. </span></div><div class="hang level1"><span style="0">②KPF 신입생은 멘토링을 희망하는 학과와 연구 분야 신청서를 제출하고, 글로벌리더십센터에서는 학부장 및 학과장의 추천을 받아 해당 분야의 멘토풀을 구성한다. 이 멘토풀 안에서 학생의 우선순위 별 희망 멘토교수 목록을 받아 이를 반영하여 멘토단을 구성, 학기 초 선정·임명한다. </span></div><div class="hang level1"><span style="0">③선정된 멘토교수의 임기는 1년으로 하며, 학기당 책정된 수당을 지급한다. </span></div><div class="hang level1"><span style="0">④멘토교수단은 신입생 멘티와 면담을 수시로 진행하며, KPF 학생의 진로 및 수학 계획을 상담한다. 또한 KPF의 각종 행사 및 프로그램에 참여하여 조언한다. </span></div><div class="hang level1"><span style="0">⑤KPF의 네트워킹 프로그램(KPF인의 밤, KPF인증서 수여식, 동/하계 워크숍, 졸업예정자 간담회 등)에는 책임교수 또는 멘토교수 1인 이상 동행을 원칙으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="232623">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p232623">
+								<label for="ck232623" title="제9조 (장학지원방법) 선택/해제">
+								<input id="ck232623" type="checkbox" name="boxName" value="232623" style="border:0;" title="제9조 (장학지원방법) 선택/해제" onclick="thisCheckJo('232623');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p232623", "@232614@232623@");
+									thisAddClass("ck232623", "@232614@232623@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=581&SEQ_HISTORY=3734&SEQ_CONTENTS=232623', 'joHistory232623', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(232623);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (장학지원방법)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①KPF 프로그램 중 장학금 및 활동비를 지원하는 프로그램 및 방법은 다음 각 호와 같다. </span></div><div class="ho level2"><span style="0">1. 네트워킹 프로그램: KPF 동료 및 선후배 간 네트워크 구축을 위해 활동비를 지급한다. 그 목적과 내용이 분명해야 하며, 사후 참석자 명단을 제출해야 한다. </span></div><div class="ho level2"><span style="0">2. 워크숍: 워크숍은 연 2회(동계/하계) 실시하며, KPF 장학생들은 개인의 연구 및 대외활동 성과를 발표한다. 이를 위해 KPF 학생대표는 워크숍 개최 전 예산안을 포함한 계획서를 제출해야 한다. </span></div><div class="ho level2"><span style="0">3. 역량강화 프로그램: 리더십 교육, 경진대회 참가 등 개인의 역량강화를 위한 프로그램을 지원할 수 있다. </span></div><div class="ho level2"><span style="0">4. 국내/외 연수지원 프로그램: 2~4년차 KPF 학생들에게 한하여 교환학생, 학회, 인턴십 등의 소요 경비를 인당 누적금액 10,000천원 한도 내에서 지원하되, 인턴십 지원의 경우 기업의 근무조건에 따라 체재비 지원을 제한할 수 있다. 신청서를 연수 시작 한 달 전에 제출해야 하고, 결과보고서를 연수 종료 2주 이내 제출해야 한다. <개정 2020. 3. 5.> </span></div><div class="ho level2"><span style="0">5. 해외유명대학 여름연수 지원 프로그램: KPF 신입생들의 해외 유명대학 (UC Berkeley 등) 여름연수 프로그램 참가를 지원한다. 수업료 및 기숙사비 등 해외대학에 납부하는 비용, 왕복항공료 등을 최대 12,500,000원(1인)을 지원한다. 수업료 및 기숙사비 등 해외대학에 납부하는 비용, 왕복항공료 등을 지원한다. 신청서 및 서약서를 사전에 제출해야 하고, 결과보고서를 프로그램 종료 후 2주 이내 제출해야 한다. 단, 건강, 장애 등으로 인해 해외 유명대학의 여름연수 프로그램 참가가 어려운 학생은 수업형식, 방문기간, 장학금 지급 활용 방식 등을 일부 변경하고 이에 대해 위원회의 승인을 받아 참가할 수 있다. <개정 2022. 6. 20., 2024. 11. 11.> </span></div><div class="ho level2"><span style="0">6. URP 프로그램 참가지원: 2~4년차 KPF 학생들에게 한하여 URP 프로그램 참가(최대 2회, 회당 500만원)지원을 우대할 수 있다. 세부 지원사항은 별도로 정한다. </span></div><div class="hang level1"><span style="0">②제1항은 위원회에서 필요할 경우 변경할 수 있다. <개정 2022. 6. 20.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="232624">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p232624">
+								<label for="ck232624" title="제10조 (장학기간) 선택/해제">
+								<input id="ck232624" type="checkbox" name="boxName" value="232624" style="border:0;" title="제10조 (장학기간) 선택/해제" onclick="thisCheckJo('232624');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p232624", "@232614@232624@");
+									thisAddClass("ck232624", "@232614@232624@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=581&SEQ_HISTORY=3734&SEQ_CONTENTS=232624', 'joHistory232624', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(232624);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (장학기간)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">장학기간은 학사 재학기간으로 함을 원칙으로 한다. 다만, 제 4조의 결격사유가 발생했을 경우 위원회에서 이를 달리 정할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="232625">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p232625">
+								<label for="ck232625" title="제11조 (장학생의 의무) 선택/해제">
+								<input id="ck232625" type="checkbox" name="boxName" value="232625" style="border:0;" title="제11조 (장학생의 의무) 선택/해제" onclick="thisCheckJo('232625');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p232625", "@232614@232625@");
+									thisAddClass("ck232625", "@232614@232625@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=581&SEQ_HISTORY=3734&SEQ_CONTENTS=232625', 'joHistory232625', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(232625);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조 (장학생의 의무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① KPF 장학생은 과학기술원의 장학생으로서의 긍지와 자부심을 가지고 타의 모범이 되며 부여된 책임을 준수하여야 한다. </span></div><div class="hang level1"><span style="0">② KPF 장학생은 장학수혜에 필요한 자료 및 제출 자료의 변동을 지체 없이 글로벌리더십센터에 제출하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="13"></a>
+				<a name=""></a>
+				<div id="p232626" class="addenda" align="center">
+				<label for ="ck232626" title="부 칙 <2018. 10. 8.> 선택/해제">
+				<input id="ck232626" type="checkbox" value="232626" style="border: 0;" title="부 칙 <2018. 10. 8.> 선택/해제" onclick="thisCheckJo('232626');"/>
+				</label>
+				<span class="addenda">부 칙 <2018. 10. 8.></span></div>
+				<div id="232626">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="14"></a>
+				<a name=""></a>
+				<div id="p232627" class="addenda" align="center">
+				<label for ="ck232627" title="부 칙 <2020. 3. 5.> 선택/해제">
+				<input id="ck232627" type="checkbox" value="232627" style="border: 0;" title="부 칙 <2020. 3. 5.> 선택/해제" onclick="thisCheckJo('232627');"/>
+				</label>
+				<span class="addenda">부 칙 <2020. 3. 5.></span></div>
+				<div id="232627">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="15"></a>
+				<a name=""></a>
+				<div id="p232628" class="addenda" align="center">
+				<label for ="ck232628" title="부 칙 <2022. 6. 20.> 선택/해제">
+				<input id="ck232628" type="checkbox" value="232628" style="border: 0;" title="부 칙 <2022. 6. 20.> 선택/해제" onclick="thisCheckJo('232628');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 6. 20.></span></div>
+				<div id="232628">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">이 지침 시행 이전에 처리된 사항은 이 지침에 의해 시행된 것으로 본다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="18"></a>
+				<a name=""></a>
+				<div id="p232629" class="addenda" align="center">
+				<label for ="ck232629" title="부 칙 <2024. 11. 11.> 선택/해제">
+				<input id="ck232629" type="checkbox" value="232629" style="border: 0;" title="부 칙 <2024. 11. 11.> 선택/해제" onclick="thisCheckJo('232629');"/>
+				</label>
+				<span class="addenda">부 칙 <2024. 11. 11.></span></div>
+				<div id="232629">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

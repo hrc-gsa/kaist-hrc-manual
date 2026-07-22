@@ -1,0 +1,925 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=275&SEQ_HISTORY=2049&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="2049">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">차량관리지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="122369" style="border: 0;" title="원규명 선택" /><center>차량관리지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 고객경영팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="122370">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122370">
+								<label for="ck122370" title="제1조 (목적) 선택/해제">
+								<input id="ck122370" type="checkbox" name="boxName" value="122370" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('122370');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122370", "@122369@122370@");
+									thisAddClass("ck122370", "@122369@122370@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=275&SEQ_HISTORY=2049&SEQ_CONTENTS=122370', 'joHistory122370', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122370);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 한국과학기술원(이하 "과학기술원"이라 한다)에서 관리ㆍ운행하는 차량의 효율적인 관리 및 운영에 필요한 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="122371">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122371">
+								<label for="ck122371" title="제2조 (정의) 선택/해제">
+								<input id="ck122371" type="checkbox" name="boxName" value="122371" style="border:0;" title="제2조 (정의) 선택/해제" onclick="thisCheckJo('122371');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122371", "@122369@122371@");
+									thisAddClass("ck122371", "@122369@122371@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=275&SEQ_HISTORY=2049&SEQ_CONTENTS=122371', 'joHistory122371', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122371);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침에서 사용하는 용어의 정의는 다음 각호와 같다. </span></div><div class="ho level2"><span style="0">1. "차량"이라 함은 과학기술원의 관리 및 통제 하에 있는 자동차관리법 제2조 제1호의 규정에 의한 자동차(이륜자동차를 제외한다)를 말하며, 임차차량을 포함한다. </span></div><div class="ho level2"><span style="0">2. "임차차량"이라 함은 여객자동차운수사업법 제29조의 규정에 의하여 등록된 자동차대여사업자의 보유차량을 일정기간 사용할 것을 목적으로 임차하여 사용하는 차량을 말한다. </span></div><div class="ho level2"><span style="0">3. "차량의 관리"라 함은 차량에 대한 소유권의 취득, 변동, 폐차 및 임차에 관한 행정관리와 사고예방조치 및 정비유지 등 운행에 관한 운용관리를 말한다. </span></div><div class="ho level2"><span style="0">4. "차량의 위탁관리"라 함은 과학기술원 소유 차량의 운행 및 관리를 외부업체에 위탁하는 것을 말한다. </span></div><div class="ho level2"><span style="0">5. "차량의 공용운행"이라 함은 과학기술원의 업무수행을 직접 또는 간접적으로 달성하기 위하여 사용되는 경우를 말한다. </span></div><div class="ho level2"><span style="0">6. "차량 관리부서"라 함은 차량의 관리ㆍ운용을 담당하는 부서를 말한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="122372">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122372">
+								<label for="ck122372" title="제3조 (차량의 관리 및 운행) 선택/해제">
+								<input id="ck122372" type="checkbox" name="boxName" value="122372" style="border:0;" title="제3조 (차량의 관리 및 운행) 선택/해제" onclick="thisCheckJo('122372');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122372", "@122369@122372@");
+									thisAddClass("ck122372", "@122369@122372@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=275&SEQ_HISTORY=2049&SEQ_CONTENTS=122372', 'joHistory122372', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122372);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (차량의 관리 및 운행)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">차량의 관리 및 운행은 업무의 특성을 고려하여 직영하거나 외부업체에 위탁관리 또는 임차하여 운용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="122373">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122373">
+								<label for="ck122373" title="제4조 (차량의 구분 등) 선택/해제">
+								<input id="ck122373" type="checkbox" name="boxName" value="122373" style="border:0;" title="제4조 (차량의 구분 등) 선택/해제" onclick="thisCheckJo('122373');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122373", "@122369@122373@");
+									thisAddClass("ck122373", "@122369@122373@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=275&SEQ_HISTORY=2049&SEQ_CONTENTS=122373', 'joHistory122373', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122373);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (차량의 구분 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①차량의 차종은 승용(전용 및 업무용)ㆍ승합용ㆍ화물용 및 특수용으로 구분하고, 차형은 차종별로 대형ㆍ중형ㆍ소형 및 경형으로 구분한다. </span></div><div class="hang level1"><span style="0">②차량의 차종ㆍ차형ㆍ배정대상 및 최단운행기준연한은 정부의 관용차량관리규정을 준용한다. 다만, 총장이 필요하다고 인정하는 경우 특수업무용 승용차량에 대하여는 달리 적용할 수 있다. </span></div><div class="hang level1"><span style="0">③상근임원 및 부총장에 대하여는 전용 승용차를 배차할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="122374">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122374">
+								<label for="ck122374" title="제5조 (기록 및 보고) 선택/해제">
+								<input id="ck122374" type="checkbox" name="boxName" value="122374" style="border:0;" title="제5조 (기록 및 보고) 선택/해제" onclick="thisCheckJo('122374');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122374", "@122369@122374@");
+									thisAddClass("ck122374", "@122369@122374@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=275&SEQ_HISTORY=2049&SEQ_CONTENTS=122374', 'joHistory122374', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122374);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (기록 및 보고)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①차량 관리부서에서는 차량의 취득ㆍ폐차ㆍ정비ㆍ수리 및 기타 차량의 이력을 파악할 수 있는 참고사항 등을 계속 기록ㆍ보존하여야 한다. </span></div><div class="hang level1"><span style="0">②과학기술원에서 취득한 차량의 변동이 있을 때에는 차량 관리부서장은 변동사항을 즉시 자산관리부서에 제출하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="122375">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122375">
+								<label for="ck122375" title="제6조 (처분) 선택/해제">
+								<input id="ck122375" type="checkbox" name="boxName" value="122375" style="border:0;" title="제6조 (처분) 선택/해제" onclick="thisCheckJo('122375');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122375", "@122369@122375@");
+									thisAddClass("ck122375", "@122369@122375@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=275&SEQ_HISTORY=2049&SEQ_CONTENTS=122375', 'joHistory122375', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122375);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (처분)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">정부의 차량정비기준에 미달되어 폐차하여야 할 경우 또는 과학기술원의 형편상 노후 및 기타 사정으로 인하여 차량의 처분을 요할 때에는 차량 관리부서장은 과학기술원의 고정자산관리에 관한 규정에서 정하는 바에 따라 처리하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="122376">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122376">
+								<label for="ck122376" title="제7조 (책임 및 검사) 선택/해제">
+								<input id="ck122376" type="checkbox" name="boxName" value="122376" style="border:0;" title="제7조 (책임 및 검사) 선택/해제" onclick="thisCheckJo('122376');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122376", "@122369@122376@");
+									thisAddClass("ck122376", "@122369@122376@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=275&SEQ_HISTORY=2049&SEQ_CONTENTS=122376', 'joHistory122376', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122376);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (책임 및 검사)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">차량 관리부서장은 차량의 운행 및 유지정비에 대한 계획수립, 검사실시 및 지휘 감독할 책임이 있으며, 차량의 점검에 관하여는 정부의 차량 관계법령에서 정하는 바에 의한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="122377">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122377">
+								<label for="ck122377" title="제8조 (운행방침) 선택/해제">
+								<input id="ck122377" type="checkbox" name="boxName" value="122377" style="border:0;" title="제8조 (운행방침) 선택/해제" onclick="thisCheckJo('122377');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122377", "@122369@122377@");
+									thisAddClass("ck122377", "@122369@122377@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=275&SEQ_HISTORY=2049&SEQ_CONTENTS=122377', 'joHistory122377', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122377);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (운행방침)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">차량의 관리 및 운행 형태에 따라 다음 각호와 같이 운행한다. </span></div><div class="ho level2"><span style="0">1. 공통사항 </span></div><div class="mok level3"><span style="0">가. 차량은 공용운행 이외에는 사용할 수 없다. 다만, 총장의 허가를 얻었을 때에는 예외로 한다. </span></div><div class="mok level3"><span style="0">나. 차량의 운행은 일과시간 3시간 이내로 허가된 지역 내에서 운행함을 원칙으로 하되, 필요하다고 인정될 경우에는 예외로 한다. </span></div><div class="ho level2"><span style="0">2. 직영 차량 </span></div><div class="mok level3"><span style="0">가. 차량은 차량 관리부서장이 관리ㆍ배차 한다. </span></div><div class="mok level3"><span style="0">나. 차량의 운행은 차량 관리부서장이 지정한 운전자에 의한다. 다만, 운전자 부재 시 등 부득이한 경우에는 자가운전 배차를 할 수 있다. </span></div><div class="ho level2"><span style="0">3. 위탁관리 차량 </span></div><div class="mok level3"><span style="0">가. 차량의 관리ㆍ배차는 과학기술원으로부터 위임을 받아 위탁관리 업체에서 행한다. </span></div><div class="mok level3"><span style="0">나. 차량의 운행은 차량 관리부서장의 허가를 득한 지정된 운전자에 의한다. 다만, 운전자 부재시 등 부득이한 경우에는 자가운전 배차를 할 수 있다. </span></div><div class="mok level3"><span style="0">다. 특별한 경우를 제외하고는 차량운행 및 관리에 필요한 제반경비(유류비ㆍ보험료ㆍ제세공과금 및 기타 관리비 등)는 용역비에 포함하고, 이의 관리집행은 위탁관리 업체에 위임할 수 있다. </span></div><div class="ho level2"><span style="0">4. 임차 차량 </span></div><div class="mok level3"><span style="0">가. 차량은 차량 관리부서장이 관리ㆍ배차 한다. </span></div><div class="mok level3"><span style="0">나. 차량의 운행은 차량 관리부서장이 지정한 운전자에 의한다. </span></div><div class="mok level3"><span style="0">다. 차량운행 및 관리에 필요한 제반경비(유류비ㆍ보험료ㆍ제세공과금 및 기타 관리비 등)는 임차비에 포함한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="122378">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122378">
+								<label for="ck122378" title="제9조 (배차신청 및 승인) 선택/해제">
+								<input id="ck122378" type="checkbox" name="boxName" value="122378" style="border:0;" title="제9조 (배차신청 및 승인) 선택/해제" onclick="thisCheckJo('122378');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122378", "@122369@122378@");
+									thisAddClass("ck122378", "@122369@122378@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=275&SEQ_HISTORY=2049&SEQ_CONTENTS=122378', 'joHistory122378', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122378);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (배차신청 및 승인)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①모든 차량을 사용하고자 할 때에는 차량 관리부서장에게 소정의 배차신청서를 제출하여 승인을 받아야 한다. </span></div><div class="hang level1"><span style="0">②차량 관리부서장은 업무의 중요성 및 긴급성과 신청 순위 등에 따라 배차순위를 정하여야 하며, 지체 없이 배차가능 여부를 통지하여야 한다. </span></div><div class="hang level1"><span style="0">③업무의 중요성 및 긴급성 등 배차 필요성은 인정되나 배차 순위에 따라 배차가 불가능한 경우, 배차 신청자는 여비예산으로 임차 차량을 임차할 수 있다. 다만, 이 때의 임차 차량도 기간제 임차 차량과 같이 과학기술원의 교통수단으로 본다. <신설 2012. 7.19> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="122379">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122379">
+								<label for="ck122379" title="제10조 (운행일지) 선택/해제">
+								<input id="ck122379" type="checkbox" name="boxName" value="122379" style="border:0;" title="제10조 (운행일지) 선택/해제" onclick="thisCheckJo('122379');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122379", "@122369@122379@");
+									thisAddClass("ck122379", "@122369@122379@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=275&SEQ_HISTORY=2049&SEQ_CONTENTS=122379', 'joHistory122379', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122379);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (운행일지)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①모든 차량의 운전원은 차량 운행일지를 매일 작성하여 차량 관리부서에 제출하여 확인을 받아야 한다. </span></div><div class="hang level1"><span style="0">②차량 운행일지는 차량 관리의 효율성을 도모하기 위하여 운행 목적ㆍ거리ㆍ시간 및 유류 소비량 등을 차량 관리부서의 실정에 맞게 작성하여 사용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="122380">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122380">
+								<label for="ck122380" title="제11조 (유류보급) 선택/해제">
+								<input id="ck122380" type="checkbox" name="boxName" value="122380" style="border:0;" title="제11조 (유류보급) 선택/해제" onclick="thisCheckJo('122380');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122380", "@122369@122380@");
+									thisAddClass("ck122380", "@122369@122380@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=275&SEQ_HISTORY=2049&SEQ_CONTENTS=122380', 'joHistory122380', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122380);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조 (유류보급)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">직영 차량의 유류보급은 차량 관리부서장이 정하는 유류보급 기준에 의하여 적량을 보급하고 운행거리를 기준으로 하여 다음 각호에 의하여 처리한다. </span></div><div class="ho level2"><span style="0">1. 운행거리는 계기에 의하여 측정함을 원칙으로 한다. </span></div><div class="ho level2"><span style="0">2. 차량 관리부서장은 필요시 차량용 유류 및 엘피지(이하 "유류"라 한다)의 필요 수급물량을 기준 유류공급자와 유류공급가를 단가계약 또는 후불정산 계약을 하거나 카드제 등으로 구입할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="122381">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122381">
+								<label for="ck122381" title="제12조 (차고 및 주차) 선택/해제">
+								<input id="ck122381" type="checkbox" name="boxName" value="122381" style="border:0;" title="제12조 (차고 및 주차) 선택/해제" onclick="thisCheckJo('122381');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122381", "@122369@122381@");
+									thisAddClass("ck122381", "@122369@122381@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=275&SEQ_HISTORY=2049&SEQ_CONTENTS=122381', 'joHistory122381', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122381);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조 (차고 및 주차)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">모든 차량은 특별한 경우를 제외하고는 제7조 제3호에 규정된 운행시간 이외에는 차량 관리부서장이 지정하는 차고 및 지정된 주차장에 주차하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="122382">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122382">
+								<label for="ck122382" title="제13조 (수리) 선택/해제">
+								<input id="ck122382" type="checkbox" name="boxName" value="122382" style="border:0;" title="제13조 (수리) 선택/해제" onclick="thisCheckJo('122382');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122382", "@122369@122382@");
+									thisAddClass("ck122382", "@122369@122382@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=275&SEQ_HISTORY=2049&SEQ_CONTENTS=122382', 'joHistory122382', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122382);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조 (수리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">직영 및 위탁관리 차량의 수리를 요할 때에는 차량 관리부서장에게 보고하여 수리하여야 한다. 다만, 출장 중 고장 또는 긴급수리를 요할 때에는 우선 수리하고 사후 처리할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="122383">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p122383">
+								<label for="ck122383" title="제14조 (사고처리) 선택/해제">
+								<input id="ck122383" type="checkbox" name="boxName" value="122383" style="border:0;" title="제14조 (사고처리) 선택/해제" onclick="thisCheckJo('122383');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p122383", "@122369@122383@");
+									thisAddClass("ck122383", "@122369@122383@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=275&SEQ_HISTORY=2049&SEQ_CONTENTS=122383', 'joHistory122383', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(122383);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조 (사고처리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①차량 사고가 발생하였을 때에는 운전원은 지체 없이 차량 관리부서장에게 보고하여야 하며, 관리부서장은 사고 경위를 요약하여 총장에게 보고하여야 한다. 다만, 운전원의 보고를 받을 수 없을 경우에는 동승자, 기타 목격자 진술로써 사고 경위를 파악하여 보고할 수 있다. </span></div><div class="hang level1"><span style="0">②차량 관리부서장은 전항의 사고 보고를 접수하였을 때에는 그 진상을 정확하게 확인하고 소정의 절차를 밟아 지체 없이 필요한 조치를 취함과 동시에 피차의 손해에 대한 보상절차를 밟아야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="15"></a>
+				<a name=""></a>
+				<div id="p122384" class="addenda" align="center">
+				<label for ="ck122384" title="부  칙<2006. 2. 1> 선택/해제">
+				<input id="ck122384" type="checkbox" value="122384" style="border: 0;" title="부  칙<2006. 2. 1> 선택/해제" onclick="thisCheckJo('122384');"/>
+				</label>
+				<span class="addenda">부  칙<2006. 2. 1></span></div>
+				<div id="122384">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 지침 시행 이전에 시행된 사항은 이 지침에 의하여 처리된 것으로 본다. </span></div><div class="hang"><span style="0">③(폐기규정) 종전의 차량관리규정은 이 지침의 시행일로부터 폐기된다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="16"></a>
+				<a name=""></a>
+				<div id="p122385" class="addenda" align="center">
+				<label for ="ck122385" title="부  칙<2012 7.19> 선택/해제">
+				<input id="ck122385" type="checkbox" value="122385" style="border: 0;" title="부  칙<2012 7.19> 선택/해제" onclick="thisCheckJo('122385');"/>
+				</label>
+				<span class="addenda">부  칙<2012 7.19></span></div>
+				<div id="122385">
+                	<div class="none"><span style="0">(시행일) 이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

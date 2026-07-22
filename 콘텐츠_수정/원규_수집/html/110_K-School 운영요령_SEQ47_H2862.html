@@ -1,0 +1,760 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=47&SEQ_HISTORY=2862&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="2862">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">K-School 운영요령</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="150113" style="border: 0;" title="원규명 선택" /><center>K-School 운영요령</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : K-School 운영팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="150114">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p150114">
+								<label for="ck150114" title="제1조(목적) 선택/해제">
+								<input id="ck150114" type="checkbox" name="boxName" value="150114" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('150114');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p150114", "@150113@150114@");
+									thisAddClass("ck150114", "@150113@150114@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=47&SEQ_HISTORY=2862&SEQ_CONTENTS=150114', 'joHistory150114', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(150114);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 요령은 한국과학기술원(이하"과학기술원"이라 한다) <a href="javascript:golink('1', '70', 'c018000000', '', '');">직제규정 시행요령 제18조</a>와 제18조의2에 의거 K-School의 운영에 관하여 필요한 사항을 정함을 목적으로 한다.<개정 2019. 10. 21.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="150115">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p150115">
+								<label for="ck150115" title="제2조(기능) 선택/해제">
+								<input id="ck150115" type="checkbox" name="boxName" value="150115" style="border:0;" title="제2조(기능) 선택/해제" onclick="thisCheckJo('150115');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p150115", "@150113@150115@");
+									thisAddClass("ck150115", "@150113@150115@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=47&SEQ_HISTORY=2862&SEQ_CONTENTS=150115', 'joHistory150115', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(150115);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(기능)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">① K-School은 다음 각 호의 기능을 수행한다. </span></div><div class="ho level2"><span style="0">1. 창업융합전문석사과정 공동 운영 </span></div><div class="ho level2"><span style="0">2. 기업가정신부전공프로그램 운영 </span></div><div class="ho level2"><span style="0">3. 융합캡스톤디자인과 인턴십 교과목 개설·운영 </span></div><div class="ho level2"><span style="0">4. 창업교육 지원 </span></div><div class="ho level2"><span style="0">5. 창업대학원부전공프로그램 운영<개정 2019. 10. 21.> </span></div><div class="ho level2"><span style="0">6. 기타 기업가정신 함양과 창업교육을 위한 사업과 프로그램 운영 등 <개정 2019. 10. 21. </span></div><div class="hang level1"><span style="0">② K-School은 제1항의 기능을 효율적으로 수행하기 위하여 소속 교원을 둘 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="150116">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p150116">
+								<label for="ck150116" title="제3조(조직) 선택/해제">
+								<input id="ck150116" type="checkbox" name="boxName" value="150116" style="border:0;" title="제3조(조직) 선택/해제" onclick="thisCheckJo('150116');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p150116", "@150113@150116@");
+									thisAddClass("ck150116", "@150113@150116@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=47&SEQ_HISTORY=2862&SEQ_CONTENTS=150116', 'joHistory150116', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(150116);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(조직)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">① K-School에 원장을 두며, 원장은 K-School을 대표하고, K-School 운영 전반을 총괄하며, 포괄적인 책임과 권한을 가진다. </span></div><div class="hang level1"><span style="0">② K-School에 하부조직으로 운영팀을 두며, 하부조직의 직무권한과 사무분장 등에 관한 세부사항은 관련규정에서 정하는 바에 의한다.<개정 2019. 10. 21.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="150117">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p150117">
+								<label for="ck150117" title="제4조(심의위원회) 선택/해제">
+								<input id="ck150117" type="checkbox" name="boxName" value="150117" style="border:0;" title="제4조(심의위원회) 선택/해제" onclick="thisCheckJo('150117');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p150117", "@150113@150117@");
+									thisAddClass("ck150117", "@150113@150117@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=47&SEQ_HISTORY=2862&SEQ_CONTENTS=150117', 'joHistory150117', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(150117);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(심의위원회)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">① K-School의 운영에 관한 중요사항을 심의하기 위하여 K-School 심의위원회(이하"심의위원회"라 한다)를 둔다. <개정 2017.9.11.> </span></div><div class="none level0"><span style="0">② 심의위원회는 다음 각 호의 사항을 심의한다. <개정 2017.9.11.> </span></div><div class="ho level2"><span style="0">1. K-School의 중장기 발전계획 수립 및 조정에 관한 사항 </span></div><div class="ho level2"><span style="0">2. 연도별 사업계획과 예산 및 결산에 관한 사항 </span></div><div class="ho level2"><span style="0">3. 소속 교원의 인사에 관한 사항 </span></div><div class="ho level2"><span style="0">4. 소속 교육과정의 운영에 관한 사항 </span></div><div class="ho level2"><span style="0">5. K-School의 홍보 정책에 관한 사항 </span></div><div class="ho level2"><span style="0">6. 자문위원회의 제안에 관한 사항 </span></div><div class="ho level2"><span style="0">7. 기타 K-School 운영에 관한 중요한 사항 </span></div><div class="none level0"><span style="0">③ 심의위원회의 위원장은 K-School원장이 되고, 위원은 6인 내외로 구성하되, 위원장이 선임하는 선임직 위원으로 구성하며, 간사는 운영팀장이 된다.<개정 2017.9.11., 2018. 8. 6., 2019. 12. 24.> </span></div><div class="ho level2"><span style="0">1. 삭제<2019. 12. 24.> </span></div><div class="ho level2"><span style="0">2. <삭제 2017.9.11.> </span></div><div class="ho level2"><span style="0">3. <삭제 2019. 12. 24.> </span></div><div class="ho level2"><span style="0">4. <삭제 2017.9.11.> </span></div><div class="ho level2"><span style="0">5. <삭제 2019. 12. 24.> </span></div><div class="ho level2"><span style="0">6. <삭제 2018. 8. 6.> </span></div><div class="hang level1"><span style="0">④ 심의위원회는 필요한 경우 분야별로 위원회를 둘 수 있으며, 분야별 위원회에서 심의한 사항은 심의위원회에 보고하여야 한다. <개정 2017.9.11.> </span></div><div class="hang level1"><span style="0">⑤ 심의위원회의 운영에 관한 세부적인 사항은 <a href="javascript:golink('3', '86', '','', '');">위원회 설치 및 운영요령</a>에서 정하는 바에 의한다.  <개정 2017.9.11.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="150118">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p150118">
+								<label for="ck150118" title="제5조(자문위원회) 선택/해제">
+								<input id="ck150118" type="checkbox" name="boxName" value="150118" style="border:0;" title="제5조(자문위원회) 선택/해제" onclick="thisCheckJo('150118');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p150118", "@150113@150118@");
+									thisAddClass("ck150118", "@150113@150118@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=47&SEQ_HISTORY=2862&SEQ_CONTENTS=150118', 'joHistory150118', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(150118);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(자문위원회)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">① K-School의 발전방향과 운영에 관한 전문가의 자문을 구하기 위하여 필요한 경우 자문위원회를 둘 수 있다. </span></div><div class="hang level1"><span style="0">② 자문위원회의 구성과 운영 등에 관한 세부적인 사항은 K-School 원장이 별도로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="150119">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p150119">
+								<label for="ck150119" title="제6조(교원인사) 선택/해제">
+								<input id="ck150119" type="checkbox" name="boxName" value="150119" style="border:0;" title="제6조(교원인사) 선택/해제" onclick="thisCheckJo('150119');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p150119", "@150113@150119@");
+									thisAddClass("ck150119", "@150113@150119@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=47&SEQ_HISTORY=2862&SEQ_CONTENTS=150119', 'joHistory150119', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(150119);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(교원인사)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">① K-School에 전임직 교원과 비전임직 교원을 둘 수 있으며, 기존 학부 또는 학과급 학사조직(이하"학과(부)"라 한다)의 교원을 겸임으로 활용할 수 있다. </span></div><div class="hang level1"><span style="0">② 소속 교원인사에 대하여 K-School 원장은 교원인사 관련규정에 의한 학과장의 직무권한을 수행하고, KAIST 창업원장은 단과대학장의 직무권한을 수행한다. <개정 2018. 8. 6.> </span></div><div class="hang level1"><span style="0">③ 소속 교원인사에 대하여 심의위원회는 교원인사 관련규정에 의한 학과 교원인사심의회의 기능과 역할을 수행하는 것으로 본다. <개정 2017.9.11., 2019. 12. 24.> </span></div><div class="hang level1"><span style="0">④ K-School에서 전임직 교원을 신규 임용할 경우에는 전공분야에 따라 관련 학과(부)의 의견을 고려하여야 한다. </span></div><div class="hang level1"><span style="0">⑤ K-School 교원인사에 대하여 필요할 경우 심의위원회와 교원인사위원회의 심의를 거쳐 총장이 별도로 정할 수 있다.  <개정 2017.9.11.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="150120">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p150120">
+								<label for="ck150120" title="제7조(교과과정) 선택/해제">
+								<input id="ck150120" type="checkbox" name="boxName" value="150120" style="border:0;" title="제7조(교과과정) 선택/해제" onclick="thisCheckJo('150120');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p150120", "@150113@150120@");
+									thisAddClass("ck150120", "@150113@150120@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=47&SEQ_HISTORY=2862&SEQ_CONTENTS=150120', 'joHistory150120', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(150120);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(교과과정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">① K-School은 제2조 제1항에 의한 창업융합전문석사과정(이하"창업석사과정"이라 한다)과 창업대학원부전공프로그램 및 기업가정신부전공프로그램(이하"기업가정신부전공"이라 한다)을 운영하기 위하여 필요한 교과목을 개설·운영할 수 있다. <개정 2017.9.11.> </span></div><div class="hang level1"><span style="0">② K-School은 창업과 기업가정신 및 융합연구의 활성화를 위해 기존 학사조직의 교과목과 중복되지 않는 범위에서 필요한 교과목을 개설·운영할 수 있다. </span></div><div class="hang level1"><span style="0">③ 제1항 및 제2항의 교과과정의 개설·운영에 관한 세부적인 사항은 <a href="javascript:golink('3', '166', '','', '');">교과과정 운영지침</a> 등 관련규정에서 정한 기준과 절차에 따른다. </span></div><div class="hang level1"><span style="0">④ K-School은 참여 학과(부)와 협력하여 창업석사과정의 운영을 총괄하고, 이를 지원한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="150121">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p150121">
+								<label for="ck150121" title="제8조(예산운영) 선택/해제">
+								<input id="ck150121" type="checkbox" name="boxName" value="150121" style="border:0;" title="제8조(예산운영) 선택/해제" onclick="thisCheckJo('150121');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p150121", "@150113@150121@");
+									thisAddClass("ck150121", "@150113@150121@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=47&SEQ_HISTORY=2862&SEQ_CONTENTS=150121', 'joHistory150121', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(150121);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(예산운영)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">K-School의 운영에 필요한 예산은 정부출연금, 연구사업, 수익금, 국내·외의 출연금 또는 기부금 등으로 충당한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="150122">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p150122">
+								<label for="ck150122" title="제9조(세부사항) 선택/해제">
+								<input id="ck150122" type="checkbox" name="boxName" value="150122" style="border:0;" title="제9조(세부사항) 선택/해제" onclick="thisCheckJo('150122');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p150122", "@150113@150122@");
+									thisAddClass("ck150122", "@150113@150122@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=47&SEQ_HISTORY=2862&SEQ_CONTENTS=150122', 'joHistory150122', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(150122);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조(세부사항)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 요령에서 정하지 않은 사항은 과학기술원의 관련 규정에 의하되, 필요한 경우 총장이 따로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="10"></a>
+				<a name=""></a>
+				<div id="p150123" class="addenda" align="center">
+				<label for ="ck150123" title="부 칙 <2016.3.17.> 선택/해제">
+				<input id="ck150123" type="checkbox" value="150123" style="border: 0;" title="부 칙 <2016.3.17.> 선택/해제" onclick="thisCheckJo('150123');"/>
+				</label>
+				<span class="addenda">부 칙 <2016.3.17.></span></div>
+				<div id="150123">
+                	<div class="none"><span style="0">이 요령은 총장이 공포한 날부터 시행한다. 다만, 제2조 제1항 제2호와 제3호는 2016년 9월 1일부터 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="11"></a>
+				<a name=""></a>
+				<div id="p150124" class="addenda" align="center">
+				<label for ="ck150124" title=" 부 칙 <2017.9.11.> 선택/해제">
+				<input id="ck150124" type="checkbox" value="150124" style="border: 0;" title=" 부 칙 <2017.9.11.> 선택/해제" onclick="thisCheckJo('150124');"/>
+				</label>
+				<span class="addenda"> 부 칙 <2017.9.11.></span></div>
+				<div id="150124">
+                	<div class="none"><span style="0">제1조(시행일) 이 요령은 총장이 공포한 날로부터 시행한다. </span></div><div class="none"><span style="0">제2조(다른 원규의 개정) <a href="javascript:golink('3', '101', '','', '');">학사조직 시행요령</a> 중 일부를 다음과 같이 개정한다. </span></div><div class="none"><span style="0">별표 제3호 중 K-School란을 다음과 같이 한다. </span></div><div class="none"><table cellpadding="0" cellspacing="0"><tbody><tr><td bgcolor="#f2f2f2" colspan="1" rowspan="1" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;background-color:#f2f2f2;text-align:center;" width="314"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:100%;" type="none"><span style="font-weight:bold;">학부 및 학과(급) </span></p></td><td bgcolor="#f2f2f2" colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;background-color:#f2f2f2;text-align:center;" width="286"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:100%;" type="none"><span style="font-weight:bold;">부전공프로그램 </span></p></td></tr><tr><td colspan="1" rowspan="2" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:center;" width="314"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:100%;" type="none"><span style="0">K-School </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="286"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:100%;" type="none"><span style="0">기업가정신부전공프로그램 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:center;" width="286"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:100%;" type="none"><span style="0">창업대학원부전공프로그램 </span></p></td></tr></tbody></table></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="12"></a>
+				<a name=""></a>
+				<div id="p150125" class="addenda" align="center">
+				<label for ="ck150125" title=" 부 칙 <2018. 8. 6.> 선택/해제">
+				<input id="ck150125" type="checkbox" value="150125" style="border: 0;" title=" 부 칙 <2018. 8. 6.> 선택/해제" onclick="thisCheckJo('150125');"/>
+				</label>
+				<span class="addenda"> 부 칙 <2018. 8. 6.></span></div>
+				<div id="150125">
+                	<div class="none"><span style="0">이 요령은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="13"></a>
+				<a name=""></a>
+				<div id="p150126" class="addenda" align="center">
+				<label for ="ck150126" title="부 칙 <2019. 10. 21.> 선택/해제">
+				<input id="ck150126" type="checkbox" value="150126" style="border: 0;" title="부 칙 <2019. 10. 21.> 선택/해제" onclick="thisCheckJo('150126');"/>
+				</label>
+				<span class="addenda">부 칙 <2019. 10. 21.></span></div>
+				<div id="150126">
+                	<div class="none"><span style="0">제1조(시행일) 이 요령은 총장이 공포한 날로부터 시행한다. </span></div><div class="none"><span style="0">제2조(경과조치) 제1조, 제3조 개정규정은 2018.10.8.부로, 제2조 제1항 제5호 "창업대학원부전공프로그램 운영" 개정규정은 2017.9.11.부로 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="14"></a>
+				<a name=""></a>
+				<div id="p150127" class="addenda" align="center">
+				<label for ="ck150127" title="부 칙 <2019. 12. 24.> 선택/해제">
+				<input id="ck150127" type="checkbox" value="150127" style="border: 0;" title="부 칙 <2019. 12. 24.> 선택/해제" onclick="thisCheckJo('150127');"/>
+				</label>
+				<span class="addenda">부 칙 <2019. 12. 24.></span></div>
+				<div id="150127">
+                	<div class="none"><span style="0">이 요령은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

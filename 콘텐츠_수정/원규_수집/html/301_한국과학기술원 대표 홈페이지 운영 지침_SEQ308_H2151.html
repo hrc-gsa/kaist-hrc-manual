@@ -1,0 +1,1439 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="2151">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">한국과학기술원 대표 홈페이지 운영 지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="124496" style="border: 0;" title="원규명 선택" /><center>한국과학기술원 대표 홈페이지 운영 지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 홍보실
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="1" name="1"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p124497">
+						<label for ="ck124497" title="제1장  총 칙 선택/해제">
+						<input id="ck124497" type="checkbox" value="124497" style="border: 0;" title="제1장  총 칙 선택/해제" onclick="thisCheckJo('124497');"/>
+						</label>
+					제1장  총 칙</div>			
+					<script type="text/javascript">
+						thisAddDapth("p124497", "@124496@124497@@");
+						thisAddClass("ck124497", "@124496@124497@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="124498">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p124498">
+								<label for="ck124498" title="제1조(목적) 선택/해제">
+								<input id="ck124498" type="checkbox" name="boxName" value="124498" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('124498');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p124498", "@124496@124497@124498@");
+									thisAddClass("ck124498", "@124496@124497@124498@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS=124498', 'joHistory124498', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(124498);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 한국과학기술원(이하 "과학기술원"이라 한다) 인터넷 홈페이지의 운영과 관리 등에 관하여 필요한 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="124499">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p124499">
+								<label for="ck124499" title="제2조(적용범위) 선택/해제">
+								<input id="ck124499" type="checkbox" name="boxName" value="124499" style="border:0;" title="제2조(적용범위) 선택/해제" onclick="thisCheckJo('124499');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p124499", "@124496@124497@124499@");
+									thisAddClass("ck124499", "@124496@124497@124499@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS=124499', 'joHistory124499', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(124499);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(적용범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">과학기술원 대표 홈페이지 운영 및 관리에 관하여 다른 원규에 특별히 규정된 것을 제외하고는 이 지침에서 정하는 바에 따른다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="124500">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p124500">
+								<label for="ck124500" title="제3조(용어의 정의) 선택/해제">
+								<input id="ck124500" type="checkbox" name="boxName" value="124500" style="border:0;" title="제3조(용어의 정의) 선택/해제" onclick="thisCheckJo('124500');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p124500", "@124496@124497@124500@");
+									thisAddClass("ck124500", "@124496@124497@124500@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS=124500', 'joHistory124500', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(124500);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(용어의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침에서 사용하는 용어의 뜻은 다음 각 호와 같다. </span></div><div class="ho level2"><span style="0">1."홈페이지"란 과학기술원이 인터넷 주소 http://www.kaist.ac.kr 과http://www.kaist.edu URL에 구축한 웹사이트를 의미하며 인터넷에서 과학기술원을 대표한다. </span></div><div class="ho level2"><span style="0">2. "홈페이지 운영"이란 홈페이지의 구축, 운용, 개선, 개발, 폐지, 유지관리 등의 운영 전반에 관한 사항을 총칭한다. </span></div><div class="ho level2"><span style="0">3. "웹 접근성"이란 장애인뿐만 아니라 모든 사람이 홈페이지에서 제공하는 모든 서비스를 손쉽게 활용할 수 있도록 하는 것을 말한다. </span></div><div class="ho level2"><span style="0">4. "자료"란 구성원 및 대국민 서비스를 위하여 홈페이지에 등록되는 모든 내용을 말한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="5" name="5"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p124501">
+						<label for ="ck124501" title="제2장  홈페이지 운영체계 선택/해제">
+						<input id="ck124501" type="checkbox" value="124501" style="border: 0;" title="제2장  홈페이지 운영체계 선택/해제" onclick="thisCheckJo('124501');"/>
+						</label>
+					제2장  홈페이지 운영체계</div>			
+					<script type="text/javascript">
+						thisAddDapth("p124501", "@124496@124501@@");
+						thisAddClass("ck124501", "@124496@124501@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="124502">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p124502">
+								<label for="ck124502" title="제4조(관리체계) 선택/해제">
+								<input id="ck124502" type="checkbox" name="boxName" value="124502" style="border:0;" title="제4조(관리체계) 선택/해제" onclick="thisCheckJo('124502');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p124502", "@124496@124501@124502@");
+									thisAddClass("ck124502", "@124496@124501@124502@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS=124502', 'joHistory124502', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(124502);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(관리체계)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 홈페이지 총괄 책임자는 홈페이지의 구축ㆍ운영에 관한 기본사항을 총괄ㆍ조정한다. </span></div><div class="hang level1"><span style="0">② 홈페이지의 구축 및 효율적인 운영ㆍ관리를 위하여 </span><span style="color:#0000ff;"> </span><span style="0">「<a href="javascript:golink('3', '96', '','', '');">사무분장요령</a>」에 따른 해당부서장 (이하 "관리책임자"라 한다)은 책임과 의무를 준수한다. </span><span style="color:#0000ff;"> </span></div><div class="hang level1"><span style="0">③ 홈페이지에 게시되는 자료의 효율적인 관리를 위하여 주요 메뉴별로 홈페이지 운영책임자(이하 "운영책임자"라 한다)를 두며, 운영책임자는 책임과 의무를 준수한다. </span></div><div class="hang level1"><span style="0">④ 홈페이지 서버의 하드웨어 유지·관리는 운영서버관리 주관부서에서 운영하며, 효율적인 시스템 관리를 위하여 홈페이지 시스템 운영책임자(이하 "시스템 운영책임자")를 둔다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="124503">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p124503">
+								<label for="ck124503" title="제5조(관리책임자의 임무) 선택/해제">
+								<input id="ck124503" type="checkbox" name="boxName" value="124503" style="border:0;" title="제5조(관리책임자의 임무) 선택/해제" onclick="thisCheckJo('124503');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p124503", "@124496@124501@124503@");
+									thisAddClass("ck124503", "@124496@124501@124503@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS=124503', 'joHistory124503', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(124503);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(관리책임자의 임무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">관리책임자는 다음 각 호의 업무를 수행한다. </span></div><div class="ho level2"><span style="0">1. 홈페이지 운영에 관한 기본계획 수립 </span></div><div class="ho level2"><span style="0">2. 홈페이지 운영실태 파악 및 평가 </span></div><div class="ho level2"><span style="0">3. 기타 홈페이지 관리 및 운영 관련 부대사항 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="124504">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p124504">
+								<label for="ck124504" title="제6조(운영책임자의 임무) 선택/해제">
+								<input id="ck124504" type="checkbox" name="boxName" value="124504" style="border:0;" title="제6조(운영책임자의 임무) 선택/해제" onclick="thisCheckJo('124504');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p124504", "@124496@124501@124504@");
+									thisAddClass("ck124504", "@124496@124501@124504@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS=124504', 'joHistory124504', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(124504);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(운영책임자의 임무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">운영책임자는 다음 각 호의 업무를 수행한다. </span></div><div class="ho level2"><span style="0">1. 홈페이지 게시자료 선정 </span></div><div class="ho level2"><span style="0">2. 홈페이지 게시자료의 최신자료 유지 등의 관리 </span></div><div class="ho level2"><span style="0">3. 기타 홈페이지 운영에 필요한 자료요청 시 협조 등 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="9" name="9"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p124505">
+						<label for ="ck124505" title="제3장  홈페이지 구축 및 운영 선택/해제">
+						<input id="ck124505" type="checkbox" value="124505" style="border: 0;" title="제3장  홈페이지 구축 및 운영 선택/해제" onclick="thisCheckJo('124505');"/>
+						</label>
+					제3장  홈페이지 구축 및 운영</div>			
+					<script type="text/javascript">
+						thisAddDapth("p124505", "@124496@124505@@");
+						thisAddClass("ck124505", "@124496@124505@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="124506">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p124506">
+								<label for="ck124506" title="제7조(홈페이지 구축) 선택/해제">
+								<input id="ck124506" type="checkbox" name="boxName" value="124506" style="border:0;" title="제7조(홈페이지 구축) 선택/해제" onclick="thisCheckJo('124506');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p124506", "@124496@124505@124506@");
+									thisAddClass("ck124506", "@124496@124505@124506@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS=124506', 'joHistory124506', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(124506);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(홈페이지 구축)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">관리책임자가 </span><span style="font-weight:bold;"> </span><span style="0">홈페이지를 구축ㆍ개선하고자 할 경우 다음 각 호의 요건이 충족되도록 하여야 한다. </span></div><div class="ho level2"><span style="0">1. 과학기술원의 홈페이지임을 식별할 수 있도록 기관명, 기관로고 등을 포함하여 국가교육기관으로서의 대표성과 신뢰성 유지 </span></div><div class="ho level2"><span style="0">2. 대국민 서비스 제고 및 정책참여 등을 고려 </span></div><div class="ho level2"><span style="0">3. 일관성 및 통일성 유지 </span></div><div class="ho level2"><span style="0">4. 장애인 및 정보화 소외계층 등을 고려하여 웹 접근성 준수 </span></div><div class="ho level2"><span style="0">5. 개인정보 보호 정책 준수 </span></div><div class="ho level2"><span style="0">6. 이용자의 문의사항에 대비하여 대표연락처 (부서, 기관명, 전화번호 등) 명기 </span></div><div class="ho level2"><span style="0">7. 최신기술 등의 동향을 분석하여 적용 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="124507">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p124507">
+								<label for="ck124507" title="제8조(홈페이지 운영계획의 수립) 선택/해제">
+								<input id="ck124507" type="checkbox" name="boxName" value="124507" style="border:0;" title="제8조(홈페이지 운영계획의 수립) 선택/해제" onclick="thisCheckJo('124507');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p124507", "@124496@124505@124507@");
+									thisAddClass("ck124507", "@124496@124505@124507@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS=124507', 'joHistory124507', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(124507);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(홈페이지 운영계획의 수립)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">관리책임자는 다음 각 호의 내용으로 홈페이지 운영 계획을 수립하여야 한다. </span></div><div class="ho level2"><span style="0">1. 홈페이지 운영의 기본방향에 관한 사항 </span></div><div class="ho level2"><span style="0">2. 홈페이지 </span><span style="color:#0000ff;"> </span><span style="0">콘텐츠 개선에 관한 사항 </span></div><div class="ho level2"><span style="0">3. 홈페이지 홍보에 관한 사항 </span></div><div class="ho level2"><span style="0">4. 기타 홈페이지 운영에 관한 중요사항 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="124508">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p124508">
+								<label for="ck124508" title="제9조(홈페이지 운영) 선택/해제">
+								<input id="ck124508" type="checkbox" name="boxName" value="124508" style="border:0;" title="제9조(홈페이지 운영) 선택/해제" onclick="thisCheckJo('124508');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p124508", "@124496@124505@124508@");
+									thisAddClass("ck124508", "@124496@124505@124508@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS=124508', 'joHistory124508', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(124508);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조(홈페이지 운영)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 운영책임자는 홈페이지에 항상 최신의 자료가 제공될 수 있도록 하여야 한다. </span></div><div class="hang level1"><span style="0">② 홈페이지 운영에 관한 중요사항에 대하여는 관리책임자와 운영책임자 간의 협의를 거쳐 결정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="124509">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p124509">
+								<label for="ck124509" title="제10조(평가 및 개선) 선택/해제">
+								<input id="ck124509" type="checkbox" name="boxName" value="124509" style="border:0;" title="제10조(평가 및 개선) 선택/해제" onclick="thisCheckJo('124509');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p124509", "@124496@124505@124509@");
+									thisAddClass("ck124509", "@124496@124505@124509@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS=124509', 'joHistory124509', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(124509);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조(평가 및 개선)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 관리책임자는 홈페이지 이용자의 편의성을 제고하고, 기능 개선 등을 위하여 반기 별로 기술성 및 웹 접근성 평가 등을 실시하여야 한다. </span></div><div class="hang level1"><span style="0">② 관리책임자는 새로운 정보기술을 신속히 도입하여 국민에게 다양하고 편리한 서비스를 제공하도록 하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="124510">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p124510">
+								<label for="ck124510" title="제11조(서비스의 중단) 선택/해제">
+								<input id="ck124510" type="checkbox" name="boxName" value="124510" style="border:0;" title="제11조(서비스의 중단) 선택/해제" onclick="thisCheckJo('124510');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p124510", "@124496@124505@124510@");
+									thisAddClass("ck124510", "@124496@124505@124510@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS=124510', 'joHistory124510', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(124510);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조(서비스의 중단)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 관리책임자는 다음 각 호에 해당하는 경우 홈페이지 서비스의 전부 또는 일부를 중단할 수 있다. </span></div><div class="ho level2"><span style="0">1. 홈페이지 기능 개선을 위한 정기점검의 경우 </span></div><div class="ho level2"><span style="0">2. 시스템의 장애 등으로 서비스의 제공을 중단할 필요가 있는 경우 </span></div><div class="ho level2"><span style="0">3. 천재지변 또는 국가비상 사태로 인해 서비스를 중단할 필요가 있는 경우 </span></div><div class="ho level2"><span style="0">4. 기타 서비스의 중단이 불가피한 경우 </span></div><div class="hang level1"><span style="0">② 서비스의 전부 또는 일부가 중단될 경우 관리책임자는 사전에 중단사유, 중단시간 등의 안내정보를 홈페이지에 게시하여야 한다. 단, 불가항력의 사유로 인한 서비스 중단은 제외한다. </span></div><div class="hang level1"><span style="0">③ 관리책임자는 </span><span style="color:#0000ff;"> </span><span style="0">서비스가 중단되었을 경우 빠른 시간 내에 서비스를 제공할 수 있도록 최선의 노력을 하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="124511">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p124511">
+								<label for="ck124511" title="제12조(유지보수 용역) 선택/해제">
+								<input id="ck124511" type="checkbox" name="boxName" value="124511" style="border:0;" title="제12조(유지보수 용역) 선택/해제" onclick="thisCheckJo('124511');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p124511", "@124496@124505@124511@");
+									thisAddClass("ck124511", "@124496@124505@124511@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS=124511', 'joHistory124511', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(124511);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조(유지보수 용역)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">관리책임자는 홈페이지의 안정적인 운영을 위하여 외부 전문 업체에 별도의 유지보수 또는 관리에 관한 용역계약을 체결할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="16" name="16"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p124512">
+						<label for ="ck124512" title="제4장 각 메뉴의 운영 선택/해제">
+						<input id="ck124512" type="checkbox" value="124512" style="border: 0;" title="제4장 각 메뉴의 운영 선택/해제" onclick="thisCheckJo('124512');"/>
+						</label>
+					제4장 각 메뉴의 운영</div>			
+					<script type="text/javascript">
+						thisAddDapth("p124512", "@124496@124512@@");
+						thisAddClass("ck124512", "@124496@124512@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="124513">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p124513">
+								<label for="ck124513" title="제13조(메뉴의 구성) 선택/해제">
+								<input id="ck124513" type="checkbox" name="boxName" value="124513" style="border:0;" title="제13조(메뉴의 구성) 선택/해제" onclick="thisCheckJo('124513');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p124513", "@124496@124512@124513@");
+									thisAddClass("ck124513", "@124496@124512@124513@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS=124513', 'joHistory124513', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(124513);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조(메뉴의 구성)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 관리책임자는 과학기술원의 정책홍보 및 국민 서비스 강화를 위하여 다음 각 호와 관련된 메뉴를 구성하여 운영하여야 한다. </span></div><div class="ho level2"><span style="0">1. 과학기술원의 소개, 공지사항 등의 알림 내용을 위한 메뉴 </span></div><div class="ho level2"><span style="0">2. 다양한 의견수렴을 위한 사용자 </span><span style=""> </span><span style="0">참여 및 민원처리를 위한 메뉴 </span></div><div class="ho level2"><span style="0">3. </span><span style=""> </span><span style="0">과학기술원의 주요정책 및 통계자료 등의 자료제공을 위한 메뉴 </span></div><div class="ho level2"><span style="0">4. 입학 및 학교 정보 제공을 위한 메뉴 </span></div><div class="ho level2"><span style="0">5. 기타 운영에 필요한 메뉴 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000018" name="000018"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="124514">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p124514">
+								<label for="ck124514" title="제14조(메뉴의 설치ㆍ변경) 선택/해제">
+								<input id="ck124514" type="checkbox" name="boxName" value="124514" style="border:0;" title="제14조(메뉴의 설치ㆍ변경) 선택/해제" onclick="thisCheckJo('124514');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p124514", "@124496@124512@124514@");
+									thisAddClass("ck124514", "@124496@124512@124514@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS=124514', 'joHistory124514', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(124514);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조(메뉴의 설치ㆍ변경)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 관리책임자는 홈페이지 이용자의 편리성 제고 및 운영의 효율성을 위하여 구성된 메뉴를 신규설치 혹은 변경하여 운영할 수 있다. </span></div><div class="hang level1"><span style="0">② 관리책임자는 운영책임자가 메뉴의 설치ㆍ변경 등을 요구할 경우 이를 검토하여 반영할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="19" name="19"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p124515">
+						<label for ="ck124515" title="제5장 홈페이지 자료관리 선택/해제">
+						<input id="ck124515" type="checkbox" value="124515" style="border: 0;" title="제5장 홈페이지 자료관리 선택/해제" onclick="thisCheckJo('124515');"/>
+						</label>
+					제5장 홈페이지 자료관리</div>			
+					<script type="text/javascript">
+						thisAddDapth("p124515", "@124496@124515@@");
+						thisAddClass("ck124515", "@124496@124515@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000020" name="000020"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="124516">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p124516">
+								<label for="ck124516" title="제15조(자료실명제) 선택/해제">
+								<input id="ck124516" type="checkbox" name="boxName" value="124516" style="border:0;" title="제15조(자료실명제) 선택/해제" onclick="thisCheckJo('124516');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p124516", "@124496@124515@124516@");
+									thisAddClass("ck124516", "@124496@124515@124516@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS=124516', 'joHistory124516', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(124516);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조(자료실명제)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">운영책임자는 자료내용에 수반하는 제반 사항을 책임지며, </span><span style="color:#0000ff;"> </span><span style="0">각 메뉴별로 </span><span style="color:#0000ff;"> </span><span style="0">담당자의 성명과 소속부서, 전화번호 등을 명시하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000021" name="000021"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="124517">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p124517">
+								<label for="ck124517" title="제16조(자료의 등록ㆍ수정ㆍ삭제) 선택/해제">
+								<input id="ck124517" type="checkbox" name="boxName" value="124517" style="border:0;" title="제16조(자료의 등록ㆍ수정ㆍ삭제) 선택/해제" onclick="thisCheckJo('124517');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p124517", "@124496@124515@124517@");
+									thisAddClass("ck124517", "@124496@124515@124517@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS=124517', 'joHistory124517', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(124517);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조(자료의 등록ㆍ수정ㆍ삭제)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 각 부서는 운영책임자에게 자료의 홈페이지 등록ㆍ수정ㆍ삭제를 요청하고, 운영책임자는 관리책임자의 확인을 거친 후 내용을 게시한다. </span></div><div class="hang level1"><span style="0">② 관리책임자는 홈페이지 운영상 필요할 경우, 해당 부서에 관련 자료를 요청할 수 있고 요청을 받은 부서는 특별한 사정이 없는 한 이에 응하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000022" name="000022"></a>
+				<a id="c017000000" name="c017000000"></a>
+				<div class="JO" id="124518">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p124518">
+								<label for="ck124518" title="제17조(영문홈페이지 운영) 선택/해제">
+								<input id="ck124518" type="checkbox" name="boxName" value="124518" style="border:0;" title="제17조(영문홈페이지 운영) 선택/해제" onclick="thisCheckJo('124518');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p124518", "@124496@124515@124518@");
+									thisAddClass("ck124518", "@124496@124515@124518@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS=124518', 'joHistory124518', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(124518);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제17조(영문홈페이지 운영)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 영문 홈페이지는 국문 홈페이지와 분리하여 별도로 운영하여야 한다. </span></div><div class="hang level1"><span style="0">② 관리책임자는 대표 영문 홈페이지에 링크되는 홈페이지를 점검하고 영문 내용이 미비할 경우 링크를 거부하거나 삭제할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000023" name="000023"></a>
+				<a id="c018000000" name="c018000000"></a>
+				<div class="JO" id="124519">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p124519">
+								<label for="ck124519" title="제18조(개인정보의 보호) 선택/해제">
+								<input id="ck124519" type="checkbox" name="boxName" value="124519" style="border:0;" title="제18조(개인정보의 보호) 선택/해제" onclick="thisCheckJo('124519');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p124519", "@124496@124515@124519@");
+									thisAddClass("ck124519", "@124496@124515@124519@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS=124519', 'joHistory124519', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(124519);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제18조(개인정보의 보호)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 홈페이지 운영에 따라 직무상 알게 된 개인정보에 관한 사항을 누설하거나 타인의 정보를 </span><span style="color:#0000ff;"> </span><span style="0">부정하게 사용하여서는 아니 된다. </span></div><div class="hang level1"><span style="0">② 관리책임자는 개인정보보호방침을 홈페이지 첫 화면에 게시한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000024" name="000024"></a>
+				<a id="c019000000" name="c019000000"></a>
+				<div class="JO" id="124520">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p124520">
+								<label for="ck124520" title="제19조(행정정보 제공) 선택/해제">
+								<input id="ck124520" type="checkbox" name="boxName" value="124520" style="border:0;" title="제19조(행정정보 제공) 선택/해제" onclick="thisCheckJo('124520');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p124520", "@124496@124515@124520@");
+									thisAddClass("ck124520", "@124496@124515@124520@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS=124520', 'joHistory124520', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(124520);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제19조(행정정보 제공)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 「<a href="javascript:golink('3', '305', '','', '');">정보공개제도 운영지침</a>」에서 지정한 정보는 홈페이지를 통하여 공개하여야 한다. </span></div><div class="hang level1"><span style="0">② 공개되는 자료는 비밀자료 및 개인정보 등의 정보가 유출되지 않도록 공개 전 반드시 점검하여야 하며, 정보제공에 따른 문제는 제공 부서에서 책임을 부담한다. </span></div><div class="hang level1"><span style="0">③ 기타 행정정보 제공에 따른 내용은 「<a href="javascript:golink('3', '305', '','', '');">정보공개제도 운영지침</a>」을 준용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="25" name="25"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p124521">
+						<label for ="ck124521" title="제6장 시스템 관리  선택/해제">
+						<input id="ck124521" type="checkbox" value="124521" style="border: 0;" title="제6장 시스템 관리  선택/해제" onclick="thisCheckJo('124521');"/>
+						</label>
+					제6장 시스템 관리 </div>			
+					<script type="text/javascript">
+						thisAddDapth("p124521", "@124496@124521@@");
+						thisAddClass("ck124521", "@124496@124521@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000026" name="000026"></a>
+				<a id="c020000000" name="c020000000"></a>
+				<div class="JO" id="124522">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p124522">
+								<label for="ck124522" title="제20조(시스템 관리) 선택/해제">
+								<input id="ck124522" type="checkbox" name="boxName" value="124522" style="border:0;" title="제20조(시스템 관리) 선택/해제" onclick="thisCheckJo('124522');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p124522", "@124496@124521@124522@");
+									thisAddClass("ck124522", "@124496@124521@124522@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS=124522', 'joHistory124522', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(124522);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제20조(시스템 관리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 시스템 운영책임자는 홈페이지의 정상적인 운영을 위하여 주전산기, 통신장비, 통신망 등의 관리를 하여야 한다. </span></div><div class="hang level1"><span style="0">② 시스템 운영책임자는 비인가자의 주전산기 접근 및 전자적 침해에 대비하여 보안대책을 강구하고, 홈페이지 관리를 위탁받은 자로 하여금 수시로 이를 점검하도록 지시ㆍ감독 하여야 한다. </span></div><div class="hang level1"><span style="0">③ 시스템 운영책임자는 자료유실에 대비하여 자료의 백업계획을 수립하고 이 계획에 따라 자료를 백업하여 별도 관리하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="27" name="27"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p124523">
+						<label for ="ck124523" title="제7장 보칙 선택/해제">
+						<input id="ck124523" type="checkbox" value="124523" style="border: 0;" title="제7장 보칙 선택/해제" onclick="thisCheckJo('124523');"/>
+						</label>
+					제7장 보칙</div>			
+					<script type="text/javascript">
+						thisAddDapth("p124523", "@124496@124523@@");
+						thisAddClass("ck124523", "@124496@124523@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000028" name="000028"></a>
+				<a id="c021000000" name="c021000000"></a>
+				<div class="JO" id="124524">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p124524">
+								<label for="ck124524" title="제21조(준용규정) 선택/해제">
+								<input id="ck124524" type="checkbox" name="boxName" value="124524" style="border:0;" title="제21조(준용규정) 선택/해제" onclick="thisCheckJo('124524');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p124524", "@124496@124523@124524@");
+									thisAddClass("ck124524", "@124496@124523@124524@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=308&SEQ_HISTORY=2151&SEQ_CONTENTS=124524', 'joHistory124524', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(124524);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제21조(준용규정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 이 지침에서 특별히 정하지 않은 사항은 「<a href="javascript:golink('3', '306', '','', '');">정보보안지침</a>」을 준용한다. </span></div><div class="hang level1"><span style="0">② 각 학과·부서 홈페이지의 운영 및 관리에 관한 사항은 「<a href="javascript:golink('3', '307', '','', '');">학과·부서 홈페이지 운영 지침</a>」에 따라 운영한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="29"></a>
+				<a name=""></a>
+				<div id="p124525" class="addenda" align="center">
+				<label for ="ck124525" title="  부   칙 <2014. 4.28> 선택/해제">
+				<input id="ck124525" type="checkbox" value="124525" style="border: 0;" title="  부   칙 <2014. 4.28> 선택/해제" onclick="thisCheckJo('124525');"/>
+				</label>
+				<span class="addenda">  부   칙 <2014. 4.28></span></div>
+				<div id="124525">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

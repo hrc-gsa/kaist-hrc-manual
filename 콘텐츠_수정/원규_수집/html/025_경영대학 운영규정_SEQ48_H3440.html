@@ -1,0 +1,1499 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=48&SEQ_HISTORY=3440&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3440">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">경영대학 운영규정(AR0101)</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="203482" style="border: 0;" title="원규명 선택" /><center>경영대학 운영규정(AR0101)</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 경영대학 운영팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="203483" style="border: 0;" title="연혁 선택" />제정 2009.10. 6
+						</label>
+					</div>
+					<div class="history" style="display:none;">제정 2009.10. 6</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="203484" style="border: 0;" title="연혁 선택" />개정 2010. 5.26
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2010. 5.26</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="203485" style="border: 0;" title="연혁 선택" />개정 2011. 9. 2
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2011. 9. 2</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="203486" style="border: 0;" title="연혁 선택" />개정 2013. 9. 1
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2013. 9. 1</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="203487" style="border: 0;" title="연혁 선택" />개정 2014. 1. 1
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2014. 1. 1</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="203488" style="border: 0;" title="연혁 선택" />개정 2014.11.13
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2014.11.13</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="203489" style="border: 0;" title="연혁 선택" />개정 2016. 3.31
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2016. 3.31</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="203490" style="border: 0;" title="연혁 선택" />개정 2016.10.11
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2016.10.11</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="203491" style="border: 0;" title="연혁 선택" />개정 2017. 7.28
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2017. 7.28</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="203492" style="border: 0;" title="연혁 선택" />개정 2022. 7.28
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2022. 7.28</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="203493" style="border: 0;" title="연혁 선택" />개정 2022. 9.28.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2022. 9.28.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="203494">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203494">
+								<label for="ck203494" title="제1조 (목적) 선택/해제">
+								<input id="ck203494" type="checkbox" name="boxName" value="203494" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('203494');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203494", "@203482@203494@");
+									thisAddClass("ck203494", "@203482@203494@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=48&SEQ_HISTORY=3440&SEQ_CONTENTS=203494', 'joHistory203494', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203494);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정은 <a href="javascript:golink('1', '42', 'c005000000', '', '');">학칙 제5조</a> 제1항 및 같은 조 제10항의 규정에 의한 경영대학의 운영에 관하여 필요한 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="203495">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203495">
+								<label for="ck203495" title="제2조 (조직 및 운영원칙) 선택/해제">
+								<input id="ck203495" type="checkbox" name="boxName" value="203495" style="border:0;" title="제2조 (조직 및 운영원칙) 선택/해제" onclick="thisCheckJo('203495');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203495", "@203482@203495@");
+									thisAddClass("ck203495", "@203482@203495@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=48&SEQ_HISTORY=3440&SEQ_CONTENTS=203495', 'joHistory203495', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203495);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (조직 및 운영원칙)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">① 경영대학은 <a href="javascript:golink('1', '42', 'c005000000', '', '');">학칙 제5조</a> 제1항의 규정에 의거 단과대학 조직형태로 운영한다. 다만, 경영대학의 설치목적 및 학문적 특성과 지리적인 원격성에 따르는 특수성을 인정하여 총장은 특례조치를 시행할 수 있다. </span></div><div class="hang level1"><span style="0">② 경영대학은 경영대학장(이하 "학장"이라 한다)을 중심(Dean-centric)으로 운영되며, 경영대학장은 경영대학 운영 전반에 포괄적인 책임과 권한을 지닌다. <개정 2011. 9. 2> </span></div><div class="hang level1"><span style="0">③ <삭제 2011. 9. 2> </span></div><div class="hang level1"><span style="0">④ <삭제 2011. 9. 2> </span></div><div class="hang level1"><span style="0">⑤ <삭제 2011. 9. 2> </span></div><div class="hang level1"><span style="0">⑥ 경영대학은 수익자부담 형태로 운영함을 원칙으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002002000" name="c002002000"></a>
+				<div class="JO" id="203496">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203496">
+								<label for="ck203496" title="제2조의2 (학부, 대학원) 선택/해제">
+								<input id="ck203496" type="checkbox" name="boxName" value="203496" style="border:0;" title="제2조의2 (학부, 대학원) 선택/해제" onclick="thisCheckJo('203496');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203496", "@203482@203496@");
+									thisAddClass("ck203496", "@203482@203496@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=48&SEQ_HISTORY=3440&SEQ_CONTENTS=203496', 'joHistory203496', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203496);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조의2 (학부, 대학원)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">① 경영대학 밑에 학부급으로 <a href="javascript:golink('1', '42', 'c005000000', '', '');">학칙 제5조</a> 제1항에 의한 경영공학부와 기술경영학부를 두되, 각 학부는 필요에 따라 학과의 역할을 수행한다. <개정 2013. 9. 1, 2016.3.31> </span></div><div class="hang level1"><span style="0">② <a href="javascript:golink('1', '42', 'c005000000', '', '');">학칙 제5조</a>제1항에 의하여 경영공학부 밑에 KAIST경영전문대학원, 금융전문대학원을 학과급으로 둔다. <신설 2013. 9. 1, 개정 2022. 7. 28., 2022. 9. 28.> </span></div><div class="none level0"><span style="0">[제목변경 2016.3.31] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c002003000" name="c002003000"></a>
+				<div class="JO" id="203497">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203497">
+								<label for="ck203497" title="제2조의3 삭제 <2022. 9. 28.> 선택/해제">
+								<input id="ck203497" type="checkbox" name="boxName" value="203497" style="border:0;" title="제2조의3 삭제 <2022. 9. 28.> 선택/해제" onclick="thisCheckJo('203497');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203497", "@203482@203497@");
+									thisAddClass("ck203497", "@203482@203497@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=48&SEQ_HISTORY=3440&SEQ_CONTENTS=203497', 'joHistory203497', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203497);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조의3 삭제 <2022. 9. 28.></td>
+							</tr>
+						</table>
+					</div>
+					
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c002004000" name="c002004000"></a>
+				<div class="JO" id="203498">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203498">
+								<label for="ck203498" title="제2조의4 (과정, 프로그램 등) 선택/해제">
+								<input id="ck203498" type="checkbox" name="boxName" value="203498" style="border:0;" title="제2조의4 (과정, 프로그램 등) 선택/해제" onclick="thisCheckJo('203498');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203498", "@203482@203498@");
+									thisAddClass("ck203498", "@203482@203498@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=48&SEQ_HISTORY=3440&SEQ_CONTENTS=203498', 'joHistory203498', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203498);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조의4 (과정, 프로그램 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">① 경영공학부에 석·박사과정을 두어 운영한다. <개정 2013. 9. 1> </span></div><div class="hang level1"><span style="0">② 각 대학원에 MBA와 MS 프로그램을 둔다. <개정 2013. 9. 1> </span></div><div class="hang level1"><span style="0">③ 경영공학부장 밑에 비학위연수과정을 둔다. <신설 2013. 9. 1., 개정 2022. 9. 28.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c002005000" name="c002005000"></a>
+				<div class="JO" id="203499">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203499">
+								<label for="ck203499" title="제2조의5 (팀 및 실) ① 경영대학 밑에 교학팀, 대외협력실을 둔다. <개정 2013. 9. 1, 2016.3.31., 2017. 7.28., 2022. 9. 28.>② 경영공학부 밑에 경영공학부 행정팀, 마케팅·취업지원실, 경영자과정지원실을 둔다. <개정 2013. 9. 1, 2014. 1. 1, 2016.3.31., 2017. 7.28., 2022. 9. 28.>③ 삭제 <2022. 9. 28.> 선택/해제">
+								<input id="ck203499" type="checkbox" name="boxName" value="203499" style="border:0;" title="제2조의5 (팀 및 실) ① 경영대학 밑에 교학팀, 대외협력실을 둔다. <개정 2013. 9. 1, 2016.3.31., 2017. 7.28., 2022. 9. 28.>② 경영공학부 밑에 경영공학부 행정팀, 마케팅·취업지원실, 경영자과정지원실을 둔다. <개정 2013. 9. 1, 2014. 1. 1, 2016.3.31., 2017. 7.28., 2022. 9. 28.>③ 삭제 <2022. 9. 28.> 선택/해제" onclick="thisCheckJo('203499');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203499", "@203482@203499@");
+									thisAddClass("ck203499", "@203482@203499@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=48&SEQ_HISTORY=3440&SEQ_CONTENTS=203499', 'joHistory203499', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203499);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조의5 (팀 및 실) ① 경영대학 밑에 교학팀, 대외협력실을 둔다. <개정 2013. 9. 1, 2016.3.31., 2017. 7.28., 2022. 9. 28.>② 경영공학부 밑에 경영공학부 행정팀, 마케팅·취업지원실, 경영자과정지원실을 둔다. <개정 2013. 9. 1, 2014. 1. 1, 2016.3.31., 2017. 7.28., 2022. 9. 28.>③ 삭제 <2022. 9. 28.></td>
+							</tr>
+						</table>
+					</div>
+					
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c002006000" name="c002006000"></a>
+				<div class="JO" id="203500">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203500">
+								<label for="ck203500" title="제2조의6 (부서장) ① 경영공학부에 학부장, 부학부장을 기술경영학부에 학부장을 둔다. <개정 2013. 9. 1, 2016.3.31., 2022. 9. 28.>② <삭제 2013. 9. 1>③ 각 대학원에 학과장을 두고, 각 프로그램에 책임교수를 둘 수 있으며, 학과장은 프로그램 책임교수 중에서 겸임한다. <개정 2013. 9. 1, 2022. 9. 28.>④ 각 실에 실장을, 각 팀에 팀장을 둔다.⑤ 부서장의 직무권한은 직무권한 위임규칙에 따른다. 선택/해제">
+								<input id="ck203500" type="checkbox" name="boxName" value="203500" style="border:0;" title="제2조의6 (부서장) ① 경영공학부에 학부장, 부학부장을 기술경영학부에 학부장을 둔다. <개정 2013. 9. 1, 2016.3.31., 2022. 9. 28.>② <삭제 2013. 9. 1>③ 각 대학원에 학과장을 두고, 각 프로그램에 책임교수를 둘 수 있으며, 학과장은 프로그램 책임교수 중에서 겸임한다. <개정 2013. 9. 1, 2022. 9. 28.>④ 각 실에 실장을, 각 팀에 팀장을 둔다.⑤ 부서장의 직무권한은 직무권한 위임규칙에 따른다. 선택/해제" onclick="thisCheckJo('203500');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203500", "@203482@203500@");
+									thisAddClass("ck203500", "@203482@203500@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=48&SEQ_HISTORY=3440&SEQ_CONTENTS=203500', 'joHistory203500', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203500);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조의6 (부서장) ① 경영공학부에 학부장, 부학부장을 기술경영학부에 학부장을 둔다. <개정 2013. 9. 1, 2016.3.31., 2022. 9. 28.>② <삭제 2013. 9. 1>③ 각 대학원에 학과장을 두고, 각 프로그램에 책임교수를 둘 수 있으며, 학과장은 프로그램 책임교수 중에서 겸임한다. <개정 2013. 9. 1, 2022. 9. 28.>④ 각 실에 실장을, 각 팀에 팀장을 둔다.⑤ 부서장의 직무권한은 직무권한 위임규칙에 따른다.</td>
+							</tr>
+						</table>
+					</div>
+					
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="203501">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203501">
+								<label for="ck203501" title="제3조 (위원회) 선택/해제">
+								<input id="ck203501" type="checkbox" name="boxName" value="203501" style="border:0;" title="제3조 (위원회) 선택/해제" onclick="thisCheckJo('203501');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203501", "@203482@203501@");
+									thisAddClass("ck203501", "@203482@203501@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=48&SEQ_HISTORY=3440&SEQ_CONTENTS=203501', 'joHistory203501', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203501);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (위원회)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">경영대학을 효율적으로 운영하기 위하여 학장은 다음 각 호의 위원회를 둔다. <개정 2013. 9. 1> </span></div><div class="ho level2"><span style="0">1. 단과대학 교원인사심의회 <개정 2013. 9. 1> </span></div><div class="mok level3"><span style="0">가.  위원장은 학장이 되며, 경영공학부장과 기술경영학부장을 당연직 위원으로 하고, 위원장을 포함한 11인 이내의 위원으로 구성한다. <개정 2016.3.31.> </span></div><div class="mok level3"><span style="0">나. 단과대학 교원인사심의회는 교원 인사에 관한 제반 사항을 심의한다. </span></div><div class="mok level3"><span style="0">다. 학장은 단과대학 교원인사심의회의 심의를 거쳐 교원인사와 관련한 부가요건 등을 설정할 수 있다. </span></div><div class="mok level3"><span style="0">라. <삭제 2016.3.31.> </span></div><div class="ho level2"><span style="0">2. 학사 운영위원회 <개정 2013. 9. 1> </span></div><div class="mok level3"><span style="0">가. 위원장과 위원은 학장이 임명한다. </span></div><div class="mok level3"><span style="0">나. 위원회는 석·박사과정 학사 운영 전반에 관한 사항을 심의한다. </span></div><div class="mok level3"><span style="0">다. 위원회는 필요한 경우 분야별 운영위원회를 둘 수 있으며, 분야별 운영위원회에서 심의한 사항은 차기 학사 운영위원회에 보고하여야 한다. </span></div><div class="ho level2"><span style="0">3. <삭제 2011. 9. 2> </span></div><div class="ho level2"><span style="0">4. <삭제 2016.3.31.> </span></div><div class="mok level3"><span style="0">가. <삭제 2016.3.31.> </span></div><div class="mok level3"><span style="0">나. <삭제 2016.3.31.> </span></div><div class="mok level3"><span style="0">다. <삭제 2011. 9. 2> </span></div><div class="mok level3"><span style="0">라. <삭제 2011. 9. 2> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="203502">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203502">
+								<label for="ck203502" title="제4조 (교육 과정) 선택/해제">
+								<input id="ck203502" type="checkbox" name="boxName" value="203502" style="border:0;" title="제4조 (교육 과정) 선택/해제" onclick="thisCheckJo('203502');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203502", "@203482@203502@");
+									thisAddClass("ck203502", "@203482@203502@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=48&SEQ_HISTORY=3440&SEQ_CONTENTS=203502', 'joHistory203502', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203502);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (교육 과정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 경영대학은 경영공학부와 각 대학원에 다음 각 호의 학위과정을 둔다. <개정 2010. 5.26, 2013. 9. 1> </span></div><div class="ho level2"><span style="0">1. 경영공학부 </span></div><div class="none level0"><span style="0">- 경영공학을 전공하는 석사과정과 박사과정을 둔다. <개정 2011. 9. 2, 2013. 9. 1> </span></div><div class="ho level2"><span style="0">2. 대학원<개정 2011. 9. 2, 2013. 9. 1> </span></div><div class="none level0"><span style="0">- 석사과정으로 운영하는 MBA와 MS 프로그램을 둔다. </span></div><div class="hang level1"><span style="0">② 경영대학은 제1항의 학위과정 외에 교육수요에 대하여 명확한 목표가 정의된 경우, 특정 학문분야의 석사 프로그램을 총장의 승인을 얻어 개설할 수 있다. </span></div><div class="hang level1"><span style="0">③ 경영대학은 <a href="javascript:golink('1', '42', 'c102000000', '', '');">학칙 제102조</a>에 의한 비학위 연수과정을 운영할 수 있다. </span></div><div class="hang level1"><span style="0">④ <삭제 2013. 9. 1> </span></div><div class="hang level1"><span style="0">⑤ 경영대학은 <a href="javascript:golink('1', '42', 'c066002000', '', '');">학칙 제66조의 2</a>에 따라 MBA 프로그램 간의 복수전공을 운영할 수 있으며, 이에 필요한 사항은 총장의 승인을 얻어 정한다.<신설 2013. 9. 1> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="203503">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203503">
+								<label for="ck203503" title="제5조 (학생선발) 선택/해제">
+								<input id="ck203503" type="checkbox" name="boxName" value="203503" style="border:0;" title="제5조 (학생선발) 선택/해제" onclick="thisCheckJo('203503');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203503", "@203482@203503@");
+									thisAddClass("ck203503", "@203482@203503@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=48&SEQ_HISTORY=3440&SEQ_CONTENTS=203503', 'joHistory203503', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203503);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (학생선발)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">① 경영대학의 학생구분은 KAIST장학생과 일반장학생으로 한다. </span></div><div class="hang level1"><span style="0">② 경영대학의 학생모집 인원은 학위과정별로 구분하여 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="203504">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203504">
+								<label for="ck203504" title="제6조 (소속 및 평가) 선택/해제">
+								<input id="ck203504" type="checkbox" name="boxName" value="203504" style="border:0;" title="제6조 (소속 및 평가) 선택/해제" onclick="thisCheckJo('203504');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203504", "@203482@203504@");
+									thisAddClass("ck203504", "@203482@203504@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=48&SEQ_HISTORY=3440&SEQ_CONTENTS=203504', 'joHistory203504', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203504);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (소속 및 평가)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">① 경영대학의 교원은 경영공학부와 기술경영학부에 소속된다. <개정 2013. 9. 1, 2016.3.31> </span></div><div class="hang level1"><span style="0">② 교원의 평가는 교육 및 연구업적과 기여봉사 업적으로 하며, 평가절차 및 등급 등은 <a href="javascript:golink('3', '241', '','', '');">교원성과급 평가 및 지급지침</a>을 따른다. </span></div><div class="hang level1"><span style="0">③ 교원의 1차 평가는 소속 학부장이 하고, 2차 평가는 학장이 하되, 교원인센티브 지급 결정은 각 학부장의 의견을 참고하여 학장이 정한다. <개정 2010. 5.26, 2013. 9. 1, 2016.3.31> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c006002000" name="c006002000"></a>
+				<div class="JO" id="203505">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203505">
+								<label for="ck203505" title="제6조의2 (승급기본기준) 선택/해제">
+								<input id="ck203505" type="checkbox" name="boxName" value="203505" style="border:0;" title="제6조의2 (승급기본기준) 선택/해제" onclick="thisCheckJo('203505');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203505", "@203482@203505@");
+									thisAddClass("ck203505", "@203482@203505@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=48&SEQ_HISTORY=3440&SEQ_CONTENTS=203505', 'joHistory203505', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203505);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조의2 (승급기본기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">경영대학 소속 전임직 교원에게 적용되는 승급기본기준은 <a href="javascript:golink('1', '115', 'c033000000', '', '');">교원인사운영요령 제33조</a>에 부가하여 교원인사위원회의 심의와 총장의 승인을 얻어 별도로 정할 수 있다. </span></div><div class=""><span style="0">[본조신설 2014.11.13] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="203506">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203506">
+								<label for="ck203506" title="제7조 (예산운영) 선택/해제">
+								<input id="ck203506" type="checkbox" name="boxName" value="203506" style="border:0;" title="제7조 (예산운영) 선택/해제" onclick="thisCheckJo('203506');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203506", "@203482@203506@");
+									thisAddClass("ck203506", "@203482@203506@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=48&SEQ_HISTORY=3440&SEQ_CONTENTS=203506', 'joHistory203506', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203506);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (예산운영)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 예산운영은 정부지원금과 교육비 수입, 연구비 O/H 등으로 운영한다. </span></div><div class="hang level1"><span style="0">② 예산편성 및 집행은 경영대학장이 재원별 수입규모를 책정하고, 예산편성을 한 후 총장의 승인을 얻어 시행한다. </span></div><div class="hang level1"><span style="0">③ 본교의 경영대학 예산지원 및 O/H 부과기준은 별도로 정한 바에 의한다. </span></div><div class="hang level1"><span style="0">④ 경영대학은 자체수입 범위 내에서 총장의 승인을 얻어, 다음사항에 대하여 별도로 정한 바에 의하여 지급할 수 있다. <개정 2016.10.11.> </span></div><div class="ho level2"><span style="0">1. 교재개발비 및 인센티브 <신설 2016.10.11.> </span></div><div class="ho level2"><span style="0">2. 경영대학 강사료 <신설 2016.10.11.> </span></div><div class="ho level2"><span style="0">3. 경영자문실습 연구지도비 및 심사료 <신설 2016.10.11.> </span></div><div class="ho level2"><span style="0">4. 학위논문연구비 <신설 2016.10.11.> </span></div><div class="ho level2"><span style="0">5. 조교수당 <신설 2016.10.11.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="203507">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203507">
+								<label for="ck203507" title="제8조 (연구센터) 선택/해제">
+								<input id="ck203507" type="checkbox" name="boxName" value="203507" style="border:0;" title="제8조 (연구센터) 선택/해제" onclick="thisCheckJo('203507');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203507", "@203482@203507@");
+									thisAddClass("ck203507", "@203482@203507@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=48&SEQ_HISTORY=3440&SEQ_CONTENTS=203507', 'joHistory203507', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203507);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (연구센터)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">경영대학의 교육 및 연구 활동을 활성화하기 위하여 경영대학 내에 연구센터를 둘 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="203508">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203508">
+								<label for="ck203508" title="제9조 (제 규정의 적용 및 의제) 선택/해제">
+								<input id="ck203508" type="checkbox" name="boxName" value="203508" style="border:0;" title="제9조 (제 규정의 적용 및 의제) 선택/해제" onclick="thisCheckJo('203508');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203508", "@203482@203508@");
+									thisAddClass("ck203508", "@203482@203508@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=48&SEQ_HISTORY=3440&SEQ_CONTENTS=203508', 'joHistory203508', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203508);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (제 규정의 적용 및 의제)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">① 경영대학의 운영에 관하여 이 규정에서 특별히 정한 경우를 제외하고는 과기원의 제 규정에 의한다. <개정 2013. 9. 1> </span></div><div class="hang level1"><span style="0">②  <삭제 2011. 9. 2> </span></div><div class="hang level1"><span style="0">③ 경영공학부장과 기술경영학부장이 학과장 권한에 해당하는 학사업무를 수행한 경우 과기원의 제 규정상 학과장으로서 업무를 수행한 것으로 본다.<신설 2013. 9. 1> <개정 2016.3.31.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="203509">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p203509">
+								<label for="ck203509" title="제10조 (세부사항) 선택/해제">
+								<input id="ck203509" type="checkbox" name="boxName" value="203509" style="border:0;" title="제10조 (세부사항) 선택/해제" onclick="thisCheckJo('203509');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p203509", "@203482@203509@");
+									thisAddClass("ck203509", "@203482@203509@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=48&SEQ_HISTORY=3440&SEQ_CONTENTS=203509', 'joHistory203509', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(203509);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (세부사항)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정 시행에 관하여 필요한 세부사항은 학장이 따로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="17"></a>
+				<a name=""></a>
+				<div id="p203510" class="addenda" align="center">
+				<label for ="ck203510" title="부   칙 <2009. 10. 6> 선택/해제">
+				<input id="ck203510" type="checkbox" value="203510" style="border: 0;" title="부   칙 <2009. 10. 6> 선택/해제" onclick="thisCheckJo('203510');"/>
+				</label>
+				<span class="addenda">부   칙 <2009. 10. 6></span></div>
+				<div id="203510">
+                	<div class="none"><span style="font-weight:bold;">제1조 </span><span style="0">(시행일) 이 규정은 총장의 승인을 얻은 날부터 시행한다. </span></div><div class="none"><span style="font-weight:bold;">제2조 </span><span style="0">(경과조치) ① 이 규정 시행 이전에 승인되어 운영 중인 기존의 석ㆍ박사과정, 각 MBA 전공과 비학위과정은 이 규정에 의해서 설치된 것으로 본다. </span></div><div class="hang"><span style="0">② 삭 제 < 2010. 5.26> </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="18"></a>
+				<a name=""></a>
+				<div id="p203511" class="addenda" align="center">
+				<label for ="ck203511" title="부   칙 <2010. 5.26> 선택/해제">
+				<input id="ck203511" type="checkbox" value="203511" style="border: 0;" title="부   칙 <2010. 5.26> 선택/해제" onclick="thisCheckJo('203511');"/>
+				</label>
+				<span class="addenda">부   칙 <2010. 5.26></span></div>
+				<div id="203511">
+                	<div class="none"><span style="0">이 규정은 총장의 승인을 얻은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="19"></a>
+				<a name=""></a>
+				<div id="p203512" class="addenda" align="center">
+				<label for ="ck203512" title="부  칙<2011. 9. 2> 선택/해제">
+				<input id="ck203512" type="checkbox" value="203512" style="border: 0;" title="부  칙<2011. 9. 2> 선택/해제" onclick="thisCheckJo('203512');"/>
+				</label>
+				<span class="addenda">부  칙<2011. 9. 2></span></div>
+				<div id="203512">
+                	<div class="none"><span style="font-weight:bold;">제1조 </span><span style="0">(시행일) 이 규정은 총장의 승인을 받은 날부터 시행한다. </span></div><div class="none"><span style="font-weight:bold;">제2조 </span><span style="0">(경과조치) ① 이 규정 시행 당시 "정보미디어경영대학원"에 소속한 학생은 교학부대학장 밑의 "정보미디어전공"의 학생으로 본다. </span></div><div class="hang"><span style="0">② 이 규정 시행 당시 테크노경영대학원의 "테크노경영전공", "아이엠비에이전공", "이그제큐티브전공"에 소속한 학생은 각각교학부대학장 밑의 "테크노경영전공", "아이엠비에이전공", "이그제큐티브전공"의 학생으로 본다. </span></div><div class="none"><span style="font-weight:bold;">제3조 </span><span style="0">(폐지규정) 이 규정의 시행과 동시에 <a href="javascript:golink('3', '604', '','', '');">테크노경영대학원 운영규정</a> 및 <a href="javascript:golink('3', '603', '','', '');">금융전문대학원 운영규정</a>은 폐지한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="20"></a>
+				<a name=""></a>
+				<div id="p203513" class="addenda" align="center">
+				<label for ="ck203513" title="부  칙 선택/해제">
+				<input id="ck203513" type="checkbox" value="203513" style="border: 0;" title="부  칙 선택/해제" onclick="thisCheckJo('203513');"/>
+				</label>
+				<span class="addenda">부  칙</span></div>
+				<div id="203513">
+                	<div class="none"><span style="font-weight:bold;">제1조 (시행일) </span><span style="0">이 규정은 2013년 9월 1일부터 시행한다. </span></div><div class="none"><span style="font-weight:bold;">제2조 (경과조치) </span><span style="0">① 이 규정 시행 당시 "테크노경영대학원", "금융전문대학원", "정보미디어경영대학원"에 소속한 교원은 모두 "경영공학부" 소속으로 한다. </span></div><div class="hang"><span style="0">② 이 규정 시행 당시"경영공학과"에 소속한 학생은 "경영공학부"의 학생으로 본다. </span></div><div class="hang"><span style="0">③ 이 규정 시행 당시 교학부대학장 밑의 "테크노경영전공", "아이엠비에이전공", "이그제큐티브전공", "프로페셔널MBA", "사회적기업가MBA"에 소속한 학생은 각각 테크노경영대학원의 "테크노경영MBA", "IMBA", "이그제큐티브MBA", "프로페셔널MBA", "사회적기업가MBA"의 학생으로 본다. </span></div><div class="hang"><span style="0">④ 이 규정 시행 당시 교학부대학장 밑의 "금융전공"과 금융전문대학원의 "금융공학전공"에 소속한 학생은 각각 금융전문대학원의 "금융MBA", "금융공학프로그램"의 학생으로 본다. </span></div><div class="hang"><span style="0">⑤ 이 규정 시행 당시 교학부대학장 밑의 "정보미디어전공"과 정보미디어경영대학원의 "정보경영전공"에 소속한 학생은 각각 정보미디어경영대학원의 "정보미디어MBA", "정보경영프로그램"의 학생으로 본다. </span></div><div class="hang"><span style="0">⑥ 이 규정 시행 당시 교학부대학장 밑의 "녹색MBA"는 그 소속을 녹색성장대학원으로 변경한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="21"></a>
+				<a name=""></a>
+				<div id="p203514" class="addenda" align="center">
+				<label for ="ck203514" title="부  칙 <2014. 1. 1> 선택/해제">
+				<input id="ck203514" type="checkbox" value="203514" style="border: 0;" title="부  칙 <2014. 1. 1> 선택/해제" onclick="thisCheckJo('203514');"/>
+				</label>
+				<span class="addenda">부  칙 <2014. 1. 1></span></div>
+				<div id="203514">
+                	<div class="none"><span style="0">이 규정은 2014년 1월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="22"></a>
+				<a name=""></a>
+				<div id="p203515" class="addenda" align="center">
+				<label for ="ck203515" title="부   칙 <2014.11.13> 선택/해제">
+				<input id="ck203515" type="checkbox" value="203515" style="border: 0;" title="부   칙 <2014.11.13> 선택/해제" onclick="thisCheckJo('203515');"/>
+				</label>
+				<span class="addenda">부   칙 <2014.11.13></span></div>
+				<div id="203515">
+                	<div class="none"><span style="0">이 규정은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="23"></a>
+				<a name=""></a>
+				<div id="p203516" class="addenda" align="center">
+				<label for ="ck203516" title="  부   칙 <2016.3.31.> 선택/해제">
+				<input id="ck203516" type="checkbox" value="203516" style="border: 0;" title="  부   칙 <2016.3.31.> 선택/해제" onclick="thisCheckJo('203516');"/>
+				</label>
+				<span class="addenda">  부   칙 <2016.3.31.></span></div>
+				<div id="203516">
+                	<div class="none"><span style="0">제1조(시행일) 이 규정은 총장이 공포한 날부터 시행한다. 단, 경영공학부와 기술경영학부로의 변경과 경영대학 마케팅·취업지원실 명칭은 2016년 3월 1일부로 적용한다. </span></div><div class="none"><span style="0">제2조(적용의 예외) 제2조 제4항, 제4조, 제5조, 제7조는 기술경영학부에 적용하지 않는다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="24"></a>
+				<a name=""></a>
+				<div id="p203517" class="addenda" align="center">
+				<label for ="ck203517" title="  부   칙 <2016.10.11> 선택/해제">
+				<input id="ck203517" type="checkbox" value="203517" style="border: 0;" title="  부   칙 <2016.10.11> 선택/해제" onclick="thisCheckJo('203517');"/>
+				</label>
+				<span class="addenda">  부   칙 <2016.10.11></span></div>
+				<div id="203517">
+                	<div class="none"><span style="0">이 규정은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="25"></a>
+				<a name=""></a>
+				<div id="p203518" class="addenda" align="center">
+				<label for ="ck203518" title="부   칙 <2017. 7. 28> 선택/해제">
+				<input id="ck203518" type="checkbox" value="203518" style="border: 0;" title="부   칙 <2017. 7. 28> 선택/해제" onclick="thisCheckJo('203518');"/>
+				</label>
+				<span class="addenda">부   칙 <2017. 7. 28></span></div>
+				<div id="203518">
+                	<div class="none"><span style="0">이 규정은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="26"></a>
+				<a name=""></a>
+				<div id="p203519" class="addenda" align="center">
+				<label for ="ck203519" title="부   칙 <2022. 7. 28> (학칙) 선택/해제">
+				<input id="ck203519" type="checkbox" value="203519" style="border: 0;" title="부   칙 <2022. 7. 28> (학칙) 선택/해제" onclick="thisCheckJo('203519');"/>
+				</label>
+				<span class="addenda">부   칙 <2022. 7. 28> (학칙)</span></div>
+				<div id="203519">
+                	<div class="none"><span style="0">제1조 (시행일) 이 <a href="javascript:golink('3', '42', '','', '');">학칙</a>은 과학기술정보통신부장관의 승인을 얻어 총장이 공포한 날부터 시행한다. </span></div><div class="none"><span style="0">제2조 (다른 원규의 개정) <a href="javascript:golink('3', '48', '','', '');">경영대학 운영규정</a> 중 일부를 다음과 같이 개정한다. </span></div><div class="none"><span style="0">제2조의 2 제2항 중 "경영공학부 밑에 테크노경영대학원, 금융전문 대학원, 정보미디어경영대학원, 녹색성장대학원을 학과급으로 둔다"를 "경영공학부 밑에 KAIST경영전문대학원, 금융전문대학원을 학과급으로 둔다"로 한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="27"></a>
+				<a name=""></a>
+				<div id="p203520" class="addenda" align="center">
+				<label for ="ck203520" title="부 칙 <2022. 9. 28> 선택/해제">
+				<input id="ck203520" type="checkbox" value="203520" style="border: 0;" title="부 칙 <2022. 9. 28> 선택/해제" onclick="thisCheckJo('203520');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 9. 28></span></div>
+				<div id="203520">
+                	<div class="none"><span style="0">이 규정은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

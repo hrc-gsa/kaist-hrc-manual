@@ -1,0 +1,3863 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3124">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">재고자산 관리요령(MP 10-9)</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="240159" style="border: 0;" title="원규명 선택" /><center>재고자산 관리요령(MP 10-9)</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 회계팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="240160" style="border: 0;" title="연혁 선택" />제정  1981. 6. 4.
+						</label>
+					</div>
+					<div class="history" style="display:none;">제정  1981. 6. 4.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="240161" style="border: 0;" title="연혁 선택" />개정 1982. 12. 3.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1982. 12. 3.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="240162" style="border: 0;" title="연혁 선택" />개정  1989. 3. 8.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  1989. 3. 8.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="240163" style="border: 0;" title="연혁 선택" />개정 2003. 7. 25.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2003. 7. 25.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="240164" style="border: 0;" title="연혁 선택" />개정 2021. 3. 11.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2021. 3. 11.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="2" name="2"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p240165">
+						<label for ="ck240165" title="제 1 장   총   칙 선택/해제">
+						<input id="ck240165" type="checkbox" value="240165" style="border: 0;" title="제 1 장   총   칙 선택/해제" onclick="thisCheckJo('240165');"/>
+						</label>
+					제 1 장   총   칙</div>			
+					<script type="text/javascript">
+						thisAddDapth("p240165", "@240159@240165@@");
+						thisAddClass("ck240165", "@240159@240165@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="240166">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240166">
+								<label for="ck240166" title="제1조 (목적) 선택/해제">
+								<input id="ck240166" type="checkbox" name="boxName" value="240166" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('240166');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240166", "@240159@240165@240166@");
+									thisAddClass("ck240166", "@240159@240165@240166@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240166', 'joHistory240166', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240166);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 요령은 한국과학기술원(이하 "과학기술원"이라 한다)의 재고품의 취득, 보관, 운용 및 처분에 관한 필요한 세부사항을 정함으로써 효과적이고 능률적으로, 창고 관리업무를 수행케 하는데 그 목적이 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="240167">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240167">
+								<label for="ck240167" title="제2조 (적용범위) 선택/해제">
+								<input id="ck240167" type="checkbox" name="boxName" value="240167" style="border:0;" title="제2조 (적용범위) 선택/해제" onclick="thisCheckJo('240167');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240167", "@240159@240165@240167@");
+									thisAddClass("ck240167", "@240159@240165@240167@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240167', 'joHistory240167', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240167);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (적용범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①과학기술원의 일체의 재고자산 관리운영은 이 요령의 정하는 바에 의한다. </span></div><div class="hang level1"><span style="0">②이 요령에 명문화되지 아니한 사항은 회계규정 및 내.외자구매요령에 의한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="240168">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240168">
+								<label for="ck240168" title="제3조 (적용대상) 선택/해제">
+								<input id="ck240168" type="checkbox" name="boxName" value="240168" style="border:0;" title="제3조 (적용대상) 선택/해제" onclick="thisCheckJo('240168');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240168", "@240159@240165@240168@");
+									thisAddClass("ck240168", "@240159@240165@240168@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240168', 'joHistory240168', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240168);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (적용대상)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">과학기술원 회계규정상의 재고자산으로서, 자재창고에 입출고되는 연구 및 행정용의 모든 소모성 부품과 제반 저장품을 그 대상으로 한다. 다만, 고정자산 관리요령의 대상이 되는 물품은 제외한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="240169">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240169">
+								<label for="ck240169" title="제4조 (용어의 정의) 선택/해제">
+								<input id="ck240169" type="checkbox" name="boxName" value="240169" style="border:0;" title="제4조 (용어의 정의) 선택/해제" onclick="thisCheckJo('240169');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240169", "@240159@240165@240169@");
+									thisAddClass("ck240169", "@240159@240165@240169@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240169', 'joHistory240169', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240169);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (용어의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 요령에서 사용되는 용어의 정의는 다음 각호와 같다. </span></div><div class="ho level2"><span style="0">1. "재고자산"이라 함은 과학기술원의 사업수행을 위한 재료, 기타 저장품을 말한다. </span></div><div class="ho level2"><span style="0">2. 소모성물품이라 함은 본래의 목적에 사용함으로써 소모되거나, 독자적 기능이 없이 다른 물품(기기, 장비 등)에 부속되어 그 형태가 상실되는 물품 </span></div><div class="ho level2"><span style="0">3. 부외자산이라 함은 회계규정상 이미 비용화 처리되었으나 연구사업 수행 후에 발생된 잔재, 시제품 및 부산물로서 각 사용부서에서 보유중인 물품 </span></div><div class="ho level2"><span style="0">4. 저장품이라 함은 제5조 제2항에 의한 각종 물품으로서 재고자산계정으로 비축되어 있는 수요빈도가 많은 품목 </span></div><div class="ho level2"><span style="0">5. 비저장품이라 함은 수요의 빈도가 적어 재고로 비축하지 않고 사용 부서의 요구에 따라 회계규정 및 내.외자 구매요령상 구입과 동시에 직접 불출되는 물품 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="240170">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240170">
+								<label for="ck240170" title="제5조 (물품의 분류 및 정의) 선택/해제">
+								<input id="ck240170" type="checkbox" name="boxName" value="240170" style="border:0;" title="제5조 (물품의 분류 및 정의) 선택/해제" onclick="thisCheckJo('240170');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240170", "@240159@240165@240170@");
+									thisAddClass("ck240170", "@240159@240165@240170@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240170', 'joHistory240170', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240170);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (물품의 분류 및 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①이 요령의 적용을 받는 물품은 다음 각호와 같이 분류 정의하고 재고품 관리에 활용하여야 한다. </span></div><div class="ho level2"><span style="0">1. 상태별 분류 </span></div><div class="mok level3"><span style="0">가. 사용가능품 : 신품 또는 중고품일지라도 질과 양적인 면에서 신품과 동일하게 사용하거나 효과를 발휘할 수 있는 물품 </span></div><div class="mok level3"><span style="0">나. 요수리품 : 수리를 해야 사용 가능 상태로 환원시킬 수 있는 물품으로써 그 수리비용이 신품가격의 65%를 초과하지 않을 것으로 판단되는 중고품. 단, 부품이 결여되어 있는 불완전품도 이에 준한다. </span></div><div class="mok level3"><span style="0">다. 폐품 : 물품의 본래 목적에 사용이 불가능한 상태로 마모, 훼손되었거나 그 수리비용이 신품가격의 65%를 초과하여 경제성이 없다고 판단되는 물품 </span></div><div class="ho level2"><span style="0">2. 물품 성격별 분류 </span></div><div class="mok level3"><span style="0">가. 활성저장품 : 반복적으로 끊임없이 수요 공급이 이루어지고 있는 물품 </span></div><div class="mok level3"><span style="0">나. 예측수요품 : 도입된 시기가 내자 일년, 외자 이년 미만으로 그 소모실적이 활성저장품보다 적거나 물품의 성상으로 보아 향후 그 수요가 있을 것으로 예측되는 품목 </span></div><div class="mok level3"><span style="0">다. 예비재고품 : 과학기술원의 기본 시설 및 연구기기의 부품 등과 같이 수요실적이 낮거나 또는 수요가 없어도 장차 기본 임무수행에 차질이 예상되지 않는 부품 </span></div><div class="mok level3"><span style="0">라. 사장품 : 수령 이후 일정기간 소모실적이 없거나 장비의 부품으로서 주장비의 대체, 폐기 및 이관 등으로 향후 그 수요가 없을 것으로 판단되는 품목 </span></div><div class="ho level2"><span style="0">3. 용도별 분류 </span></div><div class="mok level3"><span style="0">가. 이 분류는 물품관리에 기본이 되는 분류로서, 과학기술원 실정을 감안하여 다음과 같이 기본적으로 대분류하고 또다시 중분류, 소분류로 나눌 수 있다. </span></div><div class="dann level4"><span style="0">(1) 연구용품 </span></div><div class="dann level4"><span style="0">(2) 시약 및 가스류 </span></div><div class="dann level4"><span style="0">(3) 전기, 전자용품 </span></div><div class="dann level4"><span style="0">(4) 공작재 </span></div><div class="dann level4"><span style="0">(5) 시설, 영선용품 </span></div><div class="dann level4"><span style="0">(6) 장비 및 공기구류(본 요령에는 해당 없음) </span></div><div class="dann level4"><span style="0">(7) 장비 부품류 </span></div><div class="dann level4"><span style="0">(8) 일반 용품류 </span></div><div class="dann level4"><span style="0">(9) 기타 </span></div><div class="mok level3"><span style="0">나. 자재담당부서장은 품목의 확장 등으로 변경할 필요성이 있을 때에는 총장의 승인을 받아 이 분류(대분류)를 변경할 수 있다. <개정 2003. 7.25> </span></div><div class="hang level1"><span style="0">②제1항의 용도별 분류를 기준으로한 중분류, 소분류, 기타 물품번호 제도에 관한 사항은 자재담당부서장이 결정 시행한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="240171">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240171">
+								<label for="ck240171" title="제6조 (물품관리조직) 선택/해제">
+								<input id="ck240171" type="checkbox" name="boxName" value="240171" style="border:0;" title="제6조 (물품관리조직) 선택/해제" onclick="thisCheckJo('240171');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240171", "@240159@240165@240171@");
+									thisAddClass("ck240171", "@240159@240165@240171@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240171', 'joHistory240171', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240171);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (물품관리조직)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">자재담당부서장은 총장의 승인을 받아 창고 관리원 1명을 두고 필요한 수의 물품출납원 및 기록 계정원을 둔다. 단, 필요에 따라 물품 출납원이 기록 계정원을 겸할 수 있다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="240172">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240172">
+								<label for="ck240172" title="제7조 (물품의 업자직영) 선택/해제">
+								<input id="ck240172" type="checkbox" name="boxName" value="240172" style="border:0;" title="제7조 (물품의 업자직영) 선택/해제" onclick="thisCheckJo('240172');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240172", "@240159@240165@240172@");
+									thisAddClass("ck240172", "@240159@240165@240172@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240172', 'joHistory240172', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240172);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (물품의 업자직영)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">자재담당부서장은 소모빈도가 극히 높은 품목을 선정하여 다음 각호와 같은 조건으로 업자에게 직영토록 할 수 있다. </span></div><div class="ho level2"><span style="0">1. (업자 직영품) 업자 직영품은 물품의 규격, 중량, 재질, 제조회사명 등이 구체적으로 표시되어 있는 단가 계약품에 한하여 운영하여야 하며 그 대금의 청산은 매 1개월 단위로 한다. </span></div><div class="ho level2"><span style="0">2. (준용) 업자 직영품의 운영은 계정상 과학기술원 소유 재고자산은 아니나 운영기준은 이 요령을 준용하여야 하며 물품의 수불,가격의 적용, 전표의 집계 등은 창고 관리원의 감독을 받아야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="10" name="10"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p240173">
+						<label for ="ck240173" title="제 2 장  재고자산의 운영 선택/해제">
+						<input id="ck240173" type="checkbox" value="240173" style="border: 0;" title="제 2 장  재고자산의 운영 선택/해제" onclick="thisCheckJo('240173');"/>
+						</label>
+					제 2 장  재고자산의 운영</div>			
+					<script type="text/javascript">
+						thisAddDapth("p240173", "@240159@240173@@");
+						thisAddClass("ck240173", "@240159@240173@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="240174">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240174">
+								<label for="ck240174" title="제8조 (예산) 선택/해제">
+								<input id="ck240174" type="checkbox" name="boxName" value="240174" style="border:0;" title="제8조 (예산) 선택/해제" onclick="thisCheckJo('240174');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240174", "@240159@240173@240174@");
+									thisAddClass("ck240174", "@240159@240173@240174@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240174', 'joHistory240174', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240174);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (예산)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재고자산 예산은 과학기술원 운영비의 허용범위내에서 학사업무 및 연구업무의 재원의 융통성 등을 감안하여 투입되어야 하며 별도의 예산은 책정하지 아니한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="240175">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240175">
+								<label for="ck240175" title="제9조 (적정재고 비축기준) 선택/해제">
+								<input id="ck240175" type="checkbox" name="boxName" value="240175" style="border:0;" title="제9조 (적정재고 비축기준) 선택/해제" onclick="thisCheckJo('240175');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240175", "@240159@240173@240175@");
+									thisAddClass("ck240175", "@240159@240173@240175@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240175', 'joHistory240175', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240175);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (적정재고 비축기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">과거의 소모실적, 구입선, 구입가격, 구입기간, 저장능력을 고려하여 통상 다음 기준에 의거 운영함을 원칙으로 한다. </span></div><div class="none level0"><span style="0">저장품의 비축 기준일수 </span></div><div class="none level0"><table cellpadding="0" cellspacing="0"><tbody><tr><td colspan="3" rowspan="3" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:justify;" width="178"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">구입구분 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">내용부호 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">정수구분 </span></p></td><td colspan="2" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="151"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">내자구입 </span></p></td><td colspan="2" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="151"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">외자구입 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">단 기 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">장 기 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">단 기 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">장 기 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">기성시판품 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">주문생산품 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">아시아지역 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">구미지역 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="87"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">적정재고정수 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="42"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">A </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="49"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">B+E </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">90 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">180 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">360 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">720 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="87"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">재고목표 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="42"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">B </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="49"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">C+D </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">75 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">150 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">240 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">480 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="87"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">운영정수 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="42"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">C </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="49"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">－ </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">60 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">120 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">180 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">360 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="87"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">안정정수 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="42"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">D </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="49"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">－ </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">15 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">30 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">60 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">120 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="87"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">구입기간 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="42"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">E </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="49"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">－ </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">15 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">30 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">120 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">240 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="87"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">재정구점 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="42"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">F </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="49"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">D+E </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">30 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">60 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">180 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">360 </span></p></td></tr><tr><td colspan="3" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="178"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">연간예상재고 회전수 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">6회 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">4회 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">2회 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">1회 </span></p></td></tr></tbody></table></div><div class="none level0"><span style="0">다만, 물품의 품귀, 가격의 이상폭등 또는 수요의 격증이 예상될 때는 내자는 3개월, 외자는 6개월분을 추가 구입할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="240176">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240176">
+								<label for="ck240176" title="제10조 (재고 보충 신청) 선택/해제">
+								<input id="ck240176" type="checkbox" name="boxName" value="240176" style="border:0;" title="제10조 (재고 보충 신청) 선택/해제" onclick="thisCheckJo('240176');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240176", "@240159@240173@240176@");
+									thisAddClass("ck240176", "@240159@240173@240176@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240176', 'joHistory240176', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240176);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (재고 보충 신청)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">물품 출납원 또는 기록계정원은 제9조의 비축 기준에 따라 다음 각호의 방법으로 소요량을 산출하여 구매요구서(별표 제1호)에 의거 청구하여야 한다. (청구량 = (재고정수+출고예정량) - (도입예정량)+(재고량) </span></div><div class="ho level2"><span style="0">1. (신규저장품의 청구) 사용부서로부터 신규 저장품으로 활용 요청이 있거나 구매빈도가 많아 저장품으로 개발 운영할 필요성이 있을 때는 구매요구서상에 소명자료를 첨부하여 제9조의 단기비축 기준 기간의 소요량을 초과하지 않은 범위에서 구입할 수 있다. </span></div><div class="ho level2"><span style="0">2. (내외자 혼용품목의 청구) 수요의 증가, 직수입 지연 등으로 부득이 외산품을 국내에서 구입하고자 할 때는 외자 도입시까지의 최소의 소요량만을 구입하여야 한다. 단, 국내가격이 수입 가격보다 저렴할 때는 예외로 한다. </span></div><div class="ho level2"><span style="0">3. (예비재고 및 계정대여) 예비성 재고품으로 기본 사무수행에 차질이 예상되거나 연구과제가 확정되기 전에 소요물품을 재고자산 계정으로 구입하고자 할 때는 발의부서장은 구매요구서상에 총장의 재가를 받아 자재담당부서에 비축을 의뢰할 수 있다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="240177">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240177">
+								<label for="ck240177" title="제11조 (물품의 수령) 선택/해제">
+								<input id="ck240177" type="checkbox" name="boxName" value="240177" style="border:0;" title="제11조 (물품의 수령) 선택/해제" onclick="thisCheckJo('240177');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240177", "@240159@240173@240177@");
+									thisAddClass("ck240177", "@240159@240173@240177@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240177', 'joHistory240177', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240177);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조 (물품의 수령)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재고 자산계정으로 도입되는 물품은 반드시 검수 담당자 입회하에 내자는 내자검수조서(별표 제2호), 외자는 외자검수조서 혹은 선적서류와 일치여부를 확인 대조하여 인수하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="240178">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240178">
+								<label for="ck240178" title="제12조 (물품의 반납) 선택/해제">
+								<input id="ck240178" type="checkbox" name="boxName" value="240178" style="border:0;" title="제12조 (물품의 반납) 선택/해제" onclick="thisCheckJo('240178');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240178", "@240159@240173@240178@");
+									thisAddClass("ck240178", "@240159@240173@240178@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240178', 'joHistory240178', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240178);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조 (물품의 반납)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재고자산 계정으로 각 사용부서로부터 반납되는 물품도 제11조에 준하여 수령하되 그 금액의 평가는 제29조에 의한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="240179">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240179">
+								<label for="ck240179" title="제13조 (물품의 저장) 선택/해제">
+								<input id="ck240179" type="checkbox" name="boxName" value="240179" style="border:0;" title="제13조 (물품의 저장) 선택/해제" onclick="thisCheckJo('240179');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240179", "@240159@240173@240179@");
+									thisAddClass("ck240179", "@240159@240173@240179@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240179', 'joHistory240179', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240179);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조 (물품의 저장)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">모든 물품은 제5조 제1항의 분류기준별로 물품의 규격, 성상재질, 출고 빈도 등을 고려하여 안전하게 저장하고 선입선출법에 의거 불출하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="240180">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240180">
+								<label for="ck240180" title="제14조 (저장위치제도) 선택/해제">
+								<input id="ck240180" type="checkbox" name="boxName" value="240180" style="border:0;" title="제14조 (저장위치제도) 선택/해제" onclick="thisCheckJo('240180');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240180", "@240159@240173@240180@");
+									thisAddClass("ck240180", "@240159@240173@240180@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240180', 'joHistory240180', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240180);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조 (저장위치제도)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재고품의 저장위치는 다음 제도에 따르면 동일한 저장 위치내에 있어서도 선입선출법에 따라 불출이 용이하도록 입고 저장하여야 한다. </span></div><div class="none level0"><img src="/lmxdata/images/upload_5499965893011833612/00000.png"></img></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000018" name="000018"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="240181">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240181">
+								<label for="ck240181" title="제15조 (방부처리) 선택/해제">
+								<input id="ck240181" type="checkbox" name="boxName" value="240181" style="border:0;" title="제15조 (방부처리) 선택/해제" onclick="thisCheckJo('240181');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240181", "@240159@240173@240181@");
+									thisAddClass("ck240181", "@240159@240173@240181@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240181', 'joHistory240181', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240181);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조 (방부처리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①재고자산을 관리하는 창고 관리원은 적어도 연1회 이상 방부처리 대상품목을 점검선정하여 자연훼손을 예방하여야 하며 시약 등 계절에 민감한 품목은 월동, 월하 대책을 수립하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000019" name="000019"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="240182">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240182">
+								<label for="ck240182" title="제16조 (물품의 사용) 선택/해제">
+								<input id="ck240182" type="checkbox" name="boxName" value="240182" style="border:0;" title="제16조 (물품의 사용) 선택/해제" onclick="thisCheckJo('240182');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240182", "@240159@240173@240182@");
+									thisAddClass("ck240182", "@240159@240173@240182@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240182', 'joHistory240182', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240182);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조 (물품의 사용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재고품을 사용코자 하는 부서의 장 또는 계정책임자는 예산허용범위내에서 황색 재료비 전표(별표 제3호) 1통을 작성하여 각 사용부서에 비치할 재료비 전표 발행대장(별표 제4호)에 등재하고 물품 출납원에게 제출하여 현금을 인수한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000020" name="000020"></a>
+				<a id="c017000000" name="c017000000"></a>
+				<div class="JO" id="240183">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240183">
+								<label for="ck240183" title="제17조 (물품의 불출) 선택/해제">
+								<input id="ck240183" type="checkbox" name="boxName" value="240183" style="border:0;" title="제17조 (물품의 불출) 선택/해제" onclick="thisCheckJo('240183');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240183", "@240159@240173@240183@");
+									thisAddClass("ck240183", "@240159@240173@240183@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240183', 'joHistory240183', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240183);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제17조 (물품의 불출)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제16조에 의거 청구된 재료비 전표를 접수한 물품 출납원은 물품 불출전에 다음 각호의 사항을 검토 확인하여야 한다. </span></div><div class="ho level2"><span style="0">1. 전표 작성상의 미비점 유무 </span></div><div class="ho level2"><span style="0">2. 계정책임자 및 사용자의 서명유무 </span></div><div class="ho level2"><span style="0">3. 청구부서의 기능상 청구 물품의 부합여부 </span></div><div class="ho level2"><span style="0">4. 청구량의 과다 여부 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000021" name="000021"></a>
+				<a id="c018000000" name="c018000000"></a>
+				<div class="JO" id="240184">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240184">
+								<label for="ck240184" title="제18조 (예산의 사후 통제) 선택/해제">
+								<input id="ck240184" type="checkbox" name="boxName" value="240184" style="border:0;" title="제18조 (예산의 사후 통제) 선택/해제" onclick="thisCheckJo('240184');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240184", "@240159@240173@240184@");
+									thisAddClass("ck240184", "@240159@240173@240184@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240184', 'joHistory240184', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240184);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제18조 (예산의 사후 통제)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제16조에 의거 청구되는 물품은 사전에 예산 담당부서의 예산통제를 받지 아니하며, 예산의 초과 사용에 대한 책임은 해당 전표를 발행한 계정책임자에게 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000022" name="000022"></a>
+				<a id="c019000000" name="c019000000"></a>
+				<div class="JO" id="240185">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240185">
+								<label for="ck240185" title="제19조 (불출물자의 통제) 선택/해제">
+								<input id="ck240185" type="checkbox" name="boxName" value="240185" style="border:0;" title="제19조 (불출물자의 통제) 선택/해제" onclick="thisCheckJo('240185');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240185", "@240159@240173@240185@");
+									thisAddClass("ck240185", "@240159@240173@240185@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240185', 'joHistory240185', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240185);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제19조 (불출물자의 통제)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">물품 출납원은 제18조의 예산의 초과 집행을 예방하고 재고품의 공평한 분배를 위하여 청구된 수량을 조정하여 불출할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000023" name="000023"></a>
+				<a id="c020000000" name="c020000000"></a>
+				<div class="JO" id="240186">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240186">
+								<label for="ck240186" title="제20조 (타기관에의 지원) 선택/해제">
+								<input id="ck240186" type="checkbox" name="boxName" value="240186" style="border:0;" title="제20조 (타기관에의 지원) 선택/해제" onclick="thisCheckJo('240186');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240186", "@240159@240173@240186@");
+									thisAddClass("ck240186", "@240159@240173@240186@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240186', 'joHistory240186', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240186);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제20조 (타기관에의 지원)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재고물품은 과학기술원내 각 사용부서에만 불출함을 원칙으로 하되 총장의 승인을 받아 타 기관에도 불출할 수 있다. 다만, 사후 관리 대상품의 과학기술원의 타기관 지원은 관세법에 따른다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000024" name="000024"></a>
+				<a id="c021000000" name="c021000000"></a>
+				<div class="JO" id="240187">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240187">
+								<label for="ck240187" title="제21조 (개인전표 사용) 선택/해제">
+								<input id="ck240187" type="checkbox" name="boxName" value="240187" style="border:0;" title="제21조 (개인전표 사용) 선택/해제" onclick="thisCheckJo('240187');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240187", "@240159@240173@240187@");
+									thisAddClass("ck240187", "@240159@240173@240187@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240187', 'joHistory240187', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240187);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제21조 (개인전표 사용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재고 물품을 과학기술원 직원이 개인적으로 사용코저 할 때는 개인전표(별표 제5호)에 의거 본인 월 급여 총액의 1/3 범위내에서, 필요시 인사담당부서장의 협조를 받아 불출할 수 있다. 다만, 직수입품 및 직매품은 개인이 사용할 수 없다. <개정 2021. 3. 11.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000025" name="000025"></a>
+				<a id="c022000000" name="c022000000"></a>
+				<div class="JO" id="240188">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240188">
+								<label for="ck240188" title="제22조 (불출물품의 운송) 선택/해제">
+								<input id="ck240188" type="checkbox" name="boxName" value="240188" style="border:0;" title="제22조 (불출물품의 운송) 선택/해제" onclick="thisCheckJo('240188');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240188", "@240159@240173@240188@");
+									thisAddClass("ck240188", "@240159@240173@240188@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240188', 'joHistory240188', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240188);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제22조 (불출물품의 운송)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재료비 전표에 의거 불출되는 모든 물품의 운반은 청구부서에서 주관하되 연구부서에 한하여 중량 50kg이상의 물품은 출납원에게 그 배달을 의뢰할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000026" name="000026"></a>
+				<a id="c023000000" name="c023000000"></a>
+				<div class="JO" id="240189">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240189">
+								<label for="ck240189" title="제23조 (전표의 처리) 선택/해제">
+								<input id="ck240189" type="checkbox" name="boxName" value="240189" style="border:0;" title="제23조 (전표의 처리) 선택/해제" onclick="thisCheckJo('240189');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240189", "@240159@240173@240189@");
+									thisAddClass("ck240189", "@240159@240173@240189@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240189', 'joHistory240189', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240189);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제23조 (전표의 처리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">불출된 재료비 전표는 특별한 사유가 없는 한 불출당일 불출증빙서 번호대장(별표 제6호)에 등재한 후 재고기록부(별표 제7호)에 기록하고 전표상 소요사항을 기재 날인하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000027" name="000027"></a>
+				<a id="c024000000" name="c024000000"></a>
+				<div class="JO" id="240190">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240190">
+								<label for="ck240190" title="제24조 (전표의 집계통보) 선택/해제">
+								<input id="ck240190" type="checkbox" name="boxName" value="240190" style="border:0;" title="제24조 (전표의 집계통보) 선택/해제" onclick="thisCheckJo('240190');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240190", "@240159@240173@240190@");
+									thisAddClass("ck240190", "@240159@240173@240190@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240190', 'joHistory240190', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240190);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제24조 (전표의 집계통보)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제23조에서 처리 완료된 전표중 원내에 불출된 전표는 불출총괄표(별표 제8호)에 의거 일일 집계하여 그 익일까지, 타기관 전표는 매월 집계하여 익월 3일까지 회계담당부서로 송부하여야 하며 회계담당부서장은 각 부서별 계정과목별로 분개하여 해당계정책임자의 확인을 받아 각 계정으로 대체 처리하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="28" name="28"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p240191">
+						<label for ="ck240191" title="제 3 장  재고품의 가격 선택/해제">
+						<input id="ck240191" type="checkbox" value="240191" style="border: 0;" title="제 3 장  재고품의 가격 선택/해제" onclick="thisCheckJo('240191');"/>
+						</label>
+					제 3 장  재고품의 가격</div>			
+					<script type="text/javascript">
+						thisAddDapth("p240191", "@240159@240191@@");
+						thisAddClass("ck240191", "@240159@240191@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000029" name="000029"></a>
+				<a id="c025000000" name="c025000000"></a>
+				<div class="JO" id="240192">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240192">
+								<label for="ck240192" title="제25조 (출고가액) 선택/해제">
+								<input id="ck240192" type="checkbox" name="boxName" value="240192" style="border:0;" title="제25조 (출고가액) 선택/해제" onclick="thisCheckJo('240192');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240192", "@240159@240191@240192@");
+									thisAddClass("ck240192", "@240159@240191@240192@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240192', 'joHistory240192', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240192);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제25조 (출고가액)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">모든 재고품은 내외자를 막론하고 매품목별로 계속 이동 평균법에 의거 불출 단위당 단가를 산출 운영하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000030" name="000030"></a>
+				<a id="c026000000" name="c026000000"></a>
+				<div class="JO" id="240193">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240193">
+								<label for="ck240193" title="제26조 (&#34;원&#34; 단위미만의 처리) 선택/해제">
+								<input id="ck240193" type="checkbox" name="boxName" value="240193" style="border:0;" title="제26조 (&#34;원&#34; 단위미만의 처리) 선택/해제" onclick="thisCheckJo('240193');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240193", "@240159@240191@240193@");
+									thisAddClass("ck240193", "@240159@240191@240193@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240193', 'joHistory240193', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240193);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제26조 (&#34;원&#34; 단위미만의 처리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제25조의 이동 평균 단가 산출시 발생되는 "전" 단위 이하는 사사오입 처리함을 원칙으로 한다. 다만, 자재담당부서장이 판단하여 물품의 규격, 성상, 포장 등에 따라 구매단위와 불출단위가 상이하여 자산전체에 중대한 영향이 미칠 때는 예외로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000031" name="000031"></a>
+				<a id="c027000000" name="c027000000"></a>
+				<div class="JO" id="240194">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240194">
+								<label for="ck240194" title="제27조 (재고품의 가격) 선택/해제">
+								<input id="ck240194" type="checkbox" name="boxName" value="240194" style="border:0;" title="제27조 (재고품의 가격) 선택/해제" onclick="thisCheckJo('240194');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240194", "@240159@240191@240194@");
+									thisAddClass("ck240194", "@240159@240191@240194@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240194', 'joHistory240194', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240194);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제27조 (재고품의 가격)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재고품의 구입가격은 제세금, 운송비 및 외자인수 부대비를 포함한 검수조서 가격으로 하며 그 검수조서가격에 창고관리비 등의 경비를 가산하여 불출가격으로 한다. <개정 1989. 3. 8> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000032" name="000032"></a>
+				<a id="c028000000" name="c028000000"></a>
+				<div class="JO" id="240195">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240195">
+								<label for="ck240195" title="제28조 (관세감면품의 가격) 선택/해제">
+								<input id="ck240195" type="checkbox" name="boxName" value="240195" style="border:0;" title="제28조 (관세감면품의 가격) 선택/해제" onclick="thisCheckJo('240195');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240195", "@240159@240191@240195@");
+									thisAddClass("ck240195", "@240159@240191@240195@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240195', 'joHistory240195', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240195);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제28조 (관세감면품의 가격)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재고품중 관세감면통관된 사후관리 대상품은 그 검수조서(별표 제9호)에 표시된 인수 부대비를 포함한 가격에 장래 발생할 물가 상승 및 재고 보충을 위한 비용을 감안하여 부가하는 10% 상당액과 창고 관리비 등의 경비를 가산하여 불출가격으로 한다. <개정 1982.12. 3, 1989. 3. 8> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000033" name="000033"></a>
+				<a id="c028002000" name="c028002000"></a>
+				<div class="JO" id="240196">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240196">
+								<label for="ck240196" title="제28조의 2 (세부사항) 선택/해제">
+								<input id="ck240196" type="checkbox" name="boxName" value="240196" style="border:0;" title="제28조의 2 (세부사항) 선택/해제" onclick="thisCheckJo('240196');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240196", "@240159@240191@240196@");
+									thisAddClass("ck240196", "@240159@240191@240196@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240196', 'joHistory240196', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240196);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제28조의 2 (세부사항)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">전 2조의 시행에 필요한 사항은 총장이 따로 정한다. <신설 1989. 3. 8, 개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000034" name="000034"></a>
+				<a id="c029000000" name="c029000000"></a>
+				<div class="JO" id="240197">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240197">
+								<label for="ck240197" title="제29조 (부외자산의 반납가격) 선택/해제">
+								<input id="ck240197" type="checkbox" name="boxName" value="240197" style="border:0;" title="제29조 (부외자산의 반납가격) 선택/해제" onclick="thisCheckJo('240197');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240197", "@240159@240191@240197@");
+									thisAddClass("ck240197", "@240159@240191@240197@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240197', 'joHistory240197', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240197);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제29조 (부외자산의 반납가격)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">각 부서에 보유중인 부외자산으로부터 재고품으로 반납하는 물품의 가격 결정 기준은 다음과 같다. </span></div><div class="none level0"><span style="0">부외 자산 반납시의 평가 기준 </span></div><div class="none level0"><table cellpadding="0" cellspacing="0"><tbody><tr><td colspan="1" rowspan="2" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="31"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">순번 </span></p></td><td colspan="1" rowspan="2" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="205"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">반납품의 구분 </span></p></td><td colspan="3" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="248"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">평  가  기  준 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="118"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">구입근거가 명확할때 </span></p></td><td colspan="2" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="130"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">구입근거가 불명확할때 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="31"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">1 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:justify;" width="205"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">타 부서와 공통 소요 품목 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="118"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">전 액 </span></p></td><td colspan="2" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="130"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">시가기준평가 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="31"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">2 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:justify;" width="205"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">비공통으로, 매각가능 품목 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="118"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">50% </span></p></td><td colspan="2" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="130"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">50% </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="31"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">3 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:justify;" width="205"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">비공통으로 국내수요가 없는 것 </span></p></td><td colspan="3" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="248"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">명목가격(1원) </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="31"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">4 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:justify;" width="205"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">시제품 및 부산물 </span></p></td><td colspan="3" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="248"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">1, 2, 3에 준함 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="31"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">5 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:justify;" width="205"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">귀금속류 </span></p></td><td colspan="3" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="248"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">2에 준함 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="31"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">6 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:justify;" width="205"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">불출단위 미달품 </span></p></td><td colspan="3" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="248"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">반납 불가능 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="31"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">7 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:justify;" width="205"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">요수리품 </span></p></td><td colspan="2" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="124"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">35% </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="124"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">명목가격 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="31"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">8 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:justify;" width="205"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">폐  품 </span></p></td><td colspan="3" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="248"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">무상반납 </span></p></td></tr></tbody></table></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000035" name="000035"></a>
+				<a id="c030000000" name="c030000000"></a>
+				<div class="JO" id="240198">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240198">
+								<label for="ck240198" title="제30조 (반납품의 계정대체) 선택/해제">
+								<input id="ck240198" type="checkbox" name="boxName" value="240198" style="border:0;" title="제30조 (반납품의 계정대체) 선택/해제" onclick="thisCheckJo('240198');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240198", "@240159@240191@240198@");
+									thisAddClass("ck240198", "@240159@240191@240198@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240198', 'joHistory240198', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240198);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제30조 (반납품의 계정대체)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제29조의 규정에 의하여 해당 연구사업의 계약기간 만료 1개월 이내에 반납되는 물품 가격은 해당 연구사업비로부터 재고자산 계정으로 반납서(별표 제10호)에 의거 계정 대체조치하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000036" name="000036"></a>
+				<a id="c031000000" name="c031000000"></a>
+				<div class="JO" id="240199">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240199">
+								<label for="ck240199" title="제31조 (반납품의 무상회수) 선택/해제">
+								<input id="ck240199" type="checkbox" name="boxName" value="240199" style="border:0;" title="제31조 (반납품의 무상회수) 선택/해제" onclick="thisCheckJo('240199');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240199", "@240159@240191@240199@");
+									thisAddClass("ck240199", "@240159@240191@240199@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240199', 'joHistory240199', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240199);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제31조 (반납품의 무상회수)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제30조의 규정에 의거 연구사업만료 1개월이 넘었거나 운영비로 구입한 물품은 제29조의 기준에 의거 평가하여 무상으로 회수, 재고자산으로 인식하여야 한다. 다만, 총장의 승인을 받은 경우에는 예외로 할 수 있다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000037" name="000037"></a>
+				<a id="c032000000" name="c032000000"></a>
+				<div class="JO" id="240200">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240200">
+								<label for="ck240200" title="제32조 (재고자산의 재평가) 선택/해제">
+								<input id="ck240200" type="checkbox" name="boxName" value="240200" style="border:0;" title="제32조 (재고자산의 재평가) 선택/해제" onclick="thisCheckJo('240200');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240200", "@240159@240191@240200@");
+									thisAddClass("ck240200", "@240159@240191@240200@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240200', 'joHistory240200', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240200);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제32조 (재고자산의 재평가)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">자재담당부서장은 물가의 급격한 변동으로 재고품의 단가를 현실화하여야 할 필요가 있을 때는 총장의 재가를 받아 이를 재평가할 수 있다. 이때의 평가 차액은 평가손익으로 처리한다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000038" name="000038"></a>
+				<a id="c033000000" name="c033000000"></a>
+				<div class="JO" id="240201">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240201">
+								<label for="ck240201" title="제33조 (감가상각) 선택/해제">
+								<input id="ck240201" type="checkbox" name="boxName" value="240201" style="border:0;" title="제33조 (감가상각) 선택/해제" onclick="thisCheckJo('240201');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240201", "@240159@240191@240201@");
+									thisAddClass("ck240201", "@240159@240191@240201@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240201', 'joHistory240201', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240201);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제33조 (감가상각)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재고자산은 그 비축대상이 소모성 물품이므로 감가상각은 원칙적으로 하지 않는다. 다만, 고압가스(소모성) 용기(비소모성)와 같이 불가분의 관계에 있어 부득이 재고자산 계정하에 있으면서 계속 마모되고 있는 물품은 정율법에 의하여 감가상각 처리한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000039" name="000039"></a>
+				<a id="c034000000" name="c034000000"></a>
+				<div class="JO" id="240202">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240202">
+								<label for="ck240202" title="제34조 (수리비용의 총액) 선택/해제">
+								<input id="ck240202" type="checkbox" name="boxName" value="240202" style="border:0;" title="제34조 (수리비용의 총액) 선택/해제" onclick="thisCheckJo('240202');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240202", "@240159@240191@240202@");
+									thisAddClass("ck240202", "@240159@240191@240202@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240202', 'joHistory240202', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240202);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제34조 (수리비용의 총액)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">요수리품 또는 불완전 상태에 있는 물품을 사용 가능품으로 환원하기 위하여 투입된 제비용은 해당물품 가격에 안배하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000040" name="000040"></a>
+				<a id="c035000000" name="c035000000"></a>
+				<div class="JO" id="240203">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240203">
+								<label for="ck240203" title="제35조 (포장비용) 선택/해제">
+								<input id="ck240203" type="checkbox" name="boxName" value="240203" style="border:0;" title="제35조 (포장비용) 선택/해제" onclick="thisCheckJo('240203');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240203", "@240159@240191@240203@");
+									thisAddClass("ck240203", "@240159@240191@240203@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240203', 'joHistory240203', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240203);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제35조 (포장비용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">물품의 성질상 구매단위와 불출단위가 상이하여 재포장비용 또는 절단비용이 요구되는 물품의 가격은 그 비용을 해당물품 가격에 안배하여 처리하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="41" name="41"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p240204">
+						<label for ="ck240204" title="제 4 장  재고품의 처분 선택/해제">
+						<input id="ck240204" type="checkbox" value="240204" style="border: 0;" title="제 4 장  재고품의 처분 선택/해제" onclick="thisCheckJo('240204');"/>
+						</label>
+					제 4 장  재고품의 처분</div>			
+					<script type="text/javascript">
+						thisAddDapth("p240204", "@240159@240204@@");
+						thisAddClass("ck240204", "@240159@240204@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000042" name="000042"></a>
+				<a id="c036000000" name="c036000000"></a>
+				<div class="JO" id="240205">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240205">
+								<label for="ck240205" title="제36조 (사장품의 색출 기준) 선택/해제">
+								<input id="ck240205" type="checkbox" name="boxName" value="240205" style="border:0;" title="제36조 (사장품의 색출 기준) 선택/해제" onclick="thisCheckJo('240205');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240205", "@240159@240204@240205@");
+									thisAddClass("ck240205", "@240159@240204@240205@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240205', 'joHistory240205', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240205);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제36조 (사장품의 색출 기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">자재담당부서장은 적어도 2년에 1회 이상 별첨 기준(별표 제13호, 사장품 색출기준 및 정수별 부호표 참조)에 의거 장기 사장품을 색출하여 그 목록을 작성하고 처분대책을 수립하여 총장에게 보고하여야 한다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000043" name="000043"></a>
+				<a id="c037000000" name="c037000000"></a>
+				<div class="JO" id="240206">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240206">
+								<label for="ck240206" title="제37조 (사장품 처분의 우선순위) 선택/해제">
+								<input id="ck240206" type="checkbox" name="boxName" value="240206" style="border:0;" title="제37조 (사장품 처분의 우선순위) 선택/해제" onclick="thisCheckJo('240206');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240206", "@240159@240204@240206@");
+									thisAddClass("ck240206", "@240159@240204@240206@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240206', 'joHistory240206', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240206);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제37조 (사장품 처분의 우선순위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제36조의 기준에 의거 색출된 사장품은 우선 원내의 관계부서에 그 수요를 문의 최대한 불출한 후 잔여품에 대하여는 별도의 내정가격을 결정, 총장의 재가를 받아 다음 우선 순위에 따라 공람, 처분함을 원칙으로 한다. <개정 2003. 7.25> </span></div><div class="none level0"><span style="0">사장품 처분상의 우선순위 </span></div><div class="ho level2"><span style="0">1. 국내 정부 투자 연구기관 </span></div><div class="ho level2"><span style="0">2. 물품이 필요할 것으로 예상되는 각 대학 </span></div><div class="ho level2"><span style="0">3. 각 산업계 또는 일반 시중의 관련업체 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000044" name="000044"></a>
+				<a id="c038000000" name="c038000000"></a>
+				<div class="JO" id="240207">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240207">
+								<label for="ck240207" title="제38조 (처분매각가격) 선택/해제">
+								<input id="ck240207" type="checkbox" name="boxName" value="240207" style="border:0;" title="제38조 (처분매각가격) 선택/해제" onclick="thisCheckJo('240207');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240207", "@240159@240204@240207@");
+									thisAddClass("ck240207", "@240159@240204@240207@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240207', 'joHistory240207', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240207);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제38조 (처분매각가격)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">사장품 처분 가격은 제37조의 우선순위 "1" 및 "2"에 해당하는 기관에는 내정가격으로 처분하고 우선순위 "3"에 해당하는 업체에는 공개 또는 지명경쟁입찰에 의거 낙찰업체에 매각 처리한다. 다만, 원매자가 없거나 그 가격이 내정가격 또는 구입가격을 하회하여 유찰될 때는 그 경제성을 감안하여 수의 계약에 의거 처분할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000045" name="000045"></a>
+				<a id="c039000000" name="c039000000"></a>
+				<div class="JO" id="240208">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240208">
+								<label for="ck240208" title="제39조 (처분매각의 계정처리) 선택/해제">
+								<input id="ck240208" type="checkbox" name="boxName" value="240208" style="border:0;" title="제39조 (처분매각의 계정처리) 선택/해제" onclick="thisCheckJo('240208');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240208", "@240159@240204@240208@");
+									thisAddClass("ck240208", "@240159@240204@240208@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240208', 'joHistory240208', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240208);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제39조 (처분매각의 계정처리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제38조에 의거 처분된 물품대금은 매품목별 구입가격과 비교하여 재고자산 매각손익으로 계정 대체 처리한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000046" name="000046"></a>
+				<a id="c040000000" name="c040000000"></a>
+				<div class="JO" id="240209">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240209">
+								<label for="ck240209" title="제40조 (사장품의 폐기) 선택/해제">
+								<input id="ck240209" type="checkbox" name="boxName" value="240209" style="border:0;" title="제40조 (사장품의 폐기) 선택/해제" onclick="thisCheckJo('240209');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240209", "@240159@240204@240209@");
+									thisAddClass("ck240209", "@240159@240204@240209@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240209', 'joHistory240209', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240209);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제40조 (사장품의 폐기)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">자재담당부서장은 수차 사장품으로 선정된 품목으로서 처분이 되지 않는 물품중 확실히 국내에 수요가 없을 것으로 판단되는 품목은 총장의 재가를 받아 원내에 무상 불출 또는 폐기 처분할 수 있다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="47" name="47"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p240210">
+						<label for ="ck240210" title="제 5 장  재고조사 및 조정 선택/해제">
+						<input id="ck240210" type="checkbox" value="240210" style="border: 0;" title="제 5 장  재고조사 및 조정 선택/해제" onclick="thisCheckJo('240210');"/>
+						</label>
+					제 5 장  재고조사 및 조정</div>			
+					<script type="text/javascript">
+						thisAddDapth("p240210", "@240159@240210@@");
+						thisAddClass("ck240210", "@240159@240210@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000048" name="000048"></a>
+				<a id="c041000000" name="c041000000"></a>
+				<div class="JO" id="240211">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240211">
+								<label for="ck240211" title="제41조 (정기재고조사) 선택/해제">
+								<input id="ck240211" type="checkbox" name="boxName" value="240211" style="border:0;" title="제41조 (정기재고조사) 선택/해제" onclick="thisCheckJo('240211');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240211", "@240159@240210@240211@");
+									thisAddClass("ck240211", "@240159@240210@240211@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240211', 'joHistory240211', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240211);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제41조 (정기재고조사)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">자재담당부서장은 연1회(회계년도말 기준) 전품목에 대하여 개창식 방법에 의한 재고 조사를 실시하고 그 결과를 총장에게 보고하여야 한다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000049" name="000049"></a>
+				<a id="c042000000" name="c042000000"></a>
+				<div class="JO" id="240212">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240212">
+								<label for="ck240212" title="제42조 (특별재고조사) 선택/해제">
+								<input id="ck240212" type="checkbox" name="boxName" value="240212" style="border:0;" title="제42조 (특별재고조사) 선택/해제" onclick="thisCheckJo('240212');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240212", "@240159@240210@240212@");
+									thisAddClass("ck240212", "@240159@240210@240212@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240212', 'joHistory240212', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240212);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제42조 (특별재고조사)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">천재지변, 도난 혹은 출납원의 교체 등으로 그 필요성이 있을 때는 수시로 특별 재고조사를 할 수 있다. 특별 재고조사는 과부족품이 발견 될 때에만 그 사실을 보고한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000050" name="000050"></a>
+				<a id="c043000000" name="c043000000"></a>
+				<div class="JO" id="240213">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240213">
+								<label for="ck240213" title="제43조 (재고조정) 선택/해제">
+								<input id="ck240213" type="checkbox" name="boxName" value="240213" style="border:0;" title="제43조 (재고조정) 선택/해제" onclick="thisCheckJo('240213');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240213", "@240159@240210@240213@");
+									thisAddClass("ck240213", "@240159@240210@240213@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240213', 'joHistory240213', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240213);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제43조 (재고조정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재고조사 결과 장부상의 재고량과 현물실사량이 일치하지 않을 때는 그 착오원인을 규명하고 원인이 규명되지 않을 때는 재고 조정서(별표 제11호)를 가급적 물종별, 착오 사유별로 작성하여 총장 재가를 받아 재고조정 처리할 수 있다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000051" name="000051"></a>
+				<a id="c044000000" name="c044000000"></a>
+				<div class="JO" id="240214">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240214">
+								<label for="ck240214" title="제44조 (상태조정) 선택/해제">
+								<input id="ck240214" type="checkbox" name="boxName" value="240214" style="border:0;" title="제44조 (상태조정) 선택/해제" onclick="thisCheckJo('240214');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240214", "@240159@240210@240214@");
+									thisAddClass("ck240214", "@240159@240210@240214@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240214', 'joHistory240214', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240214);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제44조 (상태조정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재고조사 당시 발견된 물품 수불의 착오 및 파손 또는 변질 등으로 요수리품 또는 폐품으로 판정된 물품은 상태조정서(별표 제12호)에 의거 제43조에 준하여 조정 처리한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000052" name="000052"></a>
+				<a id="c045000000" name="c045000000"></a>
+				<div class="JO" id="240215">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240215">
+								<label for="ck240215" title="제45조 (인사위원회) 선택/해제">
+								<input id="ck240215" type="checkbox" name="boxName" value="240215" style="border:0;" title="제45조 (인사위원회) 선택/해제" onclick="thisCheckJo('240215');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240215", "@240159@240210@240215@");
+									thisAddClass("ck240215", "@240159@240210@240215@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240215', 'joHistory240215', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240215);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제45조 (인사위원회)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제43조 및 제44조 규정의 재고 또는 상태조정 대상품중 결재권자가 객관적으로 판단하여 물품의 장기보관, 운송 기타 불가피한 사유로 인한 착오가 아니라고 인정될 때는 인사위원회에 회부하여 심의토록 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000053" name="000053"></a>
+				<a id="c046000000" name="c046000000"></a>
+				<div class="JO" id="240216">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240216">
+								<label for="ck240216" title="제46조 (변상책임) 선택/해제">
+								<input id="ck240216" type="checkbox" name="boxName" value="240216" style="border:0;" title="제46조 (변상책임) 선택/해제" onclick="thisCheckJo('240216');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240216", "@240159@240210@240216@");
+									thisAddClass("ck240216", "@240159@240210@240216@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240216', 'joHistory240216', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240216);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제46조 (변상책임)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제45조의 심의를 위임 받은 인사위원회는 변상 책임자, 금액범위, 변상방법 등을 결정, 변상책임자 본인에게 통고하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000054" name="000054"></a>
+				<a id="c047000000" name="c047000000"></a>
+				<div class="JO" id="240217">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240217">
+								<label for="ck240217" title="제47조 (조정금액의 계정 및 결산) 선택/해제">
+								<input id="ck240217" type="checkbox" name="boxName" value="240217" style="border:0;" title="제47조 (조정금액의 계정 및 결산) 선택/해제" onclick="thisCheckJo('240217');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240217", "@240159@240210@240217@");
+									thisAddClass("ck240217", "@240159@240210@240217@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240217', 'joHistory240217', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240217);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제47조 (조정금액의 계정 및 결산)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재고조정 상태조정 또는 변상에 의한 제금액은 재고실사 손익금으로 계정처리하여야 하며 매년 회계담당부서의 재고자산 실사 목록과 일치시켜 익년으로 이월시켜야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="55" name="55"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p240218">
+						<label for ="ck240218" title="제 5 장  책임 및 보고 선택/해제">
+						<input id="ck240218" type="checkbox" value="240218" style="border: 0;" title="제 5 장  책임 및 보고 선택/해제" onclick="thisCheckJo('240218');"/>
+						</label>
+					제 5 장  책임 및 보고</div>			
+					<script type="text/javascript">
+						thisAddDapth("p240218", "@240159@240218@@");
+						thisAddClass("ck240218", "@240159@240218@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000056" name="000056"></a>
+				<a id="c048000000" name="c048000000"></a>
+				<div class="JO" id="240219">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240219">
+								<label for="ck240219" title="제48조 (물품 관리자의 책임) 선택/해제">
+								<input id="ck240219" type="checkbox" name="boxName" value="240219" style="border:0;" title="제48조 (물품 관리자의 책임) 선택/해제" onclick="thisCheckJo('240219');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240219", "@240159@240218@240219@");
+									thisAddClass("ck240219", "@240159@240218@240219@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240219', 'joHistory240219', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240219);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제48조 (물품 관리자의 책임)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">자재담당부서의 장 및 창고 관리원은 그 직무에 위배하여 고의 또는 중대한 과실로 인하여 과학기술원에 재산상의 손해을 미친 때는 그 변상의 책임을 진다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000057" name="000057"></a>
+				<a id="c049000000" name="c049000000"></a>
+				<div class="JO" id="240220">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240220">
+								<label for="ck240220" title="제49조 (담당자의 책임) 선택/해제">
+								<input id="ck240220" type="checkbox" name="boxName" value="240220" style="border:0;" title="제49조 (담당자의 책임) 선택/해제" onclick="thisCheckJo('240220');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240220", "@240159@240218@240220@");
+									thisAddClass("ck240220", "@240159@240218@240220@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240220', 'joHistory240220', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240220);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제49조 (담당자의 책임)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">물품 출납원 또는 기록 계정원은 그가 관장하는 물품을 망실훼손하였을 경우, 선량한 관리자로서의 의무를 다하였음을 증명하지 못할 때는 그 변상의 책임을 진다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000058" name="000058"></a>
+				<a id="c050000000" name="c050000000"></a>
+				<div class="JO" id="240221">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p240221">
+								<label for="ck240221" title="제50조 (보고 및 분석) 선택/해제">
+								<input id="ck240221" type="checkbox" name="boxName" value="240221" style="border:0;" title="제50조 (보고 및 분석) 선택/해제" onclick="thisCheckJo('240221');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p240221", "@240159@240218@240221@");
+									thisAddClass("ck240221", "@240159@240218@240221@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=157&SEQ_HISTORY=3124&SEQ_CONTENTS=240221', 'joHistory240221', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(240221);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제50조 (보고 및 분석)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재고자산 관리에 관련하여 분석 및 보고사항은 다음과 같다. </span></div><div class="none level0"><table cellpadding="0" cellspacing="0"><tbody><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="168"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">보고서 종류 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="156"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">작성책임자 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="156"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">보 고 빈 도 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:justify;" width="168"><p class="ho level2" level="2" ordinal="1." style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="ho"><span style="0">1. 실사결과 보고 </span></p><p class="ho level2" level="2" ordinal="2." style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="ho"><span style="0">2. 운영실적 분석보고 </span></p><p class="ho level2" level="2" ordinal="3." style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="ho"><span style="0">3. 사장품 발생보고 </span></p><p class="ho level2" level="2" ordinal="4." style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="ho"><span style="0">4. 수불 현황 보고 </span></p><p class="ho level2" level="2" ordinal="5." style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="ho"><span style="0">5. 사후 관리품 소모보고 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="156"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">자재담당부서장 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">자재담당부서장 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">자재담당부서장 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">물품관리원 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">물품관리원 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="156"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">연1회 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">연1회 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">2년1회 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">매월1회 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">매분기2회 </span></p></td></tr></tbody></table></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="59"></a>
+				<a name=""></a>
+				<div id="p240222" class="addenda" align="center">
+				<label for ="ck240222" title="부 칙 선택/해제">
+				<input id="ck240222" type="checkbox" value="240222" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('240222');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="240222">
+                	<div class="hang"><span style="0">①(시행일) 이 요령은 원장의 승인을 받는 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 요령 시행 이전에 시행한 사항은 이 요령에 의한 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="60"></a>
+				<a name=""></a>
+				<div id="p240223" class="addenda" align="center">
+				<label for ="ck240223" title="부 칙 <1982.12. 3> 선택/해제">
+				<input id="ck240223" type="checkbox" value="240223" style="border: 0;" title="부 칙 <1982.12. 3> 선택/해제" onclick="thisCheckJo('240223');"/>
+				</label>
+				<span class="addenda">부 칙 <1982.12. 3></span></div>
+				<div id="240223">
+                	<div class="none"><span style="0">(시행일) 이 요령은 원장의 승인을 받은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="61"></a>
+				<a name=""></a>
+				<div id="p240224" class="addenda" align="center">
+				<label for ="ck240224" title="부 칙 <1989. 3. 8> 선택/해제">
+				<input id="ck240224" type="checkbox" value="240224" style="border: 0;" title="부 칙 <1989. 3. 8> 선택/해제" onclick="thisCheckJo('240224');"/>
+				</label>
+				<span class="addenda">부 칙 <1989. 3. 8></span></div>
+				<div id="240224">
+                	<div class="none"><span style="0">(시행일) 이 요령은 1989년 3월 9일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="62"></a>
+				<a name=""></a>
+				<div id="p240225" class="addenda" align="center">
+				<label for ="ck240225" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck240225" type="checkbox" value="240225" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('240225');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="240225">
+                	<div class="none"><span style="0">(시행일) 이 요령은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="63"></a>
+				<a name=""></a>
+				<div id="p240226" class="addenda" align="center">
+				<label for ="ck240226" title="부 칙 <2021. 3. 11.> 선택/해제">
+				<input id="ck240226" type="checkbox" value="240226" style="border: 0;" title="부 칙 <2021. 3. 11.> 선택/해제" onclick="thisCheckJo('240226');"/>
+				</label>
+				<span class="addenda">부 칙 <2021. 3. 11.></span></div>
+				<div id="240226">
+                	<div class="none"><span style="0">이 요령은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">(별표 제1호) 구매요구서.hwp</span>
+						
+	                		<a href="javascript:fileDown('19320', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2025/8/upload_5499965893011833612_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">(별표 제2호) 물품구매 및 도급계약(주문)서.hwp</span>
+						
+	                		<a href="javascript:fileDown('19322', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2025/8/upload_5499965893011833612_3.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">(별표 제4호) 재료비전표발행대장.hwp</span>
+						
+	                		<a href="javascript:fileDown('19324', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X5','on'); return false;"  id="X5_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X5','off'); return false;" id="X5_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X5" style="display: none;">
+								<td><img src="/lmxdata/attach/2025/8/upload_5499965893011833612_6.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">(별표 제6호) 불출증빙서대장.hwp</span>
+						
+	                		<a href="javascript:fileDown('19326', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X7','on'); return false;"  id="X7_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X7','off'); return false;" id="X7_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X7" style="display: none;">
+								<td><img src="/lmxdata/attach/2025/8/upload_5499965893011833612_9.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">(별표 제8호) 불출총괄표.hwp</span>
+						
+	                		<a href="javascript:fileDown('19328', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X9','on'); return false;"  id="X9_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X9','off'); return false;" id="X9_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X9" style="display: none;">
+								<td><img src="/lmxdata/attach/2025/8/upload_5499965893011833612_12.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

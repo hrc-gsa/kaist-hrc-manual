@@ -1,0 +1,4816 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3835">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">교과과정 운영지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="255637" style="border: 0;" title="원규명 선택" /><center>교과과정 운영지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 교학기획팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="255638">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255638">
+								<label for="ck255638" title="제1조 (목적) 선택/해제">
+								<input id="ck255638" type="checkbox" name="boxName" value="255638" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('255638');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255638", "@255637@255638@");
+									thisAddClass("ck255638", "@255637@255638@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255638', 'joHistory255638', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255638);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 학칙 제36조의 규정에 의하여 교과과정의 편성과 운영, 기타 관련된 학사운영에 관한 사항을 규정함으로써 효율적인 학사업무의 수행을 기함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="255639">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255639">
+								<label for="ck255639" title="제2조 (교과과정 심의위원회) 선택/해제">
+								<input id="ck255639" type="checkbox" name="boxName" value="255639" style="border:0;" title="제2조 (교과과정 심의위원회) 선택/해제" onclick="thisCheckJo('255639');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255639", "@255637@255639@");
+									thisAddClass("ck255639", "@255637@255639@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255639', 'joHistory255639', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255639);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (교과과정 심의위원회)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①교과과정의 편성 및 운영에 관한 사항을 심의하기 위하여 교과과정 심의위원회(이하 "위원회"라 한다)를 둔다. </span></div><div class="hang level1"><span style="0">②위원회의 구성 및 운영에 관하여 필요한 사항은 따로 총장이 정한다. <개정 2003. 7. 25.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="255640">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255640">
+								<label for="ck255640" title="제3조 (교과과정의 편성) 선택/해제">
+								<input id="ck255640" type="checkbox" name="boxName" value="255640" style="border:0;" title="제3조 (교과과정의 편성) 선택/해제" onclick="thisCheckJo('255640');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255640", "@255637@255640@");
+									thisAddClass("ck255640", "@255637@255640@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255640', 'joHistory255640', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255640);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (교과과정의 편성)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①교과과정은 각학과/전공(이하 ‘학과'라 한다) 학과장/전공책임교수(이하 ‘학과장'이라 한다)의 제청으로 위원회의 심의를 거쳐 총장이 이를 확정한다. <개정 2000. 4. 28., 2003. 7. 25.> </span></div><div class="hang level1"><span style="0">②교과과정의 종합편성기간은 4년을 단위로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="255641">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255641">
+								<label for="ck255641" title="제4조 (교과과정의 편성절차) 선택/해제">
+								<input id="ck255641" type="checkbox" name="boxName" value="255641" style="border:0;" title="제4조 (교과과정의 편성절차) 선택/해제" onclick="thisCheckJo('255641');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255641", "@255637@255641@");
+									thisAddClass("ck255641", "@255637@255641@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255641', 'joHistory255641', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255641);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (교과과정의 편성절차)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①각학과 학과장은 새로운 교과과정의 편성을 위하여 해당학과 교과과정(안)을 작성하여 시행전년도 8월 31일까지 이를 교무처에 제출하여야 한다. <개정 1998. 12. 5., 2006. 12. 29., 2009. 4. 27.> </span></div><div class="hang level1"><span style="0">②교무처장은 각학과 학과장으로부터 제출된 각학과의 교과과정(안)을 종합하여 당원전체의 교과과정(안)을 편성하며, 위원회의 심의를 거쳐 총장의 승인을 얻어 이를 확정한다. <개정 2003. 7. 25., 2006. 12. 29., 2009. 4. 27.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="255642">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255642">
+								<label for="ck255642" title="제5조 (교과과정의 변경) 선택/해제">
+								<input id="ck255642" type="checkbox" name="boxName" value="255642" style="border:0;" title="제5조 (교과과정의 변경) 선택/해제" onclick="thisCheckJo('255642');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255642", "@255637@255642@");
+									thisAddClass("ck255642", "@255637@255642@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255642', 'joHistory255642', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255642);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (교과과정의 변경)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">해당학과 학과장이 확정된 교과과정을 변경하고자 할 때에는 교과목 변경신청서(별표 제1호)를 매학기 개시 5개월전까지 교무처에 제출하여야 한다. 이의 변경절차에 대하여는 제4조의 규정을 준용한다. <개정 1997. 1. 1., 2005. 8. 5., 2006. 12. 29., 2009. 4. 27.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="255643">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255643">
+								<label for="ck255643" title="제6조 (교과과정의 구분, 구성 및 운영) 선택/해제">
+								<input id="ck255643" type="checkbox" name="boxName" value="255643" style="border:0;" title="제6조 (교과과정의 구분, 구성 및 운영) 선택/해제" onclick="thisCheckJo('255643');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255643", "@255637@255643@");
+									thisAddClass("ck255643", "@255637@255643@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255643', 'joHistory255643', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255643);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (교과과정의 구분, 구성 및 운영)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①교과과정은 교과과목과 연구과목으로 구분한다. </span></div><div class="ho level2"><span style="0">1. 학사과정 교과과목은 교양과목(교양필수, 인문사회선택, 자유선택), 기초과목(기초필수, 기초선택), 전공과목(전공필수, 전공선택)으로 구분하고, 연구과목은 졸업연구, 인턴십, 개별연구, 세미나로 구분한다. <개정 1998. 12. 5., 2008. 6. 1., 2024. 11. 11.> </span></div><div class="ho level2"><span style="0">2. 석사ㆍ박사과정 교과과목은 공통필수과목, 전공과목(전공필수, 선택)으로 구분하고, 연구과목은 논문연구, 인턴십, 개별연구, 세미나, 논문세미나, 현장실습 및 연구로 구분한다. <개정 2000. 4. 28., 2008. 6. 1., 2024. 11. 11.> </span></div><div class="hang level1"><span style="0">②교과목의 구성은 각학과(전공)에서의 필요성을 고려하여 각학과(전공)별로 정하며, 이에 따른 학점배정은 해당 교과목의 중요성과 강의 및 실험시간을 고려하여 정한다. </span></div><div class="hang level1"><span style="0">③교과목 운영은 각 학과(전공)에서 필요 시 온라인 교과목을 운영할 수 있으며, 온라인 교과목 운영에 관한 사항은 총장이 별도로 정하는 바에 따른다.<신설 2018. 8. 23., 개정 2022. 9. 28. > </span></div><div class="none level1"><span style="0">[제목 변경 2018. 8. 23.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="255644">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255644">
+								<label for="ck255644" title="제7조 (교과목 부호의 표시) 선택/해제">
+								<input id="ck255644" type="checkbox" name="boxName" value="255644" style="border:0;" title="제7조 (교과목 부호의 표시) 선택/해제" onclick="thisCheckJo('255644');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255644", "@255637@255644@");
+									thisAddClass("ck255644", "@255637@255644@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255644', 'joHistory255644', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255644);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (교과목 부호의 표시)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">교과목에는 과목번호 앞에 해당학과(전공)의 특성을 표시함에 적절하다고 인정되는 부호를 부여하여 표시한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="255645">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255645">
+								<label for="ck255645" title="제8조 (교과목번호의 표시) 선택/해제">
+								<input id="ck255645" type="checkbox" name="boxName" value="255645" style="border:0;" title="제8조 (교과목번호의 표시) 선택/해제" onclick="thisCheckJo('255645');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255645", "@255637@255645@");
+									thisAddClass("ck255645", "@255637@255645@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255645', 'joHistory255645', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255645);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (교과목번호의 표시)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">교과목에는 다음과 같이 과목번호를 부여하여 표시한다. </span></div><div class="ho level2"><span style="0">1. 과목번호는 1부터 9단위의 난이도와 4자리의 일련번호로 표시한다. </span></div><div class="ho level2"><span style="0">2. 무학점 교과목은 그 부호를 CC로 하고 1단위의 난이도를 부여한다. </span></div><div class="ho level2"><span style="0">3. 학사과정 교과목은 1, 2, 3, 4단위의 난이도를 부여한다. </span></div><div class="mok level3"><span style="0">가. 교양과목 및 기초과목은 그 수준에 따라 1, 2단위의 난이도를 부여한다. </span></div><div class="mok level3"><span style="0">나. 전공과목은 그 수준에 따라 2, 3, 4단위의 난이도를 부여한다. </span></div><div class="ho level2"><span style="0">4. 석사, 박사과정 교과목은 5, 6, 7, 8단위의 난이도를 부여한다. </span></div><div class="mok level3"><span style="0">가. 공통필수과목은 그 부호를 CC로 하고 5단위의 난이도를 부여한다. </span></div><div class="mok level3"><span style="0">나. 전공필수과목 및 선택과목은 그 수준에 따라 석사, 전문석사과정에 있어서는 5, 6단위, 박사과정에 있어서는 7, 8단위의 난이도를 부여한다. </span></div><div class="ho level2"><span style="0">5. 학사, 대학원 상호인정 교과목은 4, 5단위의 난이도를 부여한다. </span></div><div class="ho level2"><span style="0">6. 연구과목은 9단위의 난이도를 부여하며, 각 과목 별 제한 범위에서 일련번호를 부여한다. </span></div><div class="mok level3"><span style="0">가. 졸업연구는 91000-91099(학사과정), 논문연구는 92100-92199(석사, 전문석사과정), 92200-92299(박사과정)를 부여하고, 인턴십은 94000-94099(학사과정), 94100-94199(석사과정), 94200-94299(박사과정)를 부여한다. </span></div><div class="mok level3"><span style="0">나. 개별연구는 91100-91199(학사과정), 91200-91299(석사과정), 91300-91399(박사과정)를 부여하고, 세미나는 93000-93099(학사과정), 93100-93199(석사과정), 93200-93299(박사과정)을 부여하며, 논문세미나는 93300-93399(석사과정), 93400-93499(박사과정), 현장실습및연구는 94300-94399(석·박사과정)를 부여한다. </span></div><div class=""><span style="0">[본조 전부개정 2024. 8. 19.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="255646">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255646">
+								<label for="ck255646" title="제9조 (학점배정) 선택/해제">
+								<input id="ck255646" type="checkbox" name="boxName" value="255646" style="border:0;" title="제9조 (학점배정) 선택/해제" onclick="thisCheckJo('255646');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255646", "@255637@255646@");
+									thisAddClass("ck255646", "@255637@255646@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255646', 'joHistory255646', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255646);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (학점배정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①교과목의 이수단위는 학점과 AU(Activity Unit)로 하며, 학점은 교과학점과 연구학점으로 구분한다. <개정 1998. 12. 5.> </span></div><div class="hang level1"><span style="0">②교과학점은 교과목의 중요성과 수업시간수에 따라 1학점, 2학점, 3학점, 4학점으로 구분한다. 1학점은 1주 1시간 1학기간의 교육 또는 이에 상당하는 시간수의 교육으로 한다. 다만, 실험실습은 1주 3시간 1학기간의 교육 또는 이에 상당하는 시간수의 교육을 1학점으로 한다. </span></div><div class="hang level1"><span style="0">③세미나 학점은 1학기 1학점을 원칙으로 하되, 학과(전공)의 필요에 따라 2학점까지 인정할 수 있다. 세미나의 1주당 담당시간은 해당학과에 일임한다. <개정 2001. 3. 5.> </span></div><div class="hang level1"><span style="0">④개별연구 학점은 해당 학생의 지도교수가 정하는 바에 따라 1학기 12학점까지, 총 15학점 이내에서 이를 인정할 수 있다. <신설 2001. 3. 5.> </span></div><div class="hang level1"><span style="0">⑤논문연구 학점은 해당 학생의 지도교수가 정하는 바에 따라 1학기 3학점 이상 12학점 이내에서 이를 인정할 수 있다. <개정 2001. 3. 5.> </span></div><div class="hang level1"><span style="0">⑥AU는 인성/리더십, 즐거운 대학생활 및 신나는 대학생활을 이수하기 위한 활동으로 졸업학점에 포함하지 아니하며, 1AU는 1주 1시간 1학기간의 활동 또는 이에 상당하는 시간수의 활동으로 한다. <신설 1998. 12. 5., 개정 2006. 12. 29., 2011. 10. 25., 2018. 1. 12., 2022. 7. 14..> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="255647">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255647">
+								<label for="ck255647" title="제10조 (교과목의 개설) 선택/해제">
+								<input id="ck255647" type="checkbox" name="boxName" value="255647" style="border:0;" title="제10조 (교과목의 개설) 선택/해제" onclick="thisCheckJo('255647');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255647", "@255637@255647@");
+									thisAddClass("ck255647", "@255637@255647@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255647', 'joHistory255647', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255647);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (교과목의 개설)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①각 학과 학과장은 확정된 교과과정에 의하여 매학기 개설할 교과목(안)을 작성하여 직전 학기 중간고사 종료 후 2주까지 이를 교무처에 제출하여야 하며, 계절학기의 경우에도 그 계절학기의 직전 학기 중간고사 종료 후 2주까지 제출하여야 한다. <개정 2006. 12. 29., 2007. 2. 13., 2014. 10. 10.> </span></div><div class="hang level1"><span style="0">②교무처장은 학과장으로부터 제출된 각 학과의 개설교과목(안)을 종합하여 당원 전체의 개설교과목(안)을 작성하며, 총장의 승인을 얻어 이를 시행한다. <개정 2003. 7. 25., 2006. 12. 29., 2007. 2. 13.> </span></div><div class="hang level1"><span style="0">③연구과목은 매학기 개설한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="255648">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255648">
+								<label for="ck255648" title="제11조 (개설교과목의 취소, 추가개설) 선택/해제">
+								<input id="ck255648" type="checkbox" name="boxName" value="255648" style="border:0;" title="제11조 (개설교과목의 취소, 추가개설) 선택/해제" onclick="thisCheckJo('255648');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255648", "@255637@255648@");
+									thisAddClass("ck255648", "@255637@255648@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255648', 'joHistory255648', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255648);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조 (개설교과목의 취소, 추가개설)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">해당학과 학과장이 개설교과목을 취소하거나 교과목을 추가개설하고자 할 때에는 개설교과목 변경사항을 작성하여 수강신청 변경기간 이내에 이를 교무처에 제출하여야 한다. 이의 절차에 관하여는 제10조의 규정을 준용한다. <개정 2006. 12. 29., 2007. 2. 13., 2017. 6. 29., 2021. 6. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="255649">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255649">
+								<label for="ck255649" title="제12조(개설교과목의 당연취소) 선택/해제">
+								<input id="ck255649" type="checkbox" name="boxName" value="255649" style="border:0;" title="제12조(개설교과목의 당연취소) 선택/해제" onclick="thisCheckJo('255649');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255649", "@255637@255649@");
+									thisAddClass("ck255649", "@255637@255649@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255649', 'joHistory255649', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255649);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조(개설교과목의 당연취소)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①수강신청 기간 및 수강신청 변경기간 경과 후 수강 학생수가 5인 미만인 개설 교과목은 취소되는 것을 원칙으로 한다. 다만, 교양과목 및 계절학기 개설 교과목은 수강학생수가 10인 미만인 경우 취소되는 것으로 한다. <개정 1998. 12. 5., 2013. 9. 1.> </span></div><div class="hang level1"><span style="0">②신학문 개척 및 해외 교수 초빙 등의 특별한 사유로 개설되는 교과목에 대하여는 제1항과 관계없이 이를 조정할 수 있다. <신설 2013. 9. 1.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="255650">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255650">
+								<label for="ck255650" title="제13조 (계절학기의 개설) 선택/해제">
+								<input id="ck255650" type="checkbox" name="boxName" value="255650" style="border:0;" title="제13조 (계절학기의 개설) 선택/해제" onclick="thisCheckJo('255650');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255650", "@255637@255650@");
+									thisAddClass("ck255650", "@255637@255650@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255650', 'joHistory255650', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255650);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조 (계절학기의 개설)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①각 학과에서는 방학기간중 총장의 승인을 얻어 계절학기를 개설하여 시간수에 따른 학점을 부여할 수 있다. <개정 2003. 7. 25.> </span></div><div class="hang level1"><span style="0">②계절학기의 수강신청에 관한 사항은 계절학기 운영지침이 정하는 바에 의한다. <개정 2006. 2. 1., 2007. 6. 9.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="255651">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255651">
+								<label for="ck255651" title="제14조 (교과목의 이수) 선택/해제">
+								<input id="ck255651" type="checkbox" name="boxName" value="255651" style="border:0;" title="제14조 (교과목의 이수) 선택/해제" onclick="thisCheckJo('255651');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255651", "@255637@255651@");
+									thisAddClass("ck255651", "@255637@255651@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255651', 'joHistory255651', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255651);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조 (교과목의 이수)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①학사과정 교과목은 다음 각호의 정한 바에 의하여 이수하여야 한다. 다만, 외국인학생, 장애학생 및 국내·외 대학과의 공동학위제를 이수하는 학생은 위원회의 심의를 거쳐 교과목 이수에 관한 사항을 별도로 정할 수 있다. <개정 2006. 10. 2., 2007. 12. 20., 2018. 8. 23.> </span></div><div class="ho level2"><span style="0">1. 교양과목의 이수 </span></div><div class="none level2"><span style="0">교양필수과목은 7학점 및 4AU(인성/리더십 : 2AU, 즐거운 대학생활 : 1AU, 신나는 대학생활 : 1AU) 를 이수하여야 하고, 인문사회 선택과목은 인문계열, 사회계열, 문학과 예술계열 중 2개 계열에서 각각 1과목 이상을 선택하여 21학점 이상을 이수하여야 한다. 다만, 교양 필수 과목중 영어 및 논술 계열과목은 총장이 정하는 별도 기준에 따라 소정의 학점을 인정할 수 있다. <개정 1998. 12. 5., 2003. 7. 25., 2006. 12. 29., 2009. 4. 27., 2009. 9. 29., 2011. 10. 25., 2012. 6. 8., 2014. 12. 11., 2018. 1. 12., 2022. 7. 14.> </span></div><div class="ho level2"><span style="0">2. 기초과목의 이수 </span></div><div class="none level2"><span style="0">기초필수과목은 23학점을 이수하여야 하며, 기초선택과목은 9학점 이상을 이수토록 하되, 각학과에서 특정과목을 지정하여 이수하게 할 수 있다. 다만, 특기입학생은 기초과목 총 32학점 이상의 이수에 있어, 기초필수과목으로 12학점 이상을 이수하고, 잔여 학점을 기초선택과목으로 이수하여야 하며, 특기입학생에 대한 세부사항은 총장이 따로 정한다.<개정 1998. 12. 5., 2006. 2. 1., 2007. 12. 20., 2009. 4. 27., 2009. 9. 29., 2012. 2. 3., 2015. 2. 26., 2015. 7. 29.> </span></div><div class="ho level2"><span style="0">3. 전공과목의 이수 </span></div><div class="none level2"><span style="0">전공과목은 각 학과별로 지정된 전공필수학점과 전공선택학점을 합하여 40학점 이상을 이수하여야 하되, 학과의 필요에 따라 그 이상의 학점을 요구할 수 있다. <개정 1998. 12. 5.> </span></div><div class="ho level2"><span style="0">4. 자유선택과목의 이수 </span></div><div class="none level2"><span style="0">졸업학점 중 소속학과에서 지정한 교양, 기초, 전공 및 연구학점을 제외한 모든과목을 자유선택과목으로 이수할 수 있다. 다만, 해당학과에서 별도로 이수과목을 지정할 수 있다.<개정 2010. 1. 29.> </span></div><div class="ho level2"><span style="0">5. 복수전공 및 지정융합전공 신청자에 대한 인문사회선택과목, 기초선택과목 및 연구과목 이수기준에 관한 세부사항은 총장이 따로 정한다. <신설 2016. 1. 25., 개정 2021. 6. 24.> </span></div><div class="hang level1"><span style="0">②석사, 전문석사, 박사과정의 교과목은 다음 각호의 정한 바에 의하여 이수하여야 한다. <개정 2012. 2. 3., 2025. 11. 6.> </span></div><div class="ho level2"><span style="0">1. 공통필수과목의 이수 </span></div><div class="none level2"><span style="0">각 과정의 학생은 각 학과(전공)별로 지정된 공통필수과목 중 3학점 이상을 이수하여야 한다. 다만, 학과의 필요에 따라 그 대체과목을 지정한 경우에는 이를 이수하여 공통필수과목의 이수에 갈음할 수 있다. </span></div><div class="ho level2"><span style="0">2. 전공필수과목의 이수 </span></div><div class="none level2"><span style="0">각 과정의 학생은 각 학과(전공)별로 지정된 전공필수과목을 이수하여야 한다. 다만, 학과(전공)의 특성에 따라서 과목 담당교수는 시험(구두 또는 필기)을 통하여 전공필수 과목의 이수를 면제하고 S(급제) 학점을 부여할 수 있으며, 이 경우 졸업이수학점으로 인정하지 아니한다.<개정 2010. 5. 17.> </span></div><div class="ho level2"><span style="0">3. 선택과목의 이수 </span></div><div class="none level2"><span style="0">각 과정의 학생은 타 학과(전공)에 개설된 교과목을 선택과목으로 이수 할 수 있다. 다만, 학과(전공)의 특성에 따라 해당학과에서 이에 관하여 따로 정한 바가 있을 때에는 그에 의한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c014002000" name="c014002000"></a>
+				<div class="JO" id="255652">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255652">
+								<label for="ck255652" title="제14조의 2 (학사과정 부ㆍ복수전공 등의 이수) 선택/해제">
+								<input id="ck255652" type="checkbox" name="boxName" value="255652" style="border:0;" title="제14조의 2 (학사과정 부ㆍ복수전공 등의 이수) 선택/해제" onclick="thisCheckJo('255652');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255652", "@255637@255652@");
+									thisAddClass("ck255652", "@255637@255652@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255652', 'joHistory255652', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255652);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조의 2 (학사과정 부ㆍ복수전공 등의 이수)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 복수전공 이수에 필요한 전공학점은 소속 학사조직 이외의 어느 특정한 학사조직에서 정한 복수전공 교과목 중 40학점 이상으로 한다. </span></div><div class="hang level1"><span style="0">②부전공 이수에 필요한 전공학점은 소속 학사조직 이외의 어느 특정한 학사조직에서 정한 부전공 교과목 중 18학점 이상으로 한다. 단, 해외 대학과의 협약 등에 따라 별도로 정한 부전공 이수요건을 충족한 경우 부전공을 이수한 것으로 본다. </span></div><div class="hang level1"><span style="0">③심화전공 이수에 필요한 전공학점은 소속 학사조직에서 정한 전공 교과목 중 12학점 이상으로 한다. </span></div><div class="hang level1"><span style="0">④자유융합전공 이수에 필요한 전공학점은 소속 학사조직 이외의 2개 이상 학사조직의 전공교과목 중 12학점 이상으로 한다. </span></div><div class="hang level1"><span style="0">⑤지정융합전공 이수에 필요한 전공학점은 2개 이상의 참여 학사조직에서 정한 전공 교과목이면서 소속 학사조직이 아닌 타 참여 학사조직의 교과목이거나 참여 학사조직 간에 공동 개설하는 교과목 중 24학점 이상으로 한다. 단, 소속 학사조직 전공 교과목 이수 시 해당 지정융합전공에서 지정한 교과목 중 일정 학점 이상의 교과목을 포함하여 이수하도록 한다. </span></div><div class="hang level1"><span style="0">⑥특별지정전공 이수에 필요한 전공학점은 18학점 이상으로 하며, 이에 관한 세부사항은 따로 총장이 정한다. </span></div><div class=""><span style="0">[본조신설 2023. 4. 7.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="255653">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255653">
+								<label for="ck255653" title="제15조 (학기별, 과정별 이수학점) 선택/해제">
+								<input id="ck255653" type="checkbox" name="boxName" value="255653" style="border:0;" title="제15조 (학기별, 과정별 이수학점) 선택/해제" onclick="thisCheckJo('255653');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255653", "@255637@255653@");
+									thisAddClass("ck255653", "@255637@255653@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255653', 'joHistory255653', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255653);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조 (학기별, 과정별 이수학점)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①각 과정의 학생이 매학기 이수하여야 할 학점은 다음 각호와 같다. </span></div><div class="ho level2"><span style="0">1. 학사과정 학생은 1학기 12학점 이상 24학점 이내에서 이수하여야 한다. 다만, 다음 각 호의 경우 아래에 따른다. </span></div><div class="mok level3"><span style="0">가. 직전학기의 성적평균이 3.0/4.3 이상인 학생이 지도교수와 학과장의 승인을 얻은 때에는 24학점 이상을 이수할 수 있다. </span></div><div class="mok level3"><span style="0">나. 졸업이수에 필요한 잔여학점(졸업연구, 인성/리더십, AU 등)이 12학점 이하인 학생이 지도교수와 학과장의 승인을 얻은 때에는 12학점 이하를 이수할 수 있도록 하되, 8학기 이후 정규학기부터는 졸업이수에 필요한 잔여학점을 모두 수강하여야 한다. <개정 1998. 12. 5., 2000. 4. 28., 2002. 12. 23., 2008. 12. 4.> </span></div><div class="ho level2"><span style="0">2. 석사, 박사과정의 전일제 학생은 1학기에 연구학점을 포함하여 9학점 이상 12학점 이내에서 이수하여야 한다. 다만, 지도교수가 추천하고 학과장이 승인하는 경우에 한하여 18학점까지 이수할 수 있다. <개정 2007. 8. 23.> </span></div><div class="ho level2"><span style="0">3. 석사 및 박사과정의 시간제 학생은 1학기에 연구학점을 포함하여 1학점 이상 9학점 이내에서 이수할 수 있다. 다만 지도교수가 추천하고 학과장이 승인하는 경우에 한하여 12학점까지 이수할 수 있다. <신설 2007. 12. 20., 개정 2018. 1. 12.> </span></div><div class="hang level1"><span style="0">②각 과정의 학생이 해당과정에서 이수하여야 할 학점은 학칙 제66조 및 제78조의 규정에 의한다. 다만, 학과(전공)의 필요에 따라 이에 부가요건을 과할 수 있다. </span></div><div class="hang level1"><span style="0">③학사과정 학생은 제2항외에 입학전 또는 졸업희망학기 학위수여기준일로부터 40일 이전까지 소정의 TOEFL 성적을 취득하거나 또는 이와 동등한 실력을 갖추어야 한다. 이에 부가하여 외국인 학생은 입학 전 또는 졸업희망학기 학위수여기준일로부터 40일 이전까지 TOPIK(한국어능력시험) 2급이상의 성적을 취득하거나 이와 동등한 실력을 갖추어야 한다. <신설 1998. 12. 5., 개정 1999. 10. 22., 2012. 6. 8., 2014. 10. 10., 2018. 8. 23., 2020. 7. 8.> </span></div><div class="hang level1"><span style="0">④학사과정, 석사과정 및 박사과정 학생은 제2항 외에 윤리 및 안전 교과목을 이수하여야 하며, 이수기한 등 이수에 필요한 사항은 위원회의 심의를 거쳐 총장의 승인을 얻어 시행되는 학위과정별 교과목 이수요건에서 정하는 바에 따른다.  <신설 2018. 1. 12., 개정 2021. 2. 26.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000018" name="000018"></a>
+				<a id="c015002000" name="c015002000"></a>
+				<div class="JO" id="255654">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255654">
+								<label for="ck255654" title="제15조의2 (학사과정 학점 중복 인정 제한) 선택/해제">
+								<input id="ck255654" type="checkbox" name="boxName" value="255654" style="border:0;" title="제15조의2 (학사과정 학점 중복 인정 제한) 선택/해제" onclick="thisCheckJo('255654');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255654", "@255637@255654@");
+									thisAddClass("ck255654", "@255637@255654@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255654', 'joHistory255654', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255654);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조의2 (학사과정 학점 중복 인정 제한)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①학사과정의 학점은 중복하여 인정하지 않는다. 다만, 다음 각호에 해당하는 경우에 한하여 중복하여 인정할 수 있다. <개정 2023. 4. 7.> </span></div><div class="ho level2"><span style="0">1. 소속 학사조직과 복수전공 신청 학사조직의 전공 교과목이 중복되는 경우 통산 6학점까지 중복하여 인정할 수 있다. <신설 2023. 4. 7.> </span></div><div class="ho level2"><span style="0">2. 해외 대학 부전공 이수요건 중 과학기술원에서 수강해야 할 교과목이 기초필수 및 소속 학사조직에서 필수 이수요건으로 지정한 교과과목과 중복되는 경우 소속 학사조직의 이수요건과 중복하여 인정할 수 있다. <신설 2023. 4. 7.> </span></div><div class="hang level1"><span style="0">②각 학사조직에서 제1항 단서에 의하여 학점을 중복하여 인정하고자 하는 경우에는 교과목 알림표를 포함하여 이수요건에 이를 명기하여야 한다. </span></div><div class=""><span style="0">[본조 전면신설 2016. 1. 25.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000019" name="000019"></a>
+				<a id="c015003000" name="c015003000"></a>
+				<div class="JO" id="255655">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255655">
+								<label for="ck255655" title="제15조의3 (대학원과정 부전공 이수) 선택/해제">
+								<input id="ck255655" type="checkbox" name="boxName" value="255655" style="border:0;" title="제15조의3 (대학원과정 부전공 이수) 선택/해제" onclick="thisCheckJo('255655');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255655", "@255637@255655@");
+									thisAddClass("ck255655", "@255637@255655@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255655', 'joHistory255655', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255655);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조의3 (대학원과정 부전공 이수)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①학칙 제66조의 2의 규정에 의하여 대학원과정의 학생은 대학원 부전공을 설치·운영하는 학사조직의 부전공을 신청할 수 있으며, 신청, 변경 및 취소에 관한 절차는 총장이 따로 정하는 바에 따른다. </span></div><div class="hang level1"><span style="0">②부전공을 이수하고자 하는 경우에는 부전공 교과목 중 9학점 이상 취득하여야 한다. </span></div><div class="hang level1"><span style="0">③소속 학사조직의 교과목과 부전공의 교과목이 중복되는 경우 학점은 중복인정하지 아니한다. </span></div><div class=""><span style="0">[본조 전면신설 2016. 1. 25.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000020" name="000020"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="255656">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255656">
+								<label for="ck255656" title="제16조 (이수학점의 인정 범위) 선택/해제">
+								<input id="ck255656" type="checkbox" name="boxName" value="255656" style="border:0;" title="제16조 (이수학점의 인정 범위) 선택/해제" onclick="thisCheckJo('255656');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255656", "@255637@255656@");
+									thisAddClass("ck255656", "@255637@255656@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255656', 'joHistory255656', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255656);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조 (이수학점의 인정 범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①학사과정 학생은 학사과정에 개설된 교과목 및 석사과정에 개설된 5단위 난이도 교과목 중 상호인정교과목을 이수할 수 있다. <개정 2024. 8. 19.> </span></div><div class="hang level1"><span style="0">②석사, 박사과정 학생은 학사과정의 교과목 및 석사, 박사과정에 개설된 교과목을 이수할 수 있다. 다만, 학사과정 교과목의 학점인정은 4단위 난이도 교과목 중 상호인정교과목에 대하여는 그 전부를 졸업학점으로 인정하고, 기타 전공과목에 대하여는 지도교수가 추천하고 학과장이 승인하는 경우에 한하여 9학점까지 졸업학점으로 인정할 수 있다. <개정 2007. 8. 23., 2010. 1. 29., 2024. 8. 19.> </span></div><div class="hang level1"><span style="0">③ <삭제 2010. 1. 29.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000021" name="000021"></a>
+				<a id="c016002000" name="c016002000"></a>
+				<div class="JO" id="255657">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255657">
+								<label for="ck255657" title="제16조의 2 (우등생 프로그램(Honor Program)) 선택/해제">
+								<input id="ck255657" type="checkbox" name="boxName" value="255657" style="border:0;" title="제16조의 2 (우등생 프로그램(Honor Program)) 선택/해제" onclick="thisCheckJo('255657');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255657", "@255637@255657@");
+									thisAddClass("ck255657", "@255637@255657@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255657', 'joHistory255657', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255657);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조의 2 (우등생 프로그램(Honor Program))</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①재학기간 6학기 이내의 학사과정 학생이 직전학기까지 85학점 이상을 취득하고 성적평균이 3.7 이상인 경우 지도교수와 학과장의 추천을 받아 우수학생이라고 인정되는 경우에 ‘우등생(Honor Student)'라 칭한다. <개정 2016. 1. 25.> </span></div><div class="hang level1"><span style="0">②우등생은 과목 담당교수의 승인을 얻어 석사 또는 박사과정에 개설된 교과목을 이수할 수 있으며, 이의 취득 학점은 다음 각 호의 인정방식에 따라 학사과정 졸업학점에 산입된다. 다만, 이 경우에도 소속 학과에서 이수할 전공과목(전공필수, 전공선택)을 별도로 지정한 경우 이에 따른다. </span></div><div class="ho level2"><span style="0">1. 소속학과 석사·박사과정의 전공필수 과목 및 선택과목은 학사과정의 ‘전공선택'과목으로 인정 <신설 2011. 7. 26.> </span></div><div class="ho level2"><span style="0">2. 제1호에 해당하지 아니한 석사·박사과정의 이수과목(학사과정 과목구분별 최저이수요건을 초과한 학점 포함)은 학사과정의 ‘자유선택' 과목으로 인정 <신설 2011. 7. 26.> </span></div><div class="hang level1"><span style="0">③우등생이 학사과정에서 취득한 석사 또는 박사과정 교과목 학점은 학점인정을 신청하여 대학원과정 학점으로 인정받을 수 있다. 다만, 학사과정 졸업시 최종 평균평점이 3.7 이상인 경우에 한한다. <개정 2015. 12. 2., 2020. 2. 7.> </span></div><div class=""><span style="0">[본조신설 2009. 2. 18.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000022" name="000022"></a>
+				<a id="c017000000" name="c017000000"></a>
+				<div class="JO" id="255658">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255658">
+								<label for="ck255658" title="제17조 (선수과목의 이수) 선택/해제">
+								<input id="ck255658" type="checkbox" name="boxName" value="255658" style="border:0;" title="제17조 (선수과목의 이수) 선택/해제" onclick="thisCheckJo('255658');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255658", "@255637@255658@");
+									thisAddClass("ck255658", "@255637@255658@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255658', 'joHistory255658', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255658);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제17조 (선수과목의 이수)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①전공과목의 이수를 위하여 사전에 하급과목을 이수하여야 할 경우 이를 선수과목으로 지정할 수 있다. </span></div><div class="hang level1"><span style="0">②선수과목을 이수하였을 경우 그 학점은 졸업학점수에 산입한다. 다만, 석사 또는 박사과정 학생이 그 과정에 입학한 후 학사과정에 개설된 선수과목을 이수한 경우에는 산입하지 아니한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000023" name="000023"></a>
+				<a id="c018000000" name="c018000000"></a>
+				<div class="JO" id="255659">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255659">
+								<label for="ck255659" title="제18조 (수강신청) 선택/해제">
+								<input id="ck255659" type="checkbox" name="boxName" value="255659" style="border:0;" title="제18조 (수강신청) 선택/해제" onclick="thisCheckJo('255659');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255659", "@255637@255659@");
+									thisAddClass("ck255659", "@255637@255659@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255659', 'joHistory255659', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255659);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제18조 (수강신청)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①각 과정의 학생은 지도교수(지도교수가 없는 학생은 해당학과 학과장)의 지도를 받아 해당 학기에 이수할 교과목을 선택하여 소정기간내에 수강신청을 하여야 한다. 다만, 학칙 제53조 제2항에 의해 복학원을 제출하는 경우에는 수강신청변경 기간까지 수강신청을 하여야 한다. <개정 2008. 7. 1.> </span></div><div class="hang level1"><span style="0">②삭제 <1999. 10. 28.> </span></div><div class="hang level1"><span style="0">③수강신청 절차, 수강신청 교과목의 변경 및 취소 등에 관하여는 입학등록 및 수강신청 절차에 관한 지침이 정하는 바에 의한다. </span></div><div class="hang level1"><span style="0">④제26조제1항제3호에 해당하는 교과목에서 S, U 성적을 받고자 하는 학생의 신청 자격 및 절차, 신청학점 한도에 대하여는 따로 총장이 정한다. <신설 2020.  5. 11.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000024" name="000024"></a>
+				<a id="c019000000" name="c019000000"></a>
+				<div class="JO" id="255660">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255660">
+								<label for="ck255660" title="제19조 (수강신청 허용범위) 선택/해제">
+								<input id="ck255660" type="checkbox" name="boxName" value="255660" style="border:0;" title="제19조 (수강신청 허용범위) 선택/해제" onclick="thisCheckJo('255660');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255660", "@255637@255660@");
+									thisAddClass("ck255660", "@255637@255660@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255660', 'joHistory255660', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255660);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제19조 (수강신청 허용범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">각 과정의 학생은 그 전공과목의 이수를 위하여 필요한 경우 학사, 석사 또는 박사과정의 개설교과목을 수강할 수 있되, 그 취득학점은 제16조 및 제16조의 2에 해당하는 경우에만 학위취득에 필요한 학점수에 산입할 수 있다. <개정 2009. 2. 18.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000025" name="000025"></a>
+				<a id="c020000000" name="c020000000"></a>
+				<div class="JO" id="255661">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255661">
+								<label for="ck255661" title="제20조 (재수강 신청) 선택/해제">
+								<input id="ck255661" type="checkbox" name="boxName" value="255661" style="border:0;" title="제20조 (재수강 신청) 선택/해제" onclick="thisCheckJo('255661');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255661", "@255637@255661@");
+									thisAddClass("ck255661", "@255637@255661@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255661', 'joHistory255661', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255661);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제20조 (재수강 신청)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①수강신청한 교과목중 필수과목(교양필수, 기초필수, 공통필수 및 전공필수과목)의 성적이 F 또는 U인 경우에는 반드시 재수강하여 학점을 취득하여야 한다. <단서삭제 1997. 1. 1., 개정 1998. 12. 5., 2021. 6. 24.> </span></div><div class="hang level1"><span style="0">②학사과정 학생은 취득한 교과과목의 성적이 C+ 이하 또는 U인 경우 5과목에 한하여 재수강할 수 있다. 다만, 다음 각 호의 어느 하나에 해당하는 교과과목은 재수강 과목수의 제한을 받지 아니한다. <개정 1997. 1. 1., 2006. 12. 19., 2011. 2. 7., 2013. 9. 1., 2020. 9. 8.> </span></div><div class="ho level2"><span style="0">1. F 또는 U 성적을 취득한 필수과목 <신설 2020. 9. 8.> </span></div><div class="ho level2"><span style="0">2. 2020학년도 봄학기에 수강한 교과과목 중 C+ 이하 또는 U 성적을 취득한 2과목 <신설 2020. 9. 8.> </span></div><div class="hang level1"><span style="0">③석사 및 박사과정 학생은 취득한 교과과목의 성적이 C+ 이하 또는 U인 경우 각 과정 내에서 1과목, 1회에 한하여 재수강할 수 있다. <신설 2024. 12. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000026" name="000026"></a>
+				<a id="c021000000" name="c021000000"></a>
+				<div class="JO" id="255662">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255662">
+								<label for="ck255662" title="제21조 (수업시간) 선택/해제">
+								<input id="ck255662" type="checkbox" name="boxName" value="255662" style="border:0;" title="제21조 (수업시간) 선택/해제" onclick="thisCheckJo('255662');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255662", "@255637@255662@");
+									thisAddClass("ck255662", "@255637@255662@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255662', 'joHistory255662', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255662);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제21조 (수업시간)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①매학기의 수업시간표는 학과장의 의견을 들어 학기 개시전에 총장이 이를 정한다. <개정 2003. 7. 25.> </span></div><div class="hang level1"><span style="0">②매학기의 실제수업 시간수는 수업예정시간수의 2/3 이상이 되어야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000027" name="000027"></a>
+				<a id="c022000000" name="c022000000"></a>
+				<div class="JO" id="255663">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255663">
+								<label for="ck255663" title="제22조 (교원의 강의) 선택/해제">
+								<input id="ck255663" type="checkbox" name="boxName" value="255663" style="border:0;" title="제22조 (교원의 강의) 선택/해제" onclick="thisCheckJo('255663');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255663", "@255637@255663@");
+									thisAddClass("ck255663", "@255637@255663@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255663', 'joHistory255663', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255663);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제22조 (교원의 강의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①전임직 교원의 강의 시간은 1인당 매주 3시간, 논문지도 시간은 1인당 매주 18시간을 기준을 한다. </span></div><div class="hang level1"><span style="0">②전임직 교원은 매학년도 최소한 6학점 이상(매학기 최소한 3학점 이상)의 강의를 하여야 하며, 제12조의 규정에 의한 개설교과목의 당연취소 등 부득이한 사정으로 이를 이행하지 아니한 경우에는 그 다음 학기에 최소한 6학점 이상의 강의를 하여야 한다. 다만, 총장이 정하는 주요 보직자에 대하여는 보직기간동안 강의의 전부 또는 일부를 면제할 수 있다. <개정 2001. 1. 1., 개정 2003. 7. 25.> </span></div><div class="hang level1"><span style="0">③제2항의 강의에 대하여는 다음 각호에 따라 면제할 수 있다. <신설 2001. 1. 1.> </span></div><div class="ho level2"><span style="0">1. 총장이 정하는 주요보직자 </span></div><div class="none level2"><span style="0">보직기간동안 강의의 전부 또는 일부 면제 <개정 2003. 7. 25.> </span></div><div class="ho level2"><span style="0">2. 6년 이상 근속 전임직 교원 </span></div><div class="none level2"><span style="0">학과 교원인사심의회의 자문을 거쳐 학과장의 승인으로 최대 1년간 강의의 전부면제, 이 경우 근속년수의 계산은 연구연가 시행지침 제3조를 적용한다. <개정 2006. 10. 2., 2006. 12. 29., 2018. 8. 23.> </span></div><div class="ho level2"><span style="0">3. 특별히 인정되는 경우 : </span></div><div class="none level2"><span style="0">학교 또는 학과의 특별한 목적을 위하여 학과장 및 단과대학장이 추천하는 경우 총장의 승인을 얻어 강의의 전부 또는 일부를 면제 할 수 있다. <신설 2009. 9. 29.> </span></div><div class="hang level1"><span style="0">④비전임직 교원이 1학기에 담당할 수 있는 교과학점은 해당학과에 개설된 총 교과학점의 1/3 이상을 초과할 수 없다. 다만, 전임직 교원수가 8인 미만인 학과에 있어서는 그러하지 아니한다. <개정 2001. 1. 1.> </span></div><div class="hang level1"><span style="0">⑤학기의 강의기간중 해외출장 등의 사유로 결강을 한 교원은 해당 학기 중 적절한 시기에 반드시 보강을 실시하여야 한다. 다만, 공휴일, 개교기념일로 인한 휴강의 경우에는 예외로 한다. <개정 2001. 1. 1., 2012. 2. 3., 2012. 6. 8., 2016. 1. 25.> </span></div><div class="hang level1"><span style="0">⑥전임직 교원은 1년동안에 3학점 이상의 학사과정 교과목 강의를 담당하여야 한다. 다만, 부득이한 사유가 있을 때에는 총장은 해당학과 학과장의 의견을 들어 이를 면제할 수 있다. <개정 2001. 1. 1., 2003. 7. 25.> </span></div><div class="hang level1"><span style="0">⑦전임직 교원이 학술교류협정이 체결된 타 대학에서 강의한 실적은 총장이 인정하는 특정사업에 한하여 제2항의 책임강의 실적으로 인정할 수 있다. <신설 2000. 4. 28., 개정 2001. 1. 1., 2003. 7. 25.> </span></div><div class="hang level1"><span style="0">⑧강의를 하는 교원은 3회 이상 연속 결석하는 학생에 대하여는 해당 학과에 알리어 학업 및 생활지도를 받을 수 있도록 하여야 한다. 단, 해당 교원은 학생이 제24조의2의 규정에 의한 사유로 수업출석이 곤란한 경우에는 수업계획에 지장이 없는 범위내에서 과제물 대체 등으로 출석을 인정할 수 있다. <신설 2012. 2. 3., 개정 2012. 12. 7., 2014. 10. 10., 2016. 1. 25., 2020. 2. 7., 2020. 9. 8.> </span></div><div class="hang level1"><span style="0">⑨교원은 4촌 이내 친족(「민법」 제767조에 따른 친족을 말한다. 이하 같다)인 학생이 본인이 개설한 교과목을 수강신청한 경우 수강신청변경기간 종료일까지 교무처장의 협조를 거쳐 한국과학기술원 임직원 행동강령 제8조의 절차에 따라 총장의 승인을 얻어야 한다. <신설 2019. 8. 29.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000028" name="000028"></a>
+				<a id="c023000000" name="c023000000"></a>
+				<div class="JO" id="255664">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255664">
+								<label for="ck255664" title="제23조 (시험) 선택/해제">
+								<input id="ck255664" type="checkbox" name="boxName" value="255664" style="border:0;" title="제23조 (시험) 선택/해제" onclick="thisCheckJo('255664');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255664", "@255637@255664@");
+									thisAddClass("ck255664", "@255637@255664@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255664', 'joHistory255664', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255664);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제23조 (시험)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①시험은 학기말시험, 중간시험 등으로 구분하여 실시한다. </span></div><div class="hang level1"><span style="0">②학기말시험은 매학기말(봄학기는 6월, 가을학기는 12월)에 정기적으로 실시하고, 중간시험은 매학기 중간에 필요에 따라 실시할 수 있다. </span></div><div class="hang level1"><span style="0">③1학기간 해당교과목 실제 수업시간의 1/3 이상을 결석한 학생은 그 교과목의 시험에 응시할 수 없다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000029" name="000029"></a>
+				<a id="c024000000" name="c024000000"></a>
+				<div class="JO" id="255665">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255665">
+								<label for="ck255665" title="제24조 (성적평가방법) 선택/해제">
+								<input id="ck255665" type="checkbox" name="boxName" value="255665" style="border:0;" title="제24조 (성적평가방법) 선택/해제" onclick="thisCheckJo('255665');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255665", "@255637@255665@");
+									thisAddClass("ck255665", "@255637@255665@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255665', 'joHistory255665', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255665);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제24조 (성적평가방법)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">각 교과목의 성적은 출석, 과제, 시험성적 등을 종합하여 이를 평가한다. 다만, 실험실습 기타 이에 준하는 특수과목의 성적은 별도의 방법으로 평가할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000030" name="000030"></a>
+				<a id="c024002000" name="c024002000"></a>
+				<div class="JO" id="255666">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255666">
+								<label for="ck255666" title="제24조의2 (출석 인정) 선택/해제">
+								<input id="ck255666" type="checkbox" name="boxName" value="255666" style="border:0;" title="제24조의2 (출석 인정) 선택/해제" onclick="thisCheckJo('255666');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255666", "@255637@255666@");
+									thisAddClass("ck255666", "@255637@255666@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255666', 'joHistory255666', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255666);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제24조의2 (출석 인정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①교원은 학생이 다음 각 호의 어느 하나에 해당하여 증빙 서류를 제출하는 경우에는 출석을 인정할 수 있다. </span></div><div class="ho level2"><span style="0">1. 병무소집 응소 </span></div><div class="ho level2"><span style="0">2. 가족 상사 </span></div><div class="ho level2"><span style="0">3. 본인의 출산의 경우 출산일로부터 20일 이내 </span></div><div class="ho level2"><span style="0">4. 배우자의 출산의 경우 출산일로부터 5일 이내 </span></div><div class="ho level2"><span style="0">5. 학생 건강검진 확인서 : 학생 건강검진 종류는 KAIST클리닉 일반건강검진, 특수건강검진(산업안전보건법 제130조 연구활동 중 유해물질 취급 또는 노출 재학생 대상), 기타 외부병원을 통한 일반건강검진으로 한하며 출석인정 횟수는 일반건강검진 년 1회, 특수건강검진 년 2회로 한정 <신설 2024. 8. 19.> </span></div><div class="hang level1"><span style="0">②교원은 여학생의 생리로 인한 공결 신청 시 출석을 인정할 수 있다. </span></div><div class=""><span style="0">[본조신설 2020. 9. 8.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000031" name="000031"></a>
+				<a id="c025000000" name="c025000000"></a>
+				<div class="JO" id="255667">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255667">
+								<label for="ck255667" title="제25조 (성적등급) 선택/해제">
+								<input id="ck255667" type="checkbox" name="boxName" value="255667" style="border:0;" title="제25조 (성적등급) 선택/해제" onclick="thisCheckJo('255667');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255667", "@255637@255667@");
+									thisAddClass("ck255667", "@255637@255667@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255667', 'joHistory255667', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255667);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제25조 (성적등급)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 성적은 학칙 제49조 제1항의 등급으로 구분하여 성적표에 기재하며, 이 중 D </span><span style="vertical-align:super;font-size:75%;">- </span><span style="0">이상과 S만을 학점으로 인정한다. 다만, 융합인재학부 주전공학생 및 총장이 별도로 정한 대상 및 기준에 대해서는 C- 이상과 S만을 학점으로 인정할 수 있다. <개정 1997. 1. 1., 2022. 12. 27., 2024. 12. 24.> </span></div><div class="hang level1"><span style="0">② 융합인재학부 주전공학생 및 총장이 별도로 정한 대상 및 기준에 대해서는 C- 이상 또는 S 성적에 대해서는 P(통과)라 표기하고, D+ 이하 또는 U 성적에 대해서는 표기하지 아니할 수 있다. <신설 2022. 12. 27., 개정 2024. 12. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000032" name="000032"></a>
+				<a id="c026000000" name="c026000000"></a>
+				<div class="JO" id="255668">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255668">
+								<label for="ck255668" title="제26조 (교과목별 성적평가) 선택/해제">
+								<input id="ck255668" type="checkbox" name="boxName" value="255668" style="border:0;" title="제26조 (교과목별 성적평가) 선택/해제" onclick="thisCheckJo('255668');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255668", "@255637@255668@");
+									thisAddClass("ck255668", "@255637@255668@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255668', 'joHistory255668', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255668);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제26조 (교과목별 성적평가)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①교과과목(교양과목, 기초과목, 전공과목, 공통필수)은 다음 각호의 방법에 따라 구분하여 성적을 부여한다.<개정 2009. 4. 27., 2019. 2. 28., 2020. 5. 11., 2024. 11. 11.> </span></div><div class="ho level2"><span style="0">1. A, B, C, D, F, I로 구분한다. <신설 2020. 5. 11.> </span></div><div class="ho level2"><span style="0">2. 교과과정 심의위원회의 심의를 거쳐 S, U로 구분한다. <신설 2020. 5. 11.> </span></div><div class="ho level2"><span style="0">3. 교과과정 심의위원회의 심의를 거쳐 A, B, C, D, F, I, S, U로 구분한다. <신설 2020. 5. 11.> </span></div><div class="hang level1"><span style="0">②삭제<2019. 2. 28.> </span></div><div class="hang level1"><span style="0">③연구과목(졸업연구, 인턴쉽, 논문연구, 개별연구, 세미나, 논문세미나, 현장실습 및 연구)은 S 또는 U로 구분하여 성적을 부여한다. <신설 2020. 5. 11., 개정 2024. 11. 11.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000033" name="000033"></a>
+				<a id="c027000000" name="c027000000"></a>
+				<div class="JO" id="255669">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255669">
+								<label for="ck255669" title="제27조 (성적평점) 선택/해제">
+								<input id="ck255669" type="checkbox" name="boxName" value="255669" style="border:0;" title="제27조 (성적평점) 선택/해제" onclick="thisCheckJo('255669');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255669", "@255637@255669@");
+									thisAddClass("ck255669", "@255637@255669@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255669', 'joHistory255669', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255669);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제27조 (성적평점)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①성적평점은 다음과 같이 계수화한다. <개정 1997. 1. 1.> </span></div><div class="none level1"><table cellpadding="0" cellspacing="0"><tbody><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 2px;text-align:center;" width="195"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">등   급 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 2px;border-bottom:solid #000000 2px;text-align:center;" width="195"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">평  점 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">A </span><span style="vertical-align:super;font-size:75%;">+ </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 2px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="ho level2" level="2" ordinal="4." style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="ho"><span style="0">4.3 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">A </span><span style="vertical-align:super;font-size:75%;">o </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="ho level2" level="2" ordinal="4." style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="ho"><span style="0">4.0 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">A </span><span style="vertical-align:super;font-size:75%;">- </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="ho level2" level="2" ordinal="3." style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="ho"><span style="0">3.7 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">B </span><span style="vertical-align:super;font-size:75%;">+ </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="ho level2" level="2" ordinal="3." style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="ho"><span style="0">3.3 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">B </span><span style="vertical-align:super;font-size:75%;">o </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="ho level2" level="2" ordinal="3." style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="ho"><span style="0">3.0 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">B </span><span style="vertical-align:super;font-size:75%;">- </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="ho level2" level="2" ordinal="2." style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="ho"><span style="0">2.7 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">C </span><span style="vertical-align:super;font-size:75%;">+ </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="ho level2" level="2" ordinal="2." style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="ho"><span style="0">2.3 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">C </span><span style="vertical-align:super;font-size:75%;">o </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="ho level2" level="2" ordinal="2." style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="ho"><span style="0">2.0 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">C </span><span style="vertical-align:super;font-size:75%;">- </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="ho level2" level="2" ordinal="1." style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="ho"><span style="0">1.7 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">D </span><span style="vertical-align:super;font-size:75%;">+ </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="ho level2" level="2" ordinal="1." style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="ho"><span style="0">1.3 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">D </span><span style="vertical-align:super;font-size:75%;">o </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="ho level2" level="2" ordinal="1." style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="ho"><span style="0">1.0 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">D </span><span style="vertical-align:super;font-size:75%;">- </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="195"><p class="ho level2" level="2" ordinal="0." style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="ho"><span style="0">0.7 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:none #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="195"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">F </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:none #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="195"><p class="ho level2" level="2" ordinal="0." style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="ho"><span style="0">0.0 </span></p></td></tr></tbody></table></div><div class="hang level1"><span style="0">②성적평균은 평점을 산술평균의 방법에 의하여 계산하며, 소수점 이하 3째자리에서 절삭한다. </span></div><div class="hang level1"><span style="0">③연구과목, S-U과목 및 제25조 제2항에 따라 P로 표기된 학점은 성적평균의 계산시에 이를 고려하지 아니한다. <개정 2022. 12. 27.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000034" name="000034"></a>
+				<a id="c028000000" name="c028000000"></a>
+				<div class="JO" id="255670">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255670">
+								<label for="ck255670" title="제28조 (성적처리) 선택/해제">
+								<input id="ck255670" type="checkbox" name="boxName" value="255670" style="border:0;" title="제28조 (성적처리) 선택/해제" onclick="thisCheckJo('255670');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255670", "@255637@255670@");
+									thisAddClass("ck255670", "@255637@255670@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255670', 'joHistory255670', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255670);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제28조 (성적처리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①"I"성적 및 공란은 제30조제1항에 규정된 기간에 제거하지 아니하면 교과목의 성적평가방식에 따라 F 또는 U로 처리하며, 제25조 제2항에 해당하는 경우 표기하지 아니한다. <개정 2007. 8. 23., 2020. 7. 8., 2021. 6. 24., 2022. 12. 27.> </span></div><div class="hang level1"><span style="0">②삭제 <2020. 7. 8.> </span></div><div class="hang level1"><span style="0">③재수강 성적은 A-를 초과할 수 없다. 학사과정 재수강의 경우 처음 취득한 성적은 삭제하고 최종 성적을 재수강 학기에 표기하며, 대학원과정 재수강의 경우 재수강한 과목명 앞에 ‘R'을 표기한다. <개정 1997. 1. 1., 2005. 8. 5., 2006. 12. 19.., 2009. 2. 18., 2012. 2. 3., 2012. 12. 7., 2012. 12. 14., 2013. 9. 1., 2024. 12. 24.> </span></div><div class="hang level1"><span style="0">④각 과정 재학이전에 타 대학(원)에서 취득한 학점을 인정받은 경우 S로 표기한다. <개정 1997. 1. 1., 2012. 2. 3., 2025. 11. 6.> </span></div><div class="hang level1"><span style="0">⑤각 과정 재학 중 학점교환협약이 체결되었거나 총장이 인정하는 국내ㆍ외의 타 대학(원)에서 취득한 학점은 취득성적을 그대로 표기하되, 평균 평점산출시 산입하지 아니한다. <신설 1997. 1. 1., 개정 2003. 7. 25.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000035" name="000035"></a>
+				<a id="c029000000" name="c029000000"></a>
+				<div class="JO" id="255671">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255671">
+								<label for="ck255671" title="제29조 (과오 등에 의한 성적) 선택/해제">
+								<input id="ck255671" type="checkbox" name="boxName" value="255671" style="border:0;" title="제29조 (과오 등에 의한 성적) 선택/해제" onclick="thisCheckJo('255671');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255671", "@255637@255671@");
+									thisAddClass("ck255671", "@255637@255671@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255671', 'joHistory255671', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255671);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제29조 (과오 등에 의한 성적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 일단 인정된 성적이라도 과오 또는 부정행위에 의하여 인정된 것이 확인되었을 때에는 이를 정정 또는 취소한다. </span></div><div class="hang level1"><span style="0">②성적제출 후에 성적을 정정하고자 할 경우에는 성적정정원을 제출하여 총장의 승인을 받아 성적을 정정한다. <신설 1997. 1. 1., 개정 2003. 7. 25.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000036" name="000036"></a>
+				<a id="c030000000" name="c030000000"></a>
+				<div class="JO" id="255672">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255672">
+								<label for="ck255672" title="제30조 (성적제출) 선택/해제">
+								<input id="ck255672" type="checkbox" name="boxName" value="255672" style="border:0;" title="제30조 (성적제출) 선택/해제" onclick="thisCheckJo('255672');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255672", "@255637@255672@");
+									thisAddClass("ck255672", "@255637@255672@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255672', 'joHistory255672', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255672);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제30조 (성적제출)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①각 교과목을 담당한 교원은 학기말시험 종료 후 성적게시 및 정정기간과 "I"성적 및 공란 제거기간을 포함하여 12일(계절학기는 8일) 이내에 학생의 성적을 입력하고 확정하여야 한다.<개정 2006. 12. 29., 2007. 2. 13., 2007. 8. 23., 2016. 8. 29., 2020. 7. 8.> </span></div><div class="hang level1"><span style="0">② <삭제 2016. 8. 29.> </span></div><div class="hang level1"><span style="0">③제22조 제9항에 따라 4촌 이내 친족인 학생이 수강한 경우 강의계획서상 평가 항목에 해당하는 근거 자료를 개설학과에 추가로 제출하여야 한다. <신설 2019. 8. 29., 개정 2020. 7. 8.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000037" name="000037"></a>
+				<a id="c031000000" name="c031000000"></a>
+				<div class="JO" id="255673">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255673">
+								<label for="ck255673" title="제31조 (타 대학(원)에서의 기이수학점 인정) 선택/해제">
+								<input id="ck255673" type="checkbox" name="boxName" value="255673" style="border:0;" title="제31조 (타 대학(원)에서의 기이수학점 인정) 선택/해제" onclick="thisCheckJo('255673');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255673", "@255637@255673@");
+									thisAddClass("ck255673", "@255637@255673@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255673', 'joHistory255673', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255673);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제31조 (타 대학(원)에서의 기이수학점 인정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①입학 또는 편입학한 학생의 타 대학(원)에서 취득한 기이수학점의 인정은 지도교수 및 관련 교원의 추천과 학과장의 승인에 의한다. <개정 1997. 1. 1., 1999. 10. 22., 2002. 12. 23., 2012. 2. 3., 2014. 12. 11., 2015. 2. 6., 2025. 11. 6.> </span></div><div class="hang level1"><span style="0">②기이수학점을 인정받고자 하는 학생은 재학중에 다음 각 호의 서류를 제출하여 총장의 승인을 얻어야 한다. 다만, 박사 및 석·박사통합과정 편입생은 편입 후 2학기 내에 학점 인정을 신청하여야 한다. <개정 1996. 3. 1., 1999. 10. 22., 2002. 12. 23., 2003. 7. 25., 2012. 2. 3., 2025. 11. 6.> </span></div><div class="ho level2"><span style="0">1. 학점인정 신청서(소정양식) </span></div><div class="ho level2"><span style="0">2. 타 대학(원)의 전학년 성적증명서 </span></div><div class="ho level2"><span style="0">3. 지도교수, 해당교과목 관련 교원 및 학과장의 의견서 </span></div><div class="ho level2"><span style="0">4. 삭제 <2025. 11. 6.> </span></div><div class="hang level1"><span style="0">③각 과정에 입학한 학생이 타 대학(원)에서 기취득한 학점은 해당학과 교과과정에 해당하는 교과과목에 대응하여 인정받을 수 있고, 과정별 인정 학점은 다음 각 호와 같다. <신설 2025. 11. 6.> </span></div><div class="ho level2"><span style="0">1. 학사과정 : 학사과정 교과목 및 석사과정에 개설된 상호인정 교과목 중 66학점 이내 </span></div><div class="ho level2"><span style="0">2. 석사과정 : 대학원 교과목 중 12학점 이내 </span></div><div class="ho level2"><span style="0">3. 박사과정 : 대학원 교과목 중 18학점 이내 </span></div><div class="none level2"><span style="0">[종전 제3항은 제5항으로 이동 2025. 11. 6.] </span></div><div class="hang level1"><span style="0">④박사 및 석·박사 통합과정에 편입학한 학생이 타 대학(원)에서 기취득한 학점은 해당학과 교과과정에 해당하는 대학원 과정 교과과목에 대응 또는 비대응하여 최대 24학점까지 인정받을 수 있으며, 비대응하는 경우 학점교환에 관한 지침 제2조에 따라 인정 학점을 산정하고 지도교수 및 학과장의 승인을 받아 인정받을 수 있다. 다만, 대응 또는 비대응 하는 경우 모두 각 과목의 인정 학점은 기취득학점을 초과할 수 없다. <신설 2025. 11. 6.> </span></div><div class="hang level1"><span style="0">⑤인정된 기 이수학점은 졸업이수학점에는 포함시키되 성적평균 산출시에는 제외한다. 다만, 타대학 전문연구요원 박사학위과정 수료자가 당원 박사과정에 편입학한 경우에는 평점에 반영한다. <신설 1995. 3. 1., 개정 2012. 2. 3.> </span></div><div class="none level1"><span style="0">[제3항으로부터의 이동 2025. 11. 6.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000038" name="000038"></a>
+				<a id="c031002000" name="c031002000"></a>
+				<div class="JO" id="255674">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255674">
+								<label for="ck255674" title="제31조의 2 (선수학점 이수제도 과목의 학점인정) 선택/해제">
+								<input id="ck255674" type="checkbox" name="boxName" value="255674" style="border:0;" title="제31조의 2 (선수학점 이수제도 과목의 학점인정) 선택/해제" onclick="thisCheckJo('255674');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255674", "@255637@255674@");
+									thisAddClass("ck255674", "@255637@255674@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255674', 'joHistory255674', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255674);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제31조의 2 (선수학점 이수제도 과목의 학점인정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①학사과정에 입학한 학생이 고등학교에서 이미 취득한 선수학점 이수제도에 의한 과목학점은 선수학점 이수제도 과목인정기준에 따라 그 전부 또는 일부를 인정할 수 있으며, 재학 첫 학기 지정된 기간 안에 인정학점 신청을 하여야 한다. <신설 2005. 6. 7., 개정 2025. 12. 17.> </span></div><div class="hang level1"><span style="0">②선수학점 이수제도의 과목인정기준, 신청절차 및 방법에 대하여는 따로 총장이 정한다. <신설 2005. 6. 7., 2008. 5. 29.> </span></div><div class="hang level1"><span style="0">③ 삭제 <2008. 5. 29.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000039" name="000039"></a>
+				<a id="c032000000" name="c032000000"></a>
+				<div class="JO" id="255675">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255675">
+								<label for="ck255675" title="제32조 (타 학과(전공)에서의 기이수학점인정) 선택/해제">
+								<input id="ck255675" type="checkbox" name="boxName" value="255675" style="border:0;" title="제32조 (타 학과(전공)에서의 기이수학점인정) 선택/해제" onclick="thisCheckJo('255675');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255675", "@255637@255675@");
+									thisAddClass("ck255675", "@255637@255675@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255675', 'joHistory255675', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255675);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제32조 (타 학과(전공)에서의 기이수학점인정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①전과한 학생이 이미 취득한 학점 중 필수과목은 신학과의 교과과정에 해당하는 교과목에, 선택과목은 신학과의 교과과정과 밀접한 관련이 있는 교과목에 대하여 신학과의 지도교수, 관련교원 및 학과장의 의견을 들어 그 전부 또는 일부를 인정할 수 있다. <개정 2002. 12. 23.> </span></div><div class="hang level1"><span style="0">②전과한 학생은 전과후 해당학기 종료전에 다음 서류를 제출하여 기이수학점에 대한 총장의 승인을 얻어야 한다. <개정 1999. 10. 22., 2003. 7. 25.> </span></div><div class="ho level2"><span style="0">1. 전과시 기이수학점 인정원(별표 제3호) <개정 2024. 8. 19.> </span></div><div class="ho level2"><span style="0">2. 학업성적 일람표 </span></div><div class="ho level2"><span style="0">3. 지도교수, 해당교과목 관련 교원 및 학과장의 의견서 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000040" name="000040"></a>
+				<a id="c032002000" name="c032002000"></a>
+				<div class="JO" id="255676">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255676">
+								<label for="ck255676" title="제32조의 2 (당원에서 취득한 기 이수학점 인정) 선택/해제">
+								<input id="ck255676" type="checkbox" name="boxName" value="255676" style="border:0;" title="제32조의 2 (당원에서 취득한 기 이수학점 인정) 선택/해제" onclick="thisCheckJo('255676');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255676", "@255637@255676@");
+									thisAddClass("ck255676", "@255637@255676@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255676', 'joHistory255676', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255676);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제32조의 2 (당원에서 취득한 기 이수학점 인정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">입학전형에 의하여 당원에 재입학한 학생이 당원에서 이미 취득한 학점의 인정을 재학중에 신청할 경우 해당학과 교과과정에 해당하는 교과목에 대하여 재입학한 학과의 지도교수, 관련교원 및 학과장의 의견을 듣고 총장의 승인을 얻어 그 전부 또는 일부를 인정할 수 있다. <신설 1995. 9. 1., 개정 1998. 12. 5., 1999. 10. 22., 2002. 12. 23., 2003. 7. 25.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000041" name="000041"></a>
+				<a id="c033000000" name="c033000000"></a>
+				<div class="JO" id="255677">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255677">
+								<label for="ck255677" title="제33조 (타전공분야에 입학한 박사과정 학생의 이수학점 인정) 선택/해제">
+								<input id="ck255677" type="checkbox" name="boxName" value="255677" style="border:0;" title="제33조 (타전공분야에 입학한 박사과정 학생의 이수학점 인정) 선택/해제" onclick="thisCheckJo('255677');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255677", "@255637@255677@");
+									thisAddClass("ck255677", "@255637@255677@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255677', 'joHistory255677', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255677);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제33조 (타전공분야에 입학한 박사과정 학생의 이수학점 인정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">당원 석사(전문석사) 과정에서 교과목을 이수한 자가 이미 이수한 전공분야와 동일하지 아니한 박사과정의 전공분야에 입학한 경우, 해당학생이 이미 취득한 학점은 전과한 학생의 학점인정에 관한 규정에 의하여 그 전부 또는 일부를 인정할 수 있으며 학점 인정은 재학 중에 신청하여야 한다. <개정 2025. 12. 17.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000042" name="000042"></a>
+				<a id="c034000000" name="c034000000"></a>
+				<div class="JO" id="255678">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255678">
+								<label for="ck255678" title="제34조 (상호인정교과목 및 우등생 프로그램 이수학점 인정 <개정 2009. 2. 18.>) 선택/해제">
+								<input id="ck255678" type="checkbox" name="boxName" value="255678" style="border:0;" title="제34조 (상호인정교과목 및 우등생 프로그램 이수학점 인정 <개정 2009. 2. 18.>) 선택/해제" onclick="thisCheckJo('255678');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255678", "@255637@255678@");
+									thisAddClass("ck255678", "@255637@255678@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255678', 'joHistory255678', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255678);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제34조 (상호인정교과목 및 우등생 프로그램 이수학점 인정 <개정 2009. 2. 18.>)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①학사과정 학생이 석사과정에 개설된 상호인정교과목을 이수한 경우 그 이수학점은 학사과정 또는 대학원과정 이수학점으로 인정될 수 있다. 다만, 그 이수학점이 학사과정 졸업에 필요한 최저 취득학점에 포함되었을 때에는 다시 대학원과정 이수학점으로 인정될 수 없다. <개정 1998. 12. 5., 2024. 8. 19.> </span></div><div class="hang level1"><span style="0">②학사과정 재학 중에 취득한 상호인정교과목 학점(석사과정에 개설된 상호인정교과목) 또는 제16조의 2에 의거하여 취득한 석사, 박사 교과목 학점을 대학원과정 이수학점으로 인정받고자 할 때에는 대학원과정 최종 정규학기 종강일 까지 지도교수의 추천을 받아 다음 서류를 제출하여 총장의 승인을 얻어야 한다. <개정 1999. 10. 22., 2003. 7. 25., 2008. 3. 4., 2009. 2. 18., 2015. 12. 2., 2020. 2. 7.> </span></div><div class="ho level2"><span style="0">1. 기이수학점(상호인정교과목/우등생 프로그램)인정 신청서(별표 제2호) </span></div><div class="ho level2"><span style="0">2. 학사과정 성적증명서 </span></div><div class="ho level2"><span style="0">3. 지도교수, 학과장 및 해당 교과목 관련 교원의 의견서 </span></div><div class="hang level1"><span style="0">③석사과정 학생이 학사과정에 개설된 상호인정 교과목을 이수한 경우 그 이수학점은 석사과정 이수학점으로 인정될 수 있다. </span></div><div class="hang level1"><span style="0">④박사과정 학생이 학사과정에 개설된 상호인정 교과목을 수강하여 취득한 학점은 제16조 제2항에 따라 취득한 경우 박사과정 이수학점으로 인정할 수 있다. <개정 2007. 8. 23., 2010. 5. 17.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000043" name="000043"></a>
+				<a id="c035000000" name="c035000000"></a>
+				<div class="JO" id="255679">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255679">
+								<label for="ck255679" title="제35조 (마이크로디그리 학점인정) 선택/해제">
+								<input id="ck255679" type="checkbox" name="boxName" value="255679" style="border:0;" title="제35조 (마이크로디그리 학점인정) 선택/해제" onclick="thisCheckJo('255679');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255679", "@255637@255679@");
+									thisAddClass("ck255679", "@255637@255679@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255679', 'joHistory255679', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255679);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제35조 (마이크로디그리 학점인정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①마이크로디그리 수료생이 KAIST 대학원과정에 입학한 경우 이수한 과목의 학점을 소속학과 교과과목으로 인정받을 수 있다. 단, 이수과목이 소속학과 교과목이 아닌 경우 소속학과의 지도교수 및 교과목 관련 교원과 학과장의 승인을 얻어 소속학과에 밀접한 관련이 있는 교과목으로 전부 또는 일부를 인정할 수 있다. </span></div><div class="hang level1"><span style="0">② 기이수한 학점을 인정받고자 하는 학생은 재학 중에 다음의 서류를 제출하여 총장의 승인을 얻어야 한다. </span></div><div class="ho level2"><span style="0">1. 기이수 학점인정 신청서 </span></div><div class="ho level2"><span style="0">2. 지도교수, 해당 교과목 관련 교원 및 학과장 의견서 </span></div><div class="hang level1"><span style="0">③ 기타 이 지침에서 정하지 않은 세부사항은 마이크로디그리 운영지침에 따른다. </span></div><div class=""><span style="0">[본조신설 2024. 8. 19.] </span></div><div class="none level0"><span style="0">[종전 제35조는 제36조로 이동 2024. 8. 19.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000044" name="000044"></a>
+				<a id="c036000000" name="c036000000"></a>
+				<div class="JO" id="255680">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255680">
+								<label for="ck255680" title="제36조 (학점인정시험) 선택/해제">
+								<input id="ck255680" type="checkbox" name="boxName" value="255680" style="border:0;" title="제36조 (학점인정시험) 선택/해제" onclick="thisCheckJo('255680');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255680", "@255637@255680@");
+									thisAddClass("ck255680", "@255637@255680@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255680', 'joHistory255680', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255680);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제36조 (학점인정시험)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①학사과정에 개설된 교과목은 학점인정시험에 의하여 학점을 취득할 수 있다. </span></div><div class="hang level1"><span style="0">②학점인정시험의 합격기준과 성적등급부여는 학칙 제80조 제2항에 따른다. <개정 1997. 1. 1., 1999. 10. 22.> </span></div><div class="hang level1"><span style="0">③학점인정시험의 실시시기, 시험절차, 기타 시험에 관하여 필요한 사항은 따로 총장이 정한다. <개정 2003. 7. 25.> </span></div><div class="none level1"><span style="0">[종전 제36조는 제37조로 이동, 제35조에서의 이동 2024. 8. 19.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000045" name="000045"></a>
+				<a id="c037000000" name="c037000000"></a>
+				<div class="JO" id="255681">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255681">
+								<label for="ck255681" title="제37조 (교과과정의 평가) 선택/해제">
+								<input id="ck255681" type="checkbox" name="boxName" value="255681" style="border:0;" title="제37조 (교과과정의 평가) 선택/해제" onclick="thisCheckJo('255681');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255681", "@255637@255681@");
+									thisAddClass("ck255681", "@255637@255681@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255681', 'joHistory255681', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255681);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제37조 (교과과정의 평가)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">교과과정 운영실적에 대하여는 교과과정 종합편성기간 4년마다 1회 각 학과별로 평가위원회를 구성하여 이를 평가한다. </span></div><div class="none level0"><span style="0">[종전 제37조는 제38조로 이동, 제36조에서의 이동 2024. 8. 19.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000046" name="000046"></a>
+				<a id="c038000000" name="c038000000"></a>
+				<div class="JO" id="255682">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255682">
+								<label for="ck255682" title="제38조 (평가위원회) 선택/해제">
+								<input id="ck255682" type="checkbox" name="boxName" value="255682" style="border:0;" title="제38조 (평가위원회) 선택/해제" onclick="thisCheckJo('255682');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255682", "@255637@255682@");
+									thisAddClass("ck255682", "@255637@255682@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255682', 'joHistory255682', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255682);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제38조 (평가위원회)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①교과과정 평가위원회는 위원장 1인과 4인 이상의 위원으로 구성하되, 위원장은 학과장이 되고, 위원은 소속학과 교원과 동일 분야 사계의 권위자 중에서 4명 이상을 학과장의 제청에 의하여 총장이 위촉한다. <개정 2003. 7. 25.> </span></div><div class="hang level1"><span style="0">②교과과정 평가위원회는 제4조의 규정에 의한 새로운 교과과정 편성(안)을 제출하기에 앞서 필요한 때에 학과장이 소집한다. </span></div><div class="none level1"><span style="0">[종전 제38조는 제39조로 이동, 제37조에서의 이동 2024. 8. 19.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000047" name="000047"></a>
+				<a id="c039000000" name="c039000000"></a>
+				<div class="JO" id="255683">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255683">
+								<label for="ck255683" title="제39조 (평가기준) 선택/해제">
+								<input id="ck255683" type="checkbox" name="boxName" value="255683" style="border:0;" title="제39조 (평가기준) 선택/해제" onclick="thisCheckJo('255683');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255683", "@255637@255683@");
+									thisAddClass("ck255683", "@255637@255683@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255683', 'joHistory255683', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255683);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제39조 (평가기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">교과과정 운영실적은 다음 사항을 기준으로 하여 평가한다. </span></div><div class="ho level2"><span style="0">1. 과학기술원법 제1조의 설립목적에의 부합여부 </span></div><div class="ho level2"><span style="0">2. 우리나라 과학기술 발전단계의 고려 </span></div><div class="ho level2"><span style="0">3. 산업계, 학계, 연구계의 수요 </span></div><div class="ho level2"><span style="0">4. 국내ㆍ외 이공계 대학원 교과과정과의 비교 </span></div><div class="ho level2"><span style="0">5. 교과과정 운영상의 문제점 </span></div><div class="none level2"><span style="0">· 교과목 내용의 중복 여부 </span></div><div class="none level2"><span style="0">· 강의와 실험시간의 배분 </span></div><div class="none level2"><span style="0">· 교원의 강의담당 및 강의학점 </span></div><div class="none level2"><span style="0">· 교과목의 수강학생 의견 </span></div><div class="ho level2"><span style="0">6. 과학기술원 졸업생의 의견 </span></div><div class="none level2"><span style="0">[종전 제39조는 제40조로 이동, 제38조에서의 이동 2024. 8. 19.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000048" name="000048"></a>
+				<a id="c040000000" name="c040000000"></a>
+				<div class="JO" id="255684">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255684">
+								<label for="ck255684" title="제40조 (평가보고서의 제출 및 의견반영) 선택/해제">
+								<input id="ck255684" type="checkbox" name="boxName" value="255684" style="border:0;" title="제40조 (평가보고서의 제출 및 의견반영) 선택/해제" onclick="thisCheckJo('255684');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255684", "@255637@255684@");
+									thisAddClass("ck255684", "@255637@255684@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255684', 'joHistory255684', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255684);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제40조 (평가보고서의 제출 및 의견반영)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①교과과정 평가위원회에서 교과과정 운영실적을 평가할 때에는 학과장은 평가보고서를 작성하여 제4조의 규정에 의한 새로운 교과과정(안)과 함께 이를 총장에게 제출하여야 한다. <개정 2003. 7. 25.> </span></div><div class="hang level1"><span style="0">②교과과정 평가위원회 평가의견은 새로운 교과과정의 종합 편성에 있어서 충분히 반영되어야 한다. </span></div><div class="none level1"><span style="0">[종전 제40조는 제41조로 이동, 제39조에서의 이동 2024. 8. 19.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000049" name="000049"></a>
+				<a id="c041000000" name="c041000000"></a>
+				<div class="JO" id="255685">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255685">
+								<label for="ck255685" title="제41조 (강의평가) 선택/해제">
+								<input id="ck255685" type="checkbox" name="boxName" value="255685" style="border:0;" title="제41조 (강의평가) 선택/해제" onclick="thisCheckJo('255685');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255685", "@255637@255685@");
+									thisAddClass("ck255685", "@255637@255685@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255685', 'joHistory255685', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255685);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제41조 (강의평가)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①강의평가는 매 학기에 개설된 교과목을 대상으로 시행한다. 단, 연구과목 및 교과목 이수 단위가 AU인 과목은 강의평가 대상에서 제외할 수 있다. </span></div><div class="hang level1"><span style="0">②강의평가 시기는 매 학기말로 한다. 다만 수강 학생의 교육만족 및 강의의 질적 제고를 위하여 중간평가를 실시할 수 있다. </span></div><div class="none level1"><span style="0">[종전 제41조는 제42조로 이동, 제40조에서의 이동 2024. 8. 19.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000050" name="000050"></a>
+				<a id="c042000000" name="c042000000"></a>
+				<div class="JO" id="255686">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p255686">
+								<label for="ck255686" title="제42조 (성적·강의평가 결과 보고 및 통보) 선택/해제">
+								<input id="ck255686" type="checkbox" name="boxName" value="255686" style="border:0;" title="제42조 (성적·강의평가 결과 보고 및 통보) 선택/해제" onclick="thisCheckJo('255686');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p255686", "@255637@255686@");
+									thisAddClass("ck255686", "@255637@255686@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=166&SEQ_HISTORY=3835&SEQ_CONTENTS=255686', 'joHistory255686', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(255686);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제42조 (성적·강의평가 결과 보고 및 통보)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">매 학기(계절학기 제외)마다 해당학기 성적 및 강의평가 분석결과를 학과장회의에 보고하고, 일정 기준에 해당되는 교과목에 대해서는 교과목 개설 학사조직에 통보한다. </span></div><div class=""><span style="0">[본조신설 2020. 9. 8.] </span></div><div class="none level0"><span style="0">[종전 제42조는 제43조로 이동, 제41조에서의 이동 2024. 8. 19.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="51"></a>
+				<a name=""></a>
+				<div id="p255687" class="addenda" align="center">
+				<label for ="ck255687" title="부 칙 선택/해제">
+				<input id="ck255687" type="checkbox" value="255687" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('255687');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="255687">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 '91학년도 봄학기부터 시행한다. </span></div><div class="hang"><span style="0">②(폐기지침) 과학기술원 교과과정 운영지침 및 과학기술대학 교과과정 운영요령은 이 지침 시행일로부터 폐기한다. </span></div><div class="hang"><span style="0">③(경과조치) </span></div><div class="ho"><span style="0">1. 이 지침 시행 이전에 과학기술원 교과과정 운영지침 및 과학기술대학 교과과정 운영요령에 의하여 시행된 것은 그 효력을 지속한다. </span></div><div class="ho"><span style="0">2. 이 지침 시행 이전에 입학한 재학생의 교과과정 이수에 관하여는 이 지침의 내용과 다른 사항을 따로 정하여 시행할 수 있다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="52"></a>
+				<a name=""></a>
+				<div id="p255688" class="addenda" align="center">
+				<label for ="ck255688" title="부 칙 <1991. 4. 9.> 선택/해제">
+				<input id="ck255688" type="checkbox" value="255688" style="border: 0;" title="부 칙 <1991. 4. 9.> 선택/해제" onclick="thisCheckJo('255688');"/>
+				</label>
+				<span class="addenda">부 칙 <1991. 4. 9.></span></div>
+				<div id="255688">
+                	<div class="none"><span style="0">(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="53"></a>
+				<a name=""></a>
+				<div id="p255689" class="addenda" align="center">
+				<label for ="ck255689" title="부 칙 <1992. 12. 7.> 선택/해제">
+				<input id="ck255689" type="checkbox" value="255689" style="border: 0;" title="부 칙 <1992. 12. 7.> 선택/해제" onclick="thisCheckJo('255689');"/>
+				</label>
+				<span class="addenda">부 칙 <1992. 12. 7.></span></div>
+				<div id="255689">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1992학년도 가을학기부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="54"></a>
+				<a name=""></a>
+				<div id="p255690" class="addenda" align="center">
+				<label for ="ck255690" title="부 칙 <1993. 2. 16.> 선택/해제">
+				<input id="ck255690" type="checkbox" value="255690" style="border: 0;" title="부 칙 <1993. 2. 16.> 선택/해제" onclick="thisCheckJo('255690');"/>
+				</label>
+				<span class="addenda">부 칙 <1993. 2. 16.></span></div>
+				<div id="255690">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1993년 봄학기부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="55"></a>
+				<a name=""></a>
+				<div id="p255691" class="addenda" align="center">
+				<label for ="ck255691" title="부 칙 선택/해제">
+				<input id="ck255691" type="checkbox" value="255691" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('255691');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="255691">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 1994학년도 봄학기부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 지침 이전에 입학한 재학생의 교과과정 이수에 관하여는 종전의 지침을 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="56"></a>
+				<a name=""></a>
+				<div id="p255692" class="addenda" align="center">
+				<label for ="ck255692" title="부 칙 선택/해제">
+				<input id="ck255692" type="checkbox" value="255692" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('255692');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="255692">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 1995학년도 봄학기부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 지침 제16조의 규정은 이 지침 시행당시 재학중인 각 과정 학생에 대하여 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="57"></a>
+				<a name=""></a>
+				<div id="p255693" class="addenda" align="center">
+				<label for ="ck255693" title="부 칙 선택/해제">
+				<input id="ck255693" type="checkbox" value="255693" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('255693');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="255693">
+                	<div class="none"><span style="0">(시행일)이 지침은 1995년 3월 1일부터 시행한다. 다만, 제28조 제1항은 1994년 11월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="58"></a>
+				<a name=""></a>
+				<div id="p255694" class="addenda" align="center">
+				<label for ="ck255694" title="부 칙 선택/해제">
+				<input id="ck255694" type="checkbox" value="255694" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('255694');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="255694">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 1995학년도 3월 1일부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 지침 시행일 이전에 학사과정에서 취득한 400단위 상호인정 교과목의 학점인정은 종전의 지침에 따른다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="59"></a>
+				<a name=""></a>
+				<div id="p255695" class="addenda" align="center">
+				<label for ="ck255695" title="부 칙 선택/해제">
+				<input id="ck255695" type="checkbox" value="255695" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('255695');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="255695">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1995년 3월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="60"></a>
+				<a name=""></a>
+				<div id="p255696" class="addenda" align="center">
+				<label for ="ck255696" title="부 칙 선택/해제">
+				<input id="ck255696" type="checkbox" value="255696" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('255696');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="255696">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1995년 9월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="61"></a>
+				<a name=""></a>
+				<div id="p255697" class="addenda" align="center">
+				<label for ="ck255697" title="부 칙 선택/해제">
+				<input id="ck255697" type="checkbox" value="255697" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('255697');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="255697">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1996년 3월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="62"></a>
+				<a name=""></a>
+				<div id="p255698" class="addenda" align="center">
+				<label for ="ck255698" title="부 칙 선택/해제">
+				<input id="ck255698" type="checkbox" value="255698" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('255698');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="255698">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 1997년 1월 1일부터 시행한다. 다만, 석사ㆍ박사과정의 성적평가에 관한 사항과 의 재수강 성적표기에 관한 사항은 1997년 3월 1일부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 1997년 3월 1일 이전에 취득한 석ㆍ박사과정의 성적은 1997년 3월 1일부로 다음과 같이 전환하여 성적표에 기재한다. </span></div><div class="none"><span style="0">A → A </span><span style="vertical-align:super;font-size:75%;">0 </span><span style="0">, </span><span style="vertical-align:super;font-size:75%;"> </span><span style="0">B → B </span><span style="vertical-align:super;font-size:75%;">0 </span><span style="0">, </span><span style="vertical-align:super;font-size:75%;"> </span><span style="0">C → C </span><span style="vertical-align:super;font-size:75%;">0 </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="63"></a>
+				<a name=""></a>
+				<div id="p255699" class="addenda" align="center">
+				<label for ="ck255699" title="부 칙 <1998. 12. 5.> 선택/해제">
+				<input id="ck255699" type="checkbox" value="255699" style="border: 0;" title="부 칙 <1998. 12. 5.> 선택/해제" onclick="thisCheckJo('255699');"/>
+				</label>
+				<span class="addenda">부 칙 <1998. 12. 5.></span></div>
+				<div id="255699">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. 다만, 제14조 제1항 제2호의 개정규정중 기초필수과목은 1999학년도 입학생부터 23학점(산업디자인학과는 17학점)을 이수하여야 한다. </span></div><div class="hang"><span style="0">②(경과조치) </span></div><div class="ho"><span style="0">1. 제6조 제1항 제1호, 제9조 제1항 및 제5항, 제14조 제1항 제1호 및 제2호, 제15조 제3항, 제16조 제3항, 제20조 제1항 및 제26조 제2항의 개정규정은 1998학년도 입학생부터 적용한다. 다만, 제16조 제3항의 경우는 1997학년도 입학생까지는 1998학년도 봄학기이후 이수교과목에 한하여 적용한다. </span></div><div class="ho"><span style="0">2. 제12조의 개정규정은 1998학년도 봄학기 개설교과목부터 적용한다. </span></div><div class="ho"><span style="0">3. 제14조 제1항 제3호의 개정규정은 1997학년도 봄학기부터 적용한다. </span></div><div class="ho"><span style="0">4. 제14조 제1항 및 제2항의 경우 1997학년도를 포함한 그 이전 입학생중 교양과목을 미이수한 석ㆍ박사과정 학생(일반장학생 제외)은 소속 또는 타학과의 세미나(1학점)로, 학사과정 학생은 새내기세미나로 각각 대체 이수하여야 한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="64"></a>
+				<a name=""></a>
+				<div id="p255700" class="addenda" align="center">
+				<label for ="ck255700" title="부 칙 <1999. 10. 22.> 선택/해제">
+				<input id="ck255700" type="checkbox" value="255700" style="border: 0;" title="부 칙 <1999. 10. 22.> 선택/해제" onclick="thisCheckJo('255700');"/>
+				</label>
+				<span class="addenda">부 칙 <1999. 10. 22.></span></div>
+				<div id="255700">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) </span></div><div class="ho"><span style="0">1. 제15조 제3항의 개정규정은 1998학년도 입학생부터 적용한다. </span></div><div class="ho"><span style="0">2. 제31조 제1항의 개정규정은 2000학년도 타 대학에서의 입학생부터 적용한다. </span></div><div class="ho"><span style="0">3. 제31조 제2항, 제32조 2와 관련하여 이미 시행한 사항은 동 개정규정에 의한 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="65"></a>
+				<a name=""></a>
+				<div id="p255701" class="addenda" align="center">
+				<label for ="ck255701" title="부 칙 <1999. 10. 28.> 선택/해제">
+				<input id="ck255701" type="checkbox" value="255701" style="border: 0;" title="부 칙 <1999. 10. 28.> 선택/해제" onclick="thisCheckJo('255701');"/>
+				</label>
+				<span class="addenda">부 칙 <1999. 10. 28.></span></div>
+				<div id="255701">
+                	<div class="none"><span style="0">(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="66"></a>
+				<a name=""></a>
+				<div id="p255702" class="addenda" align="center">
+				<label for ="ck255702" title="부 칙 <2000. 4. 28.> 선택/해제">
+				<input id="ck255702" type="checkbox" value="255702" style="border: 0;" title="부 칙 <2000. 4. 28.> 선택/해제" onclick="thisCheckJo('255702');"/>
+				</label>
+				<span class="addenda">부 칙 <2000. 4. 28.></span></div>
+				<div id="255702">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2000학년도 봄학기부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="67"></a>
+				<a name=""></a>
+				<div id="p255703" class="addenda" align="center">
+				<label for ="ck255703" title="부 칙 <2001. 3. 5.> 선택/해제">
+				<input id="ck255703" type="checkbox" value="255703" style="border: 0;" title="부 칙 <2001. 3. 5.> 선택/해제" onclick="thisCheckJo('255703');"/>
+				</label>
+				<span class="addenda">부 칙 <2001. 3. 5.></span></div>
+				<div id="255703">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2001학년도 봄학기부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="68"></a>
+				<a name=""></a>
+				<div id="p255704" class="addenda" align="center">
+				<label for ="ck255704" title="부 칙 <2001. 12. 4.> 선택/해제">
+				<input id="ck255704" type="checkbox" value="255704" style="border: 0;" title="부 칙 <2001. 12. 4.> 선택/해제" onclick="thisCheckJo('255704');"/>
+				</label>
+				<span class="addenda">부 칙 <2001. 12. 4.></span></div>
+				<div id="255704">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2001. 1. 1.부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="69"></a>
+				<a name=""></a>
+				<div id="p255705" class="addenda" align="center">
+				<label for ="ck255705" title="부 칙 <2002. 12. 23.> 선택/해제">
+				<input id="ck255705" type="checkbox" value="255705" style="border: 0;" title="부 칙 <2002. 12. 23.> 선택/해제" onclick="thisCheckJo('255705');"/>
+				</label>
+				<span class="addenda">부 칙 <2002. 12. 23.></span></div>
+				<div id="255705">
+                	<div class="none"><span style="0">(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="70"></a>
+				<a name=""></a>
+				<div id="p255706" class="addenda" align="center">
+				<label for ="ck255706" title="부 칙 <2003. 7. 25.> 선택/해제">
+				<input id="ck255706" type="checkbox" value="255706" style="border: 0;" title="부 칙 <2003. 7. 25.> 선택/해제" onclick="thisCheckJo('255706');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7. 25.></span></div>
+				<div id="255706">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="71"></a>
+				<a name=""></a>
+				<div id="p255707" class="addenda" align="center">
+				<label for ="ck255707" title="부 칙 <2005. 6. 7.> 선택/해제">
+				<input id="ck255707" type="checkbox" value="255707" style="border: 0;" title="부 칙 <2005. 6. 7.> 선택/해제" onclick="thisCheckJo('255707');"/>
+				</label>
+				<span class="addenda">부 칙 <2005. 6. 7.></span></div>
+				<div id="255707">
+                	<div class="none"><span style="0">(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="72"></a>
+				<a name=""></a>
+				<div id="p255708" class="addenda" align="center">
+				<label for ="ck255708" title="부 칙 <2005. 8. 5.> 선택/해제">
+				<input id="ck255708" type="checkbox" value="255708" style="border: 0;" title="부 칙 <2005. 8. 5.> 선택/해제" onclick="thisCheckJo('255708');"/>
+				</label>
+				<span class="addenda">부 칙 <2005. 8. 5.></span></div>
+				<div id="255708">
+                	<div class="none"><span style="0">(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="73"></a>
+				<a name=""></a>
+				<div id="p255709" class="addenda" align="center">
+				<label for ="ck255709" title="부 칙 <2006. 2. 1.> 선택/해제">
+				<input id="ck255709" type="checkbox" value="255709" style="border: 0;" title="부 칙 <2006. 2. 1.> 선택/해제" onclick="thisCheckJo('255709');"/>
+				</label>
+				<span class="addenda">부 칙 <2006. 2. 1.></span></div>
+				<div id="255709">
+                	<div class="none"><span style="0">(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="74"></a>
+				<a name=""></a>
+				<div id="p255710" class="addenda" align="center">
+				<label for ="ck255710" title="부 칙 <2006. 10. 2.> 선택/해제">
+				<input id="ck255710" type="checkbox" value="255710" style="border: 0;" title="부 칙 <2006. 10. 2.> 선택/해제" onclick="thisCheckJo('255710');"/>
+				</label>
+				<span class="addenda">부 칙 <2006. 10. 2.></span></div>
+				<div id="255710">
+                	<div class="none"><span style="0">(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="75"></a>
+				<a name=""></a>
+				<div id="p255711" class="addenda" align="center">
+				<label for ="ck255711" title="부 칙 <2006. 12. 19.> 선택/해제">
+				<input id="ck255711" type="checkbox" value="255711" style="border: 0;" title="부 칙 <2006. 12. 19.> 선택/해제" onclick="thisCheckJo('255711');"/>
+				</label>
+				<span class="addenda">부 칙 <2006. 12. 19.></span></div>
+				<div id="255711">
+                	<div class="hang"><span style="0">①(시행일)이 지침은 총장의 승인을 받은 날로부터 시행 한다 </span></div><div class="hang"><span style="0">②(경과조치)이 지침 이전에 입학한 재학생의 재수강신청 및 성적처리에 관하여는 종전 지침을 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="76"></a>
+				<a name=""></a>
+				<div id="p255712" class="addenda" align="center">
+				<label for ="ck255712" title="부 칙 <2006. 12. 29.> 선택/해제">
+				<input id="ck255712" type="checkbox" value="255712" style="border: 0;" title="부 칙 <2006. 12. 29.> 선택/해제" onclick="thisCheckJo('255712');"/>
+				</label>
+				<span class="addenda">부 칙 <2006. 12. 29.></span></div>
+				<div id="255712">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 제14조 제1항 제1호의 개정규정은 2007학년도 학사과정 입학생부터 </span></div><div class="none"><span style="0">적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="77"></a>
+				<a name=""></a>
+				<div id="p255713" class="addenda" align="center">
+				<label for ="ck255713" title="부 칙 <2007. 2. 13.> 선택/해제">
+				<input id="ck255713" type="checkbox" value="255713" style="border: 0;" title="부 칙 <2007. 2. 13.> 선택/해제" onclick="thisCheckJo('255713');"/>
+				</label>
+				<span class="addenda">부 칙 <2007. 2. 13.></span></div>
+				<div id="255713">
+                	<div class="none"><span style="0">(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="78"></a>
+				<a name=""></a>
+				<div id="p255714" class="addenda" align="center">
+				<label for ="ck255714" title="부 칙 <2007. 6. 9.> 선택/해제">
+				<input id="ck255714" type="checkbox" value="255714" style="border: 0;" title="부 칙 <2007. 6. 9.> 선택/해제" onclick="thisCheckJo('255714');"/>
+				</label>
+				<span class="addenda">부 칙 <2007. 6. 9.></span></div>
+				<div id="255714">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2007학년도 여름학기부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="79"></a>
+				<a name=""></a>
+				<div id="p255715" class="addenda" align="center">
+				<label for ="ck255715" title="부 칙 <2007. 8. 23.> 선택/해제">
+				<input id="ck255715" type="checkbox" value="255715" style="border: 0;" title="부 칙 <2007. 8. 23.> 선택/해제" onclick="thisCheckJo('255715');"/>
+				</label>
+				<span class="addenda">부 칙 <2007. 8. 23.></span></div>
+				<div id="255715">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 제15조 학기별, 과정별 이수학점은 2007학년도 가을학기부터 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="80"></a>
+				<a name=""></a>
+				<div id="p255716" class="addenda" align="center">
+				<label for ="ck255716" title="부 칙 <2007. 12. 20.> 선택/해제">
+				<input id="ck255716" type="checkbox" value="255716" style="border: 0;" title="부 칙 <2007. 12. 20.> 선택/해제" onclick="thisCheckJo('255716');"/>
+				</label>
+				<span class="addenda">부 칙 <2007. 12. 20.></span></div>
+				<div id="255716">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) </span></div><div class="ho"><span style="0">1. 이 지침 제14조 제1항 제2호의 개정규정은 2008학년도 입학생부터 적용한다. </span></div><div class="ho"><span style="0">2. 이 지침 제15조 제1항 제3호의 개정규정은 2008학년도 봄학기부터 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="81"></a>
+				<a name=""></a>
+				<div id="p255717" class="addenda" align="center">
+				<label for ="ck255717" title="부 칙 <2008. 3. 4.> 선택/해제">
+				<input id="ck255717" type="checkbox" value="255717" style="border: 0;" title="부 칙 <2008. 3. 4.> 선택/해제" onclick="thisCheckJo('255717');"/>
+				</label>
+				<span class="addenda">부 칙 <2008. 3. 4.></span></div>
+				<div id="255717">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 지침은 2008학년도 석사과정 입학생부터 적용하되, 2007학년도 이전 석사과정 입학생은 석사과정 재학중에 제출하여야 이수학점으로 인정받을 수 있다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="82"></a>
+				<a name=""></a>
+				<div id="p255718" class="addenda" align="center">
+				<label for ="ck255718" title="부 칙 <2008. 5. 29.> 선택/해제">
+				<input id="ck255718" type="checkbox" value="255718" style="border: 0;" title="부 칙 <2008. 5. 29.> 선택/해제" onclick="thisCheckJo('255718');"/>
+				</label>
+				<span class="addenda">부 칙 <2008. 5. 29.></span></div>
+				<div id="255718">
+                	<div class="none"><span style="0">(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="83"></a>
+				<a name=""></a>
+				<div id="p255719" class="addenda" align="center">
+				<label for ="ck255719" title="부 칙 <학위수여규정개정 2008. 6. 1.> 선택/해제">
+				<input id="ck255719" type="checkbox" value="255719" style="border: 0;" title="부 칙 <학위수여규정개정 2008. 6. 1.> 선택/해제" onclick="thisCheckJo('255719');"/>
+				</label>
+				<span class="addenda">부 칙 <학위수여규정개정 2008. 6. 1.></span></div>
+				<div id="255719">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2008년 6월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="84"></a>
+				<a name=""></a>
+				<div id="p255720" class="addenda" align="center">
+				<label for ="ck255720" title="부 칙 <2008. 7. 1.> 선택/해제">
+				<input id="ck255720" type="checkbox" value="255720" style="border: 0;" title="부 칙 <2008. 7. 1.> 선택/해제" onclick="thisCheckJo('255720');"/>
+				</label>
+				<span class="addenda">부 칙 <2008. 7. 1.></span></div>
+				<div id="255720">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2008년 6월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="85"></a>
+				<a name=""></a>
+				<div id="p255721" class="addenda" align="center">
+				<label for ="ck255721" title="부 칙 <2008.12. 4.> 선택/해제">
+				<input id="ck255721" type="checkbox" value="255721" style="border: 0;" title="부 칙 <2008.12. 4.> 선택/해제" onclick="thisCheckJo('255721');"/>
+				</label>
+				<span class="addenda">부 칙 <2008.12. 4.></span></div>
+				<div id="255721">
+                	<div class="none"><span style="0">(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="86"></a>
+				<a name=""></a>
+				<div id="p255722" class="addenda" align="center">
+				<label for ="ck255722" title="부 칙 <2009. 2. 18.> 선택/해제">
+				<input id="ck255722" type="checkbox" value="255722" style="border: 0;" title="부 칙 <2009. 2. 18.> 선택/해제" onclick="thisCheckJo('255722');"/>
+				</label>
+				<span class="addenda">부 칙 <2009. 2. 18.></span></div>
+				<div id="255722">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) </span></div><div class="ho"><span style="0">1. 이 지침 제28조 개정규정은 2009학년도 봄학기 입학생부터 적용하며, 이 지침 시행당시의 재학생에 대하여는 종전의 지침을 적용한다. </span></div><div class="ho"><span style="0">2. 이 지침 제16조의 2, 제19조, 제34조 2항의 개정규정은 시행일로부터 모든 재학생에게 적용한다. 다만, 2006학번 이전 학생으로 7학기 또는 8학기 재학생인 경우에는 "재학기간 6학기 이내"의 규정에도 불구하고 동 조항을 적용할 수 있다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="87"></a>
+				<a name=""></a>
+				<div id="p255723" class="addenda" align="center">
+				<label for ="ck255723" title="부 칙 <2009. 4. 27.> 선택/해제">
+				<input id="ck255723" type="checkbox" value="255723" style="border: 0;" title="부 칙 <2009. 4. 27.> 선택/해제" onclick="thisCheckJo('255723');"/>
+				</label>
+				<span class="addenda">부 칙 <2009. 4. 27.></span></div>
+				<div id="255723">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 총장의  승인을 얻은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 제14조 제1항의 교양과목, 기초과목의 이수는 2009학년도 입학생부터 적용하되, 2008학년도 이전입학생은 해당 이수요건을 따른다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="88"></a>
+				<a name=""></a>
+				<div id="p255724" class="addenda" align="center">
+				<label for ="ck255724" title="부 칙 <2009. 9. 29.> 선택/해제">
+				<input id="ck255724" type="checkbox" value="255724" style="border: 0;" title="부 칙 <2009. 9. 29.> 선택/해제" onclick="thisCheckJo('255724');"/>
+				</label>
+				<span class="addenda">부 칙 <2009. 9. 29.></span></div>
+				<div id="255724">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 얻은 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="hang"><span style="0">① 제14조제1항제1호의 인문사회 선택과목, 제2호의 기초과목 이수는 2009학년도 가을학기부터 모든 재학생에게 적용한다. 다만, 2008년도 이전 입학생의 경우 인문사회 선택과목은 교양과목 교과과정 개편 전의 계열구분인 5개 계열(과학기술학, 문학과 예술, 역사와 철학, 사회과학, 외국어와 언어학) 중 2개 계열에서 각각 1과목씩 이상을 포함하여 총 21학점 이상을 이수하거나, 교양과목 교과과정 개편 후의 계열구분인 3개 계열(인문계열, 사회계열, 문학과 예술계열) 중 2개 계열에서 각각 1과목씩 이상을 포함하여 총 21학점 이상을 선택하여 이수할 수 있다. </span></div><div class="hang"><span style="0">② 제14조제1항제2호의 개정지침에도 불구하고, 2007년도 이전 입학생은 기초필수과목 23학점을 이수하여야 한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="91"></a>
+				<a name=""></a>
+				<div id="p255725" class="addenda" align="center">
+				<label for ="ck255725" title="부 칙 <2010. 1. 29.> 선택/해제">
+				<input id="ck255725" type="checkbox" value="255725" style="border: 0;" title="부 칙 <2010. 1. 29.> 선택/해제" onclick="thisCheckJo('255725');"/>
+				</label>
+				<span class="addenda">부 칙 <2010. 1. 29.></span></div>
+				<div id="255725">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 얻은 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">이 개정지침은 시행일로부터 모든 재학생에게 소급적용한다. </span></div></div><div class="JO"><div class="article">제3조(다른 원규의 개정)</div><div class="none"><span style="0">청강생 운영지침 중 다음과 같이 개정한다. </span></div></div><div class="JO"><div class="article">제5조</div><div class="none"><span style="0">제1항 중 '학·석사 상호인정교과목'을 '학사, 대학원 상호인정 교과목' </span></div><div class="none"><span style="0">으로 한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="96"></a>
+				<a name=""></a>
+				<div id="p255726" class="addenda" align="center">
+				<label for ="ck255726" title="부 칙 <2010. 5. 17.> 선택/해제">
+				<input id="ck255726" type="checkbox" value="255726" style="border: 0;" title="부 칙 <2010. 5. 17.> 선택/해제" onclick="thisCheckJo('255726');"/>
+				</label>
+				<span class="addenda">부 칙 <2010. 5. 17.></span></div>
+				<div id="255726">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 얻은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="97"></a>
+				<a name=""></a>
+				<div id="p255727" class="addenda" align="center">
+				<label for ="ck255727" title="부 칙 <2011. 2. 7.> 선택/해제">
+				<input id="ck255727" type="checkbox" value="255727" style="border: 0;" title="부 칙 <2011. 2. 7.> 선택/해제" onclick="thisCheckJo('255727');"/>
+				</label>
+				<span class="addenda">부 칙 <2011. 2. 7.></span></div>
+				<div id="255727">
+                	<div class="none"><span style="0">이 지침은 2011학년도 봄학기부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="98"></a>
+				<a name=""></a>
+				<div id="p255728" class="addenda" align="center">
+				<label for ="ck255728" title="부 칙 <2011. 7. 26.> 선택/해제">
+				<input id="ck255728" type="checkbox" value="255728" style="border: 0;" title="부 칙 <2011. 7. 26.> 선택/해제" onclick="thisCheckJo('255728');"/>
+				</label>
+				<span class="addenda">부 칙 <2011. 7. 26.></span></div>
+				<div id="255728">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="99"></a>
+				<a name=""></a>
+				<div id="p255729" class="addenda" align="center">
+				<label for ="ck255729" title="부 칙 <2011. 10. 25.> 선택/해제">
+				<input id="ck255729" type="checkbox" value="255729" style="border: 0;" title="부 칙 <2011. 10. 25.> 선택/해제" onclick="thisCheckJo('255729');"/>
+				</label>
+				<span class="addenda">부 칙 <2011. 10. 25.></span></div>
+				<div id="255729">
+                	<div class="none"><span style="0">이 지침은 2011학년도 봄학기 입학생부터 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="100"></a>
+				<a name=""></a>
+				<div id="p255730" class="addenda" align="center">
+				<label for ="ck255730" title="부 칙 <2012. 2. 3.> 선택/해제">
+				<input id="ck255730" type="checkbox" value="255730" style="border: 0;" title="부 칙 <2012. 2. 3.> 선택/해제" onclick="thisCheckJo('255730');"/>
+				</label>
+				<span class="addenda">부 칙 <2012. 2. 3.></span></div>
+				<div id="255730">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">제14조 제1항의 기초과목의 이수는 2012학년도 입학생부터 적용하며, 2011학년도 이전 입학생은 이전 해당 이수요건을 따른다. </span></div></div><div class="JO"><div class="article">제3조(다른 원규의 개정)</div><div class="none"><span style="0">학사과정 재수강신청지침 중 일부를 다음과 같이 개정한다. 제6조 중 "학사과정 재수강의 경우 처음 취득한 성적란에 ‘R'을 표기하고 최종성적을 '*'와 함께 재수강 학기에 표기하되"를 "처음 취득한 성적은 삭제하고 최종 성적을 재수강 학기에 표기하되"로 한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="104"></a>
+				<a name=""></a>
+				<div id="p255731" class="addenda" align="center">
+				<label for ="ck255731" title="부 칙 <2012. 6. 8.> 선택/해제">
+				<input id="ck255731" type="checkbox" value="255731" style="border: 0;" title="부 칙 <2012. 6. 8.> 선택/해제" onclick="thisCheckJo('255731');"/>
+				</label>
+				<span class="addenda">부 칙 <2012. 6. 8.></span></div>
+				<div id="255731">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">이 지침 제15조 제3항의 외국인 학생의 TOPIK 2급 이상의 성적 취득 요건은 2013학년도 입학생부터 적용한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="107"></a>
+				<a name=""></a>
+				<div id="p255732" class="addenda" align="center">
+				<label for ="ck255732" title="부 칙 <2012. 12. 7.> 선택/해제">
+				<input id="ck255732" type="checkbox" value="255732" style="border: 0;" title="부 칙 <2012. 12. 7.> 선택/해제" onclick="thisCheckJo('255732');"/>
+				</label>
+				<span class="addenda">부 칙 <2012. 12. 7.></span></div>
+				<div id="255732">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="108"></a>
+				<a name=""></a>
+				<div id="p255733" class="addenda" align="center">
+				<label for ="ck255733" title="부 칙 <2012. 12. 14.> 선택/해제">
+				<input id="ck255733" type="checkbox" value="255733" style="border: 0;" title="부 칙 <2012. 12. 14.> 선택/해제" onclick="thisCheckJo('255733');"/>
+				</label>
+				<span class="addenda">부 칙 <2012. 12. 14.></span></div>
+				<div id="255733">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="109"></a>
+				<a name=""></a>
+				<div id="p255734" class="addenda" align="center">
+				<label for ="ck255734" title="부 칙 <2013. 9. 1.> 선택/해제">
+				<input id="ck255734" type="checkbox" value="255734" style="border: 0;" title="부 칙 <2013. 9. 1.> 선택/해제" onclick="thisCheckJo('255734');"/>
+				</label>
+				<span class="addenda">부 칙 <2013. 9. 1.></span></div>
+				<div id="255734">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 2013학년도 가을학기부터 시행한다. 다만, 제20조제2항 중 재수강 신청 성적 제한사항(C+ 이하)에 대하여는 2014학년도 입학생부터 시행한다. <개정 2014. 7. 9> </span></div></div><div class="JO"><div class="article">제2조(다른 원규의 개정)</div><div class="none"><span style="0">학사과정 재수강 신청지침 중 일부를 다음과 같이 개정한다. </span></div></div><div class="JO"><div class="article">제6조</div><div class="none"><span style="0">중 "B+를 초과할 수 없으며"를 "A-를 초과할 수 없으며"로 한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="113"></a>
+				<a name=""></a>
+				<div id="p255735" class="addenda" align="center">
+				<label for ="ck255735" title="부 칙 <2014. 7. 9.> 선택/해제">
+				<input id="ck255735" type="checkbox" value="255735" style="border: 0;" title="부 칙 <2014. 7. 9.> 선택/해제" onclick="thisCheckJo('255735');"/>
+				</label>
+				<span class="addenda">부 칙 <2014. 7. 9.></span></div>
+				<div id="255735">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">2013년 9월 1일 시행한 부칙 제1조 중 "2014학년도 봄학기부터"를 "2014학년도 입학생부터"로 한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="116"></a>
+				<a name=""></a>
+				<div id="p255736" class="addenda" align="center">
+				<label for ="ck255736" title="부 칙 <2014. 10. 10.> 선택/해제">
+				<input id="ck255736" type="checkbox" value="255736" style="border: 0;" title="부 칙 <2014. 10. 10.> 선택/해제" onclick="thisCheckJo('255736');"/>
+				</label>
+				<span class="addenda">부 칙 <2014. 10. 10.></span></div>
+				<div id="255736">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. 다만, 제10조제1항의 개정규정은 2015년 1월 1일부터 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="117"></a>
+				<a name=""></a>
+				<div id="p255737" class="addenda" align="center">
+				<label for ="ck255737" title="부 칙 <2014. 12. 11.> 선택/해제">
+				<input id="ck255737" type="checkbox" value="255737" style="border: 0;" title="부 칙 <2014. 12. 11.> 선택/해제" onclick="thisCheckJo('255737');"/>
+				</label>
+				<span class="addenda">부 칙 <2014. 12. 11.></span></div>
+				<div id="255737">
+                	<div class="JO"><div class="article">제1조 (시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조 (경과조치)</div><div class="none"><span style="0">제14조제1항제1호의 개정 규정은 2014학년도 입학생부터 적용한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="120"></a>
+				<a name=""></a>
+				<div id="p255738" class="addenda" align="center">
+				<label for ="ck255738" title="부 칙 <2015. 2. 6.> 선택/해제">
+				<input id="ck255738" type="checkbox" value="255738" style="border: 0;" title="부 칙 <2015. 2. 6.> 선택/해제" onclick="thisCheckJo('255738');"/>
+				</label>
+				<span class="addenda">부 칙 <2015. 2. 6.></span></div>
+				<div id="255738">
+                	<div class="none"><span style="0">(경과조치) 제31조제1항은 2015학년도 입학생부터 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="121"></a>
+				<a name=""></a>
+				<div id="p255739" class="addenda" align="center">
+				<label for ="ck255739" title="부 칙 <2015. 2. 26.> 선택/해제">
+				<input id="ck255739" type="checkbox" value="255739" style="border: 0;" title="부 칙 <2015. 2. 26.> 선택/해제" onclick="thisCheckJo('255739');"/>
+				</label>
+				<span class="addenda">부 칙 <2015. 2. 26.></span></div>
+				<div id="255739">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 받은 날로부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">제14조 제1항 제2호의 단서 규정은 2015학년도 입학생부터 적용한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="124"></a>
+				<a name=""></a>
+				<div id="p255740" class="addenda" align="center">
+				<label for ="ck255740" title="부 칙<2015. 7. 29.> 선택/해제">
+				<input id="ck255740" type="checkbox" value="255740" style="border: 0;" title="부 칙<2015. 7. 29.> 선택/해제" onclick="thisCheckJo('255740');"/>
+				</label>
+				<span class="addenda">부 칙<2015. 7. 29.></span></div>
+				<div id="255740">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 받은 날로부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">제14조 제1항 제2호의 단서 규정은 2015학년도 입학생부터 적용한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="127"></a>
+				<a name=""></a>
+				<div id="p255741" class="addenda" align="center">
+				<label for ="ck255741" title="부 칙<2015. 12. 2.> 선택/해제">
+				<input id="ck255741" type="checkbox" value="255741" style="border: 0;" title="부 칙<2015. 12. 2.> 선택/해제" onclick="thisCheckJo('255741');"/>
+				</label>
+				<span class="addenda">부 칙<2015. 12. 2.></span></div>
+				<div id="255741">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="128"></a>
+				<a name=""></a>
+				<div id="p255742" class="addenda" align="center">
+				<label for ="ck255742" title="부 칙<2016. 1. 25.> 선택/해제">
+				<input id="ck255742" type="checkbox" value="255742" style="border: 0;" title="부 칙<2016. 1. 25.> 선택/해제" onclick="thisCheckJo('255742');"/>
+				</label>
+				<span class="addenda">부 칙<2016. 1. 25.></span></div>
+				<div id="255742">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. 다만, 제15조의2 및 제16조의2의 개정 지침은 2016년 3월 1일부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(적용대상)</div><div class="none"><span style="0">제15조의2 및 제16조의2의 개정 지침은 2016학년도 입학생부터 적용한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="131"></a>
+				<a name=""></a>
+				<div id="p255743" class="addenda" align="center">
+				<label for ="ck255743" title="부 칙<2016. 8. 29.> 선택/해제">
+				<input id="ck255743" type="checkbox" value="255743" style="border: 0;" title="부 칙<2016. 8. 29.> 선택/해제" onclick="thisCheckJo('255743');"/>
+				</label>
+				<span class="addenda">부 칙<2016. 8. 29.></span></div>
+				<div id="255743">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="132"></a>
+				<a name=""></a>
+				<div id="p255744" class="addenda" align="center">
+				<label for ="ck255744" title="부 칙<2017. 6. 29.> 선택/해제">
+				<input id="ck255744" type="checkbox" value="255744" style="border: 0;" title="부 칙<2017. 6. 29.> 선택/해제" onclick="thisCheckJo('255744');"/>
+				</label>
+				<span class="addenda">부 칙<2017. 6. 29.></span></div>
+				<div id="255744">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="133"></a>
+				<a name=""></a>
+				<div id="p255745" class="addenda" align="center">
+				<label for ="ck255745" title="부 칙<2018. 1. 12.> 선택/해제">
+				<input id="ck255745" type="checkbox" value="255745" style="border: 0;" title="부 칙<2018. 1. 12.> 선택/해제" onclick="thisCheckJo('255745');"/>
+				</label>
+				<span class="addenda">부 칙<2018. 1. 12.></span></div>
+				<div id="255745">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">제15조 제4항은 2018학년도 입학생부터 적용하되, 2017학년도 이전 입학생의 경우 졸업 희망학기 학위수여기준일부터 30일 이전까지 이수하여야 한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="136"></a>
+				<a name=""></a>
+				<div id="p255746" class="addenda" align="center">
+				<label for ="ck255746" title="부 칙<2018. 8. 23.> 선택/해제">
+				<input id="ck255746" type="checkbox" value="255746" style="border: 0;" title="부 칙<2018. 8. 23.> 선택/해제" onclick="thisCheckJo('255746');"/>
+				</label>
+				<span class="addenda">부 칙<2018. 8. 23.></span></div>
+				<div id="255746">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="137"></a>
+				<a name=""></a>
+				<div id="p255747" class="addenda" align="center">
+				<label for ="ck255747" title="부 칙<2019. 2. 28.> 선택/해제">
+				<input id="ck255747" type="checkbox" value="255747" style="border: 0;" title="부 칙<2019. 2. 28.> 선택/해제" onclick="thisCheckJo('255747');"/>
+				</label>
+				<span class="addenda">부 칙<2019. 2. 28.></span></div>
+				<div id="255747">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="138"></a>
+				<a name=""></a>
+				<div id="p255748" class="addenda" align="center">
+				<label for ="ck255748" title="부 칙<2019. 8. 29.> 선택/해제">
+				<input id="ck255748" type="checkbox" value="255748" style="border: 0;" title="부 칙<2019. 8. 29.> 선택/해제" onclick="thisCheckJo('255748');"/>
+				</label>
+				<span class="addenda">부 칙<2019. 8. 29.></span></div>
+				<div id="255748">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="139"></a>
+				<a name=""></a>
+				<div id="p255749" class="addenda" align="center">
+				<label for ="ck255749" title="부 칙<2020. 2. 7.> 선택/해제">
+				<input id="ck255749" type="checkbox" value="255749" style="border: 0;" title="부 칙<2020. 2. 7.> 선택/해제" onclick="thisCheckJo('255749');"/>
+				</label>
+				<span class="addenda">부 칙<2020. 2. 7.></span></div>
+				<div id="255749">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="140"></a>
+				<a name=""></a>
+				<div id="p255750" class="addenda" align="center">
+				<label for ="ck255750" title="부 칙<2020. 5. 11.> 선택/해제">
+				<input id="ck255750" type="checkbox" value="255750" style="border: 0;" title="부 칙<2020. 5. 11.> 선택/해제" onclick="thisCheckJo('255750');"/>
+				</label>
+				<span class="addenda">부 칙<2020. 5. 11.></span></div>
+				<div id="255750">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(수강신청 및 교과목별 성적평가에 관한 적용례)</div><div class="none"><span style="0">제18조제4항 및 제26조제1항의 개정규정은 2020학년도 1학기부터 적용한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="143"></a>
+				<a name=""></a>
+				<div id="p255751" class="addenda" align="center">
+				<label for ="ck255751" title="부 칙<2020. 7. 8.> 선택/해제">
+				<input id="ck255751" type="checkbox" value="255751" style="border: 0;" title="부 칙<2020. 7. 8.> 선택/해제" onclick="thisCheckJo('255751');"/>
+				</label>
+				<span class="addenda">부 칙<2020. 7. 8.></span></div>
+				<div id="255751">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행하되, 2020학년도 1학기부터 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="144"></a>
+				<a name=""></a>
+				<div id="p255752" class="addenda" align="center">
+				<label for ="ck255752" title="부칙<2020. 9. 8> 선택/해제">
+				<input id="ck255752" type="checkbox" value="255752" style="border: 0;" title="부칙<2020. 9. 8> 선택/해제" onclick="thisCheckJo('255752');"/>
+				</label>
+				<span class="addenda">부칙<2020. 9. 8></span></div>
+				<div id="255752">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(재수강 신청에 관한 적용례)</div><div class="none"><span style="0">제20조제2항제2호의 개정규정은 2020학년도 가을학기부터 적용한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="147"></a>
+				<a name=""></a>
+				<div id="p255753" class="addenda" align="center">
+				<label for ="ck255753" title="부 칙<2021. 2. 26.> 선택/해제">
+				<input id="ck255753" type="checkbox" value="255753" style="border: 0;" title="부 칙<2021. 2. 26.> 선택/해제" onclick="thisCheckJo('255753');"/>
+				</label>
+				<span class="addenda">부 칙<2021. 2. 26.></span></div>
+				<div id="255753">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="148"></a>
+				<a name=""></a>
+				<div id="p255754" class="addenda" align="center">
+				<label for ="ck255754" title="부 칙 <2021. 6. 24.> 선택/해제">
+				<input id="ck255754" type="checkbox" value="255754" style="border: 0;" title="부 칙 <2021. 6. 24.> 선택/해제" onclick="thisCheckJo('255754');"/>
+				</label>
+				<span class="addenda">부 칙 <2021. 6. 24.></span></div>
+				<div id="255754">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(재수강 신청에 관한 적용례)</div><div class="none"><span style="0">제20조 제1항의 개정지침은 2020학년도 가을학기부터 적용한다. </span></div></div><div class="JO"><div class="article">제3조(성적처리에 관한 적용례)</div><div class="none"><span style="0">제28조 제1항의 개정지침은 2021학년도 봄학기부터 적용한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="152"></a>
+				<a name=""></a>
+				<div id="p255755" class="addenda" align="center">
+				<label for ="ck255755" title="부  칙 <2022. 7. 14.> 선택/해제">
+				<input id="ck255755" type="checkbox" value="255755" style="border: 0;" title="부  칙 <2022. 7. 14.> 선택/해제" onclick="thisCheckJo('255755');"/>
+				</label>
+				<span class="addenda">부  칙 <2022. 7. 14.></span></div>
+				<div id="255755">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="hang"><span style="0">①제9조제6항, 제14조제1항제1호의 개정지침은 2023학년도 봄학기 입학생부터 적용한다. </span></div><div class="hang"><span style="0">②2022학년도 이전 입학생에 대하여 체육과목 4AU대신 교양, 기초, 전공, 연구과목 중 자유롭게 선택하여 2학점을 이수하고 이미 취득한 체육과목 AU를 1AU당 1학점의 자유선택학점으로 대체 인정한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="155"></a>
+				<a name=""></a>
+				<div id="p255756" class="addenda" align="center">
+				<label for ="ck255756" title="부  칙 <2022. 9. 28.> 선택/해제">
+				<input id="ck255756" type="checkbox" value="255756" style="border: 0;" title="부  칙 <2022. 9. 28.> 선택/해제" onclick="thisCheckJo('255756');"/>
+				</label>
+				<span class="addenda">부  칙 <2022. 9. 28.></span></div>
+				<div id="255756">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="156"></a>
+				<a name=""></a>
+				<div id="p255757" class="addenda" align="center">
+				<label for ="ck255757" title="부  칙 <2022. 12. 27.> 선택/해제">
+				<input id="ck255757" type="checkbox" value="255757" style="border: 0;" title="부  칙 <2022. 12. 27.> 선택/해제" onclick="thisCheckJo('255757');"/>
+				</label>
+				<span class="addenda">부  칙 <2022. 12. 27.></span></div>
+				<div id="255757">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="157"></a>
+				<a name=""></a>
+				<div id="p255758" class="addenda" align="center">
+				<label for ="ck255758" title="부  칙 <2023. 4. 7.> 선택/해제">
+				<input id="ck255758" type="checkbox" value="255758" style="border: 0;" title="부  칙 <2023. 4. 7.> 선택/해제" onclick="thisCheckJo('255758');"/>
+				</label>
+				<span class="addenda">부  칙 <2023. 4. 7.></span></div>
+				<div id="255758">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="158"></a>
+				<a name=""></a>
+				<div id="p255759" class="addenda" align="center">
+				<label for ="ck255759" title="부 칙 <2024. 8. 19.> 선택/해제">
+				<input id="ck255759" type="checkbox" value="255759" style="border: 0;" title="부 칙 <2024. 8. 19.> 선택/해제" onclick="thisCheckJo('255759');"/>
+				</label>
+				<span class="addenda">부 칙 <2024. 8. 19.></span></div>
+				<div id="255759">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(적용례)</div><div class="none"><span style="0">제24조2 제1항 제5호의 개정 규정은 2024년 가을학기부터 적용한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="161"></a>
+				<a name=""></a>
+				<div id="p255760" class="addenda" align="center">
+				<label for ="ck255760" title="부 칙 <2024. 11. 11.> 선택/해제">
+				<input id="ck255760" type="checkbox" value="255760" style="border: 0;" title="부 칙 <2024. 11. 11.> 선택/해제" onclick="thisCheckJo('255760');"/>
+				</label>
+				<span class="addenda">부 칙 <2024. 11. 11.></span></div>
+				<div id="255760">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="162"></a>
+				<a name=""></a>
+				<div id="p255761" class="addenda" align="center">
+				<label for ="ck255761" title="부 칙 <2024. 12. 24.> 선택/해제">
+				<input id="ck255761" type="checkbox" value="255761" style="border: 0;" title="부 칙 <2024. 12. 24.> 선택/해제" onclick="thisCheckJo('255761');"/>
+				</label>
+				<span class="addenda">부 칙 <2024. 12. 24.></span></div>
+				<div id="255761">
+                	<div class="JO"><div class="article">제1조 (시행일)</div><div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조 (적용례)</div><div class="hang"><span style="0">① 제20조 제3항, 제28조 제3항의 개정 지침은 2025학년도 봄학기부터 적용한다. </span></div><div class="hang"><span style="0">② 제25조 제1항과 제2항의 개정 지침은 2025학년도 봄학기 입학생부터 적용한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="165"></a>
+				<a name=""></a>
+				<div id="p255762" class="addenda" align="center">
+				<label for ="ck255762" title="부 칙 <2025. 11. 6.> 선택/해제">
+				<input id="ck255762" type="checkbox" value="255762" style="border: 0;" title="부 칙 <2025. 11. 6.> 선택/해제" onclick="thisCheckJo('255762');"/>
+				</label>
+				<span class="addenda">부 칙 <2025. 11. 6.></span></div>
+				<div id="255762">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(적용례)</div><div class="none"><span style="0">제31조 제4항은 2025학년도 가을학기 입학생부터 적용한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="168"></a>
+				<a name=""></a>
+				<div id="p255763" class="addenda" align="center">
+				<label for ="ck255763" title="부 칙 <2025. 12. 17.> 선택/해제">
+				<input id="ck255763" type="checkbox" value="255763" style="border: 0;" title="부 칙 <2025. 12. 17.> 선택/해제" onclick="thisCheckJo('255763');"/>
+				</label>
+				<span class="addenda">부 칙 <2025. 12. 17.></span></div>
+				<div id="255763">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제1호] 교과목(변경·신설) 신청서.hwp</span>
+						
+	                		<a href="javascript:fileDown('20528', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2026/7/upload_4186460666592355368_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제2호] 기 이수학점(상호인정 교과목우등생 프로그램)인정 신청서.hwp</span>
+						
+	                		<a href="javascript:fileDown('20530', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2026/7/upload_4186460666592355368_3.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제3호] 전과시 기이수학점 인정원.hwp</span>
+						
+	                		<a href="javascript:fileDown('20532', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X5','on'); return false;"  id="X5_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X5','off'); return false;" id="X5_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X5" style="display: none;">
+								<td><img src="/lmxdata/attach/2026/7/upload_4186460666592355368_6.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

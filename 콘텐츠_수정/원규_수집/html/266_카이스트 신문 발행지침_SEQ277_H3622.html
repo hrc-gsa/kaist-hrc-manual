@@ -1,0 +1,1219 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=277&SEQ_HISTORY=3622&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3622">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">카이스트 신문 발행지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="221060" style="border: 0;" title="원규명 선택" /><center>카이스트 신문 발행지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 홍보실
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="221061">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p221061">
+								<label for="ck221061" title="제1조 (목적) 선택/해제">
+								<input id="ck221061" type="checkbox" name="boxName" value="221061" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('221061');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p221061", "@221060@221061@");
+									thisAddClass("ck221061", "@221060@221061@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=277&SEQ_HISTORY=3622&SEQ_CONTENTS=221061', 'joHistory221061', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(221061);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 한국과학기술원의 정기간행물인 국자신문과 영자신문의 발행에 관한 사항을 규정함을 목적으로 한다. <개정 1996.11.11> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="221062">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p221062">
+								<label for="ck221062" title="제2조 (명칭 및 내용) 선택/해제">
+								<input id="ck221062" type="checkbox" name="boxName" value="221062" style="border:0;" title="제2조 (명칭 및 내용) 선택/해제" onclick="thisCheckJo('221062');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p221062", "@221060@221062@");
+									thisAddClass("ck221062", "@221060@221062@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=277&SEQ_HISTORY=3622&SEQ_CONTENTS=221062', 'joHistory221062', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(221062);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (명칭 및 내용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①국자신문의 명칭은 "카이스트"로 하며, 영자신문의 명칭은 "THE KAIST HERALD"로 한다. <개정 2002. 3. 1> </span></div><div class="hang level1"><span style="0">②국자 및 영자신문은 학술, 문예, 정보 및 홍보를 주요 내용으로 한다. <개정 1996.11.11> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="221063">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p221063">
+								<label for="ck221063" title="제3조 (신문사의 설치) 선택/해제">
+								<input id="ck221063" type="checkbox" name="boxName" value="221063" style="border:0;" title="제3조 (신문사의 설치) 선택/해제" onclick="thisCheckJo('221063');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p221063", "@221060@221063@");
+									thisAddClass("ck221063", "@221060@221063@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=277&SEQ_HISTORY=3622&SEQ_CONTENTS=221063', 'joHistory221063', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(221063);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (신문사의 설치)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">카이스트 및 THE KAIST HERALD의 발행을 위하여 신문사를 둔다. <개정 1996.11.11, 2002. 4.23> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="221064">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p221064">
+								<label for="ck221064" title="제4조 (사업) 선택/해제">
+								<input id="ck221064" type="checkbox" name="boxName" value="221064" style="border:0;" title="제4조 (사업) 선택/해제" onclick="thisCheckJo('221064');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p221064", "@221060@221064@");
+									thisAddClass("ck221064", "@221060@221064@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=277&SEQ_HISTORY=3622&SEQ_CONTENTS=221064', 'joHistory221064', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(221064);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (사업)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">신문사는 다음과 같은 사업을 수행한다. </span></div><div class="ho level2"><span style="0">1. 카이스트 및 THE KAIST HERALD의 발행 <개정 1996.11.11, 2002. 4.23> </span></div><div class="ho level2"><span style="0">2. 학술ㆍ문화활동의 지원 및 개최 </span></div><div class="ho level2"><span style="0">3. 교ㆍ직원 및 학생 활동의 지원 </span></div><div class="ho level2"><span style="0">4. 과학기술원의 홍보 </span></div><div class="ho level2"><span style="0">5. 기타 위의 각호에 수반되는 사업 <개정 2002. 3. 1> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="221065">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p221065">
+								<label for="ck221065" title="제5조 (발행주기) 선택/해제">
+								<input id="ck221065" type="checkbox" name="boxName" value="221065" style="border:0;" title="제5조 (발행주기) 선택/해제" onclick="thisCheckJo('221065');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p221065", "@221060@221065@");
+									thisAddClass("ck221065", "@221060@221065@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=277&SEQ_HISTORY=3622&SEQ_CONTENTS=221065', 'joHistory221065', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(221065);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (발행주기)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">카이스트는 격주로, THE KAIST HERALD는 월1회 발행함을 원칙으로 한다. <개정 1996.11.11, 2002. 3. 1> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="221066">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p221066">
+								<label for="ck221066" title="제6조 (발행인) 선택/해제">
+								<input id="ck221066" type="checkbox" name="boxName" value="221066" style="border:0;" title="제6조 (발행인) 선택/해제" onclick="thisCheckJo('221066');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p221066", "@221060@221066@");
+									thisAddClass("ck221066", "@221060@221066@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=277&SEQ_HISTORY=3622&SEQ_CONTENTS=221066', 'joHistory221066', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(221066);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (발행인)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">발행인은 총장이 되고 신문사를 대표한다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c006002000" name="c006002000"></a>
+				<div class="JO" id="221067">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p221067">
+								<label for="ck221067" title="제6조의2 삭제 <2013. 8.29>  선택/해제">
+								<input id="ck221067" type="checkbox" name="boxName" value="221067" style="border:0;" title="제6조의2 삭제 <2013. 8.29>  선택/해제" onclick="thisCheckJo('221067');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p221067", "@221060@221067@");
+									thisAddClass("ck221067", "@221060@221067@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=277&SEQ_HISTORY=3622&SEQ_CONTENTS=221067', 'joHistory221067', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(221067);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조의2 삭제 <2013. 8.29> </td>
+							</tr>
+						</table>
+					</div>
+					
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="221068">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p221068">
+								<label for="ck221068" title="제7조 (주간) 선택/해제">
+								<input id="ck221068" type="checkbox" name="boxName" value="221068" style="border:0;" title="제7조 (주간) 선택/해제" onclick="thisCheckJo('221068');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p221068", "@221060@221068@");
+									thisAddClass("ck221068", "@221060@221068@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=277&SEQ_HISTORY=3622&SEQ_CONTENTS=221068', 'joHistory221068', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(221068);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (주간)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①카이스트와 THE KAIST HERALD에 각 1인의 주간을 두며, 주간은 전임직 교원 중에서 발행인이 임명한다. <개정 1996.11.11, 2002. 3. 1> </span></div><div class="hang level1"><span style="0">②주간은 발행인의 지휘 감독 하에 해당 신문 발행에 관한 제반 업무를 관장한다. <개정 1996.11.11, 2008.10.17., 2013. 8.29> </span></div><div class="hang level1"><span style="0">③주간의 임기는 2년으로 하되 연임할 수 있다. <신설 2024. 2. 29.> </span></div><div class="hang level1"><span style="0">④주간의 사임이나 기타의 사유로 결원이 생긴 때에 임명된 후임자의 임기는 전임자의 잔여기간으로 한다. <신설 2024. 2. 29.> </span></div><div class="hang level1"><span style="0">⑤후임자가 임명되기 전에 주간의 임기가 만료된 때에는 후임자가 선임될 때까지 그 임기가 연장된 것으로 본다. <신설 2024. 2. 29.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="221069">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p221069">
+								<label for="ck221069" title="제8조 (편집간사) 선택/해제">
+								<input id="ck221069" type="checkbox" name="boxName" value="221069" style="border:0;" title="제8조 (편집간사) 선택/해제" onclick="thisCheckJo('221069');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p221069", "@221060@221069@");
+									thisAddClass("ck221069", "@221060@221069@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=277&SEQ_HISTORY=3622&SEQ_CONTENTS=221069', 'joHistory221069', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(221069);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (편집간사)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①신문사에 편집간사를 두며, 발행인이 위촉한다. </span></div><div class="hang level1"><span style="0">②편집간사는 주간의 지시를 받아 소관업무를 수행한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="221070">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p221070">
+								<label for="ck221070" title="제9조 (기자) 선택/해제">
+								<input id="ck221070" type="checkbox" name="boxName" value="221070" style="border:0;" title="제9조 (기자) 선택/해제" onclick="thisCheckJo('221070');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p221070", "@221060@221070@");
+									thisAddClass("ck221070", "@221060@221070@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=277&SEQ_HISTORY=3622&SEQ_CONTENTS=221070', 'joHistory221070', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(221070);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (기자)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①신문의 취재 및 편집에 관한 업무를 수행하기 위하여 신문사에 기자를 둘 수 있다. </span></div><div class="hang level1"><span style="0">②기자는 과학기술원의 직원 및 학생중에서 주간이 위촉하며, 임기는 1년으로 하되 연임할 수 있다. </span></div><div class="hang level1"><span style="0">③기자는 취재업무를 성실히 수행하여야 하며, 이에 부적격하다고 인정될 때에는 주간이 해임할 수 있다. </span></div><div class="none level0"><span style="font-weight:bold;">제10조 </span><span style="0">삭제 <1997. 7.25> </span></div><div class="none level0"><span style="font-weight:bold;">제11조 </span><span style="0">삭제 <1997. 7.25> </span></div><div class="none level0"><span style="font-weight:bold;">제12조 </span><span style="0">삭제 <1997. 7.25> </span></div><div class="none level0"><span style="font-weight:bold;">제13조 </span><span style="0">삭제 <1997. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="221071">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p221071">
+								<label for="ck221071" title="제13조의 2 (자문위원회) 선택/해제">
+								<input id="ck221071" type="checkbox" name="boxName" value="221071" style="border:0;" title="제13조의 2 (자문위원회) 선택/해제" onclick="thisCheckJo('221071');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p221071", "@221060@221071@");
+									thisAddClass("ck221071", "@221060@221071@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=277&SEQ_HISTORY=3622&SEQ_CONTENTS=221071', 'joHistory221071', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(221071);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조의 2 (자문위원회)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①신문제작 및 신문의 질적 향상에 관한 사항을 자문하기 위하여 자문위원회를 둘 수 있다. <신설 1996.11.11.> </span></div><div class="hang level1"><span style="0">②자문위원회의 위원은 내ㆍ외 인사중 발행인이 위촉한다. <신설 1996.11.11> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="221072">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p221072">
+								<label for="ck221072" title="제14조 (편집원고의 검토 및 수정) 선택/해제">
+								<input id="ck221072" type="checkbox" name="boxName" value="221072" style="border:0;" title="제14조 (편집원고의 검토 및 수정) 선택/해제" onclick="thisCheckJo('221072');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p221072", "@221060@221072@");
+									thisAddClass("ck221072", "@221060@221072@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=277&SEQ_HISTORY=3622&SEQ_CONTENTS=221072', 'joHistory221072', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(221072);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조 (편집원고의 검토 및 수정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①편집간사는 수집된 원고를 편집전에 미리 주간에게 제출하여 원고의 검토를 받아야 한다. </span></div><div class="hang level1"><span style="0">②주간은 원고의 내용중 수정할 필요가 있다고 인정되는 부분에 대하여는 원고제출자에게 이를 수정하여 제출할 것을 요청할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="221073">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p221073">
+								<label for="ck221073" title="제15조 (편집원고의 확정) 선택/해제">
+								<input id="ck221073" type="checkbox" name="boxName" value="221073" style="border:0;" title="제15조 (편집원고의 확정) 선택/해제" onclick="thisCheckJo('221073');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p221073", "@221060@221073@");
+									thisAddClass("ck221073", "@221060@221073@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=277&SEQ_HISTORY=3622&SEQ_CONTENTS=221073', 'joHistory221073', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(221073);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조 (편집원고의 확정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">주간은 발행인의 승인을 얻어 최종인쇄를 위한 편집원고를 확정한다. <개정 2008.10.17., 2013. 8.29> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="221074">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p221074">
+								<label for="ck221074" title="제16조 (편집원고의 인쇄) 선택/해제">
+								<input id="ck221074" type="checkbox" name="boxName" value="221074" style="border:0;" title="제16조 (편집원고의 인쇄) 선택/해제" onclick="thisCheckJo('221074');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p221074", "@221060@221074@");
+									thisAddClass("ck221074", "@221060@221074@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=277&SEQ_HISTORY=3622&SEQ_CONTENTS=221074', 'joHistory221074', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(221074);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조 (편집원고의 인쇄)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">편집간사는 최종인쇄를 위한 편집원고가 확정되면 주간의 지시를 받아 인쇄한다. <개정 2008.10.17., 2013. 8.29> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c017000000" name="c017000000"></a>
+				<div class="JO" id="221075">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p221075">
+								<label for="ck221075" title="제17조 (배포) 선택/해제">
+								<input id="ck221075" type="checkbox" name="boxName" value="221075" style="border:0;" title="제17조 (배포) 선택/해제" onclick="thisCheckJo('221075');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p221075", "@221060@221075@");
+									thisAddClass("ck221075", "@221060@221075@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=277&SEQ_HISTORY=3622&SEQ_CONTENTS=221075', 'joHistory221075', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(221075);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제17조 (배포)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①인쇄완료된 신문은 주간의 지시를 받아 배포한다. <개정 2008.10.17., 2013. 8.29> </span></div><div class="hang level1"><span style="0">②발행인은 신문의 내용이 과학기술원의 명예를 손상시키거나 원내 질서를 문란하게 할 우려가 있다고 인정된 때에는 이의 배포를 중지시킬 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c018000000" name="c018000000"></a>
+				<div class="JO" id="221076">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p221076">
+								<label for="ck221076" title="제18조 (재정) 선택/해제">
+								<input id="ck221076" type="checkbox" name="boxName" value="221076" style="border:0;" title="제18조 (재정) 선택/해제" onclick="thisCheckJo('221076');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p221076", "@221060@221076@");
+									thisAddClass("ck221076", "@221060@221076@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=277&SEQ_HISTORY=3622&SEQ_CONTENTS=221076', 'joHistory221076', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(221076);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제18조 (재정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">신문의 발행에 필요한 경비는 과학기술원 예산으로 충당한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c019000000" name="c019000000"></a>
+				<div class="JO" id="221077">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p221077">
+								<label for="ck221077" title="제19조 (제수당의 지급) 선택/해제">
+								<input id="ck221077" type="checkbox" name="boxName" value="221077" style="border:0;" title="제19조 (제수당의 지급) 선택/해제" onclick="thisCheckJo('221077');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p221077", "@221060@221077@");
+									thisAddClass("ck221077", "@221060@221077@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=277&SEQ_HISTORY=3622&SEQ_CONTENTS=221077', 'joHistory221077', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(221077);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제19조 (제수당의 지급)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">주간, 기자 및 자문위원에 대하여는 발행인이 정하는 바에 따라 수당을 지급할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="18"></a>
+				<a name=""></a>
+				<div id="p221078" class="addenda" align="center">
+				<label for ="ck221078" title="부 칙  선택/해제">
+				<input id="ck221078" type="checkbox" value="221078" style="border: 0;" title="부 칙  선택/해제" onclick="thisCheckJo('221078');"/>
+				</label>
+				<span class="addenda">부 칙 </span></div>
+				<div id="221078">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 원장의 승인을 받은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 지침 시행전에 시행된 사항은 이 지침에 의하여 시행된 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="19"></a>
+				<a name=""></a>
+				<div id="p221079" class="addenda" align="center">
+				<label for ="ck221079" title="부 칙 <1996.11.11> 선택/해제">
+				<input id="ck221079" type="checkbox" value="221079" style="border: 0;" title="부 칙 <1996.11.11> 선택/해제" onclick="thisCheckJo('221079');"/>
+				</label>
+				<span class="addenda">부 칙 <1996.11.11></span></div>
+				<div id="221079">
+                	<div class="none"><span style="0">(시행일) 이 지침은 원장의 승인을 받은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="20"></a>
+				<a name=""></a>
+				<div id="p221080" class="addenda" align="center">
+				<label for ="ck221080" title="부 칙  선택/해제">
+				<input id="ck221080" type="checkbox" value="221080" style="border: 0;" title="부 칙  선택/해제" onclick="thisCheckJo('221080');"/>
+				</label>
+				<span class="addenda">부 칙 </span></div>
+				<div id="221080">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1997년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="21"></a>
+				<a name=""></a>
+				<div id="p221081" class="addenda" align="center">
+				<label for ="ck221081" title="부 칙 <2002. 4.23> 선택/해제">
+				<input id="ck221081" type="checkbox" value="221081" style="border: 0;" title="부 칙 <2002. 4.23> 선택/해제" onclick="thisCheckJo('221081');"/>
+				</label>
+				<span class="addenda">부 칙 <2002. 4.23></span></div>
+				<div id="221081">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2002년 3월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="22"></a>
+				<a name=""></a>
+				<div id="p221082" class="addenda" align="center">
+				<label for ="ck221082" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck221082" type="checkbox" value="221082" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('221082');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="221082">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="23"></a>
+				<a name=""></a>
+				<div id="p221083" class="addenda" align="center">
+				<label for ="ck221083" title="부 칙 <2008.10.17> 선택/해제">
+				<input id="ck221083" type="checkbox" value="221083" style="border: 0;" title="부 칙 <2008.10.17> 선택/해제" onclick="thisCheckJo('221083');"/>
+				</label>
+				<span class="addenda">부 칙 <2008.10.17></span></div>
+				<div id="221083">
+                	<div class="none"><span style="0">(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="24"></a>
+				<a name=""></a>
+				<div id="p221084" class="addenda" align="center">
+				<label for ="ck221084" title="부 칙 <2013. 8.29> 선택/해제">
+				<input id="ck221084" type="checkbox" value="221084" style="border: 0;" title="부 칙 <2013. 8.29> 선택/해제" onclick="thisCheckJo('221084');"/>
+				</label>
+				<span class="addenda">부 칙 <2013. 8.29></span></div>
+				<div id="221084">
+                	<div class="none"><span style="0">(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="25"></a>
+				<a name=""></a>
+				<div id="p221085" class="addenda" align="center">
+				<label for ="ck221085" title="부 칙 <2024. 2. 29.> 선택/해제">
+				<input id="ck221085" type="checkbox" value="221085" style="border: 0;" title="부 칙 <2024. 2. 29.> 선택/해제" onclick="thisCheckJo('221085');"/>
+				</label>
+				<span class="addenda">부 칙 <2024. 2. 29.></span></div>
+				<div id="221085">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

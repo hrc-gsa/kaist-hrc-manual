@@ -1,0 +1,2264 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=155&SEQ_HISTORY=1208&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="1208">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">시작품관리요령(MP10-10)</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="96421" style="border: 0;" title="원규명 선택" /><center>시작품관리요령(MP10-10)</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 공공연구지원팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="96422" style="border: 0;" title="연혁 선택" />제정 1982. 8.27
+						</label>
+					</div>
+					<div class="history" style="display:none;">제정 1982. 8.27</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="96423" style="border: 0;" title="연혁 선택" />개정 1997. 7.24 
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1997. 7.24 </div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="96424" style="border: 0;" title="연혁 선택" />개정 2003. 7.25
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2003. 7.25</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="96425">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96425">
+								<label for="ck96425" title="제1조 (목적) 선택/해제">
+								<input id="ck96425" type="checkbox" name="boxName" value="96425" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('96425');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96425", "@96421@96425@");
+									thisAddClass("ck96425", "@96421@96425@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=155&SEQ_HISTORY=1208&SEQ_CONTENTS=96425', 'joHistory96425', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96425);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 요령은 한국과학기술원(이하 "과학기술원"이라 한다)연구업무절차규정 제18조(시작품관리)의 규정에 의거, 과학기술원의 연구수행을 통하여 발생하게 되는 시작품의 현황파악 및 관리에 관한 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="96426">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96426">
+								<label for="ck96426" title="제2조 (적용범위) 선택/해제">
+								<input id="ck96426" type="checkbox" name="boxName" value="96426" style="border:0;" title="제2조 (적용범위) 선택/해제" onclick="thisCheckJo('96426');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96426", "@96421@96426@");
+									thisAddClass("ck96426", "@96421@96426@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=155&SEQ_HISTORY=1208&SEQ_CONTENTS=96426', 'joHistory96426', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96426);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (적용범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">시작품의 현황파악 및 관리에 관하여는 다른 원규에 특별히 정한 것을 제외하고는 이 요령에 따른다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="96427">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96427">
+								<label for="ck96427" title="제3조 (정의) 선택/해제">
+								<input id="ck96427" type="checkbox" name="boxName" value="96427" style="border:0;" title="제3조 (정의) 선택/해제" onclick="thisCheckJo('96427');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96427", "@96421@96427@");
+									thisAddClass("ck96427", "@96421@96427@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=155&SEQ_HISTORY=1208&SEQ_CONTENTS=96427', 'joHistory96427', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96427);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">"시작품"이라 함은 연구계획서상의 연구목적에 따라 연구수행을 퉁하여 그 결과로 발생되는 부외자산으로서, 각종 시제물품을 말하며 아래와 같이 구분한다. </span></div><div class="ho level2"><span style="0">1. 시작장치 : 두개 이상의 재료 또는 기기가 결합되는 시제품제작 또는 제조에 직접공여되는 제작장치를 말하며 파이롯트플란트 및 원형장치로 세분한다. </span></div><div class="ho level2"><span style="0">2. 시제품 : 연구수행결과 또는 시작장치를 통하여 생성된 제품을 말하여 제작물과 제조물로 세분한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="96428">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96428">
+								<label for="ck96428" title="제4조 (관리대상 시작품) 선택/해제">
+								<input id="ck96428" type="checkbox" name="boxName" value="96428" style="border:0;" title="제4조 (관리대상 시작품) 선택/해제" onclick="thisCheckJo('96428');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96428", "@96421@96428@");
+									thisAddClass("ck96428", "@96421@96428@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=155&SEQ_HISTORY=1208&SEQ_CONTENTS=96428', 'joHistory96428', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96428);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (관리대상 시작품)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 요령에 의한 관리대상 시작품은 과학기술원의 고정자산화할 수 없는 시작품으로서 고정자산에 준하여 관리하여야 할 필요성이 있는 시작품(이하 "관리대상시작품"이라 한다)으로 다음 각호에 한한다. </span></div><div class="ho level2"><span style="0">1. 연구용역 계약상 위탁자에게 이관될 시작품(이하 "위탁자 이관대상시작품"이라 한다.) </span></div><div class="ho level2"><span style="0">2. 취득가격이 다음표와 같은 시작품으로 내수년수가 1년이상이고 동종, 유사 또는 새로운 연구업무 수행에 사용이 가능하되 개량하거나 변형등이 예상되는 시작품 <개정 1997. 7.24> </span><table cellpadding="0" cellspacing="0"><tbody><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:center;" width="109"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">구분 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:center;" width="97"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">수량 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:center;" width="120"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">단위 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:center;" width="132"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">취득가격 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="109"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">시작장치 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="97"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">1 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="120"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">대.개.Set </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="132"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">50만원 이상 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:center;" width="109"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">시제품 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:center;" width="97"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">1 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:center;" width="120"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">대.개.Set </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:center;" width="132"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">20만원 이상 </span></p></td></tr></tbody></table></div><div class="none level0"><span style="0">상기 1, 2이외의 시작품으로서 보존, 관리의 필요성이 있는 시작품 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="96429">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96429">
+								<label for="ck96429" title="제5조 (주관부서) 선택/해제">
+								<input id="ck96429" type="checkbox" name="boxName" value="96429" style="border:0;" title="제5조 (주관부서) 선택/해제" onclick="thisCheckJo('96429');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96429", "@96421@96429@");
+									thisAddClass("ck96429", "@96421@96429@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=155&SEQ_HISTORY=1208&SEQ_CONTENTS=96429', 'joHistory96429', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96429);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (주관부서)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">관리대상시작품의 관리업무는 연구관리담당부서에서 주관한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="96430">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96430">
+								<label for="ck96430" title="제6조 (시작품의 발생통보) 선택/해제">
+								<input id="ck96430" type="checkbox" name="boxName" value="96430" style="border:0;" title="제6조 (시작품의 발생통보) 선택/해제" onclick="thisCheckJo('96430');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96430", "@96421@96430@");
+									thisAddClass("ck96430", "@96421@96430@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=155&SEQ_HISTORY=1208&SEQ_CONTENTS=96430', 'joHistory96430', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96430);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (시작품의 발생통보)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">연구책임자는 연구업무절차규정 제16조(보고서 제출) 제2항의 규정에 의거, 수행연구과제의 연구완료 통보시 별표 제1호의 시작품발생통보서(이하 "통보서"라 한다)를 연구관리담당부서에 송부하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="96431">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96431">
+								<label for="ck96431" title="제7조 (관리대상 시작품 선정) 선택/해제">
+								<input id="ck96431" type="checkbox" name="boxName" value="96431" style="border:0;" title="제7조 (관리대상 시작품 선정) 선택/해제" onclick="thisCheckJo('96431');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96431", "@96421@96431@");
+									thisAddClass("ck96431", "@96421@96431@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=155&SEQ_HISTORY=1208&SEQ_CONTENTS=96431', 'joHistory96431', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96431);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (관리대상 시작품 선정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">연구관리담당부서에서는 연구책임자로부터 송부된 통보서에 근거하여 관리대상 시작품을 선정하여 별표 제2호의 관리대상 시작품 통보서를 당해 연구책임자에게 송부한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="96432">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96432">
+								<label for="ck96432" title="제8조 (관리책임자) 선택/해제">
+								<input id="ck96432" type="checkbox" name="boxName" value="96432" style="border:0;" title="제8조 (관리책임자) 선택/해제" onclick="thisCheckJo('96432');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96432", "@96421@96432@");
+									thisAddClass("ck96432", "@96421@96432@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=155&SEQ_HISTORY=1208&SEQ_CONTENTS=96432', 'joHistory96432', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96432);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (관리책임자)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">관리책임자는 연구개발부서(연구관리담당부서)의 장이 되며 관리대상 시작품에 대하여 다음 각호의 사항을 수행한다. </span></div><div class="ho level2"><span style="0">1. 재물조사 </span></div><div class="ho level2"><span style="0">2. 관리변경의 판단 </span></div><div class="ho level2"><span style="0">3. 손.망실품 업무 주관 </span></div><div class="ho level2"><span style="0">4. 기타 관리에 관한 일반사항 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="96433">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96433">
+								<label for="ck96433" title="제9조 (연구책임자의 업무) 선택/해제">
+								<input id="ck96433" type="checkbox" name="boxName" value="96433" style="border:0;" title="제9조 (연구책임자의 업무) 선택/해제" onclick="thisCheckJo('96433');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96433", "@96421@96433@");
+									thisAddClass("ck96433", "@96421@96433@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=155&SEQ_HISTORY=1208&SEQ_CONTENTS=96433', 'joHistory96433', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96433);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (연구책임자의 업무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">연구책임자는 당해 관리대상 시작품을 직접 사용, 관리하는 자로서 다음 각호의 사항을 수행한다. </span></div><div class="ho level2"><span style="0">1. 당해 시작품에 관한 안전한 관리, 보관 및 보존 </span></div><div class="ho level2"><span style="0">2. 당해 시작품에 관한 합목적적, 경제적 사용 </span></div><div class="ho level2"><span style="0">3. 당해 시작품에 관한 손망실 및 관리변경 여부판단 </span></div><div class="ho level2"><span style="0">4. 위탁자 이관대상 시작품의 이관 </span></div><div class="ho level2"><span style="0">5. 기타 시작품의 사용 및 관리에 관한 사항 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="96434">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96434">
+								<label for="ck96434" title="제10조 (관리대상 시작품의 대장등) 선택/해제">
+								<input id="ck96434" type="checkbox" name="boxName" value="96434" style="border:0;" title="제10조 (관리대상 시작품의 대장등) 선택/해제" onclick="thisCheckJo('96434');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96434", "@96421@96434@");
+									thisAddClass("ck96434", "@96421@96434@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=155&SEQ_HISTORY=1208&SEQ_CONTENTS=96434', 'joHistory96434', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96434);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (관리대상 시작품의 대장등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①관리책임자는 제7조의 규정에 의거 선정된 관리대상 시작품에 대하여 별표 제3호의 관리대상 시작품대장을 작성, 비치, 기재하여야 한다. </span></div><div class="hang level1"><span style="0">②연구책임자는 연구관리담당부서의 통보에 의거 별표 제4호의 관리대상 시작품 기록부를 작성, 비치하고 당해 시작품을 기재하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="96435">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96435">
+								<label for="ck96435" title="제11조 (재물조사) 선택/해제">
+								<input id="ck96435" type="checkbox" name="boxName" value="96435" style="border:0;" title="제11조 (재물조사) 선택/해제" onclick="thisCheckJo('96435');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96435", "@96421@96435@");
+									thisAddClass("ck96435", "@96421@96435@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=155&SEQ_HISTORY=1208&SEQ_CONTENTS=96435', 'joHistory96435', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96435);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조 (재물조사)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①재물조사는 정기 및 수시재물조사로 구분한다. </span></div><div class="hang level1"><span style="0">②정기재물조사는 관리책임자에 의하여 매년도말 별표 제5호에 의한 재물조사서를 작성, 실시하고 그 결과를 총장에게 보고한다. <개정 2003. 7.25> </span></div><div class="hang level1"><span style="0">③수시재물조사는 천재지변, 도난분실, 연구책임자의 변경 기타 총장이 필요하다고 인정할 때에 실시할 수 있다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="96436">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96436">
+								<label for="ck96436" title="제12조 (위탁자 이관대상 시작품의 이관) 선택/해제">
+								<input id="ck96436" type="checkbox" name="boxName" value="96436" style="border:0;" title="제12조 (위탁자 이관대상 시작품의 이관) 선택/해제" onclick="thisCheckJo('96436');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96436", "@96421@96436@");
+									thisAddClass("ck96436", "@96421@96436@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=155&SEQ_HISTORY=1208&SEQ_CONTENTS=96436', 'joHistory96436', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96436);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조 (위탁자 이관대상 시작품의 이관)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①연구책임자는 위탁자 이관대상 시작품에 대하여 당해 부서장 및 연구계약담당부서와 협조하여 이관에 필요한 조치를 취하여야 한다. </span></div><div class="hang level1"><span style="0">②연구계약담당부서장은 위탁자가 소유권을 포기하거나 또는 포기한 것으로 간주된 시작품에 대하여는 이를 연구관리 담당부서장에게 통보하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="96437">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96437">
+								<label for="ck96437" title="제13조 (망실 및 훼손) 선택/해제">
+								<input id="ck96437" type="checkbox" name="boxName" value="96437" style="border:0;" title="제13조 (망실 및 훼손) 선택/해제" onclick="thisCheckJo('96437');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96437", "@96421@96437@");
+									thisAddClass("ck96437", "@96421@96437@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=155&SEQ_HISTORY=1208&SEQ_CONTENTS=96437', 'joHistory96437', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96437);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조 (망실 및 훼손)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">시작품이 화재, 도난 및 기타의 사유로 인하여 망실 또는 훼손 되었을 경우의 처리절차는 망실, 훼손처리요령을 준용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="96438">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96438">
+								<label for="ck96438" title="제14조 (반납 및 불출) 선택/해제">
+								<input id="ck96438" type="checkbox" name="boxName" value="96438" style="border:0;" title="제14조 (반납 및 불출) 선택/해제" onclick="thisCheckJo('96438');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96438", "@96421@96438@");
+									thisAddClass("ck96438", "@96421@96438@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=155&SEQ_HISTORY=1208&SEQ_CONTENTS=96438', 'joHistory96438', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96438);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조 (반납 및 불출)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①관리대상 시작품의 반납 및 불출은 <a href="javascript:golink('3', '157', '','', '');">재고자산관리요령</a> 및 <a href="javascript:golink('3', '154', '','', '');">물품 반출요령</a>에 의한다. </span></div><div class="hang level1"><span style="0">②연구책임자는 제1항의 규정에 의거 반납 또는 불출하였을 경우에 그 변동사항을 관리대상 시작품 기록부에 기재하고, 연구관리담당부서에 이를 통보하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="96439">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96439">
+								<label for="ck96439" title="제15조 (관리변경) 선택/해제">
+								<input id="ck96439" type="checkbox" name="boxName" value="96439" style="border:0;" title="제15조 (관리변경) 선택/해제" onclick="thisCheckJo('96439');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96439", "@96421@96439@");
+									thisAddClass("ck96439", "@96421@96439@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=155&SEQ_HISTORY=1208&SEQ_CONTENTS=96439', 'joHistory96439', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96439);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조 (관리변경)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①연구책임자는 소관 관리대상 시작품에 대하여 관리변경사유(불용품처리, 타부서 이전, 재활용, 대여, 양여등)가 발생하였을 경우에는 별표 제6호의 관리대상 시작품 관리변경 신청서에 의하여 연구관리담당부서에 이를 신청하여야 한다. </span></div><div class="hang level1"><span style="0">②연구관리담당부서에서는 연구책임자의 신청에 의하여 그 실태를 조사하고 소정의 승인절차에 의거 관리변경을 결정한다. </span></div><div class="hang level1"><span style="0">③제2항의 규정에 의거 관리변경이 있을 경우에는 관리책임자 및 연구책임자는 변경내용을 관리대상 시작품 대장 또는 기록부에 기록하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="96440">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96440">
+								<label for="ck96440" title="제16조 (매각 및 폐기처분) 선택/해제">
+								<input id="ck96440" type="checkbox" name="boxName" value="96440" style="border:0;" title="제16조 (매각 및 폐기처분) 선택/해제" onclick="thisCheckJo('96440');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96440", "@96421@96440@");
+									thisAddClass("ck96440", "@96421@96440@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=155&SEQ_HISTORY=1208&SEQ_CONTENTS=96440', 'joHistory96440', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96440);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조 (매각 및 폐기처분)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">불용이 결정된 관리대상 시작품으로서 장래에 있어서도 필요가 없게 될 시작품은 매각담당부서장에게 의뢰하여 매각할 수 있으며, 매각을 할 수 없거나 매각될 가망이 없는 시작품은 이를 폐기할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c017000000" name="c017000000"></a>
+				<div class="JO" id="96441">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96441">
+								<label for="ck96441" title="제17조 (기타) 선택/해제">
+								<input id="ck96441" type="checkbox" name="boxName" value="96441" style="border:0;" title="제17조 (기타) 선택/해제" onclick="thisCheckJo('96441');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96441", "@96421@96441@");
+									thisAddClass("ck96441", "@96421@96441@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=155&SEQ_HISTORY=1208&SEQ_CONTENTS=96441', 'joHistory96441', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96441);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제17조 (기타)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">기타 시작품의 관리에 필요한 세부사항은 총장이 따로 정한다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="18"></a>
+				<a name=""></a>
+				<div id="p96442" class="addenda" align="center">
+				<label for ="ck96442" title="부 칙 <1982. 8.27> 선택/해제">
+				<input id="ck96442" type="checkbox" value="96442" style="border: 0;" title="부 칙 <1982. 8.27> 선택/해제" onclick="thisCheckJo('96442');"/>
+				</label>
+				<span class="addenda">부 칙 <1982. 8.27></span></div>
+				<div id="96442">
+                	<div class="hang"><span style="0">① (시행일) 이 요령은 원장의 승인을 받는 날로부터 시행한다. </span></div><div class="hang"><span style="0">② (경과조치) 이 요령의 시행이전에 시행한 사항은 이 요령에 의한 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="19"></a>
+				<a name=""></a>
+				<div id="p96443" class="addenda" align="center">
+				<label for ="ck96443" title="부 칙  선택/해제">
+				<input id="ck96443" type="checkbox" value="96443" style="border: 0;" title="부 칙  선택/해제" onclick="thisCheckJo('96443');"/>
+				</label>
+				<span class="addenda">부 칙 </span></div>
+				<div id="96443">
+                	<div class="hang"><span style="0">① (시행일) 이 요령은 1997년 7월 24일부터 시행한다. </span></div><div class="hang"><span style="0">② (폐기지침) 관리대상 시작품 선정기준은 이를 폐지한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="20"></a>
+				<a name=""></a>
+				<div id="p96444" class="addenda" align="center">
+				<label for ="ck96444" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck96444" type="checkbox" value="96444" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('96444');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="96444">
+                	<div class="none"><span style="0">(시행일) 이 요령은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file"> 별표 제1호 시작품발생통보서.hwp</span>
+						
+	                		<a href="javascript:fileDown('6135', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_1913629917329578074_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file"> 별표 제2호 관리대상시작품통보서.hwp</span>
+						
+	                		<a href="javascript:fileDown('6137', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_1913629917329578074_2.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file"> 별표 제3호 관리대상시작품 대장.hwp</span>
+						
+	                		<a href="javascript:fileDown('6139', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X5','on'); return false;"  id="X5_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X5','off'); return false;" id="X5_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X5" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_1913629917329578074_4.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file"> 별표 제4호 관리대상 시작품 기록부.hwp</span>
+						
+	                		<a href="javascript:fileDown('6141', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X7','on'); return false;"  id="X7_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X7','off'); return false;" id="X7_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X7" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_1913629917329578074_6.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file"> 별표 제5호 관리대상시작품재물조사서.hwp</span>
+						
+	                		<a href="javascript:fileDown('6143', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X9','on'); return false;"  id="X9_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X9','off'); return false;" id="X9_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X9" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_1913629917329578074_8.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file"> 별표 제6호 관리대상시작품관리변경신청서.hwp</span>
+						
+	                		<a href="javascript:fileDown('6145', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X11','on'); return false;"  id="X11_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X11','off'); return false;" id="X11_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X11" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_1913629917329578074_10.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

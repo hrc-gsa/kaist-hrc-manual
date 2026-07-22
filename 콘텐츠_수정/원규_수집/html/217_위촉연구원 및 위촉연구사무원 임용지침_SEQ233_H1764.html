@@ -1,0 +1,612 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=233&SEQ_HISTORY=1764&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="1764">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">위촉연구원 및 위촉연구사무원 임용지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="114547" style="border: 0;" title="원규명 선택" /><center>위촉연구원 및 위촉연구사무원 임용지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 인사팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="114548">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p114548">
+								<label for="ck114548" title="제1조 (목적) 선택/해제">
+								<input id="ck114548" type="checkbox" name="boxName" value="114548" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('114548');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p114548", "@114547@114548@");
+									thisAddClass("ck114548", "@114547@114548@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=233&SEQ_HISTORY=1764&SEQ_CONTENTS=114548', 'joHistory114548', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(114548);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 <a href="javascript:golink('1', '127', 'c054000000', '', '');">인사규정 제54조</a> 제4항 및 제8항에 의한 별정직으로 단위 연구과제의 수행을 위하여 필요한 위촉연구원 및 위촉연구사무원의 임용 및 처우 등에 관하여 필요한 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="114549">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p114549">
+								<label for="ck114549" title="제2조 (용어의 정의) 선택/해제">
+								<input id="ck114549" type="checkbox" name="boxName" value="114549" style="border:0;" title="제2조 (용어의 정의) 선택/해제" onclick="thisCheckJo('114549');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p114549", "@114547@114549@");
+									thisAddClass("ck114549", "@114547@114549@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=233&SEQ_HISTORY=1764&SEQ_CONTENTS=114549', 'joHistory114549', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(114549);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (용어의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침에서 사용되는 용어의 정의는 다음과 같다. </span></div><div class="ho level2"><span style="0">1. "위촉연구원"이라 함은 연구업무수행 중 중요한 과제가 발생하였을 때에 연구 수행기간 내에서 일정기간동안 계약에 의거 임용되어 근무하는 자를 말한다. </span></div><div class="ho level2"><span style="0">2. "위촉연구사무원"이라 함은 단위연구과제의 사무 처리를 위하여 연구수행기간 내에서 일정기간동안 계약에 의거 임용되어 근무하는 자를 말한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="114550">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p114550">
+								<label for="ck114550" title="제3조 (업무의 범위) 선택/해제">
+								<input id="ck114550" type="checkbox" name="boxName" value="114550" style="border:0;" title="제3조 (업무의 범위) 선택/해제" onclick="thisCheckJo('114550');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p114550", "@114547@114550@");
+									thisAddClass("ck114550", "@114547@114550@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=233&SEQ_HISTORY=1764&SEQ_CONTENTS=114550', 'joHistory114550', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(114550);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (업무의 범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">위촉연구원 및 위촉연구사무원의 업무는 해당 단위연구과제의 수행 및 사무처리에 한한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="114551">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p114551">
+								<label for="ck114551" title="제4조 (자격) 선택/해제">
+								<input id="ck114551" type="checkbox" name="boxName" value="114551" style="border:0;" title="제4조 (자격) 선택/해제" onclick="thisCheckJo('114551');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p114551", "@114547@114551@");
+									thisAddClass("ck114551", "@114547@114551@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=233&SEQ_HISTORY=1764&SEQ_CONTENTS=114551', 'joHistory114551', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(114551);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (자격)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①위촉연구원은 연구수행 관련분야 학사학위 이상 소지자이어야 한다. </span></div><div class="hang level1"><span style="0">②위촉연구사무원은 고등학교 이상을 졸업한 자이어야 한다. </span></div><div class="hang level1"><span style="0">③위촉연구사무원으로서 학사학위 이상을 소지한 자에게는 위촉행정원 및 위촉기술원의 명칭을 부여할 수 있다. 다만, 이 경우에도 업무에 있어서는 단위연구과제를 위한 사무처리에 국한된다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="114552">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p114552">
+								<label for="ck114552" title="제5조 (임용절차) 선택/해제">
+								<input id="ck114552" type="checkbox" name="boxName" value="114552" style="border:0;" title="제5조 (임용절차) 선택/해제" onclick="thisCheckJo('114552');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p114552", "@114547@114552@");
+									thisAddClass("ck114552", "@114547@114552@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=233&SEQ_HISTORY=1764&SEQ_CONTENTS=114552', 'joHistory114552', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(114552);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (임용절차)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①위촉연구원 및 위촉연구사무원은 해당 연구과제책임자가 선발하고, 인사주무부서장에 통보하여 임용계약을 체결한다. </span></div><div class="hang level1"><span style="0">②위촉연구원 및 위촉연구사무원을 2개 이상의 과제에서 활용할 수 있으며, 이 경우 해당 연구과제책임자들이 협의하여 선발하고, 임용기간은 가장 늦게 종료되는 연구과제의 종료일까지로 할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="114553">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p114553">
+								<label for="ck114553" title="제6조 (구비서류) 선택/해제">
+								<input id="ck114553" type="checkbox" name="boxName" value="114553" style="border:0;" title="제6조 (구비서류) 선택/해제" onclick="thisCheckJo('114553');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p114553", "@114547@114553@");
+									thisAddClass("ck114553", "@114547@114553@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=233&SEQ_HISTORY=1764&SEQ_CONTENTS=114553', 'joHistory114553', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(114553);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (구비서류)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">위촉연구원 및 위촉연구사무원으로 임용되고자 하는 자는 다음  각 호의 서류를 제출하여야 한다. </span></div><div class="ho level2"><span style="0">1. 이력서                          4. 주민등록등본 및 초본 </span></div><div class="ho level2"><span style="0">2. 학력증명서                    5. 기타 필요하다고 인정하는 서류 </span></div><div class="ho level2"><span style="0">3. 호적등본 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="114554">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p114554">
+								<label for="ck114554" title="제7조 (급여) 선택/해제">
+								<input id="ck114554" type="checkbox" name="boxName" value="114554" style="border:0;" title="제7조 (급여) 선택/해제" onclick="thisCheckJo('114554');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p114554", "@114547@114554@");
+									thisAddClass("ck114554", "@114547@114554@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=233&SEQ_HISTORY=1764&SEQ_CONTENTS=114554', 'joHistory114554', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(114554);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (급여)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①위촉연구원 및 위촉연구사무원의 급여는 업무의 범위, 업무의 양과 질, 권한, 책임, 연구비의 형편 등을 고려하여 그가 참여하는 연구과제의 책임자가 책정하며, 해당 연구비에서 지급한다. </span></div><div class="hang level1"><span style="0">②제5조 제2항에 의거 2개 이상의 과제에서 임용하는 경우, 해당자의 급여는 그가 참여한 연구과제들의 연구비에서 공동 부담하여 지급할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="114555">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p114555">
+								<label for="ck114555" title="제8조 (준용기준) 선택/해제">
+								<input id="ck114555" type="checkbox" name="boxName" value="114555" style="border:0;" title="제8조 (준용기준) 선택/해제" onclick="thisCheckJo('114555');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p114555", "@114547@114555@");
+									thisAddClass("ck114555", "@114547@114555@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=233&SEQ_HISTORY=1764&SEQ_CONTENTS=114555', 'joHistory114555', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(114555);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (준용기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침에서 정하지 아니한 사항은 <a href="javascript:golink('3', '118', '','', '');">별정직취업요령</a>을 준용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="9"></a>
+				<a name=""></a>
+				<div id="p114556" class="addenda" align="center">
+				<label for ="ck114556" title="부 칙  <2007. 8.23>  선택/해제">
+				<input id="ck114556" type="checkbox" value="114556" style="border: 0;" title="부 칙  <2007. 8.23>  선택/해제" onclick="thisCheckJo('114556');"/>
+				</label>
+				<span class="addenda">부 칙  <2007. 8.23> </span></div>
+				<div id="114556">
+                	<div class="hang"><span style="0">①(시행일)이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치)이 지침 시행 이전에 임용된 위촉연구원 및 위촉연구사무원은 이 지침에 의하여 임용된 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

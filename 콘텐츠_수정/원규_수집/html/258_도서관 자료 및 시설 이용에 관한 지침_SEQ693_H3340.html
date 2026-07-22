@@ -1,0 +1,756 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=693&SEQ_HISTORY=3340&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3340">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">도서관 자료 및 시설 이용에 관한 지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="192473" style="border: 0;" title="원규명 선택" /><center>도서관 자료 및 시설 이용에 관한 지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 지식서비스운영팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="192474">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192474">
+								<label for="ck192474" title="제1조(목적) 선택/해제">
+								<input id="ck192474" type="checkbox" name="boxName" value="192474" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('192474');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192474", "@192473@192474@");
+									thisAddClass("ck192474", "@192473@192474@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=693&SEQ_HISTORY=3340&SEQ_CONTENTS=192474', 'joHistory192474', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192474);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 「<a href="javascript:golink('3', '162', '','', '');">도서관 규정</a>」에 따라 연체·분실·훼손자료의 처리, 전자정보원의 공정이용, 도서관 이용 수칙에 관한 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="192475">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192475">
+								<label for="ck192475" title="제2조(용어의 정의) 선택/해제">
+								<input id="ck192475" type="checkbox" name="boxName" value="192475" style="border:0;" title="제2조(용어의 정의) 선택/해제" onclick="thisCheckJo('192475');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192475", "@192473@192475@");
+									thisAddClass("ck192475", "@192473@192475@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=693&SEQ_HISTORY=3340&SEQ_CONTENTS=192475', 'joHistory192475', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192475);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(용어의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침에서 사용되는 용어의 정의는 다음 각 호와 같다. </span></div><div class="ho level2"><span style="0">1. "연체자료"라 함은 <a href="javascript:golink('1', '162', 'c021000000', '', '');">도서관 규정 제21조</a>에 명시된 대출기간 내 반납되지 않은 자료를 의미한다. </span></div><div class="ho level2"><span style="0">2. "분실자료"라 함은 대출한 자가 직접 분실을 신고한 자료이거나 대출기간 종료 후 100일이 경과한 자료를 의미한다. </span></div><div class="ho level2"><span style="0">3. "훼손자료"라 함은 열람 또는 대출 중에 훼손되어 다른 이용자의 열람 및 대출 이용에 지장을 줄 수 있는 자료로, 훼손한 자가 직접 훼손을 신고하거나 도서관 직원에 의해 훼손 사실이 발견된 자료를 의미한다. </span></div><div class="ho level2"><span style="0">4. "전자정보원"이라 함은 도서관에서 구독·구입 하는 모든 전자저널, 데이터베이스, 전자도서 등을 의미한다. </span></div><div class="ho level2"><span style="0">5. "공정이용"이라 함은 전자정보원에 대하여 저작권법과 구독계약(license agreement) 범위 내에서 개인의 비영리적인 교육·연구 목적을 위한 합리적인 수준의 이용을 의미한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="192476">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192476">
+								<label for="ck192476" title="제3조(연체료 징수 등) 선택/해제">
+								<input id="ck192476" type="checkbox" name="boxName" value="192476" style="border:0;" title="제3조(연체료 징수 등) 선택/해제" onclick="thisCheckJo('192476');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192476", "@192473@192476@");
+									thisAddClass("ck192476", "@192473@192476@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=693&SEQ_HISTORY=3340&SEQ_CONTENTS=192476', 'joHistory192476', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192476);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(연체료 징수 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 연체료는 1권당 1일 100원을 납부하며, 연체료의 최대 누적 금액은 1권당 10,000원을 초과하지 않는다. </span></div><div class="hang level1"><span style="0">② 연체료는 대출기간의 다음날부터 발생한다. </span></div><div class="hang level1"><span style="0">③ 연체자료가 발생한 경우 이용자(「<a href="javascript:golink('1', '162', 'c020000000', '', '');">도서관 규정」 제20조</a> 제1항 각호에 해당하는 자를 의미하고, 이하 같다)는 다른 자료를 대출할 수 없으며, 연체자료를 반납하고 연체료를 납부 완료한 시점부터 다시 대출할 수 있다. </span></div><div class="hang level1"><span style="0">④ 납부한 연체료는 도서관 자료 구입비로 활용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="192477">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192477">
+								<label for="ck192477" title="제4조(분실 및 훼손자료의 변상 등) 선택/해제">
+								<input id="ck192477" type="checkbox" name="boxName" value="192477" style="border:0;" title="제4조(분실 및 훼손자료의 변상 등) 선택/해제" onclick="thisCheckJo('192477');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192477", "@192473@192477@");
+									thisAddClass("ck192477", "@192473@192477@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=693&SEQ_HISTORY=3340&SEQ_CONTENTS=192477', 'joHistory192477', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192477);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(분실 및 훼손자료의 변상 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 자료를 분실하거나 훼손한 사람은 도서관 직원에게 분실 및 훼손 신고를 하여야 한다. </span></div><div class="hang level1"><span style="0">② 분실 및 훼손자료는 동일한 판차 또는 최신판의 서명, 저자가 동일한 도서(영인본이나 복사본은 제외)로 대체하여 현물변상하거나 자료 가치에 상당하는 비용을 변상하여야 한다. 단, 연구비로 구입한 자료 중 분실 및 훼손자료는 유사한 주제분야의 자료로 대체하여 변상할 수 있다. </span></div><div class="hang level1"><span style="0">③ 분실 및 훼손자료는 다음 각 호에 따라 변상 금액을 산출한다. </span></div><div class="ho level2"><span style="0">1. 도서관 목록시스템에 등재된 구입 당시 가격을 시가로 한다. </span></div><div class="ho level2"><span style="0">2. 구입 가격을 알 수 없는 경우, 국내외 인터넷서점의 판매 가격을 시가로 한다. </span></div><div class="hang level1"><span style="0">④ 대출기간내에 변상금을 납부하지 아니하고 자료를 연체하는 경우, 변상금과 연체료를 모두 납부하여야 한다. </span></div><div class="hang level1"><span style="0">⑤ </span><span style="font-weight:bold;"> </span><span style="0">자료를 분실 또는 훼손한 경우 이용자는 다른 자료를 대출할 수 없으며, 변상금을 납부 완료한 시점부터 다시 대출할 수 있다. </span></div><div class="hang level1"><span style="0">⑥ 납부한 변상금은 도서관 자료 구입비로 활용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="192478">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192478">
+								<label for="ck192478" title="제5조(연체료· 변상금 면제대상) 선택/해제">
+								<input id="ck192478" type="checkbox" name="boxName" value="192478" style="border:0;" title="제5조(연체료· 변상금 면제대상) 선택/해제" onclick="thisCheckJo('192478');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192478", "@192473@192478@");
+									thisAddClass("ck192478", "@192473@192478@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=693&SEQ_HISTORY=3340&SEQ_CONTENTS=192478', 'joHistory192478', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192478);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(연체료· 변상금 면제대상)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이용자의 제적, 자퇴, 졸업, 퇴직으로 인하여 3년이 경과하도록 징수하지 못한 미납 연체료와 변상금은 징수 대상에서 제외할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="192479">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192479">
+								<label for="ck192479" title="제6조(저작권 준수) 선택/해제">
+								<input id="ck192479" type="checkbox" name="boxName" value="192479" style="border:0;" title="제6조(저작권 준수) 선택/해제" onclick="thisCheckJo('192479');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192479", "@192473@192479@");
+									thisAddClass("ck192479", "@192473@192479@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=693&SEQ_HISTORY=3340&SEQ_CONTENTS=192479', 'joHistory192479', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192479);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(저작권 준수)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 이용자는 도서관 자료 및 전자정보원 이용 시 저작권법과 </span><span style="font-weight:bold;"> </span><span style="0">구독계약(license agreement)에 의한 저작권을 준수하여야 한다. </span></div><div class="hang level1"><span style="0">② 이용자는 자료 복제 시 교육·연구용, 학습용 자료로 활용할 목적에 한하여 복제할 수 있다. 다만, 자료복제는 저작권을 침해하지 않는 범위 내에서 가능하며, 복제로 원자료가 훼손될 우려가 있다고 인정될 경우에는 복제를 제한할 수 있다. </span></div><div class="hang level1"><span style="0">③ 저작권법 및 구독계약(license agreement) 위반으로 인한 민·형사상 책임은 이를 위반한 이용자가 진다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="192480">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192480">
+								<label for="ck192480" title="제7조(전자정보원 공정이용 위반 기준) 선택/해제">
+								<input id="ck192480" type="checkbox" name="boxName" value="192480" style="border:0;" title="제7조(전자정보원 공정이용 위반 기준) 선택/해제" onclick="thisCheckJo('192480');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192480", "@192473@192480@");
+									thisAddClass("ck192480", "@192473@192480@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=693&SEQ_HISTORY=3340&SEQ_CONTENTS=192480', 'joHistory192480', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192480);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(전자정보원 공정이용 위반 기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">전자정보원에 대한 공정이용 위반 기준은 다음 각 호와 같다. </span></div><div class="ho level2"><span style="0">1. 특정 권(호) 전체(whole issue) 다운로드 및 인쇄 </span></div><div class="none level0"><span style="0">(출판사가 허용하는 경우 예외) </span></div><div class="ho level2"><span style="0">2. 자동수집 프로그램 등을 이용한 단기간 다운로드 및 인쇄 </span></div><div class="ho level2"><span style="0">3. 연구용 범위를 초과하는 대량 다운로드 및 인쇄 </span></div><div class="ho level2"><span style="0">4. 동일 IP에서 동일 출판사의 논문 1일 30건 이상 다운로드 </span></div><div class="ho level2"><span style="0">5. 다운로드 또는 인쇄한 자료를 개인의 연구 이외의 용도로 사용 </span></div><div class="ho level2"><span style="0">6. 다운로드한 자료를 개인 홈페이지, 블로그 등의 매체에 업로드 </span></div><div class="ho level2"><span style="0">7. 제6조의 저작권 준수사항 위반 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="192481">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192481">
+								<label for="ck192481" title="제8조(전자정보원 공정이용 위반 시 제재) 선택/해제">
+								<input id="ck192481" type="checkbox" name="boxName" value="192481" style="border:0;" title="제8조(전자정보원 공정이용 위반 시 제재) 선택/해제" onclick="thisCheckJo('192481');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192481", "@192473@192481@");
+									thisAddClass("ck192481", "@192473@192481@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=693&SEQ_HISTORY=3340&SEQ_CONTENTS=192481', 'joHistory192481', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192481);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(전자정보원 공정이용 위반 시 제재)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 이용자가 제7조 각 호의 위반기준에 해당하는 경우 학술문화원장(이하 "원장"이라 한다)은 이용자에게 경위서를 제출하게 하고, 도서관 출입, 자료 대출, 자료구입신청, 원문복사 및 상호대차신청, 교외접속 등 도서관 서비스 이용을 최대 6개월간 제한할 수 있다. </span></div><div class="hang level1"><span style="0">② 원장은 동일 이용자의 유사 사례 재발 시 또는 제7조를 위반하여 학교 전체 전자정보원 이용에 지장을 초래할 경우 도서관 관련 위원회의 의결을 거쳐 도서관 서비스 이용을 영구 제한할 수 있다. </span></div><div class="hang level1"><span style="0">③ 출판사 배상 요구 시 제7조를 위반한 이용자에게 배상 책임이 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="192482">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192482">
+								<label for="ck192482" title="제9조(도서관 이용 수칙) 선택/해제">
+								<input id="ck192482" type="checkbox" name="boxName" value="192482" style="border:0;" title="제9조(도서관 이용 수칙) 선택/해제" onclick="thisCheckJo('192482');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192482", "@192473@192482@");
+									thisAddClass("ck192482", "@192473@192482@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=693&SEQ_HISTORY=3340&SEQ_CONTENTS=192482', 'joHistory192482', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192482);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조(도서관 이용 수칙)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이용자는 도서관 자료와 시설물을 이용하는 경우 다음 각호의 행위를 하여서는 안 된다. </span></div><div class="ho level2"><span style="0">1. 자료 또는 시설물을 훼손하거나 무단으로 반출하는 행위 </span></div><div class="ho level2"><span style="0">2. 타인의 학생증 또는 교직원증으로 도서관을 이용하는 행위 </span></div><div class="ho level2"><span style="0">3. 본인의 도서관 ID를 타인에게 제공하는 행위 </span></div><div class="ho level2"><span style="0">4. 자료검색 또는 학습 이외의 목적으로 검색용 PC를 이용하는 행위 </span></div><div class="ho level2"><span style="0">5. 도서관의 허가를 받지 않은 게시물을 부착하는 행위 </span></div><div class="ho level2"><span style="0">6. 도서관이 지정한 장소 외에 게시물을 부착하는 행위 </span></div><div class="ho level2"><span style="0">7. 열람실에 개인 물품을 하루 이상 방치하여 사석화하는 행위 </span></div><div class="ho level2"><span style="0">8. 절도 등 다른 이용자에게 피해를 주는 범죄 행위 </span></div><div class="ho level2"><span style="0">9. 흡연, 고성방가, 잡담, 취식, 지정장소 외 통화 등 면학 분위기를 해치는 행위 </span></div><div class="ho level2"><span style="0">10. 모바일 기기를 이용하여 영상이나 사진을 무단 촬영, 타인의 초상권을 침해하는 행위 </span></div><div class="ho level2"><span style="0">11. 그 밖에 다른 이용자에게 방해가 되거나 불쾌감을 주는 행위 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="192483">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192483">
+								<label for="ck192483" title="제10조(도서관 이용 수칙 위반 시 제재) 선택/해제">
+								<input id="ck192483" type="checkbox" name="boxName" value="192483" style="border:0;" title="제10조(도서관 이용 수칙 위반 시 제재) 선택/해제" onclick="thisCheckJo('192483');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192483", "@192473@192483@");
+									thisAddClass("ck192483", "@192473@192483@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=693&SEQ_HISTORY=3340&SEQ_CONTENTS=192483', 'joHistory192483', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192483);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조(도서관 이용 수칙 위반 시 제재)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 이용자가 제9조를 위반한 경우 도서관 직원은 위반 사항에 대한 시정을 지시하거나 퇴실 조치할 수 있으며, 이후 위반 사례가 반복적으로 발생할 경우 원장은 해당 이용자에 대하여 일정 기간 도서관 출입을 금할 수 있다. </span></div><div class="hang level1"><span style="0">② 이용자가 자료를 훼손하거나 무단 반출하였을 경우 제4조에 따라 변상하여야 한다. </span></div><div class="hang level1"><span style="0">③ 이용자가 시설물을 훼손하였을 경우 원장은 해당 이용자에게 훼손된 시설물의 원상복구를 요구하거나 수리 및 재구매를 위한 제반경비를 청구할 수 있다. </span></div><div class="hang level1"><span style="0">④ 이용자가 열람실에 개인물품을 하루 이상 방치한 경우 이를 수거하여 보관할 수 있으며, 보관한 물품을 수거일로부터 6개월간 찾아가지 않으면 원장은 이를 폐기할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="192484">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192484">
+								<label for="ck192484" title="제11조(외부이용자 준수 사항) 선택/해제">
+								<input id="ck192484" type="checkbox" name="boxName" value="192484" style="border:0;" title="제11조(외부이용자 준수 사항) 선택/해제" onclick="thisCheckJo('192484');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192484", "@192473@192484@");
+									thisAddClass("ck192484", "@192473@192484@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=693&SEQ_HISTORY=3340&SEQ_CONTENTS=192484', 'joHistory192484', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192484);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조(외부이용자 준수 사항)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 도서관 자료와 시설물을 이용하고자 하는 외부이용자는 직원의 안내에 따라야 한다. </span></div><div class="hang level1"><span style="0">② 외부이용자의 도서관 이용시간은 평일 근무시간(09:00~18:00) 내로 하며, 시험기간 1주일 전부터 시험 종료일까지는 이용을 제한할 수 있다. </span></div><div class="hang level1"><span style="0">③ 외부이용자는 안내데스크에서 신분증 제출 및 방문 목적을 작성하고 방문증을 받은 후 이용하여야 한다. 방문증은 도서관 이용 시 계속 지참하여야 한다. </span></div><div class="hang level1"><span style="0">④ 외부이용자는 도서관을 자료 열람 및 복사 목적에 한해서만 이용할 수 있다. 또한, 내부 이용자만 이용할 수 있는 시설은 이용할 수 없다. </span></div><div class="hang level1"><span style="0">⑤ 도서관 면학 분위기 유지를 위해 미취학 및 초, 중, 고등학생의 도서관 출입을 제한할 수 있다. 다만, 도서관 견학프로그램을 사전 예약하여 도서관의 승인을 받았을 경우는 출입을 허용한다. </span></div><div class="hang level1"><span style="0">⑥ 외부이용자가 본 조의 준수사항을 위반한 경우 제재에 관한 사항은 제10조 규정을 준용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="12"></a>
+				<a name=""></a>
+				<div id="p192485" class="addenda" align="center">
+				<label for ="ck192485" title="부 칙 <2022. 3. 24.> 선택/해제">
+				<input id="ck192485" type="checkbox" value="192485" style="border: 0;" title="부 칙 <2022. 3. 24.> 선택/해제" onclick="thisCheckJo('192485');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 3. 24.></span></div>
+				<div id="192485">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

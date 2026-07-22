@@ -1,0 +1,925 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=263&SEQ_HISTORY=2009&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="2009">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">컨소시움 운영지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="121747" style="border: 0;" title="원규명 선택" /><center>컨소시움 운영지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 연구정책전략팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="121748">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p121748">
+								<label for="ck121748" title="제1조 (목적) 선택/해제">
+								<input id="ck121748" type="checkbox" name="boxName" value="121748" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('121748');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p121748", "@121747@121748@");
+									thisAddClass("ck121748", "@121747@121748@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=263&SEQ_HISTORY=2009&SEQ_CONTENTS=121748', 'joHistory121748', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(121748);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 한국과학기술원(이하 "과기원"이라 한다)과 산업체가 결성하는 Consortium의 운영 및 관리에 필요한 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="121749">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p121749">
+								<label for="ck121749" title="제2조 (결성절차) 선택/해제">
+								<input id="ck121749" type="checkbox" name="boxName" value="121749" style="border:0;" title="제2조 (결성절차) 선택/해제" onclick="thisCheckJo('121749');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p121749", "@121747@121749@");
+									thisAddClass("ck121749", "@121747@121749@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=263&SEQ_HISTORY=2009&SEQ_CONTENTS=121749', 'joHistory121749', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(121749);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (결성절차)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①Consortium은 특정분야에 관하여 연구소 또는 연구센터와 산업체 2사이상의 요구가 있을 때 결성할 수 있으며, 사업계획, 예산 및 운영약관에 관하여 총장의 승인을 얻어야 한다. <개정 2003. 7.25> </span></div><div class="hang level1"><span style="0">②Consortium참여업체(이하 "회원사"라 한다)는 운영 약관에 따라 과기원과의 계약을 체결하고 회비를 납부함으로써 회원사의 자격을 갖는다. </span></div><div class="hang level1"><span style="0">③제2항의 운영약관은 별지 1과 같이 함을 원칙으로 하되, 각 Consortium 사업의 특성을 고려하여 일부 내용을 조정할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="121750">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p121750">
+								<label for="ck121750" title="제3조 (사업내용) 선택/해제">
+								<input id="ck121750" type="checkbox" name="boxName" value="121750" style="border:0;" title="제3조 (사업내용) 선택/해제" onclick="thisCheckJo('121750');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p121750", "@121747@121750@");
+									thisAddClass("ck121750", "@121747@121750@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=263&SEQ_HISTORY=2009&SEQ_CONTENTS=121750', 'joHistory121750', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(121750);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (사업내용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">Consortium사업은 회원사간에 공동관심사항 발굴 등을 위하여 결성한 회원사제(Membership)와 동 회원사들이 공동연구형태로 추진키로 합의한 공동연구제(Project)로 구분하며, 그 내용은 다음과 같다. </span></div><div class="ho level2"><span style="0">1. 회원사제에 관한 사항 </span></div><div class="mok level3"><span style="0">가. 회원사간의 공동관심사 및 기술애로사항 발굴 </span></div><div class="mok level3"><span style="0">나. 회원사 연구원의 기술교육 및 세미나 개최 </span></div><div class="mok level3"><span style="0">다. 전문가를 이용한 기술교류 등 회원사의 기술축적 및 첨단기술 개발의 지원 </span></div><div class="mok level3"><span style="0">라. 기타 회원사간의 운영회의에서 필요하다고 합의된 사업 </span></div><div class="ho level2"><span style="0">2. 공동연구제에 관한 사항 </span></div><div class="mok level3"><span style="0">가. 회원사의 애로기술 해결방안에 대한 사전연구 </span></div><div class="mok level3"><span style="0">나. 기타 회원사간에 공동연구형태로 추진키로 합의된 연구사업 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="121751">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p121751">
+								<label for="ck121751" title="제4조 (사업기간) 선택/해제">
+								<input id="ck121751" type="checkbox" name="boxName" value="121751" style="border:0;" title="제4조 (사업기간) 선택/해제" onclick="thisCheckJo('121751');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p121751", "@121747@121751@");
+									thisAddClass("ck121751", "@121747@121751@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=263&SEQ_HISTORY=2009&SEQ_CONTENTS=121751', 'joHistory121751', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(121751);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (사업기간)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">사업기간은 1년단위로 하되, 사업내용에 따라 기간을 조정할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="121752">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p121752">
+								<label for="ck121752" title="제5조 (주관부서 및 운영책임) 선택/해제">
+								<input id="ck121752" type="checkbox" name="boxName" value="121752" style="border:0;" title="제5조 (주관부서 및 운영책임) 선택/해제" onclick="thisCheckJo('121752');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p121752", "@121747@121752@");
+									thisAddClass("ck121752", "@121747@121752@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=263&SEQ_HISTORY=2009&SEQ_CONTENTS=121752', 'joHistory121752', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(121752);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (주관부서 및 운영책임)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">Consortium의 운영에 관한 업무는 연구소 또는 연구센터에서 총괄하며, 세부시행에 관한 업무는 운영책임자가 처리한다. 단, 회원사와의 계약 및 제3조 제2호에 의한 공동연구과제의 대상이 되는 연구과제(이하 "Consortium연구과제"라 한다) 수행시에는 연구소 또는 연구센터의 의뢰를 받아 연구계약담당부서에서 처리한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="121753">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p121753">
+								<label for="ck121753" title="제6조 (운영진구성) 선택/해제">
+								<input id="ck121753" type="checkbox" name="boxName" value="121753" style="border:0;" title="제6조 (운영진구성) 선택/해제" onclick="thisCheckJo('121753');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p121753", "@121747@121753@");
+									thisAddClass("ck121753", "@121747@121753@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=263&SEQ_HISTORY=2009&SEQ_CONTENTS=121753', 'joHistory121753', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(121753);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (운영진구성)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①Consortium의 운영진은 운영책임자와 운영보조자로 구성한다. </span></div><div class="hang level1"><span style="0">②운영책임자는 당해 사업에 참여하는 부교수이상의 교원으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="121754">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p121754">
+								<label for="ck121754" title="제7조 (회비) 선택/해제">
+								<input id="ck121754" type="checkbox" name="boxName" value="121754" style="border:0;" title="제7조 (회비) 선택/해제" onclick="thisCheckJo('121754');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p121754", "@121747@121754@");
+									thisAddClass("ck121754", "@121747@121754@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=263&SEQ_HISTORY=2009&SEQ_CONTENTS=121754', 'joHistory121754', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(121754);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (회비)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">회원사에 대한 회비는 사업계획 및 운영상태를 감안하여 정하되 회원사의 자산규모 등을 보아 차등 적용할 수 있으며 특별한 사유가 있을 경우에는 현물납부로 가름할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="121755">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p121755">
+								<label for="ck121755" title="제8조 (예산편성, 집행) 선택/해제">
+								<input id="ck121755" type="checkbox" name="boxName" value="121755" style="border:0;" title="제8조 (예산편성, 집행) 선택/해제" onclick="thisCheckJo('121755');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p121755", "@121747@121755@");
+									thisAddClass("ck121755", "@121747@121755@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=263&SEQ_HISTORY=2009&SEQ_CONTENTS=121755', 'joHistory121755', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(121755);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (예산편성, 집행)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①회원사제 사업비(회비)와 Consortium연구과제에 대하여는 별도로 계정을 설정하여 운영한다. </span></div><div class="hang level1"><span style="0">②Consortium의 운영책임자는 연도별 사업계획에 따라 실행예산을 편성하여 연구총괄부서장의 승인을 받은 후 집행하여야 하며, 다음연도 시행예산편성시 전년도 집행실적을 보고하여야 한다. </span></div><div class="hang level1"><span style="0">③실행예산의 변경이 필요한 경우 운영책임자는 회원사의 특별한 요청이 없는 한 일반수탁연구과제(비정산과제)에 준하여 실행예산을 변경, 집행한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="121756">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p121756">
+								<label for="ck121756" title="제9조 (Consortium연구과제) 선택/해제">
+								<input id="ck121756" type="checkbox" name="boxName" value="121756" style="border:0;" title="제9조 (Consortium연구과제) 선택/해제" onclick="thisCheckJo('121756');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p121756", "@121747@121756@");
+									thisAddClass("ck121756", "@121747@121756@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=263&SEQ_HISTORY=2009&SEQ_CONTENTS=121756', 'joHistory121756', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(121756);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (Consortium연구과제)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①Consortium연구과제에 대한 계약절차 및 과제관리는 일반수탁연구과제(비정산과제)의 운영절차에 따른다. </span></div><div class="hang level1"><span style="0">②Consortium운영책임자는 동 사업이 일반수탁연구과제로 도출될 수 있도록 노력하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="121757">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p121757">
+								<label for="ck121757" title="제10조 (O/H 흡수) 선택/해제">
+								<input id="ck121757" type="checkbox" name="boxName" value="121757" style="border:0;" title="제10조 (O/H 흡수) 선택/해제" onclick="thisCheckJo('121757');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p121757", "@121747@121757@");
+									thisAddClass("ck121757", "@121747@121757@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=263&SEQ_HISTORY=2009&SEQ_CONTENTS=121757', 'joHistory121757', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(121757);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (O/H 흡수)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①회원사제에 대하여는 사업비(회비)의 10%를 O/H로 흡수한다. </span></div><div class="hang level1"><span style="0">②Consortium 연구과제에 대한 O/H 흡수는 일반수탁연구과제의 O/H 흡수 기준을 적용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="121758">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p121758">
+								<label for="ck121758" title="제11조 (잔액의 이월) 선택/해제">
+								<input id="ck121758" type="checkbox" name="boxName" value="121758" style="border:0;" title="제11조 (잔액의 이월) 선택/해제" onclick="thisCheckJo('121758');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p121758", "@121747@121758@");
+									thisAddClass("ck121758", "@121747@121758@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=263&SEQ_HISTORY=2009&SEQ_CONTENTS=121758', 'joHistory121758', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(121758);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조 (잔액의 이월)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">당해 사업기간중 집행잔액은 다음연도로 이월사용할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="121759">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p121759">
+								<label for="ck121759" title="제12조 (운영회의) 선택/해제">
+								<input id="ck121759" type="checkbox" name="boxName" value="121759" style="border:0;" title="제12조 (운영회의) 선택/해제" onclick="thisCheckJo('121759');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p121759", "@121747@121759@");
+									thisAddClass("ck121759", "@121747@121759@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=263&SEQ_HISTORY=2009&SEQ_CONTENTS=121759', 'joHistory121759', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(121759);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조 (운영회의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">Consortium의 운영 및 관리에 대한 회원사간의 의견수렴을 위하여 Consortium운영회의(이하 "운영회의"라 한다)를 둔다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="121760">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p121760">
+								<label for="ck121760" title="제13조 (연구결과의 귀속) 선택/해제">
+								<input id="ck121760" type="checkbox" name="boxName" value="121760" style="border:0;" title="제13조 (연구결과의 귀속) 선택/해제" onclick="thisCheckJo('121760');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p121760", "@121747@121760@");
+									thisAddClass("ck121760", "@121747@121760@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=263&SEQ_HISTORY=2009&SEQ_CONTENTS=121760', 'joHistory121760', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(121760);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조 (연구결과의 귀속)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">회원사제 또는 Consortium 연구과제에서 발생되는 생품과 연구결과(Know-How 및 산업재산권 포함)는 과기원과 회원사간의 공동소유로 하며, 연구결과를 사용코자 하는 회원사에 대하여 운영회의의 의결을 거쳐 그 결과를 활용하게 할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="121761">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p121761">
+								<label for="ck121761" title="제14조 (해산) 선택/해제">
+								<input id="ck121761" type="checkbox" name="boxName" value="121761" style="border:0;" title="제14조 (해산) 선택/해제" onclick="thisCheckJo('121761');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p121761", "@121747@121761@");
+									thisAddClass("ck121761", "@121747@121761@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=263&SEQ_HISTORY=2009&SEQ_CONTENTS=121761', 'joHistory121761', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(121761);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조 (해산)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①Consortium은 다음 각호에 해당할 경우 해산한다. </span></div><div class="ho level2"><span style="0">1. 과기원과 회원사의 사정으로 Consortium의 운영이 곤란한 경우 </span></div><div class="ho level2"><span style="0">2. 운영회의 해산결의 </span></div><div class="hang level1"><span style="0">②제1항에 의거 해산할 경우 집행잔액은 운영회의의 결의에 따라 처리한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="15"></a>
+				<a name=""></a>
+				<div id="p121762" class="addenda" align="center">
+				<label for ="ck121762" title="부 칙 <1992.10.16> 선택/해제">
+				<input id="ck121762" type="checkbox" value="121762" style="border: 0;" title="부 칙 <1992.10.16> 선택/해제" onclick="thisCheckJo('121762');"/>
+				</label>
+				<span class="addenda">부 칙 <1992.10.16></span></div>
+				<div id="121762">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 원장의 승인을 받은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 지침 시행전에 결성된 Consortium은 이 지침에 의하여 결성된 것으로 한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="16"></a>
+				<a name=""></a>
+				<div id="p121763" class="addenda" align="center">
+				<label for ="ck121763" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck121763" type="checkbox" value="121763" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('121763');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="121763">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

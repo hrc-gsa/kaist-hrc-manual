@@ -1,0 +1,616 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=289&SEQ_HISTORY=2101&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="2101">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">재정보증 관리지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="123224" style="border: 0;" title="원규명 선택" /><center>재정보증 관리지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 인사팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="123225">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p123225">
+								<label for="ck123225" title="제1조 (목적) 선택/해제">
+								<input id="ck123225" type="checkbox" name="boxName" value="123225" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('123225');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p123225", "@123224@123225@");
+									thisAddClass("ck123225", "@123224@123225@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=289&SEQ_HISTORY=2101&SEQ_CONTENTS=123225', 'joHistory123225', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(123225);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 <a href="javascript:golink('3', '148', '','', '');">회계규정</a> 제12장의 규정에 대한 재정보증에 관하여 세부적 사항을 정함에 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="123226">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p123226">
+								<label for="ck123226" title="제2조 (적용대상) 선택/해제">
+								<input id="ck123226" type="checkbox" name="boxName" value="123226" style="border:0;" title="제2조 (적용대상) 선택/해제" onclick="thisCheckJo('123226');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p123226", "@123224@123226@");
+									thisAddClass("ck123226", "@123224@123226@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=289&SEQ_HISTORY=2101&SEQ_CONTENTS=123226', 'joHistory123226', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(123226);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (적용대상)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재정보증은 다음 각호의 1에 해당하는 직원에 대하여 적용한다. </span></div><div class="ho level2"><span style="0">1. 직접 현금 또는 유가증권을 취급하는 회계관계 직원 및 해당 부서장 </span></div><div class="ho level2"><span style="0">2. 물품의 구매, 계약등을 담당하는 직원 및 해당 부서장 </span></div><div class="ho level2"><span style="0">3. 각 학과 및 연구부서에서 전도자금을 관리하는 자 </span></div><div class="ho level2"><span style="0">4. 자산관리(재고자산관리) 담당직원 및 해당부서장 </span></div><div class="ho level2"><span style="0">5. 기타 총장이 특별히 필요하다고 인정하는 자 <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="123227">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p123227">
+								<label for="ck123227" title="제3조 (재정보증방법) 선택/해제">
+								<input id="ck123227" type="checkbox" name="boxName" value="123227" style="border:0;" title="제3조 (재정보증방법) 선택/해제" onclick="thisCheckJo('123227');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p123227", "@123224@123227@");
+									thisAddClass("ck123227", "@123224@123227@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=289&SEQ_HISTORY=2101&SEQ_CONTENTS=123227', 'joHistory123227', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(123227);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (재정보증방법)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제2조의 각호에 해당하는 자의 재정보증 방법은 신원보증 보험에의 가입을 원칙으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="123228">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p123228">
+								<label for="ck123228" title="제4조 (보험료의 지급 및 기간) 선택/해제">
+								<input id="ck123228" type="checkbox" name="boxName" value="123228" style="border:0;" title="제4조 (보험료의 지급 및 기간) 선택/해제" onclick="thisCheckJo('123228');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p123228", "@123224@123228@");
+									thisAddClass("ck123228", "@123224@123228@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=289&SEQ_HISTORY=2101&SEQ_CONTENTS=123228', 'joHistory123228', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(123228);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (보험료의 지급 및 기간)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">신원보증 보험가입에 따른 보험료는 원의 부담으로 하며, 보험가입 기간은 1년으로 하되 매년 이를 갱신한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="123229">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p123229">
+								<label for="ck123229" title="제5조 (보험금액) 선택/해제">
+								<input id="ck123229" type="checkbox" name="boxName" value="123229" style="border:0;" title="제5조 (보험금액) 선택/해제" onclick="thisCheckJo('123229');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p123229", "@123224@123229@");
+									thisAddClass("ck123229", "@123224@123229@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=289&SEQ_HISTORY=2101&SEQ_CONTENTS=123229', 'joHistory123229', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(123229);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (보험금액)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">신원보증보험 가입시 보험금액 한도액은 다음 각호의 범위내에서 적의 책정한다. <개정 2005. 6. 9, 2017. 5.25>> </span></div><div class="ho level2"><span style="0">1. 제2조 제1호에 해당하는 자는 최저 3,000만원에서 최고 10,000만원 </span></div><div class="ho level2"><span style="0">2. 제2조 제2호 및 제4호에 해당하는 자는 최저 2,000만원에서 최고 6,000만원 </span></div><div class="ho level2"><span style="0">3. 제2조 제3호 및 제5호에 해당하는 자는 최저 200만원에서 최고 2,000만원 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="123230">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p123230">
+								<label for="ck123230" title="제6조 (보험금 초과 배상) 선택/해제">
+								<input id="ck123230" type="checkbox" name="boxName" value="123230" style="border:0;" title="제6조 (보험금 초과 배상) 선택/해제" onclick="thisCheckJo('123230');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p123230", "@123224@123230@");
+									thisAddClass("ck123230", "@123224@123230@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=289&SEQ_HISTORY=2101&SEQ_CONTENTS=123230', 'joHistory123230', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(123230);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (보험금 초과 배상)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0"><a href="javascript:golink('1', '127', 'c035000000', '', '');">인사규정 제35조</a>에 의하여 직원이 배상의 책임이 있을 경우 손해배상의 금액이 보험금액을 초과할 시에는 당해 직원으로 하여금 배상의 책임을 지게 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="7"></a>
+				<a name=""></a>
+				<div id="p123231" class="addenda" align="center">
+				<label for ="ck123231" title="부 칙 선택/해제">
+				<input id="ck123231" type="checkbox" value="123231" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('123231');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="123231">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1984년 4월 26일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="8"></a>
+				<a name=""></a>
+				<div id="p123232" class="addenda" align="center">
+				<label for ="ck123232" title="부 칙 선택/해제">
+				<input id="ck123232" type="checkbox" value="123232" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('123232');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="123232">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1994년 1월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="9"></a>
+				<a name=""></a>
+				<div id="p123233" class="addenda" align="center">
+				<label for ="ck123233" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck123233" type="checkbox" value="123233" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('123233');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="123233">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="10"></a>
+				<a name=""></a>
+				<div id="p123234" class="addenda" align="center">
+				<label for ="ck123234" title="    부 칙 <2005. 6. 9> 선택/해제">
+				<input id="ck123234" type="checkbox" value="123234" style="border: 0;" title="    부 칙 <2005. 6. 9> 선택/해제" onclick="thisCheckJo('123234');"/>
+				</label>
+				<span class="addenda">    부 칙 <2005. 6. 9></span></div>
+				<div id="123234">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2005년 5월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="11"></a>
+				<a name=""></a>
+				<div id="p123235" class="addenda" align="center">
+				<label for ="ck123235" title="     부 칙 < 2017.5.25. > 선택/해제">
+				<input id="ck123235" type="checkbox" value="123235" style="border: 0;" title="     부 칙 < 2017.5.25. > 선택/해제" onclick="thisCheckJo('123235');"/>
+				</label>
+				<span class="addenda">     부 칙 < 2017.5.25. ></span></div>
+				<div id="123235">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">이 지침 시행 이전에 가입된 신원보증보험은 이 지침에 따른 것으로 본다. </span></div></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

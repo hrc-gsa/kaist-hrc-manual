@@ -1,0 +1,735 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=315&SEQ_HISTORY=3256&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3256">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">학생 해외파견 지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="216606" style="border: 0;" title="원규명 선택" /><center>학생 해외파견 지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 학생지원팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="216607">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p216607">
+								<label for="ck216607" title="제1조 (박사과정) 선택/해제">
+								<input id="ck216607" type="checkbox" name="boxName" value="216607" style="border:0;" title="제1조 (박사과정) 선택/해제" onclick="thisCheckJo('216607');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p216607", "@216606@216607@");
+									thisAddClass("ck216607", "@216606@216607@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=315&SEQ_HISTORY=3256&SEQ_CONTENTS=216607', 'joHistory216607', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(216607);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (박사과정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">병역특례 전문연구요원의 해외파견은 다음에 의하여 이를 승인한다. </span></div><div class="hang level1"><span style="0">①목적 및 기간 </span></div><div class="ho level2"><span style="0">1. 기술훈련ㆍ연수, 공동연구수행, 교육훈련, 학회참가, 자료수집, 견학 등의 목적으로 통산 1년 이내에서 승인한다. <개정 2003. 7.25, 2005.12.23., 2021. 9. 30.> </span></div><div class="ho level2"><span style="0">2. 1호의 승인기간 중 3개월 이내는 의무종사한 것으로 인정한다. 다만, 병무청장이 정한 사유에 해당되어 허가를 얻은 기간(통산 1년 이내)에 대하여는 해당 기간을 의무종사한 것으로 인정한다. <개정 2005.12.23., 2021. 9. 30.> </span></div><div class="ho level2"><span style="0">3. 위 1,중 해외파견 기간이 2개월 이상인 경우에는 휴학을 하여야 한다. 다만, 교과학점을 전부 이수하고 연구학점만을 수강신청한 경우에는 1학기에 한하여 휴학없이도 해외파견을 승인할 수 있다. 또한 학칙 제52조 제1항에 의한 학점취득 또는 논문연구를 위해 국내ㆍ외 타 대학에서 수학하기 위하여 수학승인을 받은 경우에는 휴학하지 아니할 수 있다.(단, 방학기간 1, 2, 7, 8월과 수강기간이 겹쳐 있을 때에는 수강기간만을 기준으로 한다) </span></div><div class="hang level1"><span style="0">②절차 </span></div><div class="none level0"><span style="0">재학생이 해외파견되고자 할 때에는 지도교수 및 학과장의 추천으로 총장의 동의와 지방병무청장의 국외여행 허가를 받아야 한다. 다만, 전문연구요원에 편입되지 아니하고 복무의무가 없는 일반장학생이 소속기관의 업무로 해외파견되고자 할 때에는 휴학처리로 이에 갈음할 수 있다. <개정 2003. 7.25> </span></div><div class="hang level1"><span style="0">③제출서류 </span></div><div class="ho level2"><span style="0">1. 삭제 <2005.12.23.> </span></div><div class="ho level2"><span style="0">2. 삭제 <2005.12.23.> </span></div><div class="ho level2"><span style="0">3. 해외파견 추천서 1부(별표 제1호) <개정 2005.12.23.> </span></div><div class="ho level2"><span style="0">4. 기타 해외파견의 목적을 입증할 수 있는 관계서류 사본 1부(초청장 등) </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="216608">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p216608">
+								<label for="ck216608" title="제2조 (학ㆍ석사과정) 선택/해제">
+								<input id="ck216608" type="checkbox" name="boxName" value="216608" style="border:0;" title="제2조 (학ㆍ석사과정) 선택/해제" onclick="thisCheckJo('216608');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p216608", "@216606@216608@");
+									thisAddClass("ck216608", "@216606@216608@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=315&SEQ_HISTORY=3256&SEQ_CONTENTS=216608', 'joHistory216608', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(216608);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (학ㆍ석사과정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재학생 및 휴학생 병역미필자의 해외여행은 다음에 의하여 이를 승인한다. </span></div><div class="hang level1"><span style="0">①목적 및 기간 </span></div><div class="ho level2"><span style="0">1. 어학연수, 학회참석, 자료수집, 문화탐방, 대회참가 등은 2개월 이내로 한다. 어학연수, 문화탐방 등은 학기중에는 승인할 수 없고 방학기간에 한하여 이를 승인한다.(단, 휴학생인 경우 어학연수에 한하여 1년 범위내에서 승인할 수 있다) </span></div><div class="ho level2"><span style="0">2. 유학 </span></div><div class="none level0"><span style="0">병역법에 의한 학교별 제한연령내에 졸업(박사과정은 수료)이 가능한 자에 한하여 이를 승인한다. </span></div><div class="hang level1"><span style="0">②절차 </span></div><div class="none level0"><span style="0">재학생 및 휴학생이 해외여행을 하고자 할 때에는 지도교수 및 학과장의 추천으로 총장의 동의와 지방병무청장의 국외여행 허가를 받아야 한다. <개정 2003. 7.25> </span></div><div class="hang level1"><span style="0">③제출서류 </span></div><div class="ho level2"><span style="0">1. 지도교수 및 학과장의 해외여행 추천서 1부 </span></div><div class="ho level2"><span style="0">2. 국외여행허가신청서 1부(병무청 양식) </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="3"></a>
+				<a name=""></a>
+				<div id="p216609" class="addenda" align="center">
+				<label for ="ck216609" title="부 칙  선택/해제">
+				<input id="ck216609" type="checkbox" value="216609" style="border: 0;" title="부 칙  선택/해제" onclick="thisCheckJo('216609');"/>
+				</label>
+				<span class="addenda">부 칙 </span></div>
+				<div id="216609">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 1997년 3월 25일부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 지침 시행전에 해외파견된 자는 이 지침에 의하여 파견된 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="4"></a>
+				<a name=""></a>
+				<div id="p216610" class="addenda" align="center">
+				<label for ="ck216610" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck216610" type="checkbox" value="216610" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('216610');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="216610">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="5"></a>
+				<a name=""></a>
+				<div id="p216611" class="addenda" align="center">
+				<label for ="ck216611" title="    부 칙 <2005.12.23> 선택/해제">
+				<input id="ck216611" type="checkbox" value="216611" style="border: 0;" title="    부 칙 <2005.12.23> 선택/해제" onclick="thisCheckJo('216611');"/>
+				</label>
+				<span class="addenda">    부 칙 <2005.12.23></span></div>
+				<div id="216611">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 지침 시행 이전에 관련법령에 의해 처리된 사항은 이 지침에 의한 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="6"></a>
+				<a name=""></a>
+				<div id="p216612" class="addenda" align="center">
+				<label for ="ck216612" title="부 칙 <2021. 9. 30.> 선택/해제">
+				<input id="ck216612" type="checkbox" value="216612" style="border: 0;" title="부 칙 <2021. 9. 30.> 선택/해제" onclick="thisCheckJo('216612');"/>
+				</label>
+				<span class="addenda">부 칙 <2021. 9. 30.></span></div>
+				<div id="216612">
+                	<div class="none"><span style="0">제1조(시행일) 이 지침은 총장이 공포한 날부터 시행한다. </span></div><div class="none"><span style="0">제2조(경과조치) 이 지침 시행 이전에 시행된 사항은 이 지침에 의하여 처리된 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제1호]해외파견 추천서.hwp</span>
+						
+	                		<a href="javascript:fileDown('17687', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2023/10/upload_4573665497386233040_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제2호]연수훈련 계획서.hwp</span>
+						
+	                		<a href="javascript:fileDown('17689', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2023/10/upload_4573665497386233040_3.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제3호]연수훈련 결과 보고서.hwp</span>
+						
+	                		<a href="javascript:fileDown('17691', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X5','on'); return false;"  id="X5_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X5','off'); return false;" id="X5_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X5" style="display: none;">
+								<td><img src="/lmxdata/attach/2023/10/upload_4573665497386233040_6.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

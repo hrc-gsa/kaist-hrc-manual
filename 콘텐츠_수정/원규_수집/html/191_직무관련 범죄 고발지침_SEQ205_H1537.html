@@ -1,0 +1,689 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=205&SEQ_HISTORY=1537&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="1537">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">직무관련 범죄 고발지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="109132" style="border: 0;" title="원규명 선택" /><center>직무관련 범죄 고발지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 인사팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="109133">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p109133">
+								<label for="ck109133" title="제1조 (목적) 선택/해제">
+								<input id="ck109133" type="checkbox" name="boxName" value="109133" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('109133');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p109133", "@109132@109133@");
+									thisAddClass("ck109133", "@109132@109133@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=205&SEQ_HISTORY=1537&SEQ_CONTENTS=109133', 'joHistory109133', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(109133);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 "공무원의 <a href="javascript:golink('3', '205', '','', '');">직무관련 범죄 고발지침</a>"(국무총리 훈령 제306호, 1994.11.21) 및 "과학기술처 공무원 등의 <a href="javascript:golink('3', '205', '','', '');">직무관련 범죄 고발지침</a>"(1994. 12.21)에 의하여 한국과학기술원(이하 "과학기술원"이라 한다) 재직 및 퇴직 교ㆍ직원(이하 "교·직원"이라 한다)의 직무와 관련하여 발생되는 범죄사실의 고발에 대한 세부사항을 정함을 목적으로 한다. <개정 2011. 8.24> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="109134">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p109134">
+								<label for="ck109134" title="제2조 (적용대상) 선택/해제">
+								<input id="ck109134" type="checkbox" name="boxName" value="109134" style="border:0;" title="제2조 (적용대상) 선택/해제" onclick="thisCheckJo('109134');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p109134", "@109132@109134@");
+									thisAddClass("ck109134", "@109132@109134@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=205&SEQ_HISTORY=1537&SEQ_CONTENTS=109134', 'joHistory109134', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(109134);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (적용대상)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 과학기술원의 임원 및 전 교ㆍ직원에게 적용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="109135">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p109135">
+								<label for="ck109135" title="제3조 (보고 및 고발) 선택/해제">
+								<input id="ck109135" type="checkbox" name="boxName" value="109135" style="border:0;" title="제3조 (보고 및 고발) 선택/해제" onclick="thisCheckJo('109135');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p109135", "@109132@109135@");
+									thisAddClass("ck109135", "@109132@109135@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=205&SEQ_HISTORY=1537&SEQ_CONTENTS=109135', 'joHistory109135', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(109135);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (보고 및 고발)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①총장 또는 감사가 교·직원의 직무상 범죄혐의사실을 발견하였을 때에는 즉시 주무부처 장관에게 보고하여야 한다. <개정 2003. 7.25, 2008. 3.31, 2011. 8.24, 2013. 3.23> </span></div><div class="hang level1"><span style="0">②감사는 제1항의 범죄혐의 사실을 발견하였으나, 이를 총장에게 통보하는 것이 업무처리상 불합리하다고 판단되는 때에는 이의 통보를 생략하고 직접 장관에게 보고하여 적정한 조치를 취할 수 있다. <개정 2003. 7.25> </span></div><div class="hang level1"><span style="0">③총장 또는 감사가 범죄혐의 사실을 발견하였거나 타 기관으로부터 통보를 받은 경우에는 형사소송법 제234조(고발) 제2항의 규정에 의하여 사실을 확인한 즉시 또는 통보를 받은 즉시 고발함을 원칙으로 한다. ‘사실을 확인한 즉시'라 함은 범죄혐의자가 범죄사실을 시인한 경우를 말한다. <개정 2003. 7.25, 2011. 8.24> </span></div><div class="hang level1"><span style="0">④ 과학기술원 각 부서장은 교·직원의 비위사실을 발견하였을 때에는 즉시 총장에게 보고하여야 하며, 비위사실을 알고도 고의 또는 은폐할 목적으로 보고 또는 고발하지 아니하고 묵인한 때에는 총장은 소속부서장에 대하여 징계 처분하여야 한다. <개정 2003. 7.25, 2011. 8.24> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="109136">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p109136">
+								<label for="ck109136" title="제4조 (고발대상) 선택/해제">
+								<input id="ck109136" type="checkbox" name="boxName" value="109136" style="border:0;" title="제4조 (고발대상) 선택/해제" onclick="thisCheckJo('109136');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p109136", "@109132@109136@");
+									thisAddClass("ck109136", "@109132@109136@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=205&SEQ_HISTORY=1537&SEQ_CONTENTS=109136', 'joHistory109136', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(109136);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (고발대상)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①교ㆍ직원의 범죄혐의사실로써 형법ㆍ특정범죄가중처벌법 등에 관한 법률, 국가공무원법, 지방공무원법, 공직자윤리법, <a href="javascript:golink('3', '34', '','', '');">한국과학기술원법</a>, 기타 법률의 금지 또는 의무규정 위반행위를 포함한다. </span></div><div class="hang level1"><span style="0">②범죄혐의사실의 고발여부를 결정하고자 할 경우에는 그 범죄혐의사실 정도의 경중과 고의 또는 과실여부를 참작하여 판단하되, 특히 다음 각호에 해당되는 경우에는 이를 더욱 엄정히 처리하여야 한다. </span></div><div class="ho level2"><span style="0">1. 뇌물수수, 공금횡령, 배임 등 직무와 관련된 부당한 이득 또는 재물의 취득과 이와 관련된 범죄에 해당하는 경우 </span></div><div class="ho level2"><span style="0">2. 부당한 행정처리를 수반한 범죄행위에 해당되는 경우 </span></div><div class="ho level2"><span style="0">3. 범죄내용의 파급 개연성이 크고 수사시 비위 규모가 더 밝혀질 수 있다고 판단되는 경우 </span></div><div class="ho level2"><span style="0">4. 징계처분을 받고 징계기록 말소기간이내에 다시 범죄에 해당하는 비위를 행한 경우 </span></div><div class="ho level2"><span style="0">5. 업무특성상 비위발생빈도가 높거나 높을 우려가 있는 다음과 같은 업무 </span></div><div class="mok level3"><span style="0">가. 계약, 구매, 공사와 관련한 업무 </span></div><div class="mok level3"><span style="0">나. 현금 및 자금운영, 수입금 관리, 수수료 징수 등 제반금전에 관한 업무 </span></div><div class="ho level2"><span style="0">6. 기타 범죄의 횟수, 수법 등을 고려할 때 고발하는 것이 타당하다고 판단되는 업무 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="109137">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p109137">
+								<label for="ck109137" title="제5조 (고발의 기준) 선택/해제">
+								<input id="ck109137" type="checkbox" name="boxName" value="109137" style="border:0;" title="제5조 (고발의 기준) 선택/해제" onclick="thisCheckJo('109137');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p109137", "@109132@109137@");
+									thisAddClass("ck109137", "@109132@109137@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=205&SEQ_HISTORY=1537&SEQ_CONTENTS=109137', 'joHistory109137', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(109137);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (고발의 기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①범죄혐의사실 중 다음과 같은 경우에는 고발함을 원칙으로 한다. </span></div><div class="ho level2"><span style="0">1. 금전, 물품, 기타의 재산 등에 관하여 200만원이상의 가액을 횡령, 편취하였다고 인정되는 경우 </span></div><div class="ho level2"><span style="0">2. 부정한 방법으로 200만원이상의 금품을 수수하였다고 인정되는 경우 </span></div><div class="ho level2"><span style="0">3. 정당한 사유없이 200만원이상의 금액을 20일이상 유용하였거나 이와 유사한 범죄혐의사실이 있다고 인정되는 경우 </span></div><div class="ho level2"><span style="0">4. 특정인의 특혜부여를 목적으로 특정인과의 담합 또는 위계에 의거 부당한 업무처리로 과학기술원 내외에 중대한 물의를 야기한 경우 </span></div><div class="ho level2"><span style="0">5. 직무상 지득한 비밀 중 중요사항을 누설한 경우 </span></div><div class="ho level2"><span style="0">6. 법령과 규정을 악용하였음이 명백하여 과학기술원 내외에 중대한 물의를 야기한 경우 </span></div><div class="hang level1"><span style="0">②고발대상이 되는 범죄혐의사실중 그 범죄혐의사실의 발생사유와 비위의 정도 등을 고려할 때 특별한 정상참작의 필요성이 있다고 인정될 경우에는 주무부처 장관에게 보고 후 고발조치를 취하지 아니하거나 기타 예외의 조치를 취할 수 있다. <개정 2008. 3.31, 2013. 3.23> </span></div><div class="hang level1"><span style="0">③총장은 제1항의 기준에 불구하고 제4조 제2항의 각호에 해당하는 범죄혐의사실로서 고발하는 것이 타당하다고 판단될 때에는 고발 조치할 수 있다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="109138">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p109138">
+								<label for="ck109138" title="제6조 (고발절차) 선택/해제">
+								<input id="ck109138" type="checkbox" name="boxName" value="109138" style="border:0;" title="제6조 (고발절차) 선택/해제" onclick="thisCheckJo('109138');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p109138", "@109132@109138@");
+									thisAddClass("ck109138", "@109132@109138@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=205&SEQ_HISTORY=1537&SEQ_CONTENTS=109138', 'joHistory109138', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(109138);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (고발절차)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①범죄혐의사실이 있는 자를 고발하고자 할 때에는 총장의 명의로 고발장을 작성하여 관할 수사기관의 장에게 고발한다. <개정 2003. 7.25> </span></div><div class="hang level1"><span style="0">②범죄혐의사실을 발견하였거나 타 기관으로부터 통보를 받았을 경우 당해 범죄혐의자의 도주 및 증거인멸의 우려가 있거나 기타 긴급을 요하는 등 불가피한 사유가 있을 때에는 구두로 고발한 후 고발장을 제출할 수 있다. </span></div><div class="hang level1"><span style="0">③불가피한 사정으로 총장의 명의로 고발할 수 없을 경우에는 감사가 고발할 수 있다. <개정 2003. 7.25> </span></div><div class="hang level1"><span style="0">④범죄혐의내용이 정부정책면에서나 사회적 차원에서 중대한 영향을 미치는 사건, 범죄혐의자의 도주 및 증거인멸의 우려 등이 있어 이에 대한 대책이 필요하다고 인정되는 경우에는 수사기관과 사전에 협의하여 적정한 조치를 취하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="109139">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p109139">
+								<label for="ck109139" title="제7조 (고발처리상황관리) 선택/해제">
+								<input id="ck109139" type="checkbox" name="boxName" value="109139" style="border:0;" title="제7조 (고발처리상황관리) 선택/해제" onclick="thisCheckJo('109139');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p109139", "@109132@109139@");
+									thisAddClass("ck109139", "@109132@109139@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=205&SEQ_HISTORY=1537&SEQ_CONTENTS=109139', 'joHistory109139', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(109139);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (고발처리상황관리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①고발하였을 경우에는 별표 제1호 서식에 의한 "공직자 고발처리 상황부"를 비치하여 이를 기록, 관리, 유지하여야 하며, 고발대상 범죄혐의사실을 고발하지 아니하기로 한 경우에도 그 사실을 기록, 관리, 유지하여야 한다. </span></div><div class="hang level1"><span style="0">②이 지침에 의하여 처리된 상황이 있을 경우에는 매월 그 처리상황을 주무부처 장관에게 보고하여야 한다. <개정 2008. 3.31, 2013. 3.23> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="8"></a>
+				<a name=""></a>
+				<div id="p109140" class="addenda" align="center">
+				<label for ="ck109140" title="부 칙 <1996. 5.27> 선택/해제">
+				<input id="ck109140" type="checkbox" value="109140" style="border: 0;" title="부 칙 <1996. 5.27> 선택/해제" onclick="thisCheckJo('109140');"/>
+				</label>
+				<span class="addenda">부 칙 <1996. 5.27></span></div>
+				<div id="109140">
+                	<div class="none"><span style="0">(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="9"></a>
+				<a name=""></a>
+				<div id="p109141" class="addenda" align="center">
+				<label for ="ck109141" title="부 칙 <1997. 3. 6> 선택/해제">
+				<input id="ck109141" type="checkbox" value="109141" style="border: 0;" title="부 칙 <1997. 3. 6> 선택/해제" onclick="thisCheckJo('109141');"/>
+				</label>
+				<span class="addenda">부 칙 <1997. 3. 6></span></div>
+				<div id="109141">
+                	<div class="none"><span style="0">(시행일) 이 지침은 원장의 승인을 받은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="10"></a>
+				<a name=""></a>
+				<div id="p109142" class="addenda" align="center">
+				<label for ="ck109142" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck109142" type="checkbox" value="109142" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('109142');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="109142">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="11"></a>
+				<a name=""></a>
+				<div id="p109143" class="addenda" align="center">
+				<label for ="ck109143" title="부 칙 <2008. 3.31> (정부조직법 개정사항 원규반영) 선택/해제">
+				<input id="ck109143" type="checkbox" value="109143" style="border: 0;" title="부 칙 <2008. 3.31> (정부조직법 개정사항 원규반영) 선택/해제" onclick="thisCheckJo('109143');"/>
+				</label>
+				<span class="addenda">부 칙 <2008. 3.31> (정부조직법 개정사항 원규반영)</span></div>
+				<div id="109143">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2008. 3. 31부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="12"></a>
+				<a name=""></a>
+				<div id="p109144" class="addenda" align="center">
+				<label for ="ck109144" title="부 칙 <2011. 8.24>  선택/해제">
+				<input id="ck109144" type="checkbox" value="109144" style="border: 0;" title="부 칙 <2011. 8.24>  선택/해제" onclick="thisCheckJo('109144');"/>
+				</label>
+				<span class="addenda">부 칙 <2011. 8.24> </span></div>
+				<div id="109144">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="13"></a>
+				<a name=""></a>
+				<div id="p109145" class="addenda" align="center">
+				<label for ="ck109145" title="부 칙 <법률 제11690호,  2013.3.23>  (정부조직법)   선택/해제">
+				<input id="ck109145" type="checkbox" value="109145" style="border: 0;" title="부 칙 <법률 제11690호,  2013.3.23>  (정부조직법)   선택/해제" onclick="thisCheckJo('109145');"/>
+				</label>
+				<span class="addenda">부 칙 <법률 제11690호,  2013.3.23>  (정부조직법)  </span></div>
+				<div id="109145">
+                	<div class="none"><span style="0">이 지침은 2013년 3월 23일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

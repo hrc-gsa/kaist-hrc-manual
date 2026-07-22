@@ -1,0 +1,756 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=291&SEQ_HISTORY=2104&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="2104">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">정부출연금 사업비 예산 관리지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="123257" style="border: 0;" title="원규명 선택" /><center>정부출연금 사업비 예산 관리지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 예산팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="123258">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p123258">
+								<label for="ck123258" title="제1조(목적) 선택/해제">
+								<input id="ck123258" type="checkbox" name="boxName" value="123258" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('123258');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p123258", "@123257@123258@");
+									thisAddClass("ck123258", "@123257@123258@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=291&SEQ_HISTORY=2104&SEQ_CONTENTS=123258', 'joHistory123258', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(123258);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 한국과학기술원(이하 "과학기술원"이라 한다) 정부출연금 사업비 예산에 대한 효율적인 관리를 위해 필요한 사항을 정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="123259">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p123259">
+								<label for="ck123259" title="제2조(적용범위) 선택/해제">
+								<input id="ck123259" type="checkbox" name="boxName" value="123259" style="border:0;" title="제2조(적용범위) 선택/해제" onclick="thisCheckJo('123259');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p123259", "@123257@123259@");
+									thisAddClass("ck123259", "@123257@123259@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=291&SEQ_HISTORY=2104&SEQ_CONTENTS=123259', 'joHistory123259', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(123259);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(적용범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 과학기술원 정부출연금 사업비 예산에 적용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="123260">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p123260">
+								<label for="ck123260" title="제3조(정부출연금 사업비 예산의 구분) 선택/해제">
+								<input id="ck123260" type="checkbox" name="boxName" value="123260" style="border:0;" title="제3조(정부출연금 사업비 예산의 구분) 선택/해제" onclick="thisCheckJo('123260');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p123260", "@123257@123260@");
+									thisAddClass("ck123260", "@123257@123260@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=291&SEQ_HISTORY=2104&SEQ_CONTENTS=123260', 'joHistory123260', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(123260);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(정부출연금 사업비 예산의 구분)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">정부출연금 사업비 예산은 다음 각 호와 같이 구분한다. </span></div><div class="ho level2"><span style="0">1."기관고유사업"이란 정부가 직접 출연한 예산으로 과학기술원의 설립목적 달성을 위해 수행하는 기관고유영역의 사업을 말한다. </span></div><div class="ho level2"><span style="0">2."일반사업"이란 정부가 직접 출연한 예산으로 특정 목적을 지정한 사업을 말한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="123261">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p123261">
+								<label for="ck123261" title="제4조(사업계획 및 성과평가) 선택/해제">
+								<input id="ck123261" type="checkbox" name="boxName" value="123261" style="border:0;" title="제4조(사업계획 및 성과평가) 선택/해제" onclick="thisCheckJo('123261');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p123261", "@123257@123261@");
+									thisAddClass("ck123261", "@123257@123261@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=291&SEQ_HISTORY=2104&SEQ_CONTENTS=123261', 'joHistory123261', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(123261);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(사업계획 및 성과평가)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 기관고유사업과 일반사업은 예산위원회에서 사업의 필요성과 타당성을 사전 검토 및 심의할 수 있다. </span></div><div class="hang level1"><span style="0">② 예산위원회는 사업의 질적 향상 및 효율성 제고를 도모하고 사업과제의 목표, 방향을 재정립하며 사업결과의 활용방안을 모색하기 위하여 사업성과에 대한 평가를 실시할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="123262">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p123262">
+								<label for="ck123262" title="제5조(위원회 구성) 선택/해제">
+								<input id="ck123262" type="checkbox" name="boxName" value="123262" style="border:0;" title="제5조(위원회 구성) 선택/해제" onclick="thisCheckJo('123262');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p123262", "@123257@123262@");
+									thisAddClass("ck123262", "@123257@123262@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=291&SEQ_HISTORY=2104&SEQ_CONTENTS=123262', 'joHistory123262', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(123262);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(위원회 구성)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 예산위원회는 제4조의 사업계획 및 성과평가를 위해 사업관리위원회(이하 "위원회"라 한다)를 둘 수 있다. </span></div><div class="hang level1"><span style="0">② 위원회는 위원장 1인을 포함한 9인 이내로 위원을 구성한다. </span></div><div class="hang level1"><span style="0">③ 위원장은 대외부총장이 되고, 당연직 위원은 위원장을 포함한 기획처장, 교무처장, 연구처장으로 한다. </span></div><div class="hang level1"><span style="0">④ 선임직 위원은 해당사업 분야에 대한 경험과 지식이 풍부한 자로 위원장이 위촉한다. </span></div><div class="hang level1"><span style="0">⑤ 위원회는 업무를 보조하기 위하여 간사 1인을 두되, 간사는 예산담당부서장이 된다. </span></div><div class="hang level1"><span style="0">⑥ 위원회는 각 사업별로 사업관리소위원회를 구성 및 운영 할 수 있으며, 사업관리소위원회의 역할은 위원회에서 별도로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="123263">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p123263">
+								<label for="ck123263" title="제6조(회의) 선택/해제">
+								<input id="ck123263" type="checkbox" name="boxName" value="123263" style="border:0;" title="제6조(회의) 선택/해제" onclick="thisCheckJo('123263');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p123263", "@123257@123263@");
+									thisAddClass("ck123263", "@123257@123263@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=291&SEQ_HISTORY=2104&SEQ_CONTENTS=123263', 'joHistory123263', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(123263);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(회의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 위원회는 위원장이 필요하다고 인정할 때 소집한다. </span></div><div class="hang level1"><span style="0">② 위원회는 재적위원 과반수의 출석으로 개회하고 출석위원 과반수의 찬성으로 의결하며 가부동수인 경우에는 위원장이 결정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="123264">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p123264">
+								<label for="ck123264" title="제7조(임무 및 임기) 선택/해제">
+								<input id="ck123264" type="checkbox" name="boxName" value="123264" style="border:0;" title="제7조(임무 및 임기) 선택/해제" onclick="thisCheckJo('123264');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p123264", "@123257@123264@");
+									thisAddClass("ck123264", "@123257@123264@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=291&SEQ_HISTORY=2104&SEQ_CONTENTS=123264', 'joHistory123264', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(123264);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(임무 및 임기)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 위원장은 위원회를 대표하고 위원회의 직무를 총괄한다. 다만,  위원장이 부득이한 사정으로 직무를 수행할 수 없는 경우에는 제5조 3항의 순서에 따라 위원장을 대리한다. </span></div><div class="hang level1"><span style="0">② 위원장과 당연직 위원을 제외한 위원의 임기는 2년으로 하되, 연임할 수 있다. 다만, 보궐위원의 임기는 전임자의 잔여임기로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="123265">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p123265">
+								<label for="ck123265" title="제8조(기능) 선택/해제">
+								<input id="ck123265" type="checkbox" name="boxName" value="123265" style="border:0;" title="제8조(기능) 선택/해제" onclick="thisCheckJo('123265');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p123265", "@123257@123265@");
+									thisAddClass("ck123265", "@123257@123265@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=291&SEQ_HISTORY=2104&SEQ_CONTENTS=123265', 'joHistory123265', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(123265);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(기능)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 위원회의 기능은 각 호와 같다. </span></div><div class="ho level2"><span style="0">1. 정부승인사업계획과의 일치여부 </span></div><div class="ho level2"><span style="0">2. 사업책임자 적정성 여부 </span></div><div class="ho level2"><span style="0">3. 사업계획서상 편성된 예산의 적정성 및 집행내역에 대한 적정성 여부 </span></div><div class="ho level2"><span style="0">4. 사업 추진성과에 대한 평가 </span></div><div class="ho level2"><span style="0">5. 기타 위원회에서 필요하다고 인정하는 사항 </span></div><div class="hang level1"><span style="0">② 다음 각 호의 사항은 위원회 의결을 거치지 아니할 수 있다. </span></div><div class="ho level2"><span style="0">1. 인건비, 경상경비 등 위원장이 심의의 실익이 없다고 인정하는 사업 </span></div><div class="ho level2"><span style="0">2. 별도의 규정 또는 방침으로 위임된 사업 </span></div><div class="ho level2"><span style="0">3. 기타 위원회에서 심의가 필요치 않다고 인정하는 사항 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="123266">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p123266">
+								<label for="ck123266" title="제9조(의견청취 등) 선택/해제">
+								<input id="ck123266" type="checkbox" name="boxName" value="123266" style="border:0;" title="제9조(의견청취 등) 선택/해제" onclick="thisCheckJo('123266');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p123266", "@123257@123266@");
+									thisAddClass("ck123266", "@123257@123266@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=291&SEQ_HISTORY=2104&SEQ_CONTENTS=123266', 'joHistory123266', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(123266);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조(의견청취 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">위원장은 안건의 검토 및 심의를 위하여 필요하다고 인정하는 때에는 현장조사를 하게 하거나 관계자를 회의에 출석하게 하여 그 의견을 들을 수 있으며, 관계기관 및 관계전문가에게 검토를 의뢰하거나 필요한 자료의 제출을 요청할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="123267">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p123267">
+								<label for="ck123267" title="제10조(보고서작성 및 제출) 선택/해제">
+								<input id="ck123267" type="checkbox" name="boxName" value="123267" style="border:0;" title="제10조(보고서작성 및 제출) 선택/해제" onclick="thisCheckJo('123267');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p123267", "@123257@123267@");
+									thisAddClass("ck123267", "@123257@123267@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=291&SEQ_HISTORY=2104&SEQ_CONTENTS=123267', 'joHistory123267', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(123267);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조(보고서작성 및 제출)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">각 사업별 사업책임자는 정부승인사업계획에 따라 사업비 집행내역 등을 포함하여 사업결과보고서를 작성하며 사업종료 후 1개월 이내에 예산담당부서장에게 제출한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="123268">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p123268">
+								<label for="ck123268" title="제11조(사업결과 보고) 선택/해제">
+								<input id="ck123268" type="checkbox" name="boxName" value="123268" style="border:0;" title="제11조(사업결과 보고) 선택/해제" onclick="thisCheckJo('123268');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p123268", "@123257@123268@");
+									thisAddClass("ck123268", "@123257@123268@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=291&SEQ_HISTORY=2104&SEQ_CONTENTS=123268', 'joHistory123268', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(123268);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조(사업결과 보고)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">사업관리소위원회는 위원회에 각 사업에 대한 사업계획 및 결과, 예산 및 결산 등 사업결과를 보고한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="12"></a>
+				<a name=""></a>
+				<div id="p123269" class="addenda" align="center">
+				<label for ="ck123269" title=" 부   칙 <2014. 7. 9> 선택/해제">
+				<input id="ck123269" type="checkbox" value="123269" style="border: 0;" title=" 부   칙 <2014. 7. 9> 선택/해제" onclick="thisCheckJo('123269');"/>
+				</label>
+				<span class="addenda"> 부   칙 <2014. 7. 9></span></div>
+				<div id="123269">
+                	<div class="JO"><div class="article">제1조 (시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조 (다른 원규의 개정)</div><div class="none"><span style="0"><a href="javascript:golink('3', '95', '','', '');">원규관리요령</a> 별표 제9호 중 예산팀의 지침명에 "<a href="javascript:golink('3', '291', '','', '');">정부출연금 사업비 예산 관리지침</a>"을 신설한다. </span></div></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

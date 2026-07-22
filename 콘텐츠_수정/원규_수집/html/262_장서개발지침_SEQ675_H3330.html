@@ -1,0 +1,1618 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3330">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">장서개발지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="192941" style="border: 0;" title="원규명 선택" /><center>장서개발지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 지식서비스운영팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="1" name="1"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p192942">
+						<label for ="ck192942" title="제 1 장 목적과 정의 선택/해제">
+						<input id="ck192942" type="checkbox" value="192942" style="border: 0;" title="제 1 장 목적과 정의 선택/해제" onclick="thisCheckJo('192942');"/>
+						</label>
+					제 1 장 목적과 정의</div>			
+					<script type="text/javascript">
+						thisAddDapth("p192942", "@192941@192942@@");
+						thisAddClass("ck192942", "@192941@192942@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="192943">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192943">
+								<label for="ck192943" title="제1조(목적) 선택/해제">
+								<input id="ck192943" type="checkbox" name="boxName" value="192943" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('192943');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192943", "@192941@192942@192943@");
+									thisAddClass("ck192943", "@192941@192942@192943@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192943', 'joHistory192943', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192943);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 「도서관 규정」 제2장 "자료의 수집과 정리"에 따라 장서개발 업무에 필요한 세부사항을 정함으로써 자료수집과 정리업무를 효율적으로 수행함을 목적으로 한다. <개정 2022. 3. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="192944">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192944">
+								<label for="ck192944" title="제2조(용어의 정의) 선택/해제">
+								<input id="ck192944" type="checkbox" name="boxName" value="192944" style="border:0;" title="제2조(용어의 정의) 선택/해제" onclick="thisCheckJo('192944');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192944", "@192941@192942@192944@");
+									thisAddClass("ck192944", "@192941@192942@192944@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192944', 'joHistory192944', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192944);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(용어의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①이 지침에서 사용되는 용어의 정의는 다음과 같다. </span></div><div class="ho level2"><span style="0">1. "장서개발"이란 </span><span style="font-weight:bold;"> </span><span style="0">도서관의 목적을 달성하기 위해 지식 문화적 중요성, 학술 연구적 가치, 잠재적 이용 가능성 등을 기준으로 장서구성을 계획하고 수집하는 과정을 말한다. <개정 2022. 3. 24.> </span></div><div class="ho level2"><span style="0">2. 명시되어 있지 않은 그 밖의 용어는 도서관 규정 제2조에 따른다. </span></div><div class="hang level1"><span style="0">② 삭제 <2022. 3. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="4" name="4"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p192945">
+						<label for ="ck192945" title="제 2 장 자료수집방법 선택/해제">
+						<input id="ck192945" type="checkbox" value="192945" style="border: 0;" title="제 2 장 자료수집방법 선택/해제" onclick="thisCheckJo('192945');"/>
+						</label>
+					제 2 장 자료수집방법</div>			
+					<script type="text/javascript">
+						thisAddDapth("p192945", "@192941@192945@@");
+						thisAddClass("ck192945", "@192941@192945@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="192946">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192946">
+								<label for="ck192946" title="제3조(구입) 선택/해제">
+								<input id="ck192946" type="checkbox" name="boxName" value="192946" style="border:0;" title="제3조(구입) 선택/해제" onclick="thisCheckJo('192946');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192946", "@192941@192945@192946@");
+									thisAddClass("ck192946", "@192941@192945@192946@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192946', 'joHistory192946', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192946);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(구입)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①도서관은 구성원들의 교육ㆍ연구 및 교양 함양을 위해 국내ㆍ외 자료를 구입한다. </span></div><div class="hang level1"><span style="0">②자료는 구성원의 구입 희망자료를 우선 구입하고, 그 외 도서관의 기능을 효율적으로 수행할 수 있도록 주제별 균형, 인쇄자료와 전자자료의 구성 비율 등을 고려하여 도서관에서 선정한다. 주제별 구성비율은 출판량과 교내 구성원의 요구를 반영한다. <개정 2022. 3. 24.> </span></div><div class="hang level1"><span style="0">③자료 구입비는 정부 출연금, 본원 자체 예산, 연체료, 분실도서변상금, 기금(기부금) 등으로 지급한다. <개정 2022. 3. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="192947">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192947">
+								<label for="ck192947" title="제4조(수증 및 교환) 선택/해제">
+								<input id="ck192947" type="checkbox" name="boxName" value="192947" style="border:0;" title="제4조(수증 및 교환) 선택/해제" onclick="thisCheckJo('192947');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192947", "@192941@192945@192947@");
+									thisAddClass("ck192947", "@192941@192945@192947@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192947', 'joHistory192947', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192947);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(수증 및 교환)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">도서관은 기관, 단체, 개인으로부터 필요에 따라 국내외 자료를 기증받거나 교환할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="7" name="7"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p192948">
+						<label for ="ck192948" title="제 3 장 구입 자료의 선정기준 선택/해제">
+						<input id="ck192948" type="checkbox" value="192948" style="border: 0;" title="제 3 장 구입 자료의 선정기준 선택/해제" onclick="thisCheckJo('192948');"/>
+						</label>
+					제 3 장 구입 자료의 선정기준</div>			
+					<script type="text/javascript">
+						thisAddDapth("p192948", "@192941@192948@@");
+						thisAddClass("ck192948", "@192941@192948@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="192949">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192949">
+								<label for="ck192949" title="제5조(선정기준) 선택/해제">
+								<input id="ck192949" type="checkbox" name="boxName" value="192949" style="border:0;" title="제5조(선정기준) 선택/해제" onclick="thisCheckJo('192949');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192949", "@192941@192948@192949@");
+									thisAddClass("ck192949", "@192941@192948@192949@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192949', 'joHistory192949', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192949);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(선정기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①구입 자료의 선정은 </span><span style="font-weight:bold;"> </span><span style="0">다음 각 호를 기본으로 한다. </span></div><div class="ho level2"><span style="0">1. 본교 구성원이 교육 및 연구를 위해 신청한 자료 </span></div><div class="ho level2"><span style="0">2. 교원이 학생들의 교과과정에 필요한 지정도서로 추천한 자료 </span></div><div class="ho level2"><span style="0">3. 신설학과의 기본전공자료 구성을 위하여 신설학과 교원에게 추천받은 자료 <개정 2022. 3. 24.> </span></div><div class="ho level2"><span style="0">4. 각 분야의 추천 자료나 대중적으로 널리 이용되는 교양 자료 <개정 2022. 3. 24.> </span></div><div class="ho level2"><span style="0">5. 자료의 특성상 계속성 및 일관성을 유지할 필요가 있는 자료 </span></div><div class="ho level2"><span style="0">6. 도서관 자료로 필요하다고 판단하여 자료선정위원회의 자문을 거쳐 선정한 자료 </span></div><div class="hang level1"><span style="0">②구입한 지정도서는 강의계획서와 연계하여 등록한다. <개정 2022. 3. 24.> </span></div><div class="hang level1"><span style="0">③자료선정은 최신성을 유지하며, 도서관 이용자의 현재 요구뿐만 아니라 잠재적 요구도 고려한다. </span></div><div class="hang level1"><span style="0">④그 외의 선정기준은 일반 관례에 따르며, 많은 이용자가 필요로하는 자료를 중심으로 신청할 수 있도록 매년 자료 구입비 총예산을 고려하여 선정한다. <개정 2022. 3. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="192950">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192950">
+								<label for="ck192950" title="제6조(선정제외 기준) 선택/해제">
+								<input id="ck192950" type="checkbox" name="boxName" value="192950" style="border:0;" title="제6조(선정제외 기준) 선택/해제" onclick="thisCheckJo('192950');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192950", "@192941@192948@192950@");
+									thisAddClass("ck192950", "@192941@192948@192950@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192950', 'joHistory192950', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192950);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(선정제외 기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">다음 각 호의 경우 선정 및 구입에서 제외할 수 있다. <개정 2022. 3. 24.> </span></div><div class="ho level2"><span style="0">1. 학문적, 지적 탐구의 목적에서 벗어난 학습지 또는 문제집류 (예. 토익, 토플, 공무원 수험서 및 각종 자격증 수험서) </span></div><div class="ho level2"><span style="0">2. 대학 수준에 미달하는 유ㆍ아동용 자료, 초ㆍ중ㆍ고등학교 학습 참고자료 </span></div><div class="ho level2"><span style="0">3. 50페이지 미만이나 17cm 미만 자료 </span></div><div class="ho level2"><span style="0">4. $1,000 이상의 고가 자료이거나 개인이 자료를 과도하게 신청하여 도서구입신청의 본래 취지에 어긋나는 것으로 판단되는 경우 <개정 2022. 3. 24.> </span></div><div class="ho level2"><span style="0">5. 삭제 <2022. 3. 24.> </span></div><div class="ho level2"><span style="0">6. 제본상태가 불량하거나 가제식으로 제본된 악보 및 설문 자료 </span></div><div class="ho level2"><span style="0">7. 특정 정치ㆍ종교 자료를 다량 신청하는 경우 </span></div><div class="ho level2"><span style="0">8. 잔인하거나 비도덕적인 행위를 자극적으로 묘사하거나 미화 또는 조장하는 자료 </span></div><div class="ho level2"><span style="0">9. 그 외 도서관 장서로서 부적합한 자료 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="10" name="10"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p192951">
+						<label for ="ck192951" title="제 4 장 구독 자료의 선정기준 <신설 2022. 3. 24.> <종전 제4장은 제5장으로 이동 2022. 3. 24.> 선택/해제">
+						<input id="ck192951" type="checkbox" value="192951" style="border: 0;" title="제 4 장 구독 자료의 선정기준 <신설 2022. 3. 24.> <종전 제4장은 제5장으로 이동 2022. 3. 24.> 선택/해제" onclick="thisCheckJo('192951');"/>
+						</label>
+					제 4 장 구독 자료의 선정기준 <신설 2022. 3. 24.> <종전 제4장은 제5장으로 이동 2022. 3. 24.></div>			
+					<script type="text/javascript">
+						thisAddDapth("p192951", "@192941@192951@@");
+						thisAddClass("ck192951", "@192941@192951@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="192952">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192952">
+								<label for="ck192952" title="제7조(선정기준) 선택/해제">
+								<input id="ck192952" type="checkbox" name="boxName" value="192952" style="border:0;" title="제7조(선정기준) 선택/해제" onclick="thisCheckJo('192952');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192952", "@192941@192951@192952@");
+									thisAddClass("ck192952", "@192941@192951@192952@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192952', 'joHistory192952', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192952);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(선정기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 구독 자료(연속간행물, 데이터베이스, 전자도서)의 선정은 다음 각 호를 기본으로 결정한다. </span></div><div class="ho level2"><span style="0">1. 학술지는 인쇄저널보다 전자저널 구독을 우선한다. </span></div><div class="ho level2"><span style="0">2. 국내학술지는 학ㆍ협회 단체회원 가입을 통하여 구독할 수 있다. </span></div><div class="ho level2"><span style="0">3. 학과 및 관련 교과과정에 대한 균형을 유지하도록 노력한다. </span></div><div class="ho level2"><span style="0">4. 이용자의 관심 분야 및 요구를(학과별 수요조사, 시범서비스) 반영하여 구독하며, 구독 시 이용통계, SCI 등재저널, Impact Factor 등을 참고하여 선정한다. </span></div><div class="ho level2"><span style="0">5. 자료 구입비의 효율적인 사용을 위해 경영대학 및 각 연구센터 등과 상호 협력하여 분담 구독 할 수 있다. </span></div><div class="ho level2"><span style="0">6. 제공 컨텐츠의 성격, 자료 유형별 등 우선순위를 정하고 주제별 중복을 최소화하여 선정한다. </span></div><div class="hang level1"><span style="0">② 국외학술저널 아카이브 구독 및 구입은 인쇄저널 아카이브, 수요조사, 이용통계(접속거부 횟수)분석 등을 통하여 선정한다. </span></div><div class="hang level1"><span style="0">③ 도서관 예산 상황을 고려하였을 때 구독료가 고가인 자료, 주제가 중복된 자료, 이용통계가 저조한 자료 등은 선정에서 제외할 수 있다. </span></div><div class="hang level1"><span style="0">④ 전자도서는 구입자료 선정제외 기준을 준용할 수 있다. </span></div><div class=""><span style="0">[본조신설 2022. 3. 24.] <종전 제7조는 제8조로 이동 2022. 3. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="12" name="12"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p192953">
+						<label for ="ck192953" title="제 5 장 수증 자료의 선정기준 <제4장에서의 이동, 종전 제5장은 제6장으로 이동 2022. 3. 24.> 선택/해제">
+						<input id="ck192953" type="checkbox" value="192953" style="border: 0;" title="제 5 장 수증 자료의 선정기준 <제4장에서의 이동, 종전 제5장은 제6장으로 이동 2022. 3. 24.> 선택/해제" onclick="thisCheckJo('192953');"/>
+						</label>
+					제 5 장 수증 자료의 선정기준 <제4장에서의 이동, 종전 제5장은 제6장으로 이동 2022. 3. 24.></div>			
+					<script type="text/javascript">
+						thisAddDapth("p192953", "@192941@192953@@");
+						thisAddClass("ck192953", "@192941@192953@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="192954">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192954">
+								<label for="ck192954" title="제8조(선정기준) 선택/해제">
+								<input id="ck192954" type="checkbox" name="boxName" value="192954" style="border:0;" title="제8조(선정기준) 선택/해제" onclick="thisCheckJo('192954');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192954", "@192941@192953@192954@");
+									thisAddClass("ck192954", "@192941@192953@192954@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192954', 'joHistory192954', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192954);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(선정기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">수증 자료의 등록 여부는 다음 각 호를 고려하여 결정한다. </span></div><div class="ho level2"><span style="0">1. 학술 가치와 희소성 유무 </span></div><div class="ho level2"><span style="0">2. 기념 가치 유무 </span></div><div class="ho level2"><span style="0">3. 본교 미소장 자료 여부 </span></div><div class="ho level2"><span style="0">4. 자료상태의 양호 여부 </span></div><div class="none level0"><span style="0"><제7조에서 이동, 종전 제8조는 제9조로 이동 2022. 3. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="192955">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192955">
+								<label for="ck192955" title="제9조(선정제외 기준) 선택/해제">
+								<input id="ck192955" type="checkbox" name="boxName" value="192955" style="border:0;" title="제9조(선정제외 기준) 선택/해제" onclick="thisCheckJo('192955');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192955", "@192941@192953@192955@");
+									thisAddClass("ck192955", "@192941@192953@192955@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192955', 'joHistory192955', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192955);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조(선정제외 기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①수증자료는 등록을 원칙으로 하되 다음 각 호의 경우에는 제외할 수 있다. </span></div><div class="ho level2"><span style="0">1. 장서개발지침 제3장 제6조(선정제외 기준)에서 제외하는 자료 </span></div><div class="ho level2"><span style="0">2. 학술 가치가 작거나 희소성이 없는 자료 </span></div><div class="ho level2"><span style="0">3. 본교 도서관에 다수 소장하고 있는 자료 </span></div><div class="ho level2"><span style="0">4. 상태가 불량한 자료(파손, 낙장, 낙서 등) </span></div><div class="ho level2"><span style="0">5. 계속성이 없는 연속간행물, 시사 잡지 </span></div><div class="ho level2"><span style="0">6. 전집 또는 시리즈 도서의 일부 낱권 자료 </span></div><div class="ho level2"><span style="0">7. 낱장, 가제식 제본 또는 홍보물 형태의 자료(소책자, 리플렛, 팜플렛 등 ) </span></div><div class="ho level2"><span style="0">8. 자가 출판자료(개인출판물, ISBN 미부여 자료 등) 및 기념출판물(족보, 기관史 등) </span></div><div class="ho level2"><span style="0">9. 영인본(사본) 형태의 자료 </span></div><div class="hang level1"><span style="0">②등록제외 자료는 재수증 또는 폐기할 수 있다. <개정 2022. 3. 24.> </span></div><div class="none level0"><span style="0"><제8조에서 이동, 종전 제9조는 제10조로 이동 2022. 3. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="15" name="15"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p192956">
+						<label for ="ck192956" title="제 6 장 계약 및 검수 <제5장에서의 이동, 종전 제6장은 삭제 2022. 3. 24.> 선택/해제">
+						<input id="ck192956" type="checkbox" value="192956" style="border: 0;" title="제 6 장 계약 및 검수 <제5장에서의 이동, 종전 제6장은 삭제 2022. 3. 24.> 선택/해제" onclick="thisCheckJo('192956');"/>
+						</label>
+					제 6 장 계약 및 검수 <제5장에서의 이동, 종전 제6장은 삭제 2022. 3. 24.></div>			
+					<script type="text/javascript">
+						thisAddDapth("p192956", "@192941@192956@@");
+						thisAddClass("ck192956", "@192941@192956@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="192957">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192957">
+								<label for="ck192957" title="제10조(계약) 선택/해제">
+								<input id="ck192957" type="checkbox" name="boxName" value="192957" style="border:0;" title="제10조(계약) 선택/해제" onclick="thisCheckJo('192957');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192957", "@192941@192956@192957@");
+									thisAddClass("ck192957", "@192941@192956@192957@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192957', 'joHistory192957', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192957);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조(계약)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①도서는 내자구매요령 제7조 (직접구매)에 따라 직접 구매한다. </span></div><div class="hang level1"><span style="0">②도서 주문과 지급에 관한 사항은 구매 계약 체결에 따른다. </span></div><div class="hang level1"><span style="0">③국외 연속간행물, 데이터베이스, 국외 전자도서는 외자구매요령 제3조에 의거하여 구독하며, 직무권한 위임규칙에 따라 결재를 진행한다. </span></div><div class="hang level1"><span style="0">④단, 다음 각 호는 수의계약을 체결할 수 있다. </span></div><div class="ho level2"><span style="0">1. 연속간행물(전자저널 포함), 전자도서, 데이터베이스 등 전자정보원 <개정 2022. 3. 24.> </span></div><div class="ho level2"><span style="0">2. 업체가 납품하기 어려운 종류의 전문서적 </span></div><div class="ho level2"><span style="0">3. 멀티미디어 자료 </span></div><div class="ho level2"><span style="0">4. 긴급자료 </span></div><div class="ho level2"><span style="0">5. 품절 및 절판 등의 사유로 입수가 힘든 자료 </span></div><div class="none level0"><span style="0"><제9조에서 이동, 종전 제10조는 제11조로 이동 2022. 3. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="192958">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192958">
+								<label for="ck192958" title="제11조(검수) 선택/해제">
+								<input id="ck192958" type="checkbox" name="boxName" value="192958" style="border:0;" title="제11조(검수) 선택/해제" onclick="thisCheckJo('192958');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192958", "@192941@192956@192958@");
+									thisAddClass("ck192958", "@192941@192956@192958@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192958', 'joHistory192958', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192958);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조(검수)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">납품된 자료는 도서관에서 검수한다. </span></div><div class="none level0"><span style="0"><제10조에서 이동, 종전 제11조는 제12조로 이동 2022. 3. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000018" name="000018"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="192959">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192959">
+								<label for="ck192959" title="제12조(등록) 선택/해제">
+								<input id="ck192959" type="checkbox" name="boxName" value="192959" style="border:0;" title="제12조(등록) 선택/해제" onclick="thisCheckJo('192959');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192959", "@192941@192956@192959@");
+									thisAddClass("ck192959", "@192941@192956@192959@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192959', 'joHistory192959', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192959);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조(등록)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①구입 자료는 자료의 종류에 따라 등록한다. </span></div><div class="hang level1"><span style="0">②수증 및 교환으로 입수된 자료는 제8조 수증 자료 선정기준에 따라 그 이용가치가 인정될 때에 한하여 등록한다. </span></div><div class="none level0"><span style="0"><제11조에서 이동, 종전 제12조는 제13조로 이동 2022. 3. 24.> </span></div><div class="none level0"><span style="0"> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="19" name="19"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p192960">
+						<label for ="ck192960" title="제 7 장 기타 자료의 처리 선택/해제">
+						<input id="ck192960" type="checkbox" value="192960" style="border: 0;" title="제 7 장 기타 자료의 처리 선택/해제" onclick="thisCheckJo('192960');"/>
+						</label>
+					제 7 장 기타 자료의 처리</div>			
+					<script type="text/javascript">
+						thisAddDapth("p192960", "@192941@192960@@");
+						thisAddClass("ck192960", "@192941@192960@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000020" name="000020"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="192961">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192961">
+								<label for="ck192961" title="제13조(연구 도서) 선택/해제">
+								<input id="ck192961" type="checkbox" name="boxName" value="192961" style="border:0;" title="제13조(연구 도서) 선택/해제" onclick="thisCheckJo('192961');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192961", "@192941@192960@192961@");
+									thisAddClass("ck192961", "@192941@192960@192961@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192961', 'joHistory192961', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192961);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조(연구 도서)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">도서관 규정 제9조 제3항에 따라 정산과제(N계정) 또는 사업비(A계정)로 구입한 자료는 다음 각 호에 한하여 등록한다. <개정 2022. 3. 24.> </span></div><div class="ho level2"><span style="0">1. 정가 기준 국내도서는 권당 10만 원 이상, 국외도서는 권당 $200 이상 </span></div><div class="ho level2"><span style="0">2. 사전, 복사본, 매뉴얼, 편람, 연구보고서, 전자도서 등은 제외 </span></div><div class="none level0"><span style="0"><제12조에서 이동, 종전 제13조는 제14조로 이동 2022. 3. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000021" name="000021"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="192962">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192962">
+								<label for="ck192962" title="제14조(학위논문) 선택/해제">
+								<input id="ck192962" type="checkbox" name="boxName" value="192962" style="border:0;" title="제14조(학위논문) 선택/해제" onclick="thisCheckJo('192962');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192962", "@192941@192960@192962@");
+									thisAddClass("ck192962", "@192941@192960@192962@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192962', 'joHistory192962', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192962);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조(학위논문)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①사무분장 요령 제17조의 3(교학기획팀) 13호에 의하여 교학기획팀으로부터 이관된 본교 졸업생의 학위논문은 인쇄논문과 전자논문으로 구분하여 관리한다. <개정 2022. 3. 24.> </span></div><div class="hang level1"><span style="0">②1권은 등록 후 열람하게 하고, 1권은 보존을 위하여 별도 보관한다. </span></div><div class="hang level1"><span style="0">③도서관법 제20조(도서관자료의 납본)와 국회도서관법 제7조(도서관자료의 납본 등)에 따라 국립중앙도서관과 국회도서관에 각각 납본한다. </span></div><div class="none level0"><span style="0"><제13조에서 이동, 종전 제14조는 제15조로 이동 2022. 3. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000022" name="000022"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="192963">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192963">
+								<label for="ck192963" title="제15조(연구보고서) 선택/해제">
+								<input id="ck192963" type="checkbox" name="boxName" value="192963" style="border:0;" title="제15조(연구보고서) 선택/해제" onclick="thisCheckJo('192963');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192963", "@192941@192960@192963@");
+									thisAddClass("ck192963", "@192941@192960@192963@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192963', 'joHistory192963', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192963);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조(연구보고서)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①사무분장 요령 제37조의4(연구관리팀) 1호에 의하여 연구관리팀으로부터 이관된 연구보고서를 인쇄보고서와 전자보고서로 구분하여 관리한다. <개정 2022. 3. 24.> </span></div><div class="hang level1"><span style="0">②연구보고서가 다권일 경우, 1권은 등록 후 열람하게 하고, 1권은 보존을 위하여 별도 보관한다. <개정 2022. 3. 24.> </span></div><div class="none level0"><span style="0"><제14조에서 이동, 종전 제15조는 제16조로 이동 2022. 3. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000023" name="000023"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="192964">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192964">
+								<label for="ck192964" title="제16조(기타 자료) 선택/해제">
+								<input id="ck192964" type="checkbox" name="boxName" value="192964" style="border:0;" title="제16조(기타 자료) 선택/해제" onclick="thisCheckJo('192964');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192964", "@192941@192960@192964@");
+									thisAddClass("ck192964", "@192941@192960@192964@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192964', 'joHistory192964', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192964);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조(기타 자료)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">학술대회 및 세미나 자료집, 회의자료 등 회색 문헌은 발행 주체의 명성과 수록정보 내용을 기준으로 선별ㆍ수집하여 등록한다. </span></div><div class="none level0"><span style="0"><제15조에서 이동, 종전 제16조는 제17조로 이동 2022. 3. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="24" name="24"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p192965">
+						<label for ="ck192965" title="제 8 장 자료선정위원회 선택/해제">
+						<input id="ck192965" type="checkbox" value="192965" style="border: 0;" title="제 8 장 자료선정위원회 선택/해제" onclick="thisCheckJo('192965');"/>
+						</label>
+					제 8 장 자료선정위원회</div>			
+					<script type="text/javascript">
+						thisAddDapth("p192965", "@192941@192965@@");
+						thisAddClass("ck192965", "@192941@192965@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000025" name="000025"></a>
+				<a id="c017000000" name="c017000000"></a>
+				<div class="JO" id="192966">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192966">
+								<label for="ck192966" title="제17조(기능) 선택/해제">
+								<input id="ck192966" type="checkbox" name="boxName" value="192966" style="border:0;" title="제17조(기능) 선택/해제" onclick="thisCheckJo('192966');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192966", "@192941@192965@192966@");
+									thisAddClass("ck192966", "@192941@192965@192966@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192966', 'joHistory192966', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192966);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제17조(기능)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">자료의 선정ㆍ구입 업무를 보다 원활하게 수행하고 도서관 장서의 균형 있는 발전을 위해 자료선정위원회(이하 위원회)를 둘 수 있다. </span></div><div class="none level0"><span style="0"><제16조에서 이동, 종전 제17조는 제18조로 이동 2022. 3. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000026" name="000026"></a>
+				<a id="c018000000" name="c018000000"></a>
+				<div class="JO" id="192967">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192967">
+								<label for="ck192967" title="제18조(구성 등) 선택/해제">
+								<input id="ck192967" type="checkbox" name="boxName" value="192967" style="border:0;" title="제18조(구성 등) 선택/해제" onclick="thisCheckJo('192967');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192967", "@192941@192965@192967@");
+									thisAddClass("ck192967", "@192941@192965@192967@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192967', 'joHistory192967', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192967);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제18조(구성 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①위원회 위원은 위원장을 포함하여 5인 내외로 구성한다. </span></div><div class="ho level2"><span style="0">1. 위원장은 당연직으로 학술정보운영팀장이 수행한다. </span></div><div class="ho level2"><span style="0">2. 위원은 선임직으로 도서관 직원 중 위원장이 임명한다. </span></div><div class="hang level1"><span style="0">②위원의 임기는 2년으로 하되 연임할 수 있다. </span></div><div class="hang level1"><span style="0">③위원회 간사는 장서개발업무를 담당하는 직원으로 위원장이 임명한다. </span></div><div class="none level0"><span style="0"><제17조에서 이동, 종전 제18조는 제19조로 이동 2022. 3. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000027" name="000027"></a>
+				<a id="c019000000" name="c019000000"></a>
+				<div class="JO" id="192968">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192968">
+								<label for="ck192968" title="제19조(역할) 선택/해제">
+								<input id="ck192968" type="checkbox" name="boxName" value="192968" style="border:0;" title="제19조(역할) 선택/해제" onclick="thisCheckJo('192968');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192968", "@192941@192965@192968@");
+									thisAddClass("ck192968", "@192941@192965@192968@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192968', 'joHistory192968', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192968);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제19조(역할)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">위원회에서는 자료의 선정, 장서 구성, 자료 구입 관련 규정 등에 관련된 자문을 한다. </span></div><div class="none level0"><span style="0"><제18조에서 이동, 종전 제19조는 제20조로 이동 2022. 3. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="28" name="28"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p192969">
+						<label for ="ck192969" title="제 9 장 자료의 분류 및 정리 <개정 , 2022. 3. 24.> 선택/해제">
+						<input id="ck192969" type="checkbox" value="192969" style="border: 0;" title="제 9 장 자료의 분류 및 정리 <개정 , 2022. 3. 24.> 선택/해제" onclick="thisCheckJo('192969');"/>
+						</label>
+					제 9 장 자료의 분류 및 정리 <개정 , 2022. 3. 24.></div>			
+					<script type="text/javascript">
+						thisAddDapth("p192969", "@192941@192969@@");
+						thisAddClass("ck192969", "@192941@192969@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000029" name="000029"></a>
+				<a id="c020000000" name="c020000000"></a>
+				<div class="JO" id="192970">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192970">
+								<label for="ck192970" title="제20조(자료의 분류) 선택/해제">
+								<input id="ck192970" type="checkbox" name="boxName" value="192970" style="border:0;" title="제20조(자료의 분류) 선택/해제" onclick="thisCheckJo('192970');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192970", "@192941@192969@192970@");
+									thisAddClass("ck192970", "@192941@192969@192970@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192970', 'joHistory192970', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192970);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제20조(자료의 분류)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">자료의 분류는 미국의회도서관 분류체계에 따른다. </span></div><div class="none level0"><span style="0"><제19조에서 이동, 종전 제20조는 제21조로 이동 2022. 3. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000030" name="000030"></a>
+				<a id="c021000000" name="c021000000"></a>
+				<div class="JO" id="192971">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192971">
+								<label for="ck192971" title="제21조(자료의 도서기호) 선택/해제">
+								<input id="ck192971" type="checkbox" name="boxName" value="192971" style="border:0;" title="제21조(자료의 도서기호) 선택/해제" onclick="thisCheckJo('192971');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192971", "@192941@192969@192971@");
+									thisAddClass("ck192971", "@192941@192969@192971@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192971', 'joHistory192971', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192971);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제21조(자료의 도서기호)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①서양서는 미국의회도서관 저자기호를 적용한다. </span></div><div class="hang level1"><span style="0">②동양서는 정필모의 한국문헌기호표를 적용한다. </span></div><div class="none level0"><span style="0"><제20조에서 이동, 종전 제21조는 제22조로 이동 2022. 3. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000031" name="000031"></a>
+				<a id="c022000000" name="c022000000"></a>
+				<div class="JO" id="192972">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192972">
+								<label for="ck192972" title="제22조(기타 자료 분류) 선택/해제">
+								<input id="ck192972" type="checkbox" name="boxName" value="192972" style="border:0;" title="제22조(기타 자료 분류) 선택/해제" onclick="thisCheckJo('192972');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192972", "@192941@192969@192972@");
+									thisAddClass("ck192972", "@192941@192969@192972@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192972', 'joHistory192972', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192972);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제22조(기타 자료 분류)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">자료의 효율적인 관리를 위하여 필요에 따라 연구보고서, 학위논문 등은 자체 분류코드 및 목록을 적용하여 데이터베이스를 구축할 수 있다. </span></div><div class="none level0"><span style="0"><제21조에서 이동, 종전 제22조는 제23조로 이동 2022. 3. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000032" name="000032"></a>
+				<a id="c023000000" name="c023000000"></a>
+				<div class="JO" id="192973">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192973">
+								<label for="ck192973" title="제23조(자료의 편목) 선택/해제">
+								<input id="ck192973" type="checkbox" name="boxName" value="192973" style="border:0;" title="제23조(자료의 편목) 선택/해제" onclick="thisCheckJo('192973');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192973", "@192941@192969@192973@");
+									thisAddClass("ck192973", "@192941@192969@192973@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=675&SEQ_HISTORY=3330&SEQ_CONTENTS=192973', 'joHistory192973', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192973);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제23조(자료의 편목)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①서양서는"영미목록규칙(AACR2)"을따르고, USMARC 포맷으로 데이터베이스를 구축한다. </span></div><div class="hang level1"><span style="0">②동양서는"한국문헌자동화목록법기술규칙"을 따르고, KORMARC 포맷으로 데이터베이스를 구축한다. </span></div><div class="none level0"><span style="0"><제22조에서 이동 2022. 3. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="33"></a>
+				<a name=""></a>
+				<div id="p192974" class="addenda" align="center">
+				<label for ="ck192974" title="부 칙<2019. 12. 24.> 선택/해제">
+				<input id="ck192974" type="checkbox" value="192974" style="border: 0;" title="부 칙<2019. 12. 24.> 선택/해제" onclick="thisCheckJo('192974');"/>
+				</label>
+				<span class="addenda">부 칙<2019. 12. 24.></span></div>
+				<div id="192974">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="34"></a>
+				<a name=""></a>
+				<div id="p192975" class="addenda" align="center">
+				<label for ="ck192975" title="부 칙 <2022. 3. 24.> 선택/해제">
+				<input id="ck192975" type="checkbox" value="192975" style="border: 0;" title="부 칙 <2022. 3. 24.> 선택/해제" onclick="thisCheckJo('192975');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 3. 24.></span></div>
+				<div id="192975">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div><div class="none"><span style="0">별표 제1호 삭제 <2022. 3. 24.> </span></div><div class="none"><span style="0">별표 제2호 삭제 <2022. 3. 24.> </span></div><div class="none"><span style="0"> </span></div><div class="none"><span style="0">별표 제3호 삭제 <2022. 3. 24.> </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

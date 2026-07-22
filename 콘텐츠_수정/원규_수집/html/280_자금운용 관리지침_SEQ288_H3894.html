@@ -1,0 +1,1240 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=288&SEQ_HISTORY=3894&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3894">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">자금운용 관리지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="254444" style="border: 0;" title="원규명 선택" /><center>자금운용 관리지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 자금운용팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="254445">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254445">
+								<label for="ck254445" title="제1조(목적) 선택/해제">
+								<input id="ck254445" type="checkbox" name="boxName" value="254445" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('254445');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254445", "@254444@254445@");
+									thisAddClass("ck254445", "@254444@254445@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=288&SEQ_HISTORY=3894&SEQ_CONTENTS=254445', 'joHistory254445', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254445);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은「<a href="javascript:golink('1', '148', 'c025000000', '', '');">회계규정」제25조</a>의 규정에 따라 한국과학기술원(이하 "KAIST"라 한다)이 보유한 자금의 원활하고 효율적인 관리를 위하여 여유자금 운용에 관한 기본원칙과 주요내용에 관한 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="254446">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254446">
+								<label for="ck254446" title="제2조(자금의 범위) 선택/해제">
+								<input id="ck254446" type="checkbox" name="boxName" value="254446" style="border:0;" title="제2조(자금의 범위) 선택/해제" onclick="thisCheckJo('254446');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254446", "@254444@254446@");
+									thisAddClass("ck254446", "@254444@254446@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=288&SEQ_HISTORY=3894&SEQ_CONTENTS=254446', 'joHistory254446', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254446);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(자금의 범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">자금은 다음 각 호에 해당하는 것으로서 KAIST가 보유하고 있는 모든 현금, 제예금, 유가증권을 그 대상으로 한다. </span></div><div class="ho level2"><span style="0">1. KAIST 운영과 관련된 현금 및 제예금 </span></div><div class="ho level2"><span style="0">2. 기타 KAIST가 보유중인 유가증권 등 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="254447">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254447">
+								<label for="ck254447" title="제3조(자금운용의 기본방향) 선택/해제">
+								<input id="ck254447" type="checkbox" name="boxName" value="254447" style="border:0;" title="제3조(자금운용의 기본방향) 선택/해제" onclick="thisCheckJo('254447');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254447", "@254444@254447@");
+									thisAddClass("ck254447", "@254444@254447@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=288&SEQ_HISTORY=3894&SEQ_CONTENTS=254447', 'joHistory254447', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254447);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(자금운용의 기본방향)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 자금운용의 안정적 수행을 위해 안정성과 수익성 및 유동성이 동시에 확보되도록 운용하되 안정성을 우선한다. </span></div><div class="hang level1"><span style="0">② 운용기관의 선정 및 자금 배분에 있어서는 자금의 용도 등을 종합적으로 고려하여 결정한다. </span></div><div class="hang level1"><span style="0">③ 정부출연금 및 정부지원금은 단기 및 확정금리상품 또는 채권형상품인 안정적 금융상품으로만 운용한다. </span></div><div class="hang level1"><span style="0">④ 자금운용은 매년 수립된 자금운용계획에 의거 운용하여야 하며, 자금운용계획의 총장 승인을 받기 전까지는 단기 및 확정금리상품 또는 채권형상품인 안정적인 금융상품으로만 운용한다. </span></div><div class="hang level1"><span style="0">⑤ 자금용담당부서는 체계적인 리스크 관리를 위해 리스크 관리업무를 매뉴얼화하고 리스크에 대해 주기적으로 검토하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="254448">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254448">
+								<label for="ck254448" title="제4조(자금의 분류) 선택/해제">
+								<input id="ck254448" type="checkbox" name="boxName" value="254448" style="border:0;" title="제4조(자금의 분류) 선택/해제" onclick="thisCheckJo('254448');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254448", "@254444@254448@");
+									thisAddClass("ck254448", "@254444@254448@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=288&SEQ_HISTORY=3894&SEQ_CONTENTS=254448', 'joHistory254448', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254448);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(자금의 분류)</td>
+							</tr>
+						</table>
+					</div>
+					<div class=""><span style="0">자금은 단기자금과 중장기자금으로 아래와 같이 분류하여 운용한다. </span></div><div class="none level0"><table cellpadding="0" cellspacing="0"><tbody><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="103"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">단기성자금 </span></p><p class="none level0" level="0" ordinal="(" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">(지불준비금) </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:justify;" width="499"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:180%;" type="none"><span style="0">ㆍ단기 집행자금에 대비하여 운용하는 자금 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:180%;" type="none"><span style="0">ㆍ3개월 미만의 운용자금 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-9pt;margin-left:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:180%;" type="none"><span style="0">ㆍ단, 중장기 운용상품 이상의 수익률이 기대되거나, 특별한 사유가 있는 경우에는 3개월 이상의 유동성 자금으로 운용할 수 있다. </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="103"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">중장기성자금 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:justify;" width="499"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:180%;" type="none"><span style="0">ㆍ운용수익 제고를 위해 3개월 이상의 중장기 투자가 가능한 자금 </span></p></td></tr></tbody></table></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="254449">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254449">
+								<label for="ck254449" title="제5조(자금의 재원 및 관리) 선택/해제">
+								<input id="ck254449" type="checkbox" name="boxName" value="254449" style="border:0;" title="제5조(자금의 재원 및 관리) 선택/해제" onclick="thisCheckJo('254449');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254449", "@254444@254449@");
+									thisAddClass("ck254449", "@254444@254449@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=288&SEQ_HISTORY=3894&SEQ_CONTENTS=254449', 'joHistory254449', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254449);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(자금의 재원 및 관리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 운용자금 재원은 정부지원 출연금 및 사업비, 연구비, 납입금, 민간출연금, 석좌기금, 발전기금 등으로 구성한다. </span></div><div class="hang level1"><span style="0">② 운용자금 관리는 일반회계와 기금을 별도계정으로 설정하고 별도 담당자를 지정하여 관리한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="254450">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254450">
+								<label for="ck254450" title="제6조(자금배분 및 투자대상 상품) 선택/해제">
+								<input id="ck254450" type="checkbox" name="boxName" value="254450" style="border:0;" title="제6조(자금배분 및 투자대상 상품) 선택/해제" onclick="thisCheckJo('254450');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254450", "@254444@254450@");
+									thisAddClass("ck254450", "@254444@254450@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=288&SEQ_HISTORY=3894&SEQ_CONTENTS=254450', 'joHistory254450', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254450);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(자금배분 및 투자대상 상품)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 자금운용시 당해연도 자금의 수입.지출 추정 및 적정유동성을 설정하되, 다음 각 호의 평가항목을 종합적으로 고려하여 자금을 배분한다. </span></div><div class="ho level2"><span style="0">1. 금융기관의 안정성 </span></div><div class="ho level2"><span style="0">2. 운용시점의 수익률 </span></div><div class="hang level1"><span style="0">② 자금별 투자가능상품을 아래와 같이 구분한다. </span><table cellpadding="0" cellspacing="0"><tbody><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="103"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">단기 및 확정 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">금리 상품 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:justify;" width="499"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:180%;" type="none"><span style="0">수시 입출금이 가능한 단기성상품과 인출시 금융기관이 제시한 확정금리를 지급 받을 수 있는 상품으로 MMT(특정금전신탁), RP(환매조건부채권), MMF(단기금융시장펀드), CD(양도성예금증서), CP(기업어음), 정기예금 등 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="103"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">채권형상품 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:justify;" width="499"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:180%;" type="none"><span style="0">국공채, 금융채, 지방채, 특수채, 회사채 등 채권에 투자하거나 공사채형수익증권 등에 투자하는 상품으로 안정성이 있으나 고수익은 기대하기 어려움 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="103"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">주식형상품 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:justify;" width="499"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:180%;" type="none"><span style="0">주식에 투자하여 투자 수익을 올릴 수 있는 수익증권 또는 뮤추얼펀드 등을 말하며, 주식 시장 및 관련 금융 시장 변동에 따라 수익률이 변하므로 원금보장이 되지 않는 상품으로 주식편입 비율에 따라 안정형펀드(주식편입 비율 30% 미만), 안정성장형펀드(주식편입비율 60% 미만), 성장형펀드(주식편입비율 60% 이상) 등 </span></p></td></tr></tbody></table></div><div class="hang level1"><span style="0">③ 주식형상품의 투자는 각 회계별로 총 운용자금의 20% 이내로 한다. </span></div><div class="hang level1"><span style="0">④ 목적성자금(기금)은 해당 관련위원회에서 별도의 운용조건을 정할 경우에는 이를 반영하여 투자한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="254451">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254451">
+								<label for="ck254451" title="제7조(금융상품 운영관리) 선택/해제">
+								<input id="ck254451" type="checkbox" name="boxName" value="254451" style="border:0;" title="제7조(금융상품 운영관리) 선택/해제" onclick="thisCheckJo('254451');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254451", "@254444@254451@");
+									thisAddClass("ck254451", "@254444@254451@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=288&SEQ_HISTORY=3894&SEQ_CONTENTS=254451', 'joHistory254451', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254451);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(금융상품 운영관리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 단기성 및 확정형상품의 투자는 투자기간, 금리, 거래조건 등을 고려하여 상품을 선택 운용한다. </span></div><div class="hang level1"><span style="0">② 채권형상품(펀드)의 투자는 투자기간, 금리 등을 고려하여 금융기관으로부터 제안서를 제출받아 상품을 선택 운용하며, 채권의 경우 투자적격업체인 A­ 이상의 회사채나 A3 이상의 기업어음에 투자한다. </span></div><div class="hang level1"><span style="0">③ 주식형상품(펀드)의 투자는 투자기간을 고려하여 금융기관으로부터 제안서를 제출받아 목표수익율 달성여부 및 안정성을 우선으로 검토한 후 투자한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="254452">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254452">
+								<label for="ck254452" title="제8조(목표 수익률 설정) 선택/해제">
+								<input id="ck254452" type="checkbox" name="boxName" value="254452" style="border:0;" title="제8조(목표 수익률 설정) 선택/해제" onclick="thisCheckJo('254452');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254452", "@254444@254452@");
+									thisAddClass("ck254452", "@254444@254452@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=288&SEQ_HISTORY=3894&SEQ_CONTENTS=254452', 'joHistory254452', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254452);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(목표 수익률 설정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 단기 및 확정형상품의 투자는 투자 당시의 시장금리에 따라 투자한다. </span></div><div class="hang level1"><span style="0">② 채권형상품의 투자는 투자기간을 고려하여 단기상품보다는 수익성이 높은 상품에 투자한다. </span></div><div class="hang level1"><span style="0">③ 주식형상품의 투자는 목표수익율을 설정하며, 매년 자금운용위원회에서 수익율을 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="254453">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254453">
+								<label for="ck254453" title="제9조(운용대상기관 선정) 선택/해제">
+								<input id="ck254453" type="checkbox" name="boxName" value="254453" style="border:0;" title="제9조(운용대상기관 선정) 선택/해제" onclick="thisCheckJo('254453');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254453", "@254444@254453@");
+									thisAddClass("ck254453", "@254444@254453@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=288&SEQ_HISTORY=3894&SEQ_CONTENTS=254453', 'joHistory254453', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254453);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조(운용대상기관 선정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">금융권별 자금 예탁대상기관은 다음 각 호와 같다. </span></div><div class="ho level2"><span style="0">1. 은행법에 의해 설립된 은행, 특별법에 의해 설립된 특수은행, 우체국 </span></div><div class="ho level2"><span style="0">2. 증권거래법에 의한 증권회사 및 증권금융회사 </span></div><div class="ho level2"><span style="0">3. 종합금융회사에 관한 법률에 의한 종합금융회사 </span></div><div class="ho level2"><span style="0">4. 신탁업법에 의한 신탁회사와 간접투자자산운용업법에 의한 자산운용회사 및 투자자문회사 </span></div><div class="ho level2"><span style="0">5. 기타 신용협동조합, 저축은행 등은 자금운용 대상기관에서 제외 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="254454">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254454">
+								<label for="ck254454" title="제10조(연도별 자금운용계획 수립) 선택/해제">
+								<input id="ck254454" type="checkbox" name="boxName" value="254454" style="border:0;" title="제10조(연도별 자금운용계획 수립) 선택/해제" onclick="thisCheckJo('254454');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254454", "@254444@254454@");
+									thisAddClass("ck254454", "@254444@254454@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=288&SEQ_HISTORY=3894&SEQ_CONTENTS=254454', 'joHistory254454', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254454);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조(연도별 자금운용계획 수립)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 자금운용담당 부서장은 효율적인 자금운용을 위하여 자금운용위원회 심의를 거쳐 연도별로 자금운용계획을 수립하여야 한다. </span></div><div class="hang level1"><span style="0">② 자금운용위원회 심의를 거친 자금운용계획은 총장의 승인을 받아 확정된다. </span></div><div class="hang level1"><span style="0">③ 제1항의 자금운용계획에는 다음 각 호의 사항이 포함되어야 한다. </span></div><div class="ho level2"><span style="0">1. 자금운용 원칙 및 기본방향 </span></div><div class="ho level2"><span style="0">2. 현재 자금운용 현황 </span></div><div class="ho level2"><span style="0">3. 전년도 자금운용 실적 </span></div><div class="ho level2"><span style="0">4. 당해연도 자금수급 현황 </span></div><div class="ho level2"><span style="0">5. 재원별 세부운용 계획 </span></div><div class="ho level2"><span style="0">6. 주식형상품에 대한 목표수익율 설정 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="254455">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254455">
+								<label for="ck254455" title="제11조(자금운용위원회 설치 및 기능) 선택/해제">
+								<input id="ck254455" type="checkbox" name="boxName" value="254455" style="border:0;" title="제11조(자금운용위원회 설치 및 기능) 선택/해제" onclick="thisCheckJo('254455');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254455", "@254444@254455@");
+									thisAddClass("ck254455", "@254444@254455@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=288&SEQ_HISTORY=3894&SEQ_CONTENTS=254455', 'joHistory254455', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254455);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조(자금운용위원회 설치 및 기능)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 자금의 효율적인 운용 및 관리를 위하여 자금운용위원회(이하 "위원회"라 한다)를 설치ㆍ운영하며 위원회는 다음 각 호의 사항에 대하여 심의ㆍ의결한다. </span></div><div class="ho level2"><span style="0">1. 연간 자금운용계획 수립에 관한 사항 </span></div><div class="ho level2"><span style="0">2. 금융자산 배분에 관한 사항 </span></div><div class="ho level2"><span style="0">3. 자금운용 및 투자에 관한 사항 </span></div><div class="ho level2"><span style="0">4. 목표수익율 설정에 관한 사항 </span></div><div class="ho level2"><span style="0">5. 리스크 관리에 관한 사항 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="254456">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254456">
+								<label for="ck254456" title="제12조(위원회 구성) 선택/해제">
+								<input id="ck254456" type="checkbox" name="boxName" value="254456" style="border:0;" title="제12조(위원회 구성) 선택/해제" onclick="thisCheckJo('254456');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254456", "@254444@254456@");
+									thisAddClass("ck254456", "@254444@254456@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=288&SEQ_HISTORY=3894&SEQ_CONTENTS=254456', 'joHistory254456', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254456);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조(위원회 구성)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 위원회는 위원장 1인을 포함한 7인 이내의 위원으로 구성한다. </span></div><div class="hang level1"><span style="0">② 위원장은 대외부총장이 되며, 위원은 내부 교직원 및 외부 금융회계전문가 2인 이상으로 위원장이 임명한다. <개정 2019. 4. 11.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="254457">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254457">
+								<label for="ck254457" title="제13조(임기) 선택/해제">
+								<input id="ck254457" type="checkbox" name="boxName" value="254457" style="border:0;" title="제13조(임기) 선택/해제" onclick="thisCheckJo('254457');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254457", "@254444@254457@");
+									thisAddClass("ck254457", "@254444@254457@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=288&SEQ_HISTORY=3894&SEQ_CONTENTS=254457', 'joHistory254457', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254457);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조(임기)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 임명직 위원의 임기는 2년으로 하되 연임할 수 있다. </span></div><div class="hang level1"><span style="0">② 임기 만료된 임명직 위원의 임기는 후임자가 선임될 때까지 기한이 연장된 것으로 본다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="254458">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254458">
+								<label for="ck254458" title="제14조(위원장의 직무) 선택/해제">
+								<input id="ck254458" type="checkbox" name="boxName" value="254458" style="border:0;" title="제14조(위원장의 직무) 선택/해제" onclick="thisCheckJo('254458');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254458", "@254444@254458@");
+									thisAddClass("ck254458", "@254444@254458@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=288&SEQ_HISTORY=3894&SEQ_CONTENTS=254458', 'joHistory254458', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254458);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조(위원장의 직무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">위원장은 위원회를 대표하고 회의를 주재하며, 위원장의 유고시에는 위원 중에서 위원장이 지명하는 위원이 그 직무를 대행한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="254459">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254459">
+								<label for="ck254459" title="제15조(위원회 소집) 선택/해제">
+								<input id="ck254459" type="checkbox" name="boxName" value="254459" style="border:0;" title="제15조(위원회 소집) 선택/해제" onclick="thisCheckJo('254459');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254459", "@254444@254459@");
+									thisAddClass("ck254459", "@254444@254459@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=288&SEQ_HISTORY=3894&SEQ_CONTENTS=254459', 'joHistory254459', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254459);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조(위원회 소집)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 위원회는 년 2회(상반기, 하반기) 개최함을 원칙으로 하며, 위원장이 필요하다고 인정할 때에는 추가로 소집할 수 있다. </span></div><div class="hang level1"><span style="0">② 위원회는 재적위원 과반수 이상의 출석과 출석위원 과반수의 찬성으로 의결한다. 다만, 가부동수일 경우에는 위원장이 결정한다. </span></div><div class="hang level1"><span style="0">③ 위원회 개최 시 회의결과에 대하여 주무부처에 보고한다. <개정 2013. 3. 23.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="254460">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254460">
+								<label for="ck254460" title="제16조(간사) 선택/해제">
+								<input id="ck254460" type="checkbox" name="boxName" value="254460" style="border:0;" title="제16조(간사) 선택/해제" onclick="thisCheckJo('254460');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254460", "@254444@254460@");
+									thisAddClass("ck254460", "@254444@254460@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=288&SEQ_HISTORY=3894&SEQ_CONTENTS=254460', 'joHistory254460', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254460);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조(간사)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 위원회에 간사 1인을 두며, 간사는 자금운용담당 부서장이 된다. </span></div><div class="hang level1"><span style="0">② 간사는 위원장의 명을 받아 위원회의 활동을 위한 제반서무를 처리하고 의사록을 작성한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000018" name="000018"></a>
+				<a id="c017000000" name="c017000000"></a>
+				<div class="JO" id="254461">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254461">
+								<label for="ck254461" title="제17조(리스크 관리) 선택/해제">
+								<input id="ck254461" type="checkbox" name="boxName" value="254461" style="border:0;" title="제17조(리스크 관리) 선택/해제" onclick="thisCheckJo('254461');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254461", "@254444@254461@");
+									thisAddClass("ck254461", "@254444@254461@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=288&SEQ_HISTORY=3894&SEQ_CONTENTS=254461', 'joHistory254461', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254461);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제17조(리스크 관리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 리스크 관리는 투자자산에 대한 포트폴리오의 건전성 유지와 안정된 목표수익 달성을 목적으로 한다. </span></div><div class="hang level1"><span style="0">② 리스크 관리 한도는 다음과 같이 정하고 관리 한도 변경은 위원회에서 정한다. </span><table cellpadding="0" cellspacing="0"><tbody><tr><td colspan="1" rowspan="2" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="97"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">구분 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="158"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">채권, 어음 </span></p></td><td colspan="3" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="309"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">주식형(주식편입 비율) </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="158"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">회사채(A-이상), </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">기업어음(A3이상) </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="105"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">30%미만 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="105"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">60%미만 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="100"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">60%이상 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="97"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">손실범위 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="158"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">2% </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="105"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">5% </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="105"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">7% </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="100"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">10% </span></p></td></tr></tbody></table></div><div class="hang level1"><span style="0">③ 투자상품이 목표수익율에 도달하면 환매하여 안정형 상품으로 전환 운용하는 것을 원칙으로 하되, 금융시장 전망, 보유 상품의 가치 및 환매 제한 기간 등을 종합적으로 고려하여 일정 기간 보유할 수 있다. <개정 2025. 3. 19.> </span></div><div class="hang level1"><span style="0">④ 투자상품이 손실범위를 넘어 원금손실이 발생하였을 경우 중도에 해지하여 안정형 상품에 재투자 하는 것을 원칙으로 하며, 위원회에 사후 보고한다. <개정 2025. 3. 19.> </span></div><div class="hang level1"><span style="0">⑤ 채권형 투자의 경우 발행기관의 영업 악화, 간접자산의 경우 편입자산의 안정성 악화 등 긴급한 상황이 발생할 때에는 자금의 안전한 보전을 위해 중도 환매할 수 있으며, 위원회에 사후 보고한다. <개정 2025. 3. 19.> </span></div><div class="hang level1"><span style="0">⑥ 해외펀드의 투자 한도는 투자시점 기준으로 총 주식형상품의 50% 이내로 제한한다. <개정 2025. 3. 19., 2026. 6. 30.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000019" name="000019"></a>
+				<a id="c018000000" name="c018000000"></a>
+				<div class="JO" id="254462">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254462">
+								<label for="ck254462" title="제18조(자금운용 실적 보고) 선택/해제">
+								<input id="ck254462" type="checkbox" name="boxName" value="254462" style="border:0;" title="제18조(자금운용 실적 보고) 선택/해제" onclick="thisCheckJo('254462');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254462", "@254444@254462@");
+									thisAddClass("ck254462", "@254444@254462@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=288&SEQ_HISTORY=3894&SEQ_CONTENTS=254462', 'joHistory254462', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254462);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제18조(자금운용 실적 보고)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 자금운용담당 부서장은 자금의 운용에 대한 운용 결과를 매월 위원장에게 보고하여야 하며, 반기실적은 위원회에 보고 하여야 한다. 다만, 주무부처에는 분기별로 보고한다. <개정 2013. 3. 23.> </span></div><div class="hang level1"><span style="0">② 자금운용담당 부서장은 자금 운용실적을 목표수익율 및 실현수익율로 구분하여 작성한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000020" name="000020"></a>
+				<a id="c019000000" name="c019000000"></a>
+				<div class="JO" id="254463">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254463">
+								<label for="ck254463" title="제19조(운용담당자의 행위준칙) 선택/해제">
+								<input id="ck254463" type="checkbox" name="boxName" value="254463" style="border:0;" title="제19조(운용담당자의 행위준칙) 선택/해제" onclick="thisCheckJo('254463');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254463", "@254444@254463@");
+									thisAddClass("ck254463", "@254444@254463@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=288&SEQ_HISTORY=3894&SEQ_CONTENTS=254463', 'joHistory254463', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254463);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제19조(운용담당자의 행위준칙)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">자금운용담당자는 자금을 관리ㆍ운용함에 있어서 다음 각 호의 사항을 준수하여야 한다. </span></div><div class="ho level2"><span style="0">1. 관계법령, 자금운용관련 제반규정 및 지침을 숙지하고 이를 준수하며, 선량한 관리자로서 주의의무를 다하여야 한다. </span></div><div class="ho level2"><span style="0">2. 주의의무를 준수하기 위하여 전문역량의 유지 및 제고를 위하여 노력하여야 하며, 투자관련 의사결정은 독립적이고 객관적인 판단에 기초하여야 한다. </span></div><div class="ho level2"><span style="0">3. 개인적인 이해관계에 의하여 직무규범에 반하거나 객관적인 업무수행을 해할 우려가 있는 경우에는 상위 의사결정 책임자에게 보고하여야 하며, 상위 의사결정 책임자는 관련자를 해당 의사결정에서 제외하는 등 필요한 조치를 취하여야 한다. </span></div><div class="ho level2"><span style="0">4. 자금운용담당자는 선량한 관리자로서의 주의 의무를 다하여 자금을 운용하여야 하며 고의 또는 중대한 과실로 손실을 발생시켰을 때에는 이에 대한 변상책임을 진다. 다만, 선량한 관리자로서의 주의를 다하였으나 천재지변 또는 불가항력의 사고가 발생한 경우에는 면책된다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="21"></a>
+				<a name=""></a>
+				<div id="p254464" class="addenda" align="center">
+				<label for ="ck254464" title="부 칙 선택/해제">
+				<input id="ck254464" type="checkbox" value="254464" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('254464');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="254464">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="hang"><span style="0">① 이 지침 제정 이전에 가입된 실적상품은 본 규정 제8조, 제17조의 적용에서 제외한다. </span></div><div class="hang"><span style="0">② 실적상품은 신규투자분부터 이 지침을 적용한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="24"></a>
+				<a name=""></a>
+				<div id="p254465" class="addenda" align="center">
+				<label for ="ck254465" title="부 칙 <법률 제11690호,  2013. 3. 23.>  (정부조직법) 선택/해제">
+				<input id="ck254465" type="checkbox" value="254465" style="border: 0;" title="부 칙 <법률 제11690호,  2013. 3. 23.>  (정부조직법) 선택/해제" onclick="thisCheckJo('254465');"/>
+				</label>
+				<span class="addenda">부 칙 <법률 제11690호,  2013. 3. 23.>  (정부조직법)</span></div>
+				<div id="254465">
+                	<div class="none"><span style="0">이 지침은 2013년 3월 23일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="25"></a>
+				<a name=""></a>
+				<div id="p254466" class="addenda" align="center">
+				<label for ="ck254466" title="부 칙 <2019. 4. 11.> 선택/해제">
+				<input id="ck254466" type="checkbox" value="254466" style="border: 0;" title="부 칙 <2019. 4. 11.> 선택/해제" onclick="thisCheckJo('254466');"/>
+				</label>
+				<span class="addenda">부 칙 <2019. 4. 11.></span></div>
+				<div id="254466">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="26"></a>
+				<a name=""></a>
+				<div id="p254467" class="addenda" align="center">
+				<label for ="ck254467" title="부 칙 <2025. 3. 19.> 선택/해제">
+				<input id="ck254467" type="checkbox" value="254467" style="border: 0;" title="부 칙 <2025. 3. 19.> 선택/해제" onclick="thisCheckJo('254467');"/>
+				</label>
+				<span class="addenda">부 칙 <2025. 3. 19.></span></div>
+				<div id="254467">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="27"></a>
+				<a name=""></a>
+				<div id="p254468" class="addenda" align="center">
+				<label for ="ck254468" title="부 칙 <2026. 6. 30.> 선택/해제">
+				<input id="ck254468" type="checkbox" value="254468" style="border: 0;" title="부 칙 <2026. 6. 30.> 선택/해제" onclick="thisCheckJo('254468');"/>
+				</label>
+				<span class="addenda">부 칙 <2026. 6. 30.></span></div>
+				<div id="254468">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

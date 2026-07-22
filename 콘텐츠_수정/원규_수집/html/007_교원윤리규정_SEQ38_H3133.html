@@ -1,0 +1,1231 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=38&SEQ_HISTORY=3133&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3133">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">교원윤리규정(GR0803)</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="171533" style="border: 0;" title="원규명 선택" /><center>교원윤리규정(GR0803)</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 교무팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="171534" style="border: 0;" title="연혁 선택" />제정  2007. 3. 17.
+						</label>
+					</div>
+					<div class="history" style="display:none;">제정  2007. 3. 17.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="171535" style="border: 0;" title="연혁 선택" />개정  2009. 4. 27.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2009. 4. 27.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="171536" style="border: 0;" title="연혁 선택" />개정 2015. 10. 22.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2015. 10. 22.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="171537" style="border: 0;" title="연혁 선택" />개정   2020. 2. 7.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정   2020. 2. 7.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="171538" style="border: 0;" title="연혁 선택" />개정  2021. 3. 11.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2021. 3. 11.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="1" name="1"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p171539">
+						<label for ="ck171539" title="제1장 총  칙 선택/해제">
+						<input id="ck171539" type="checkbox" value="171539" style="border: 0;" title="제1장 총  칙 선택/해제" onclick="thisCheckJo('171539');"/>
+						</label>
+					제1장 총  칙</div>			
+					<script type="text/javascript">
+						thisAddDapth("p171539", "@171533@171539@@");
+						thisAddClass("ck171539", "@171533@171539@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="171540">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171540">
+								<label for="ck171540" title="제1조 (목적) 선택/해제">
+								<input id="ck171540" type="checkbox" name="boxName" value="171540" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('171540');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171540", "@171533@171539@171540@");
+									thisAddClass("ck171540", "@171533@171539@171540@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=38&SEQ_HISTORY=3133&SEQ_CONTENTS=171540', 'joHistory171540', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171540);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">KAIST 교원 윤리강령(교무, 2004. 9. 1.)에 따라 사회가 요구하는 교원의 높은 사회적 의무와 윤리적 기준을 확립하기 위함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="171541">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171541">
+								<label for="ck171541" title="제2조 (대학의 명예와 이익 존중 의무) 선택/해제">
+								<input id="ck171541" type="checkbox" name="boxName" value="171541" style="border:0;" title="제2조 (대학의 명예와 이익 존중 의무) 선택/해제" onclick="thisCheckJo('171541');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171541", "@171533@171539@171541@");
+									thisAddClass("ck171541", "@171533@171539@171541@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=38&SEQ_HISTORY=3133&SEQ_CONTENTS=171541', 'joHistory171541', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171541);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (대학의 명예와 이익 존중 의무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①교원은 학문의 자유가 침해받지 않는 한도에서 대학의 명예와 이익을 존중한다. </span></div><div class="hang level1"><span style="0">②교원은 업무상 알게 된 정보와 비밀을 무단히 타에 누설하지 아니한다. </span></div><div class="hang level1"><span style="0">③교원은 대학조직의 구성원으로서 대학의 발전을 위한 제도개혁, 교육환경개선에 적극적으로 참여한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="171542">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171542">
+								<label for="ck171542" title="제3조 (규정준수의무) 선택/해제">
+								<input id="ck171542" type="checkbox" name="boxName" value="171542" style="border:0;" title="제3조 (규정준수의무) 선택/해제" onclick="thisCheckJo('171542');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171542", "@171533@171539@171542@");
+									thisAddClass("ck171542", "@171533@171539@171542@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=38&SEQ_HISTORY=3133&SEQ_CONTENTS=171542', 'joHistory171542', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171542);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (규정준수의무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①교원은 본교의 제 규정을 준수하여야 하며 높은 윤리성을 유지하여야 한다. </span></div><div class="hang level1"><span style="0">②교원은 KAIST교원으로서의 품위를 손상시키는 언행이나 비윤리적인 행위를 하지 않아야 한다. </span></div><div class="hang level1"><span style="0">③비윤리성을 판단할 때는 제 규정의 적법성과 함께 이해관계의 충돌(교원이 학교시설 또는 인적ㆍ기술적 자원을 부당하게 이용하여 개인적으로 이익을 취하는 경우 등)여부를 고려하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="5" name="5"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p171543">
+						<label for ="ck171543" title="제2장 강의 및 학생지도 선택/해제">
+						<input id="ck171543" type="checkbox" value="171543" style="border: 0;" title="제2장 강의 및 학생지도 선택/해제" onclick="thisCheckJo('171543');"/>
+						</label>
+					제2장 강의 및 학생지도</div>			
+					<script type="text/javascript">
+						thisAddDapth("p171543", "@171533@171543@@");
+						thisAddClass("ck171543", "@171533@171543@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="171544">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171544">
+								<label for="ck171544" title="제4조 (강의 및 학사관리) 선택/해제">
+								<input id="ck171544" type="checkbox" name="boxName" value="171544" style="border:0;" title="제4조 (강의 및 학사관리) 선택/해제" onclick="thisCheckJo('171544');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171544", "@171533@171543@171544@");
+									thisAddClass("ck171544", "@171533@171543@171544@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=38&SEQ_HISTORY=3133&SEQ_CONTENTS=171544', 'joHistory171544', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171544);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (강의 및 학사관리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">강의는 교원의 가장 기본적인 교육활동으로 강의의 내실을 기하며 학업 평가에 공정하며 기타 학사관련규정을 준수하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="171545">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171545">
+								<label for="ck171545" title="제5조 (학생지도) 선택/해제">
+								<input id="ck171545" type="checkbox" name="boxName" value="171545" style="border:0;" title="제5조 (학생지도) 선택/해제" onclick="thisCheckJo('171545');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171545", "@171533@171543@171545@");
+									thisAddClass("ck171545", "@171533@171543@171545@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=38&SEQ_HISTORY=3133&SEQ_CONTENTS=171545', 'joHistory171545', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171545);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (학생지도)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">교원은 학생이 자신의 잠재적 역량을 최대한 발휘할 수 있도록 격려하며 기본교양과 품성 및 전문능력과 기술을 갖추도록 지도하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="171546">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171546">
+								<label for="ck171546" title="제6조 (연구지도) 선택/해제">
+								<input id="ck171546" type="checkbox" name="boxName" value="171546" style="border:0;" title="제6조 (연구지도) 선택/해제" onclick="thisCheckJo('171546');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171546", "@171533@171543@171546@");
+									thisAddClass("ck171546", "@171533@171543@171546@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=38&SEQ_HISTORY=3133&SEQ_CONTENTS=171546', 'joHistory171546', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171546);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (연구지도)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">교원은 학생의 연구 및 논문을 성실히 지도하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="9" name="9"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p171547">
+						<label for ="ck171547" title="제3장 연  구 선택/해제">
+						<input id="ck171547" type="checkbox" value="171547" style="border: 0;" title="제3장 연  구 선택/해제" onclick="thisCheckJo('171547');"/>
+						</label>
+					제3장 연  구</div>			
+					<script type="text/javascript">
+						thisAddDapth("p171547", "@171533@171547@@");
+						thisAddClass("ck171547", "@171533@171547@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="171548">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171548">
+								<label for="ck171548" title="제7조 (기본의무) 선택/해제">
+								<input id="ck171548" type="checkbox" name="boxName" value="171548" style="border:0;" title="제7조 (기본의무) 선택/해제" onclick="thisCheckJo('171548');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171548", "@171533@171547@171548@");
+									thisAddClass("ck171548", "@171533@171547@171548@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=38&SEQ_HISTORY=3133&SEQ_CONTENTS=171548', 'joHistory171548', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171548);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (기본의무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①인류 사회에 기여할 수 있는 창의적인 연구를 수행한다. </span></div><div class="hang level1"><span style="0">②교원은 연구 및 저술활동에서 저작권 침해, 표절, 부절적한 인용, 자료의 조작 등과 같은 비윤리적이거나 불법적인 행위를 하지 않도록 한다. </span></div><div class="hang level1"><span style="0">③교원은 모든 연구에서 법률 및 학교 규정과 학계에서 권장하는 기본적인 연구윤리를 반드시 준수한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="171549">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171549">
+								<label for="ck171549" title="제8조 (연구계약) 선택/해제">
+								<input id="ck171549" type="checkbox" name="boxName" value="171549" style="border:0;" title="제8조 (연구계약) 선택/해제" onclick="thisCheckJo('171549');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171549", "@171533@171547@171549@");
+									thisAddClass("ck171549", "@171533@171547@171549@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=38&SEQ_HISTORY=3133&SEQ_CONTENTS=171549', 'joHistory171549', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171549);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (연구계약)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">교원은 연구 계약시 학교가 정한 일정한 절차와 규정을 준수한다. 특히 교원은 연구비의 수주와 집행에서 윤리적, 법적 책임과 의무를 준수한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="12" name="12"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p171550">
+						<label for ="ck171550" title="제4장 기  타 선택/해제">
+						<input id="ck171550" type="checkbox" value="171550" style="border: 0;" title="제4장 기  타 선택/해제" onclick="thisCheckJo('171550');"/>
+						</label>
+					제4장 기  타</div>			
+					<script type="text/javascript">
+						thisAddDapth("p171550", "@171533@171550@@");
+						thisAddClass("ck171550", "@171533@171550@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="171551">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171551">
+								<label for="ck171551" title="제9조 (심의) 선택/해제">
+								<input id="ck171551" type="checkbox" name="boxName" value="171551" style="border:0;" title="제9조 (심의) 선택/해제" onclick="thisCheckJo('171551');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171551", "@171533@171550@171551@");
+									thisAddClass("ck171551", "@171533@171550@171551@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=38&SEQ_HISTORY=3133&SEQ_CONTENTS=171551', 'joHistory171551', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171551);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (심의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①교원의 윤리 및 교내외 활동에 관한 일반적인 사항을 자문 또는 심의하기 위하여 교원윤리위원회를 두고, 교원윤리위원회는 자문ㆍ심의 결과를 교원인사위원회에 보고한다. <개정 2009. 4. 27.> </span></div><div class="hang level1"><span style="0">②교원윤리에 관한 시정 요구ㆍ건의 및 기타 조치에 관한 사항은 교원인사위원회에서 심의한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="171552">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171552">
+								<label for="ck171552" title="제10조 (교외활동) 선택/해제">
+								<input id="ck171552" type="checkbox" name="boxName" value="171552" style="border:0;" title="제10조 (교외활동) 선택/해제" onclick="thisCheckJo('171552');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171552", "@171533@171550@171552@");
+									thisAddClass("ck171552", "@171533@171550@171552@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=38&SEQ_HISTORY=3133&SEQ_CONTENTS=171552', 'joHistory171552', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171552);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (교외활동)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">교원의 교외 활동은 제반 규정을 준수하여야 하며, 자신의 개인적 발언이나 행동이 자신이 속한 대학ㆍ학부ㆍ학과의 의사를 대표하는 것으로 오인되지 않도록 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="171553">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171553">
+								<label for="ck171553" title="제11조 (성희롱 금지) 선택/해제">
+								<input id="ck171553" type="checkbox" name="boxName" value="171553" style="border:0;" title="제11조 (성희롱 금지) 선택/해제" onclick="thisCheckJo('171553');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171553", "@171533@171550@171553@");
+									thisAddClass("ck171553", "@171533@171550@171553@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=38&SEQ_HISTORY=3133&SEQ_CONTENTS=171553', 'joHistory171553', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171553);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조 (성희롱 금지)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">교원은 학생 또는 직원들의 성적 수치심이나 차별감을 느낄 수 있는 언행이나 관련 법령에 규정된 일체의 성희롱 행위를 하여서는 아니된다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="171554">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171554">
+								<label for="ck171554" title="제12조 (제한) 선택/해제">
+								<input id="ck171554" type="checkbox" name="boxName" value="171554" style="border:0;" title="제12조 (제한) 선택/해제" onclick="thisCheckJo('171554');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171554", "@171533@171550@171554@");
+									thisAddClass("ck171554", "@171533@171550@171554@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=38&SEQ_HISTORY=3133&SEQ_CONTENTS=171554', 'joHistory171554', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171554);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조 (제한)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①징계처분을 받은 교원은 그 처분을 받은 날부터 다음 각 호의 기간까지 보직, 위원회 위원 및 포상 등에서 제외한다. 다만, 본인의 연구분야 기술관련 위원회는 예외로 할 수 있다. <개정 2015. 10. 22., 2020. 2. 7.> </span></div><div class="ho level2"><span style="0">1. 중징계는 징계처분 집행 종료 후 12개월 </span></div><div class="ho level2"><span style="0">2. 경징계는 징계처분 집행 종료 후 6개월 </span></div><div class="hang level1"><span style="0">②제1항이 발생한 경우에는 해당 단과대학장, 학과장, 관련 위원회 위원장 및 본인에게 통보한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="171555">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171555">
+								<label for="ck171555" title="제13조 (신고 및 비밀보장) 선택/해제">
+								<input id="ck171555" type="checkbox" name="boxName" value="171555" style="border:0;" title="제13조 (신고 및 비밀보장) 선택/해제" onclick="thisCheckJo('171555');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171555", "@171533@171550@171555@");
+									thisAddClass("ck171555", "@171533@171550@171555@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=38&SEQ_HISTORY=3133&SEQ_CONTENTS=171555', 'joHistory171555', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171555);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조 (신고 및 비밀보장)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①KAIST 교원의 비윤리적 사항을 인지한 자는 즉시 해당 인사관련자에게 신고하여야 한다. </span></div><div class="hang level1"><span style="0">②신고를 받은 인사관련자는 교무처에 통보하며, 교무처는 적절한 조사를 실시하여 진상을 파악하고 필요시 교원인사위원회에 상정한다. </span></div><div class="hang level1"><span style="0">③신고자에 관한 비밀 및 신분은 보장한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000018" name="000018"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="171556">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171556">
+								<label for="ck171556" title="제14조 (준용규정) 선택/해제">
+								<input id="ck171556" type="checkbox" name="boxName" value="171556" style="border:0;" title="제14조 (준용규정) 선택/해제" onclick="thisCheckJo('171556');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171556", "@171533@171550@171556@");
+									thisAddClass("ck171556", "@171533@171550@171556@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=38&SEQ_HISTORY=3133&SEQ_CONTENTS=171556', 'joHistory171556', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171556);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조 (준용규정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">교원윤리위원회 운영 등에 관한 사항은 <a href="javascript:golink('3', '115', '','', '');">교원인사운영요령</a> 및 징계요령을 준용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="19"></a>
+				<a name=""></a>
+				<div id="p171557" class="addenda" align="center">
+				<label for ="ck171557" title="부 칙 <2007. 3. 17.> 선택/해제">
+				<input id="ck171557" type="checkbox" value="171557" style="border: 0;" title="부 칙 <2007. 3. 17.> 선택/해제" onclick="thisCheckJo('171557');"/>
+				</label>
+				<span class="addenda">부 칙 <2007. 3. 17.></span></div>
+				<div id="171557">
+                	<div class="none"><span style="0">(시행일) 이 규정은 총장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="20"></a>
+				<a name=""></a>
+				<div id="p171558" class="addenda" align="center">
+				<label for ="ck171558" title="부 칙 <2009. 4. 27.> 선택/해제">
+				<input id="ck171558" type="checkbox" value="171558" style="border: 0;" title="부 칙 <2009. 4. 27.> 선택/해제" onclick="thisCheckJo('171558');"/>
+				</label>
+				<span class="addenda">부 칙 <2009. 4. 27.></span></div>
+				<div id="171558">
+                	<div class="none"><span style="0">(시행일) 이 규정은 총장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="21"></a>
+				<a name=""></a>
+				<div id="p171559" class="addenda" align="center">
+				<label for ="ck171559" title="    부 칙 <2015. 10. 22.> (위원회설치 및 운영요령) 선택/해제">
+				<input id="ck171559" type="checkbox" value="171559" style="border: 0;" title="    부 칙 <2015. 10. 22.> (위원회설치 및 운영요령) 선택/해제" onclick="thisCheckJo('171559');"/>
+				</label>
+				<span class="addenda">    부 칙 <2015. 10. 22.> (위원회설치 및 운영요령)</span></div>
+				<div id="171559">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 요령은 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(다른 원규의 개정)</div><div class="none"><span style="0">①<a href="javascript:golink('3', '38', '','', '');">교원윤리규정</a> 중 일부를 다음과 같이 개정한다. </span></div><div class="none"><span style="0">제12조 중 "교원인사위원회"를 "교원징계위원회"로 한다. </span></div><div class="hang"><span style="0">②<a href="javascript:golink('3', '80', '','', '');">교원인사위원회 규정</a> 중 일부를 다음과 같이 개정한다. </span></div><div class="none"><span style="0">제2조 제4호 중 "포상 및 징계"를 "포상"으로 한다. </span></div><div class="none"><span style="0">제5조 중 "징계에 관한 사항에 대하여는 재적위원 3분의 2이상 출석, 재적위원 과반수의 찬성으로 의결하며,"를 삭제한다. </span></div><div class="hang"><span style="0">③<a href="javascript:golink('3', '88', '','', '');">직원인사위원회 규정</a> 중 일부를 다음과 같이 개정한다. </span></div><div class="none"><span style="0">제2조 제4호 중 "포상 및 징계"를 "포상"으로 한다. </span></div><div class="none"><span style="0">제5조 중 "다만, 징계에 관한 사항은 재적위원 3분의 2이상의 출석으로 개의하고, 재적위원 2분의 1이상의 찬성으로 의결한다"를 삭제한다. </span></div><div class="none"><span style="0">제6조 제2항을 삭제한다. </span></div><div class="hang"><span style="0">④비전임교원 임용지침 중 일부를 다음과 같이 개정한다. </span></div><div class="none"><span style="0">제10조 중 "교원인사위원회에"를 "교원징계위원회에"로 한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="24"></a>
+				<a name=""></a>
+				<div id="p171560" class="addenda" align="center">
+				<label for ="ck171560" title=" 부 칙 <2020. 2. 7.> 선택/해제">
+				<input id="ck171560" type="checkbox" value="171560" style="border: 0;" title=" 부 칙 <2020. 2. 7.> 선택/해제" onclick="thisCheckJo('171560');"/>
+				</label>
+				<span class="addenda"> 부 칙 <2020. 2. 7.></span></div>
+				<div id="171560">
+                	<div class="none"><span style="0">이 규정은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="25"></a>
+				<a name=""></a>
+				<div id="p171561" class="addenda" align="center">
+				<label for ="ck171561" title=" 부 칙 <2021. 3. 11.> 선택/해제">
+				<input id="ck171561" type="checkbox" value="171561" style="border: 0;" title=" 부 칙 <2021. 3. 11.> 선택/해제" onclick="thisCheckJo('171561');"/>
+				</label>
+				<span class="addenda"> 부 칙 <2021. 3. 11.></span></div>
+				<div id="171561">
+                	<div class="none"><span style="0">이 규정은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

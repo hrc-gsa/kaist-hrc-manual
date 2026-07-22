@@ -1,0 +1,1457 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=298&SEQ_HISTORY=3891&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3891">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">교통안전 관리지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="254377" style="border: 0;" title="원규명 선택" /><center>교통안전 관리지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 안전팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="254378">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254378">
+								<label for="ck254378" title="제1조(목적) 선택/해제">
+								<input id="ck254378" type="checkbox" name="boxName" value="254378" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('254378');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254378", "@254377@254378@");
+									thisAddClass("ck254378", "@254377@254378@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=298&SEQ_HISTORY=3891&SEQ_CONTENTS=254378', 'joHistory254378', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254378);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 한국과학기술원(이하 "과학기술원"이라 한다) 내에서 일어나는 교통상의 위험과 장해를 예방하고, 쾌적한 캠퍼스를 조성하며, 운전자와 보행자의 안전통행을 유도하기 위해 필요한 교통안전에 관한 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="254379">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254379">
+								<label for="ck254379" title="제2조(적용범위) 선택/해제">
+								<input id="ck254379" type="checkbox" name="boxName" value="254379" style="border:0;" title="제2조(적용범위) 선택/해제" onclick="thisCheckJo('254379');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254379", "@254377@254379@");
+									thisAddClass("ck254379", "@254377@254379@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=298&SEQ_HISTORY=3891&SEQ_CONTENTS=254379', 'joHistory254379', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254379);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(적용범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 과학기술원 내를 운행하는 모든 차량(오토바이와 자전거 포함)과 보행자에게 적용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="254380">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254380">
+								<label for="ck254380" title="제3조(용어의 정의) 선택/해제">
+								<input id="ck254380" type="checkbox" name="boxName" value="254380" style="border:0;" title="제3조(용어의 정의) 선택/해제" onclick="thisCheckJo('254380');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254380", "@254377@254380@");
+									thisAddClass("ck254380", "@254377@254380@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=298&SEQ_HISTORY=3891&SEQ_CONTENTS=254380', 'joHistory254380', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254380);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(용어의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침에서 사용하는 용어의 정의를 다음과 같이 한다. </span></div><div class="ho level2"><span style="0">1. "교내도로"란 사람이나 차가 다닐 수 있도록 만들어진 과학기술원 내의 도로를 말한다. </span></div><div class="ho level2"><span style="0">2. "자전거전용도로"란 자전거 또는 개인형 이동장치가 다닐 수 있도록 설치된 도로를 말한다. <개정 2021. 4. 2., 2026. 6. 30.> </span></div><div class="ho level2"><span style="0">3. "보행자전용도로"란 보행자만이 다닐 수 있도록 설치된 도로를 말한다. </span></div><div class="ho level2"><span style="0">4. "횡단보도"란 보행자가 도로를 횡단할 수 있도록 안전표지로 표시한 도로를 말한다. </span></div><div class="ho level2"><span style="0">5. "공용주차장"이라 함은 과학기술원의 구성원, 외래방문객 등이 공동으로 이용할 수 있는 주차장을 말한다. </span></div><div class="ho level2"><span style="0">6. "지정주차장"이라 함은 긴급자동차, 문서수발/하역 등 그 사용자가 특별히 지정된 주차장을 말한다. </span></div><div class="ho level2"><span style="0">7. "교원전용주차장"이라 함은 과학기술원의 특정 전임직교원만이 이용할 수 있는 주차장을 말한다. </span></div><div class="ho level2"><span style="0">8. "긴급자동차"란 본래의 긴급한 용도로 사용되고 있는 소방차와 구급차 그리고 방재센터 차량(캠퍼스폴리스 차량 포함)을 말한다. </span></div><div class="ho level2"><span style="0">9. "주차"란 운전자가 어떤 사유로 차를 계속 정지 상태에 두는 것 또는 차에서 떠나서 즉시 그 차를 운전할 수 없는 상태에 두는 것을 말한다. </span></div><div class="ho level2"><span style="0">10. "정차"란 운전자가 5분을 초과하지 아니하고 차를 정지시키는 것으로서 주차 외의 정지 상태를 말한다. </span></div><div class="ho level2"><span style="0">11. "운전"이란 도로에서 차를 그 본래의 사용방법에 따라 사용하는 것을 말한다. </span></div><div class="ho level2"><span style="0">12. "서행"이란 운전자가 차를 즉시 정지시킬 수 있는 정도의 느린 속도로 운전하는 것을 말한다. </span></div><div class="ho level2"><span style="0">13. "앞지르기"란 앞서가는 다른 차의 옆을 지나서 그 차의 앞으로 나가는 것을 말한다. </span></div><div class="ho level2"><span style="0">14. "일시정지"란 그 차의 바퀴를 일시적으로 완전히 정지시키는 것을 말한다. </span></div><div class="ho level2"><span style="0">15. "교통안전표지"란 교통안전에 필요한 주의ㆍ규제ㆍ지시 등을 표시하는 표지판이나 도로의 바닥에 표시하는 기호ㆍ문자 또는 선 등을 말한다. </span></div><div class="ho level2"><span style="0">16. 기타 이 지침에서 정의하지 않는 용어는 도로교통법 및 사회통념상 널리 받아들여지는 의미를 준용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="254381">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254381">
+								<label for="ck254381" title="제4조(업무주관) 선택/해제">
+								<input id="ck254381" type="checkbox" name="boxName" value="254381" style="border:0;" title="제4조(업무주관) 선택/해제" onclick="thisCheckJo('254381');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254381", "@254377@254381@");
+									thisAddClass("ck254381", "@254377@254381@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=298&SEQ_HISTORY=3891&SEQ_CONTENTS=254381', 'joHistory254381', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254381);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(업무주관)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①과학기술원의 교통안전관리 업무주관은 안전관리업무를 주관하는 부서에서 한다. <개정 2016.10.28.> </span></div><div class="hang level1"><span style="0">②오토바이, 이륜차, 개인형이동장치 등록 관리 업무는 학생생활팀에서 담당한다. <신설 2016.10.28. 개정 2018.1.12., 2021. 4. 2., 2026. 6. 30.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="254382">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254382">
+								<label for="ck254382" title="제5조(도로의 설치와 이용) 선택/해제">
+								<input id="ck254382" type="checkbox" name="boxName" value="254382" style="border:0;" title="제5조(도로의 설치와 이용) 선택/해제" onclick="thisCheckJo('254382');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254382", "@254377@254382@");
+									thisAddClass("ck254382", "@254377@254382@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=298&SEQ_HISTORY=3891&SEQ_CONTENTS=254382', 'joHistory254382', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254382);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(도로의 설치와 이용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 도로는 운전자와 보행자의 안전확보를 최우선으로 하여 원활한 교통흐름, 사용자 편의 등을 두루 고려하여 설치하여야 한다. </span></div><div class="hang level1"><span style="0">② 도로를 설치하고자 할 때에는 사전 교통안전관리 주관부서의 의견을 들어야 한다. </span></div><div class="hang level1"><span style="0">③ 도로에는 운전자와 보행자가 쉽게 식별할 수 있는 방법으로 교통안전표지를 설치하여야 한다. </span></div><div class="hang level1"><span style="0">④ 운전자와 보행자가 도로를 이용할 때에는 이 지침 및 도로교통법에서 정한 안전수칙을 이행하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="254383">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254383">
+								<label for="ck254383" title="제6조(주차장의 설치와 이용) 선택/해제">
+								<input id="ck254383" type="checkbox" name="boxName" value="254383" style="border:0;" title="제6조(주차장의 설치와 이용) 선택/해제" onclick="thisCheckJo('254383');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254383", "@254377@254383@");
+									thisAddClass("ck254383", "@254377@254383@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=298&SEQ_HISTORY=3891&SEQ_CONTENTS=254383', 'joHistory254383', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254383);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(주차장의 설치와 이용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 주차장은 공용주차장, 지정주차장, 교원전용주차장으로 구분하며, 모든 주차장에는 화재, 환자후송 등의 긴급상황을 대비하여 주출입구와 가장 가까운 곳에 긴급자동차가 신속히 접근할 수 있도록 최소 한 면 이상의 주차공간을 배정하여야 한다. </span></div><div class="hang level1"><span style="0">② 과학기술원에서 설치하는 주차장은 공용주차를 원칙으로 한다. 다만, 주거 및 생활보호, 학술 및 연구편의 제공 등을 위해 이용자를 제한해야 할 타당한 사유가 있을 때에는 행정관리위원회의 심의를 거쳐 행정처장이 지정주차장 또는 교원전용주차장으로 정할 수 있다. </span></div><div class="hang level1"><span style="0">③ 학과 또는 연구센터 등이 실질적으로 단독 또는 공동 점유하고 있는 장소에 교원전용주차장을 설치할 수 있다. 이 경우 이용자 구획, 표시방법 등은 해당학과 또는 연구센터의 의견을 들어 학장 또는 연구센터장(원장)이 정한다. </span></div><div class="hang level1"><span style="0">④ 지정주차장 및 교원전용주차장의 관리부서에서는 필요시 운전자, 차량번호, 출입기간 등의 명세서를 교통안전관리 업무주관부서에 제출하여 출입자 등록을 요청할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="254384">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254384">
+								<label for="ck254384" title="제7조(차량의 등록) 선택/해제">
+								<input id="ck254384" type="checkbox" name="boxName" value="254384" style="border:0;" title="제7조(차량의 등록) 선택/해제" onclick="thisCheckJo('254384');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254384", "@254377@254384@");
+									thisAddClass("ck254384", "@254377@254384@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=298&SEQ_HISTORY=3891&SEQ_CONTENTS=254384', 'joHistory254384', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254384);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(차량의 등록)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 자동차와 오토바이 운전자는 그 운전에 필요한 면허를 취득하여야 하며, 관계법령이 정하는 바에 따라 관할관청에 사용등록을 하여야 한다. 또한 운전자 본인 및 상대자의 생명과 재산보호를 위해 최소한 이상의 보험을 가입하여야 한다. </span></div><div class="hang level1"><span style="0">② 과학기술원을 출입하는 자동차 운전자는 교통안전확보, 교통현황파악 및 유지 등을 위해 교통안전관리 업무주관부서에 사용자 등록을 해야 하며, 그 대상은 다음과 같다. <개정 2016.10.28.> </span></div><div class="mok level3"><span style="0">가. 전임/비전임 교원과 직원, 연구원, 학생 </span></div><div class="mok level3"><span style="0">나. 협력업체(용역/식당/편의시설/택배 등) 종사자 </span></div><div class="mok level3"><span style="0">다. 건축, 시설, 기타 공사업체 종사자 </span></div><div class="mok level3"><span style="0">라. 업무협의 등을 위해 일정기간 한시적으로 출입하는 운전자 등 </span></div><div class="hang level1"><span style="0">③ 과학기술원을 출입하거나 원내에서 운행하는 오토바이 및 자전거 운전자는 다음과 같이 학생생활팀에 사용자 등록을 하여야 한다. <신설 2016.10.28., 개정 2018.1.12.> </span></div><div class="ho level2"><span style="0">1. 오토바이 및 자전거 등록 대상은 제2항 가호 및 다호와 같다. <신설 2016.10.28.> </span></div><div class="ho level2"><span style="0">2. 운전자는 등록시 배부한 번호판을 해당 오토바이 및 자전거에 부착하고 운행하여야 한다. <신설 2016.10.28.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="254385">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254385">
+								<label for="ck254385" title="제8조(자동차 교통안전 준수사항) 선택/해제">
+								<input id="ck254385" type="checkbox" name="boxName" value="254385" style="border:0;" title="제8조(자동차 교통안전 준수사항) 선택/해제" onclick="thisCheckJo('254385');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254385", "@254377@254385@");
+									thisAddClass("ck254385", "@254377@254385@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=298&SEQ_HISTORY=3891&SEQ_CONTENTS=254385', 'joHistory254385', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254385);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(자동차 교통안전 준수사항)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">자동차 운전자는 도로교통법과 다음의 교통안전 준수사항을 이행하여야 한다. </span></div><div class="mok level3"><span style="0">가. 운전요령 및 교통안전표지 숙지 </span></div><div class="mok level3"><span style="0">나. 과학기술원 내에서는 항상 시속 30㎞ 이내로 서행 운전 </span></div><div class="mok level3"><span style="0">다. 음주운전, 신호위반, 과속, 앞지르기 금지 </span></div><div class="mok level3"><span style="0">라. 횡단보도와 교차로에서 서행 및 보행자에 주의하여 운전 </span></div><div class="mok level3"><span style="0">마. 보행자 및 자전거 옆을 지날 때는 양보/주의운전 </span></div><div class="mok level3"><span style="0">바. 자동차 성능 주기적 점검 </span></div><div class="mok level3"><span style="0">사. 허용되지 않은 장소에 주차 금지 </span></div><div class="mok level3"><span style="0">아. 학교 전기를 무단 사용하여 개인 소유 전기자동차를 충전하는 행위 금지 <신설 2021. 4. 2.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="254386">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254386">
+								<label for="ck254386" title="제9조(오토바이 교통안전 준수사항) 선택/해제">
+								<input id="ck254386" type="checkbox" name="boxName" value="254386" style="border:0;" title="제9조(오토바이 교통안전 준수사항) 선택/해제" onclick="thisCheckJo('254386');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254386", "@254377@254386@");
+									thisAddClass("ck254386", "@254377@254386@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=298&SEQ_HISTORY=3891&SEQ_CONTENTS=254386', 'joHistory254386', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254386);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조(오토바이 교통안전 준수사항)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">오토바이 운전자는 도로교통법과 다음의 교통안전 준수사항을 이행하여야 한다. </span></div><div class="mok level3"><span style="0">가. 운전요령 및 교통안전표지 숙지 </span></div><div class="mok level3"><span style="0">나. 반드시 번호판을 부착하고, 안전모를 착용하고 운전 <개정 2026. 6. 30.> </span></div><div class="mok level3"><span style="0">다. 과학기술원 내에서는 항상 시속 30㎞ 이내로 서행 운전 </span></div><div class="mok level3"><span style="0">라. 차도가 아닌 자전거전용도로 및 보행자전용도로 진입 금지 </span></div><div class="mok level3"><span style="0">마. 횡단보도에서 운전한 상태로 횡단 금지 </span></div><div class="mok level3"><span style="0">바. 음주운전, 신호위반, 과속, 앞지르기, 지그재그운전 금지 </span></div><div class="mok level3"><span style="0">사. 횡단보도, 교차로 등에서 양보/주의운전 </span></div><div class="mok level3"><span style="0">아. 오토바이 성능 주기적 점검 </span></div><div class="mok level3"><span style="0">자. 허용되지 않은 장소에 주차 또는 보관 금지 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="254387">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254387">
+								<label for="ck254387" title="제10조(자전거 교통안전 준수사항) 선택/해제">
+								<input id="ck254387" type="checkbox" name="boxName" value="254387" style="border:0;" title="제10조(자전거 교통안전 준수사항) 선택/해제" onclick="thisCheckJo('254387');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254387", "@254377@254387@");
+									thisAddClass("ck254387", "@254377@254387@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=298&SEQ_HISTORY=3891&SEQ_CONTENTS=254387', 'joHistory254387', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254387);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조(자전거 교통안전 준수사항)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">자전거 운전자는 도로교통법과 다음의 교통안전 준수사항을 이행하여야 한다. </span></div><div class="mok level3"><span style="0">가. 주행요령 및 교통안전표지 숙지 </span></div><div class="mok level3"><span style="0">나. 반드시 보호장구(안전모, 무릎보호대 등)를 착용하고 운전 <개정 2026. 6. 30.> </span></div><div class="mok level3"><span style="0">다. 과학기술원 내에서는 항상 시속 15㎞ 이내로 서행 운전 </span></div><div class="mok level3"><span style="0">라. 주행 중 이어폰 착용 및 휴대폰 조작 금지 </span></div><div class="mok level3"><span style="0">마. 횡단보도에서는 반드시 자전거에서 내려 자전거를 잡고 도보로 횡단 </span></div><div class="mok level3"><span style="0">바. 내리막길에서는 안전하게 즉시 멈출 수 있는 속도로 천천히 주행 </span></div><div class="mok level3"><span style="0">사. 보행자 옆을 지날 때는 양보/주의운전 </span></div><div class="mok level3"><span style="0">아. 야간에는 전조등 및 후미등을 켜고 주행 </span></div><div class="mok level3"><span style="0">자. 음주주행, 신호위반, 과속 금지 </span></div><div class="mok level3"><span style="0">차. 자전거 성능 주기적 점검 </span></div><div class="mok level3"><span style="0">카. 허용되지 않은 장소에 주차 또는 보관 금지 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c010002000" name="c010002000"></a>
+				<div class="JO" id="254388">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254388">
+								<label for="ck254388" title="제10조의 2(개인형 이동장치 교통안전 준수사항) 선택/해제">
+								<input id="ck254388" type="checkbox" name="boxName" value="254388" style="border:0;" title="제10조의 2(개인형 이동장치 교통안전 준수사항) 선택/해제" onclick="thisCheckJo('254388');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254388", "@254377@254388@");
+									thisAddClass("ck254388", "@254377@254388@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=298&SEQ_HISTORY=3891&SEQ_CONTENTS=254388', 'joHistory254388', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254388);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조의 2(개인형 이동장치 교통안전 준수사항)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">개인형 이동장치 운전자는 도로교통법과 다음의 교통안전 준수사항을 이행하여야 한다. <개정 2026. 6. 30.> </span></div><div class="mok level3"><span style="0">가. 운전요령 및 교통안전표지 숙지 </span></div><div class="mok level3"><span style="0">나. 안전모는 반드시 착용하고 운전해야 하며, 손목보호대, 무릎보호대, 팔꿈치 보호대 등 기타 보호장구의 착용도 권장 <개정 2026. 6. 30.> </span></div><div class="mok level3"><span style="0">다. 2인 이상 탑승 금지 </span></div><div class="mok level3"><span style="0">라. 과학기술원 내에서는 항상 시속 15㎞ 이내로 서행 운전 </span></div><div class="mok level3"><span style="0">마. 주행 중 이어폰 착용 및 휴대폰 조작 금지 </span></div><div class="mok level3"><span style="0">바. 횡단보도에서는 반드시 개인형 이동장치에서 내려 도보로 횡단 <개정 2026. 6. 30.> </span></div><div class="mok level3"><span style="0">사. 내리막길에서는 안전하게 즉시 멈출 수 있는 속도로 천천히 주행 </span></div><div class="mok level3"><span style="0">아. 보행자 옆을 지날 때는 양보/주의 운전 </span></div><div class="mok level3"><span style="0">자. 야간에는 전조등 및 후미등을 켜고 주행 </span></div><div class="mok level3"><span style="0">차. 음주주행, 신호위반, 과속운전, 난폭운전 금지 </span></div><div class="mok level3"><span style="0">카. 지정된 장소에서만 충전 가능(실내 반입 및 실내 충전 금지) </span></div><div class="mok level3"><span style="0">타. 개인형 이동장치 성능 주기적 점검 <개정 2026. 6. 30.> </span></div><div class="mok level3"><span style="0">파. 허용되지 않은 장소에 주차 또는 보관 금지(자전거 거치 장소 주변 주차 가능) </span></div><div class=""><span style="0">[본조신설 2021. 4. 2.] </span></div><div class="none level0"><span style="0">[제목개정 2026. 6. 30.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="254389">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254389">
+								<label for="ck254389" title="제11조(보행자 교통안전 준수사항) 선택/해제">
+								<input id="ck254389" type="checkbox" name="boxName" value="254389" style="border:0;" title="제11조(보행자 교통안전 준수사항) 선택/해제" onclick="thisCheckJo('254389');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254389", "@254377@254389@");
+									thisAddClass("ck254389", "@254377@254389@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=298&SEQ_HISTORY=3891&SEQ_CONTENTS=254389', 'joHistory254389', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254389);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조(보행자 교통안전 준수사항)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">보행자는 다음의 교통안전 준수사항을 이행하여야 한다. </span></div><div class="mok level3"><span style="0">가. 보행자전용도로로 다니기 </span></div><div class="mok level3"><span style="0">나. 차도와 인도가 구분이 되어있지 않은 경우에는 항상 주위를 살피고 가급적 우측보행 </span></div><div class="mok level3"><span style="0">다. 보행 중 이어폰 착용 및 휴대폰 조작 자제 </span></div><div class="mok level3"><span style="0">라. 횡단보도에서는 우선 멈춘 후 차량진입 확인 등 주위를 살핀 다음 건너기 </span></div><div class="mok level3"><span style="0">마. 무단횡단 금지 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="254390">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254390">
+								<label for="ck254390" title="제12조(교통안전 지도단속반 운영) 선택/해제">
+								<input id="ck254390" type="checkbox" name="boxName" value="254390" style="border:0;" title="제12조(교통안전 지도단속반 운영) 선택/해제" onclick="thisCheckJo('254390');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254390", "@254377@254390@");
+									thisAddClass("ck254390", "@254377@254390@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=298&SEQ_HISTORY=3891&SEQ_CONTENTS=254390', 'joHistory254390', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254390);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조(교통안전 지도단속반 운영)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 교통안전 주관부서장은 보행자 안전확보와 원활한 교통흐름, 운전자의 교통안전 준수사항 지도 및 단속 등을 위해 지도단속반을 운영한다. </span></div><div class="hang level1"><span style="0">② 지도단속반은 캠퍼스폴리스로 편성하며, 다음 각 호의 임무를 수행한다. </span></div><div class="mok level3"><span style="0">가. 운전자와 보행자의 교통안전 준수사항 지도 </span></div><div class="mok level3"><span style="0">나. 과속, 주차위반 등 자동차 위반행위 단속 및 경고장 발부(별지 제1호) </span></div><div class="mok level3"><span style="0">다. 번호판 미부착, 안전모 미착용 등 이륜차 위반행위 단속 및 경고장 발부(별지 제2호) </span></div><div class="mok level3"><span style="0">라. 기타 교통안전에 관련한 사항 </span></div><div class="hang level1"><span style="0">③ 과학기술원 내에서 운전하거나 보행하는 모든 사람은 질서유지 및 안전확보 등을 위한 캠퍼스폴리스의 안내에 협조하고, 정당한 지시와 조치를 존중하고 마땅히 따라야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="254391">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254391">
+								<label for="ck254391" title="제13조(교통안전 교육 등) 선택/해제">
+								<input id="ck254391" type="checkbox" name="boxName" value="254391" style="border:0;" title="제13조(교통안전 교육 등) 선택/해제" onclick="thisCheckJo('254391');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254391", "@254377@254391@");
+									thisAddClass("ck254391", "@254377@254391@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=298&SEQ_HISTORY=3891&SEQ_CONTENTS=254391', 'joHistory254391', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254391);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조(교통안전 교육 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 교통안전관리 업무주관부서장은 안전경각심 제고 및 안전운행 유도 등을 위해 관계법령과 위반시 처벌기준, 사고사례 소개 등을 내용으로 하는 다음 각 호의 교육을 시행할 수 있다. </span></div><div class="mok level3"><span style="0">가. 신입생오리엔테이션 등 학생 소집교육시 일반 교통안전교육 </span></div><div class="mok level3"><span style="0">나. 오토바이 법규위반자 대상 특별 교통안전교육 </span></div><div class="hang level1"><span style="0">② 교통안전관리 업무주관부서장은 교통안전 지도단속반의 직무역량 강화를 위한 교육을 시행할 수 있다. </span></div><div class="hang level1"><span style="0">③ 제1항 내지 제2항의 교육은 그 효과를 높이기 위해 교통경찰관 등 전문가에게 위탁할 수 있다. </span></div><div class="hang level1"><span style="0">④ 교통안전관리 업무주관부서장은 사고발생이 우려되는 특별한 시기에 오토바이 위반행위 집중단속을 관할경찰서에 요청할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="254392">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254392">
+								<label for="ck254392" title="제14조(교통안전 준수사항 위반자 제재조치) 선택/해제">
+								<input id="ck254392" type="checkbox" name="boxName" value="254392" style="border:0;" title="제14조(교통안전 준수사항 위반자 제재조치) 선택/해제" onclick="thisCheckJo('254392');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254392", "@254377@254392@");
+									thisAddClass("ck254392", "@254377@254392@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=298&SEQ_HISTORY=3891&SEQ_CONTENTS=254392', 'joHistory254392', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254392);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조(교통안전 준수사항 위반자 제재조치)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 과학기술원 총장은 교통질서 확립을 통한 안전확보 및 구성원의 재산과 생명보호를 위한 적극적 조치로서 교통안전 준수사항을 위반한 자에 대해 별지 제3호와 같이 경고장 발급 등 제재조치를 취할 수 있다. 다만, 캠퍼스 내 음주운행 (자동차, 오토바이, 자전거, 개인형 이동장치, 개정 2026. 6. 30.) 적발 또는 음주운행으로 인한 사고 발생 시에는 단계별 제재를 적용하지 아니하고 즉시 3회 위반에 해당하는 제재조치를 적용한다. </span></div><div class="hang level1"><span style="0">② 제1항의 경고장 발급횟수 누산기간은 최초 발급일로부터 2년간으로 한다. </span></div><div class="hang level1"><span style="0">③ 삭제 <2026. 6. 30.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="254393">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p254393">
+								<label for="ck254393" title="제15조(수거 및 처분) 선택/해제">
+								<input id="ck254393" type="checkbox" name="boxName" value="254393" style="border:0;" title="제15조(수거 및 처분) 선택/해제" onclick="thisCheckJo('254393');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p254393", "@254377@254393@");
+									thisAddClass("ck254393", "@254377@254393@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=298&SEQ_HISTORY=3891&SEQ_CONTENTS=254393', 'joHistory254393', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(254393);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조(수거 및 처분)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 방치되는 것으로 판단되는 오토바이 및 자전거에 대해서는 1개월의 예고 기간을 거쳐 이륜차 보관소에 임시 보관하고, 보관기간이 6개월을 경과한 경우에는 불용 처분한다. <개정 2017.2.14.> </span></div><div class="hang level1"><span style="0">② 건물내 반입된 개인형 이동장치는 소유자의 동의 없이 안전관리를 주관하는 부서에서 화재·폭발 등을 예방하기 위하여 실외로 이동 조치할 수 있다. <신설 2026. 6. 30.> </span></div><div class=""><span style="0">[본조신설 2016.10.28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="18"></a>
+				<a name=""></a>
+				<div id="p254394" class="addenda" align="center">
+				<label for ="ck254394" title="부 칙<2016.1.25.> 선택/해제">
+				<input id="ck254394" type="checkbox" value="254394" style="border: 0;" title="부 칙<2016.1.25.> 선택/해제" onclick="thisCheckJo('254394');"/>
+				</label>
+				<span class="addenda">부 칙<2016.1.25.></span></div>
+				<div id="254394">
+                	<div class="none"><span style="0">이 지침은 2016년 3월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="19"></a>
+				<a name=""></a>
+				<div id="p254395" class="addenda" align="center">
+				<label for ="ck254395" title="부 칙<2016.10.28.> 선택/해제">
+				<input id="ck254395" type="checkbox" value="254395" style="border: 0;" title="부 칙<2016.10.28.> 선택/해제" onclick="thisCheckJo('254395');"/>
+				</label>
+				<span class="addenda">부 칙<2016.10.28.></span></div>
+				<div id="254395">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="20"></a>
+				<a name=""></a>
+				<div id="p254396" class="addenda" align="center">
+				<label for ="ck254396" title="부 칙<2017.2.14.> 선택/해제">
+				<input id="ck254396" type="checkbox" value="254396" style="border: 0;" title="부 칙<2017.2.14.> 선택/해제" onclick="thisCheckJo('254396');"/>
+				</label>
+				<span class="addenda">부 칙<2017.2.14.></span></div>
+				<div id="254396">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="21"></a>
+				<a name=""></a>
+				<div id="p254397" class="addenda" align="center">
+				<label for ="ck254397" title="부 칙<2018.1.12.> 선택/해제">
+				<input id="ck254397" type="checkbox" value="254397" style="border: 0;" title="부 칙<2018.1.12.> 선택/해제" onclick="thisCheckJo('254397');"/>
+				</label>
+				<span class="addenda">부 칙<2018.1.12.></span></div>
+				<div id="254397">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="22"></a>
+				<a name=""></a>
+				<div id="p254398" class="addenda" align="center">
+				<label for ="ck254398" title="부 칙<2021. 4. 2.> 선택/해제">
+				<input id="ck254398" type="checkbox" value="254398" style="border: 0;" title="부 칙<2021. 4. 2.> 선택/해제" onclick="thisCheckJo('254398');"/>
+				</label>
+				<span class="addenda">부 칙<2021. 4. 2.></span></div>
+				<div id="254398">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="23"></a>
+				<a name=""></a>
+				<div id="p254399" class="addenda" align="center">
+				<label for ="ck254399" title="부 칙 <2026. 6. 30.> 선택/해제">
+				<input id="ck254399" type="checkbox" value="254399" style="border: 0;" title="부 칙 <2026. 6. 30.> 선택/해제" onclick="thisCheckJo('254399');"/>
+				</label>
+				<span class="addenda">부 칙 <2026. 6. 30.></span></div>
+				<div id="254399">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별지 제1호] 자동차 교통법규 위반행위 경고장.hwp</span>
+						
+	                		<a href="javascript:fileDown('20328', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2026/7/upload_5510520149964010725_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별지 제2호] 이륜차 교통법규 위반행위 경고장.hwp</span>
+						
+	                		<a href="javascript:fileDown('20330', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2026/7/upload_5510520149964010725_3.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별지 제3호] 교통안전 준수사항 위반자 제재조치.hwp</span>
+						
+	                		<a href="javascript:fileDown('20332', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X5','on'); return false;"  id="X5_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X5','off'); return false;" id="X5_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X5" style="display: none;">
+								<td><img src="/lmxdata/attach/2026/7/upload_5510520149964010725_6.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

@@ -1,0 +1,1628 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=114&SEQ_HISTORY=3107&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3107">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">출자 및 연구소기업 관리규정 (RR1507)</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="170255" style="border: 0;" title="원규명 선택" /><center>출자 및 연구소기업 관리규정 (RR1507)</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 산학협력센터
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="170256" style="border: 0;" title="연혁 선택" /> 제정  2008. 12. 4.
+						</label>
+					</div>
+					<div class="history" style="display:none;"> 제정  2008. 12. 4.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="170257" style="border: 0;" title="연혁 선택" />개정  2009. 3. 23.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2009. 3. 23.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="170258" style="border: 0;" title="연혁 선택" />개정 2014. 12. 11.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2014. 12. 11.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="170259" style="border: 0;" title="연혁 선택" />개정  2017. 2. 14.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2017. 2. 14.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="170260" style="border: 0;" title="연혁 선택" />개정  2018. 3. 15.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2018. 3. 15.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="170261" style="border: 0;" title="연혁 선택" />개정 2018. 10. 25.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2018. 10. 25.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="170262" style="border: 0;" title="연혁 선택" />개정  2021. 2. 26.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2021. 2. 26.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="170263">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170263">
+								<label for="ck170263" title="제1조 (목적) 선택/해제">
+								<input id="ck170263" type="checkbox" name="boxName" value="170263" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('170263');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170263", "@170255@170263@");
+									thisAddClass("ck170263", "@170255@170263@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=114&SEQ_HISTORY=3107&SEQ_CONTENTS=170263', 'joHistory170263', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170263);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">본 규정은 한국과학기술원(이하 "카이스트"라 한다)이 보유하고 있는 지식재산권 및 노하우 등 (이하 "연구성과물"이라 한다)을 산업체 현물 출자함에 따른 제반사항을 규정하여 연구성과물의 실용화를 촉진하고, 기업화 성공률을 제고함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="170264">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170264">
+								<label for="ck170264" title="제2조 (적용범위) 선택/해제">
+								<input id="ck170264" type="checkbox" name="boxName" value="170264" style="border:0;" title="제2조 (적용범위) 선택/해제" onclick="thisCheckJo('170264');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170264", "@170255@170264@");
+									thisAddClass("ck170264", "@170255@170264@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=114&SEQ_HISTORY=3107&SEQ_CONTENTS=170264', 'joHistory170264', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170264);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (적용범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">기술출자 업무의 처리 및 관리에 관하여 관계법령, 정부 및 카이스트 관련규정, 협약 등에서 별도로 정한 경우를 제외하고는 이 규정에 의한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="170265">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170265">
+								<label for="ck170265" title="제3조 (용어의 정의) 선택/해제">
+								<input id="ck170265" type="checkbox" name="boxName" value="170265" style="border:0;" title="제3조 (용어의 정의) 선택/해제" onclick="thisCheckJo('170265');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170265", "@170255@170265@");
+									thisAddClass("ck170265", "@170255@170265@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=114&SEQ_HISTORY=3107&SEQ_CONTENTS=170265', 'joHistory170265', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170265);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (용어의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침에서 사용하는 용어의 정의는 다음 각 호와 같다. </span></div><div class="ho level2"><span style="0">1. 출자회사(기업) : 카이스트의 보유자산 중 기술, 노하우, 현물 및 현금 출자를 통하여 회사의 지분을 인수함으로써 카이스트 지분이 10% 이상 확보된 회사(기업), ‘연구개발특구의 육성에 관한 특별법'에 따라 등록된 KAIST 연구소기업, 또는 카이스트 발전재단이 출자하여 설립한 회사(기업)를 말한다. <개정 2014. 12. 11., 2018. 3. 15., 2018. 10. 25.> </span></div><div class="ho level2"><span style="0">2. 연구소기업 : 본조 1호의 출자회사(기업) 중 설립 기업의 자본금이 대덕연구개발특구등의육성에관한특별법 제2조 및 제9조에서 정한 일정률 이상의 카이스트 지분이 확보된 기업을 말한다. <개정 2014. 12. 11.> </span></div><div class="ho level2"><span style="0">3. 기술출자 : 상법 및 정부 규정 등에서 정하고 있는 현물출자 절차를 거쳐 기업체에 연구성과물을 출자하는 것을 말한다. </span></div><div class="ho level2"><span style="0">4. <개정 2009. 3. 23., 삭제 2014. 12. 11.> </span></div><div class="ho level2"><span style="0">5. 기술출자금 : 출자한 기술의 금전적 평가액으로서 출자 당시 확정된 금액을 말하며, 기술출자금의 평가는 기술출자를 통하여 카이스트가 확보하게 된 주권 수에 주권의 액면가액을 승한 금액 또는 할증이나 할인 발행의 경우 주권 수에 그 가액을 승한 금액으로 한다. </span></div><div class="ho level2"><span style="0">6. 기술개발투입금 : 출자 기술의 개발에 투입된 연구비 총액(기업체 부담 연구개발비는 제외한다)으로 정부출연금, 기금 및 카이스트 자체투입연구개발비 등을 의미하며, 정부로부터의 감면 승인 및 연구소가 감면한 경우에는 감면 후 금액을 말한다. </span></div><div class="ho level2"><span style="0">7. 기술개발투입금 초과 수입액 : 기술출자를 통한 투자 가치의 상승 등으로 기술개발투입금을 초과하여 발생되는 지분매각 수입액 및 </span><span style="color:#0000ff;"> </span><span style="0">배당소득 등을 말한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="170266">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170266">
+								<label for="ck170266" title="제4조 (사전조사 및 기술출자 의뢰) 선택/해제">
+								<input id="ck170266" type="checkbox" name="boxName" value="170266" style="border:0;" title="제4조 (사전조사 및 기술출자 의뢰) 선택/해제" onclick="thisCheckJo('170266');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170266", "@170255@170266@");
+									thisAddClass("ck170266", "@170255@170266@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=114&SEQ_HISTORY=3107&SEQ_CONTENTS=170266', 'joHistory170266', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170266);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (사전조사 및 기술출자 의뢰)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①기술출자를 추진코자 하는 기술개발책임자(연구성과물이 지식재산권인 경우는 주 발명자, 노하우기술의 경우에는 해당 기술의 연구과제책임자를 말하며, 출자 기술이 지식재산권과 노하우기술이 혼합되어 있을 경우에는 연구과제책임자를 말한다)는 기술출자를 받고자 하는 기업체(기술출자를 통해 신규 설립하는 회사를 포함한다)가 당해 연구성과물을 성공적으로 실용화할 수 있는지 여부를 판단하기 위하여 경영자의 경영능력 및 의욕 정도, 보유 기술수준, 자금력 등을 기준으로 사전 조사ㆍ분석하여야 한다. </span></div><div class="hang level1"><span style="0">②기술개발책임자는 사전조사 결과 실용화가 가능하다고 판단될 경우에는 창업원의 검토 후 기술출자 주무부서장(이하 "주무부서장"이라 한다)에게 제1항의 규정에 따른 사전조사의견을 포함한 [별표 1](기술출자의뢰서)의 양식에 의거 기술출자를 제출하여야 한다. <개정 2017. 2. 14., 2021. 2. 26.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="170267">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170267">
+								<label for="ck170267" title="제5조 (기술출자 추진) 선택/해제">
+								<input id="ck170267" type="checkbox" name="boxName" value="170267" style="border:0;" title="제5조 (기술출자 추진) 선택/해제" onclick="thisCheckJo('170267');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170267", "@170255@170267@");
+									thisAddClass("ck170267", "@170255@170267@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=114&SEQ_HISTORY=3107&SEQ_CONTENTS=170267', 'joHistory170267', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170267);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (기술출자 추진)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①기술출자를 의뢰받은 주무부서장은 카이스트의 기술출자 가능성 여부를 종합적으로 검토하고, 가능한 경우 기술출자 예정 기업체와 기술출자 조건 등에 관한 기본적인 사항을 협의한 후 기술출자 계획을 수립하여야 한다.<개정 2021. 2. 26.> </span></div><div class="hang level1"><span style="0">②주무부서장은 기술출자 계획에 대하여 기술사업화위원회의 심의 및 총장의 승인을 득한 후, 상법 및 정부규정 등에서 정하고 있는 현물출자 절차에 의거 기술출자를 추진하여야 한다.<개정 2021. 2. 26.> </span></div><div class="hang level1"><span style="0">③주무부서장은 본조 제1항에 의한 기술출자 계획 수립시 카이스트가 출자회사(기업)의 주주 등으로 참여함에 따라 발생 가능한 출자회사(기업)의 경영과 관련된 제반사항들을 포함시켜야 하며, 기술출자코자 하는 기업체와 동 내용과 관련한 기술출자약정을 체결하여야 한다. <개정 2014. 12. 11., 2021. 2. 26.> </span></div><div class="hang level1"><span style="0">④카이스트는 연구성과물의 실용화 촉진 및 기업화 성공률 제고를 위해 필요하다고 판단될 경우 기술출자 외 현금출자 등도 병행하여 추진할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="170268">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170268">
+								<label for="ck170268" title="제6조 (손해배상 약속 금지) 선택/해제">
+								<input id="ck170268" type="checkbox" name="boxName" value="170268" style="border:0;" title="제6조 (손해배상 약속 금지) 선택/해제" onclick="thisCheckJo('170268');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170268", "@170255@170268@");
+									thisAddClass("ck170268", "@170255@170268@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=114&SEQ_HISTORY=3107&SEQ_CONTENTS=170268', 'joHistory170268', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170268);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (손해배상 약속 금지)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">카이스트는 기술출자약정 체결시 제품의 실용화나 성공적인 기술활용 및 상품화와 관련하여 어떠한 손해배상도 약속하거나 예정할 수 없다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="170269">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170269">
+								<label for="ck170269" title="제7조 (기술출자금의 확정 및 기술개발투입금의 감면 등) 선택/해제">
+								<input id="ck170269" type="checkbox" name="boxName" value="170269" style="border:0;" title="제7조 (기술출자금의 확정 및 기술개발투입금의 감면 등) 선택/해제" onclick="thisCheckJo('170269');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170269", "@170255@170269@");
+									thisAddClass("ck170269", "@170255@170269@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=114&SEQ_HISTORY=3107&SEQ_CONTENTS=170269', 'joHistory170269', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170269);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (기술출자금의 확정 및 기술개발투입금의 감면 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①카이스트의 기술출자금은 해당 출자기술 개발에 투입된 연구비 총액 이상이 되도록 하여야 한다. 다만, 연구성과물에 대한 수요와 기술수명, 제품의 시장성 및 경제성, 시장 규모, 출자 조건 등을 고려하여 기술사업화위원회 심의 후 기술개발투입금을 감면할 수 있다. </span></div><div class="hang level1"><span style="0">②카이스트 기술출자금을 기술개발투입금 이하로 추진할 경우 정부 또는 카이스트 관련규정 및 협약 등에 의해 별도로 정하여진 경우에는 기술사업화위원회의 심의를 생략하고 관련 규정 또는 협약에 따라 처리한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="170270">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170270">
+								<label for="ck170270" title="제8조 (출자지분의 처분) 선택/해제">
+								<input id="ck170270" type="checkbox" name="boxName" value="170270" style="border:0;" title="제8조 (출자지분의 처분) 선택/해제" onclick="thisCheckJo('170270');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170270", "@170255@170270@");
+									thisAddClass("ck170270", "@170255@170270@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=114&SEQ_HISTORY=3107&SEQ_CONTENTS=170270', 'joHistory170270', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170270);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (출자지분의 처분)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">카이스트는 기술출자를 통해 보유하게 된 지분을 처분 가능하게 된 시점부터 1년 이내에 일시에 완전 매각하는 것을 원칙으로 한다. 다만, 필요한 경우에는 기술사업화위원회의 심의 및 총장 승인 후 보유기간의 연장과 부분 매각을 할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="170271">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170271">
+								<label for="ck170271" title="제9조 (출자지분 매각액 및 배당액의 사용) 선택/해제">
+								<input id="ck170271" type="checkbox" name="boxName" value="170271" style="border:0;" title="제9조 (출자지분 매각액 및 배당액의 사용) 선택/해제" onclick="thisCheckJo('170271');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170271", "@170255@170271@");
+									thisAddClass("ck170271", "@170255@170271@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=114&SEQ_HISTORY=3107&SEQ_CONTENTS=170271', 'joHistory170271', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170271);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (출자지분 매각액 및 배당액의 사용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">기술출자 지분 매각 및 배당으로 발생되는 수입액 중 기술개발투입금 상당액은 다음 각호와 같이 배분하며, 세부사항은 "<a href="javascript:golink('3', '105', '','', '');">기술실시계약 및 기술료 사용규정</a>"에 따른다. </span></div><div class="ho level2"><span style="0">1. 당해 기술 개발에 참여한 연구원에 대한 보상금 : 50% </span></div><div class="ho level2"><span style="0">2. 연구책임자의 소속부서(학과, 센터, KI)에 대한 보상금: 10% </span></div><div class="ho level2"><span style="0">3. 기술이전부서 관련 경비 및 기여자 보상금: 10% </span></div><div class="ho level2"><span style="0">4. 기관흡수  : 30% </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="170272">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170272">
+								<label for="ck170272" title="제10조 (보상금의 지급) 선택/해제">
+								<input id="ck170272" type="checkbox" name="boxName" value="170272" style="border:0;" title="제10조 (보상금의 지급) 선택/해제" onclick="thisCheckJo('170272');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170272", "@170255@170272@");
+									thisAddClass("ck170272", "@170255@170272@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=114&SEQ_HISTORY=3107&SEQ_CONTENTS=170272', 'joHistory170272', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170272);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (보상금의 지급)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제9조 제1호의 참여 연구원에 대한 보상금은 출자대상 연구성과물의 개발에 참여한 연구원으로서 지식재산권의 경우는 발명자로 등록된 자, 소프트웨어의 경우는 프로그램등록서에 창작자로 명기된 자로서 발명신고서 및 창작신고서에 표기된 지분에 따라 배분하며, 노하우기술의 경우에는 [별표 2](출자 및 연구소기업 보상금 배분점수 조정표)에 의하여 지급한다. <개정 2018. 10. 25.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="170273">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170273">
+								<label for="ck170273" title="제11조 (연구원에 대한 보상금의 지급시기) 선택/해제">
+								<input id="ck170273" type="checkbox" name="boxName" value="170273" style="border:0;" title="제11조 (연구원에 대한 보상금의 지급시기) 선택/해제" onclick="thisCheckJo('170273');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170273", "@170255@170273@");
+									thisAddClass("ck170273", "@170255@170273@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=114&SEQ_HISTORY=3107&SEQ_CONTENTS=170273', 'joHistory170273', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170273);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조 (연구원에 대한 보상금의 지급시기)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①연구원에 대한 보상금은 보유지분을 매각한 날 또는 배당금(현금 배당)이 입금된 날로부터 1개월 이내 지급하여야 한다. </span></div><div class="hang level1"><span style="0">②보유지분의 부분매각 등으로 기술개발투입금 초과수입액을 정확히 산정할 수 없을 경우에는 최종 보유 지분 매각 후 1개월 이내 지급하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="170274">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170274">
+								<label for="ck170274" title="제12조 (복수 기술의 공동출자) 선택/해제">
+								<input id="ck170274" type="checkbox" name="boxName" value="170274" style="border:0;" title="제12조 (복수 기술의 공동출자) 선택/해제" onclick="thisCheckJo('170274');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170274", "@170255@170274@");
+									thisAddClass("ck170274", "@170255@170274@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=114&SEQ_HISTORY=3107&SEQ_CONTENTS=170274', 'joHistory170274', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170274);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조 (복수 기술의 공동출자)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">복수의 기술을 공동출자한 경우 출자기술별 배당수입액 산정, 보유지분 매각(부분매각을 포함한다)에 따른 출자기술별 수입액 산정 등은 각각의 출자기술별 기술개발투입금 비율로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="170275">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170275">
+								<label for="ck170275" title="제13조 (현금출자 지분과 기술출자 지분과의 관계) 선택/해제">
+								<input id="ck170275" type="checkbox" name="boxName" value="170275" style="border:0;" title="제13조 (현금출자 지분과 기술출자 지분과의 관계) 선택/해제" onclick="thisCheckJo('170275');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170275", "@170255@170275@");
+									thisAddClass("ck170275", "@170255@170275@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=114&SEQ_HISTORY=3107&SEQ_CONTENTS=170275', 'joHistory170275', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170275);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조 (현금출자 지분과 기술출자 지분과의 관계)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">기술출자 후 출자회사(기업)에 증자 참여 등으로 현금출자가 이루어진 경우 출자방식별 배당수입액 산정, 보유지분 매각(부분매각을 포함한다)에 따른 출자방식별 수입액 산정, 무상증자 주식의 배분 등은 현금출자 지분율과 기술출자 지분율로 정한다. <개정 2014. 12. 11.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="170276">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170276">
+								<label for="ck170276" title="제14조 (퇴직 및 사망후의 보상) 선택/해제">
+								<input id="ck170276" type="checkbox" name="boxName" value="170276" style="border:0;" title="제14조 (퇴직 및 사망후의 보상) 선택/해제" onclick="thisCheckJo('170276');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170276", "@170255@170276@");
+									thisAddClass("ck170276", "@170255@170276@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=114&SEQ_HISTORY=3107&SEQ_CONTENTS=170276', 'joHistory170276', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170276);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조 (퇴직 및 사망후의 보상)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">지급대상자가 퇴직 또는 사망한 경우에도 제10조에 의한 보상금은 전액 지급하며, 지급대상자가 사망하였을 경우에는 법정상속인에게 지급한다. <개정 2018. 10. 25.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="170277">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170277">
+								<label for="ck170277" title="제15조 (겸임 또는 겸직 허가) 선택/해제">
+								<input id="ck170277" type="checkbox" name="boxName" value="170277" style="border:0;" title="제15조 (겸임 또는 겸직 허가) 선택/해제" onclick="thisCheckJo('170277');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170277", "@170255@170277@");
+									thisAddClass("ck170277", "@170255@170277@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=114&SEQ_HISTORY=3107&SEQ_CONTENTS=170277', 'joHistory170277', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170277);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조 (겸임 또는 겸직 허가)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">카이스트는 연구성과물의 실용화를 촉진하고 기업화 성공률을 제고하기 위하여 카이스트 교직원을 출자회사(기업)의 임ㆍ직원으로 겸임 또는 겸직 근무케 할 수 있다. 다만, 이에 대한 허가는 카이스트 직무상의 능률을 저해할 우려가 없는 경우에 한한다. <개정 2014. 12. 11.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="170278">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170278">
+								<label for="ck170278" title="제16조 (연구과제책임자 유고시 업무대행자 지명) 선택/해제">
+								<input id="ck170278" type="checkbox" name="boxName" value="170278" style="border:0;" title="제16조 (연구과제책임자 유고시 업무대행자 지명) 선택/해제" onclick="thisCheckJo('170278');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170278", "@170255@170278@");
+									thisAddClass("ck170278", "@170255@170278@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=114&SEQ_HISTORY=3107&SEQ_CONTENTS=170278', 'joHistory170278', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170278);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조 (연구과제책임자 유고시 업무대행자 지명)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">연구과제책임자가 퇴직 등으로 본 규정에서 정한 사항들을 이행할 수 없을 경우에는 총장이 임명하는 자가 연구과제책임자의 역할을 수행한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c017000000" name="c017000000"></a>
+				<div class="JO" id="170279">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170279">
+								<label for="ck170279" title="제17조 (명칭 등의 사용) 선택/해제">
+								<input id="ck170279" type="checkbox" name="boxName" value="170279" style="border:0;" title="제17조 (명칭 등의 사용) 선택/해제" onclick="thisCheckJo('170279');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170279", "@170255@170279@");
+									thisAddClass("ck170279", "@170255@170279@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=114&SEQ_HISTORY=3107&SEQ_CONTENTS=170279', 'joHistory170279', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170279);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제17조 (명칭 등의 사용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">카이스트는 출자회사(기업)가 출자기술을 사용하여 생산한 제품의 홍보에 활용하기 위하여 카이스트의 명칭 및 로고 등의 사용을 요청할 경우 카이스트에 불이익을 초래하거나, 위상을 손상시키지 않는 범위내에서 기술사업화위원회의 심의 및 총장 승인 후 이를 사용하게 할 수 있다. 이 경우 카이스트는 출자회사(기업)로부터 그 사용에 대한 대가를 받을 수 있다. <개정 2014. 12. 11.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000018" name="000018"></a>
+				<a id="c018000000" name="c018000000"></a>
+				<div class="JO" id="170280">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170280">
+								<label for="ck170280" title="제18조 (지원, 평가 및 해지) 선택/해제">
+								<input id="ck170280" type="checkbox" name="boxName" value="170280" style="border:0;" title="제18조 (지원, 평가 및 해지) 선택/해제" onclick="thisCheckJo('170280');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170280", "@170255@170280@");
+									thisAddClass("ck170280", "@170255@170280@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=114&SEQ_HISTORY=3107&SEQ_CONTENTS=170280', 'joHistory170280', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170280);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제18조 (지원, 평가 및 해지)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①카이스트는 출자회사(기업)의 사업이 원활히 진행될 수 있도록 지원하되, 매년 출자회사(기업)에 경영정보 자료 등을 요구할 수 있다. 또한 출자회사(기업)에 대해 사업평가를 실시할 수 있으며, 세부 평가계획은 총장이 따로 정한다. </span></div><div class="hang level1"><span style="0">②출자회사(기업)가 특별한 사유 없이 자료 제출에 응하지 않거나, 제1항의 사업평가결과에 의거 현저히 문제가 있거나, 대표이사 또는 주 사업영역이 변경되거나, 카이스트에 불명예 또는 불이익을 끼칠 경우, 관련된 협약 및 계약을 해지할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000019" name="000019"></a>
+				<a id="c019000000" name="c019000000"></a>
+				<div class="JO" id="170281">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170281">
+								<label for="ck170281" title="제19조 (세부사항의 규정) 선택/해제">
+								<input id="ck170281" type="checkbox" name="boxName" value="170281" style="border:0;" title="제19조 (세부사항의 규정) 선택/해제" onclick="thisCheckJo('170281');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170281", "@170255@170281@");
+									thisAddClass("ck170281", "@170255@170281@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=114&SEQ_HISTORY=3107&SEQ_CONTENTS=170281', 'joHistory170281', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170281);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제19조 (세부사항의 규정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정에서 정하지 아니한 세부사항은 총장이 따로 정한다. </span></div><div class="none level0"><span style="0">[제18조에서 이동 <2014. 12. 11.>] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="20"></a>
+				<a name=""></a>
+				<div id="p170282" class="addenda" align="center">
+				<label for ="ck170282" title="부 칙 <제정 2008. 12. 4.> 선택/해제">
+				<input id="ck170282" type="checkbox" value="170282" style="border: 0;" title="부 칙 <제정 2008. 12. 4.> 선택/해제" onclick="thisCheckJo('170282');"/>
+				</label>
+				<span class="addenda">부 칙 <제정 2008. 12. 4.></span></div>
+				<div id="170282">
+                	<div class="hang"><span style="0">①(시행일) 이 규정은 총장의 승인을 얻은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 규정의 시행이전에 처리된 사항은 이 규정에 의한 것으로 본다. </span></div><div class="hang"><span style="0">③(다른 규정의 폐지) <a href="javascript:golink('3', '598', '','', '');">출자회사 관리규정</a>은 이 규정의 시행일부터 이를 폐지한다. </span></div><div class="hang"><span style="0">④(다른 규정의 개정) <a href="javascript:golink('1', '95', 'c037000000', '', '');">원규관리요령 제37조</a>에 의한 별표 제9호 중 ‘<a href="javascript:golink('3', '598', '','', '');">출자회사 관리규정</a>'을 삭제하고, 기술사업화팀에 ‘<a href="javascript:golink('3', '114', '','', '');">출자 및 연구소기업 관리규정</a>'을 신설한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="21"></a>
+				<a name=""></a>
+				<div id="p170283" class="addenda" align="center">
+				<label for ="ck170283" title="부 칙 <개정 2009. 3. 23.> 선택/해제">
+				<input id="ck170283" type="checkbox" value="170283" style="border: 0;" title="부 칙 <개정 2009. 3. 23.> 선택/해제" onclick="thisCheckJo('170283');"/>
+				</label>
+				<span class="addenda">부 칙 <개정 2009. 3. 23.></span></div>
+				<div id="170283">
+                	<div class="none"><span style="0">(시행일) 이 규정은 총장의 승인을 얻은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="22"></a>
+				<a name=""></a>
+				<div id="p170284" class="addenda" align="center">
+				<label for ="ck170284" title="  부 칙 <개정 2014. 12. 11.> 선택/해제">
+				<input id="ck170284" type="checkbox" value="170284" style="border: 0;" title="  부 칙 <개정 2014. 12. 11.> 선택/해제" onclick="thisCheckJo('170284');"/>
+				</label>
+				<span class="addenda">  부 칙 <개정 2014. 12. 11.></span></div>
+				<div id="170284">
+                	<div class="none"><span style="0">이 규정은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="23"></a>
+				<a name=""></a>
+				<div id="p170285" class="addenda" align="center">
+				<label for ="ck170285" title="  부 칙<2017. 2. 14.> 선택/해제">
+				<input id="ck170285" type="checkbox" value="170285" style="border: 0;" title="  부 칙<2017. 2. 14.> 선택/해제" onclick="thisCheckJo('170285');"/>
+				</label>
+				<span class="addenda">  부 칙<2017. 2. 14.></span></div>
+				<div id="170285">
+                	<div class="none"><span style="0">이 규정은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="24"></a>
+				<a name=""></a>
+				<div id="p170286" class="addenda" align="center">
+				<label for ="ck170286" title="  부 칙<2018. 3. 15.> 선택/해제">
+				<input id="ck170286" type="checkbox" value="170286" style="border: 0;" title="  부 칙<2018. 3. 15.> 선택/해제" onclick="thisCheckJo('170286');"/>
+				</label>
+				<span class="addenda">  부 칙<2018. 3. 15.></span></div>
+				<div id="170286">
+                	<div class="none"><span style="0">이 규정은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="25"></a>
+				<a name=""></a>
+				<div id="p170287" class="addenda" align="center">
+				<label for ="ck170287" title="  부 칙<2018. 10. 25.> 선택/해제">
+				<input id="ck170287" type="checkbox" value="170287" style="border: 0;" title="  부 칙<2018. 10. 25.> 선택/해제" onclick="thisCheckJo('170287');"/>
+				</label>
+				<span class="addenda">  부 칙<2018. 10. 25.></span></div>
+				<div id="170287">
+                	<div class="none"><span style="0">이 규정은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="26"></a>
+				<a name=""></a>
+				<div id="p170288" class="addenda" align="center">
+				<label for ="ck170288" title="  부 칙<2021. 2. 26.> 선택/해제">
+				<input id="ck170288" type="checkbox" value="170288" style="border: 0;" title="  부 칙<2021. 2. 26.> 선택/해제" onclick="thisCheckJo('170288');"/>
+				</label>
+				<span class="addenda">  부 칙<2021. 2. 26.></span></div>
+				<div id="170288">
+                	<div class="none"><span style="0">이 규정은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제1호] 기술출자 의뢰서.hwp</span>
+						
+	                		<a href="javascript:fileDown('14330', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2021/3/upload_6956623536810306891_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제2호] 출자 및 연구소기업 보상금 배분점수 조정표 .hwp</span>
+						
+	                		<a href="javascript:fileDown('14332', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2021/3/upload_6956623536810306891_3.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

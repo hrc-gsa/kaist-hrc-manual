@@ -1,0 +1,324 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=240&SEQ_HISTORY=1790&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="1790">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">겸무연구원 연구활동비 지급기준</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="115045" style="border: 0;" title="원규명 선택" /><center>겸무연구원 연구활동비 지급기준</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 연구정책전략팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="115046">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p115046">
+								<label for="ck115046" title="제1조 (목적) 선택/해제">
+								<input id="ck115046" type="checkbox" name="boxName" value="115046" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('115046');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p115046", "@115045@115046@");
+									thisAddClass("ck115046", "@115045@115046@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=240&SEQ_HISTORY=1790&SEQ_CONTENTS=115046', 'joHistory115046', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(115046);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 겸무연구원 연구활동비 지급에 관한 세부사항을 정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="115047">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p115047">
+								<label for="ck115047" title="제2조 (지급기준) 선택/해제">
+								<input id="ck115047" type="checkbox" name="boxName" value="115047" style="border:0;" title="제2조 (지급기준) 선택/해제" onclick="thisCheckJo('115047');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p115047", "@115045@115047@");
+									thisAddClass("ck115047", "@115045@115047@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=240&SEQ_HISTORY=1790&SEQ_CONTENTS=115047', 'joHistory115047', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(115047);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (지급기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①보상적 성격에 따른 요소 : 겸무연구활동을 겸무로 인하여 추가로 요구되는 노력, 정신적 부담 및 책임의 량에 따라 SUB 책임겸무, 일반적 연구활동, 자문 및 기존 정보자료 제공의 3요소로 구분하며, 이에 따라 연구활동비를 3등급으로 구분하여 지급한다. </span></div><div class="hang level1"><span style="0">②연구성과 기대기여도에 따른 요소 : 연구성과에의 기여도를 각 겸무연구 업무별로 예측, 평가하고 이를 등급으로 분류한다는 것은 거의 불가능하므로 겸무연구원의 해당 분야에 대한 experience에 따라 기여도에 차이가 있다는 가정하에 experience의 객관적 기준인 교원의 직급분류에 따라 연구성과 기대기여도를 분류하여 연구활동비를 교수, 부교수, 조교수로 구분하여 지급한다 </span></div><div class="hang level1"><span style="0">③현재 1항과 2항에 의하여 결정되는 연구활동비는 최고 기준액으로 하되 실행예산의 범위내 및 겸무연구원 기본급여의 30/100의 범위내에서 지급토록 한다. </span></div><div class="hang level1"><span style="0">④겸무연구활동비 최고 기준액 </span></div><div class="none level0"><table cellpadding="0" cellspacing="0"><tbody><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:justify;" width="143"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">기여도요소 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">보상적요소 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:center;" width="117"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">교      수 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:center;" width="117"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">부  교  수 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:center;" width="117"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">조  교  수 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:justify;" width="143"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:200%;" type="none"><span style="0">SUB 책임겸무 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:200%;" type="none"><span style="0">일반적 연구활동 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:200%;" type="none"><span style="0">자문 및 기존정보 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:200%;" type="none"><span style="0">자료제공 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:center;" width="117"><p class="hang level1" level="1" ordinal="①" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:200%;" type="hang"><span style="0">①16만원이내 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;text-indent:13pt;margin-left:-12pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:200%;" type="none"><span style="0">14만원이내 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;text-indent:12pt;margin-left:-11pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:200%;" type="none"><span style="0">12만원이내 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;text-indent:12pt;margin-left:-11pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:200%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:center;" width="117"><p class="hang level1" level="1" ordinal="②" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:200%;" type="hang"><span style="0">②13만원이내 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;text-indent:14pt;margin-left:-13pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:200%;" type="none"><span style="0">11만원이내 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;text-indent:18pt;margin-left:-17pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:200%;" type="none"><span style="0">7만원이내 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;text-indent:18pt;margin-left:-17pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:200%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:center;" width="117"><p class="hang level1" level="1" ordinal="③" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:200%;" type="hang"><span style="0">③11만원이내 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;text-indent:19pt;margin-left:-18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:200%;" type="none"><span style="0">9만원이내 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;text-indent:18pt;margin-left:-17pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:200%;" type="none"><span style="0">7만원이내 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;text-indent:18pt;margin-left:-17pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:200%;" type="none"><span style="0"> </span></p></td></tr></tbody></table></div><div class="none level0"><span style="0">※ 상기 ①, ②, ③의 금액은 교원직급별 평균급여의 30/100에 상당하는 금액임. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="3"></a>
+				<a name=""></a>
+				<div id="p115048" class="addenda" align="center">
+				<label for ="ck115048" title="부 칙 선택/해제">
+				<input id="ck115048" type="checkbox" value="115048" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('115048');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="115048">
+                	<div class="none"><span style="0">(시행일) 본 겸무연구활동비 지급기준은 1981년 9월 1일부터 시행함. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

@@ -1,0 +1,1594 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3122">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">학위검증위원회 규정</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="171120" style="border: 0;" title="원규명 선택" /><center>학위검증위원회 규정</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 교무팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="1" name="1"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p171121">
+						<label for ="ck171121" title="제1장 총칙 선택/해제">
+						<input id="ck171121" type="checkbox" value="171121" style="border: 0;" title="제1장 총칙 선택/해제" onclick="thisCheckJo('171121');"/>
+						</label>
+					제1장 총칙</div>			
+					<script type="text/javascript">
+						thisAddDapth("p171121", "@171120@171121@@");
+						thisAddClass("ck171121", "@171120@171121@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="171122">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171122">
+								<label for="ck171122" title="제1조(목적) 선택/해제">
+								<input id="ck171122" type="checkbox" name="boxName" value="171122" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('171122');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171122", "@171120@171121@171122@");
+									thisAddClass("ck171122", "@171120@171121@171122@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171122', 'joHistory171122', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171122);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정은 한국과학기술원 학위검증위원회(이하 "위원회"라 한다)의 구성 및 운영에 관한 기본적인 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="171123">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171123">
+								<label for="ck171123" title="제2조(용어의 정의) 선택/해제">
+								<input id="ck171123" type="checkbox" name="boxName" value="171123" style="border:0;" title="제2조(용어의 정의) 선택/해제" onclick="thisCheckJo('171123');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171123", "@171120@171121@171123@");
+									thisAddClass("ck171123", "@171120@171121@171123@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171123', 'joHistory171123', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171123);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(용어의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정에서 사용하는 용어의 정의는 다음과 같다. </span></div><div class="ho level2"><span style="0">1. 학위검증이라 함은 검증대상자의 채용, 입학, 기타의 과정에서 검증대상자가 제출한 해외학위의 진정성을 객관적 절차에 따라 확인하는 활동을 말한다. </span></div><div class="ho level2"><span style="0">2. 학위의 진정성 이란 검증대상자가 소지하였다고 주장하는 학위가 정확하게 법적으로 유효한 기관이 발급한 학위로서, 검증대상자가 해당기관으로부터 정당한 절차를 거쳐 해당학위를 수여받은 사실이 틀림이 없다는 사실을 해당기관 등으로부터 확인할 수 있는 것을 말한다. </span></div><div class="ho level2"><span style="0">3. 전 2항의 학위의 진정성에는 해당 교육기관의 적법성(설립의 신고, 인가, 승인여부)여부, 정부 또는 기타 기관으로부터 인증 또는 인정(accreditatiom or recognition)여부를 포함한다. 단, 인증 또는 인정에 관한 명확한 판단 기준이 없는 경우에는 해당국의 통상적인 관례, 전문가의 소견을 들어 위원회가 판단한다. </span></div><div class="ho level2"><span style="0">4. 검증 대상자라 함은 재직 중인 교직원, 신규 교직원 임용 후보자, 입학생(편입과 재입학 포함), 재학생 및 졸업생 등에 대하여 제보 또는 위원회 등에서 학위검증의 필요성이 제기된 자를 말한다. </span></div><div class="ho level2"><span style="0">5. 1차 조사라 함은 학위취득에 관한 기본적인 사실관계를 문서로 확인하는 절차를 의미한다. </span></div><div class="ho level2"><span style="0">6. 2차 조사라 함은 1차 조사를 바탕으로 또는 검증위원회의 의결로 제2차 조사위원회를 구성하여 학위취득의 사실관계 여부를 검증하는 공식적인 조사 및 판단을 의미한다. </span></div><div class="ho level2"><span style="0">7. 학위조회 서비스라 함은 정부에서 인정한 기관 및 민간단체 등에서 검증대상자가 보고한 학위에 대한 기본적인 사실관계를 확인해주는 것을 말한다. </span></div><div class="ho level2"><span style="0">8. 조사결과에 따른 조치(후속조치)라 함은 학위검증 결과에 따라 검증대상자의 임용취소, 입학취소 기타 공사법상의 합당한 조치를 취하는 것을 말한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="171124">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171124">
+								<label for="ck171124" title="제3조(학위검증의 사유) 선택/해제">
+								<input id="ck171124" type="checkbox" name="boxName" value="171124" style="border:0;" title="제3조(학위검증의 사유) 선택/해제" onclick="thisCheckJo('171124');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171124", "@171120@171121@171124@");
+									thisAddClass("ck171124", "@171120@171121@171124@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171124', 'joHistory171124', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171124);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(학위검증의 사유)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">학위검증의 사유는 다음 각 호의 사항에 대한 제보, 문제의 제기, 또는 의혹이 있거나, 기타 검증이 필요한 경우를 말한다. </span></div><div class="ho level2"><span style="0">1. 해당 대학에서 학위를 취득한 사실이 없음에도 불구하고, 학위를 취득한 것으로 이력서 및 각종 문서에 허위 사실을 기재하여 제출한 것 </span></div><div class="ho level2"><span style="0">2. 연구부정행위 등의 사유로 학위가 취소된 경우에 이를 알거나 알 수 있었음에도 불구하고 알리지 않고 사용한 것 </span></div><div class="ho level2"><span style="0">3. 위조 또는 변조된 학위기를 입학, 채용 등 기타의 목적으로 사용한 것 </span></div><div class="ho level2"><span style="0">4. 해당국가에서 적법하거나 인정된 방법에 의하여 발급되지 않은 학위를 사용한 것 </span></div><div class="ho level2"><span style="0">5. 해당 학위를 수여받을 자격이 없는 자가 기망 등의 방법으로 수여받은 학위를 사용한 것 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="5" name="5"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p171125">
+						<label for ="ck171125" title="제2장 학위검증위원회 운영 선택/해제">
+						<input id="ck171125" type="checkbox" value="171125" style="border: 0;" title="제2장 학위검증위원회 운영 선택/해제" onclick="thisCheckJo('171125');"/>
+						</label>
+					제2장 학위검증위원회 운영</div>			
+					<script type="text/javascript">
+						thisAddDapth("p171125", "@171120@171125@@");
+						thisAddClass("ck171125", "@171120@171125@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="171126">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171126">
+								<label for="ck171126" title="제4조(기능) 선택/해제">
+								<input id="ck171126" type="checkbox" name="boxName" value="171126" style="border:0;" title="제4조(기능) 선택/해제" onclick="thisCheckJo('171126');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171126", "@171120@171125@171126@");
+									thisAddClass("ck171126", "@171120@171125@171126@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171126', 'joHistory171126', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171126);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(기능)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">위원회는 검증대상자의 학위검증과 관련된 다음 각 호의 사항을 심의·의결한다. </span></div><div class="ho level2"><span style="0">1. 제9조의 규정에 의한 1차 및 2차 조사 수행에 관한 사항 </span></div><div class="ho level2"><span style="0">2. 제10조의 규정에 의한 제2차 조사위원회의 조사결과의 승인에 관한 사항 </span></div><div class="ho level2"><span style="0">3. 제23조의 규정에 의한 재심의 요청의 처리에 관한 사항 </span></div><div class="ho level2"><span style="0">4. 제보자 보호를 위한 조치에 관한 사항 </span></div><div class="ho level2"><span style="0">5. 학위검증 절차의 개선에 관한 사항 </span></div><div class="ho level2"><span style="0">6. 기타 위원장이 부의하는 사항 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="171127">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171127">
+								<label for="ck171127" title="제5조(구성 등) 선택/해제">
+								<input id="ck171127" type="checkbox" name="boxName" value="171127" style="border:0;" title="제5조(구성 등) 선택/해제" onclick="thisCheckJo('171127');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171127", "@171120@171125@171127@");
+									thisAddClass("ck171127", "@171120@171125@171127@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171127', 'joHistory171127', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171127);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(구성 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 위원회는 교학부총장, 각 단과대학장, 교무처장, 입학처장으로 한다. </span></div><div class="hang level1"><span style="0">② 위원회의 위원은 총장이 임명한다. </span></div><div class="hang level1"><span style="0">③ 위원회 위원의 임기는 2년으로 하되, 임기 기간 중 결원이 발생하여 새로운 위원이 임명된 경우 그 위원의 임기는 전임위원의 잔여임기로 한다. </span></div><div class="hang level1"><span style="0">④ 위원장은 교학부총장으로하고, 부위원장은 위원 중에서 위원장이 지명한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="171128">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171128">
+								<label for="ck171128" title="제6조(위원장 등의 직무) 선택/해제">
+								<input id="ck171128" type="checkbox" name="boxName" value="171128" style="border:0;" title="제6조(위원장 등의 직무) 선택/해제" onclick="thisCheckJo('171128');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171128", "@171120@171125@171128@");
+									thisAddClass("ck171128", "@171120@171125@171128@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171128', 'joHistory171128', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171128);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(위원장 등의 직무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 위원장은 위원회를 대표하고, 위원회의 운영을 총괄하며, 회의를 주재한다. </span></div><div class="hang level1"><span style="0">② 위원장은 제10조의 제2차 조사위원회 위원을 임명한다. </span></div><div class="hang level1"><span style="0">③ 부위원장은 위원장을 보좌하고 위원장이 부득이한 사유로 직무를 수행할 수 없을 때 그의 직무를 대행한다. </span></div><div class="hang level1"><span style="0">④ 위원회의 원활한 운영을 위하여 제8조의 전문위원 중 1인을 간사로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="171129">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171129">
+								<label for="ck171129" title="제7조(회의) 선택/해제">
+								<input id="ck171129" type="checkbox" name="boxName" value="171129" style="border:0;" title="제7조(회의) 선택/해제" onclick="thisCheckJo('171129');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171129", "@171120@171125@171129@");
+									thisAddClass("ck171129", "@171120@171125@171129@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171129', 'joHistory171129', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171129);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(회의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 위원장은 위원회의 회의를 소집하고, 그 의장이 된다. </span></div><div class="hang level1"><span style="0">② 회의는 재적위원 과반수 출석과 출석위원 3분의 2이상의 찬성으로 의결한다. </span></div><div class="hang level1"><span style="0">③ 회의는 비공개를 원칙으로 하되, 필요한 경우 위원이 아닌 자를 참석시켜 의견을 개진하게 할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="171130">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171130">
+								<label for="ck171130" title="제8조(전문위원) 선택/해제">
+								<input id="ck171130" type="checkbox" name="boxName" value="171130" style="border:0;" title="제8조(전문위원) 선택/해제" onclick="thisCheckJo('171130');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171130", "@171120@171125@171130@");
+									thisAddClass("ck171130", "@171120@171125@171130@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171130', 'joHistory171130', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171130);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(전문위원)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 위원회의 각종 업무를 지원하기 위하여 전문위원을 둘 수 있다. </span></div><div class="hang level1"><span style="0">② 전문위원은 관련부서인 교무팀, 인사팀, 학적팀, 입학전형팀 및 대학원입학팀의 부서장으로 한다. <개정 2013. 9. 1> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="11" name="11"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p171131">
+						<label for ="ck171131" title="제3장 학위검증 선택/해제">
+						<input id="ck171131" type="checkbox" value="171131" style="border: 0;" title="제3장 학위검증 선택/해제" onclick="thisCheckJo('171131');"/>
+						</label>
+					제3장 학위검증</div>			
+					<script type="text/javascript">
+						thisAddDapth("p171131", "@171120@171131@@");
+						thisAddClass("ck171131", "@171120@171131@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="171132">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171132">
+								<label for="ck171132" title="제9조(학위검증 절차) 선택/해제">
+								<input id="ck171132" type="checkbox" name="boxName" value="171132" style="border:0;" title="제9조(학위검증 절차) 선택/해제" onclick="thisCheckJo('171132');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171132", "@171120@171131@171132@");
+									thisAddClass("ck171132", "@171120@171131@171132@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171132', 'joHistory171132', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171132);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조(학위검증 절차)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 위원회는 검증대상자의 학위취득 관련 보고의 진실성여부를 조사할 수 있으며, 해외학위 취득에 대하여는 최소한 1회 이상의 조사를 실시하여야 한다. </span></div><div class="hang level1"><span style="0">② 제1항에 의하여 이루어지는 1차 조사는 정부에서 인정한 기관 및 민간단체의 학위조회 서비스로 갈음할 수 있다. </span></div><div class="hang level1"><span style="0">③ 제2항에 의하여 이루어지는 제1차 조사의 경우에는 본교 총장의 판단에 따라 위원회를 개최하지 않고, 교원의 학위검증은 교무팀에, 직원의 학위검증은 인사팀에, 학사과정 신입생의 학위검증은 입학사정관실에, 석ㆍ박사과정 신입생의 학위검증은 대학원 및 외국인학생선발팀(학적팀 협조)에 학위검증 업무를 각각 위임한다. </span></div><div class="hang level1"><span style="0">④ 제보자의 추가 제보가 있을 경우 또는 위원회에서 2차 조사의 필요가 있다고 인정된 경우 2차 조사를 실시할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="171133">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171133">
+								<label for="ck171133" title="제10조(제2차 조사위원회) 선택/해제">
+								<input id="ck171133" type="checkbox" name="boxName" value="171133" style="border:0;" title="제10조(제2차 조사위원회) 선택/해제" onclick="thisCheckJo('171133');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171133", "@171120@171131@171133@");
+									thisAddClass("ck171133", "@171120@171131@171133@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171133', 'joHistory171133', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171133);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조(제2차 조사위원회)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 위원회는 제2차 조사가 필요하다고 결정한 때에는 7인 이상의 위원으로 제2차 조사위원회를 구성하며, 위원장은 위원 중에서 호선한다. </span></div><div class="hang level1"><span style="0">② 제2차 조사위원회의 위원은 당해분야에 전문적인 지식 및 경험이 풍부한 자를 4인 이상 포함하며, 전문성과 객관성을 가진 외부 인사를 2인 이상 위촉한다. </span></div><div class="hang level1"><span style="0">③ 당해 조사 사안과 이해갈등관계가 있는 자는 제2차 조사위원회에 포함시켜서는 아니 된다. </span></div><div class="hang level1"><span style="0">④ 제보자가 있을 경우 조사 착수 이전에 제보자에게 조사위원 명단을 알려야 하며, 제보자가 조사위원 기피에 관한 정당한 이의를 제기할 경우 이를 수용하여야 한다. </span></div><div class="hang level1"><span style="0">⑤ 제2차 조사위원회의 개별적인 조사활동 수행 시 필요한 구체적인 지침 등은 위원장이 위원회의 의결을 거쳐 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="171134">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171134">
+								<label for="ck171134" title="제11조(제보방법) 선택/해제">
+								<input id="ck171134" type="checkbox" name="boxName" value="171134" style="border:0;" title="제11조(제보방법) 선택/해제" onclick="thisCheckJo('171134');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171134", "@171120@171131@171134@");
+									thisAddClass("ck171134", "@171120@171131@171134@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171134', 'joHistory171134', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171134);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조(제보방법)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 제보자는 위원장 및 위원회 간사에게 구술, 서면, 전자우편 및 기타 가능한 모든 방법으로 제보할 수 있다. </span></div><div class="hang level1"><span style="0">② 제보는 실명으로 하는 것을 원칙으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="171135">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171135">
+								<label for="ck171135" title="제12조(기피ㆍ제척ㆍ회피) 선택/해제">
+								<input id="ck171135" type="checkbox" name="boxName" value="171135" style="border:0;" title="제12조(기피ㆍ제척ㆍ회피) 선택/해제" onclick="thisCheckJo('171135');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171135", "@171120@171131@171135@");
+									thisAddClass("ck171135", "@171120@171131@171135@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171135', 'joHistory171135', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171135);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조(기피ㆍ제척ㆍ회피)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 검증대상자 또는 제보자는 위원에게 심의ㆍ의결의 공정을 기대하기 어려운 사정이 있는 때에는 그 이유를 밝혀 기피를 신청할 수 있다. </span></div><div class="hang level1"><span style="0">② 위원은 당해 안건과 직접적인 이해관계가 있는 때에는 그 안건의 심의ㆍ의결에 관여할 수 없다. </span></div><div class="hang level1"><span style="0">③ 위원은 제1항 또는 제2항의 사유가 있는 때에는 위원장의 동의를 얻어 회피할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="171136">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171136">
+								<label for="ck171136" title="제13조(절차적 권리의 보장) 선택/해제">
+								<input id="ck171136" type="checkbox" name="boxName" value="171136" style="border:0;" title="제13조(절차적 권리의 보장) 선택/해제" onclick="thisCheckJo('171136');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171136", "@171120@171131@171136@");
+									thisAddClass("ck171136", "@171120@171131@171136@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171136', 'joHistory171136', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171136);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조(절차적 권리의 보장)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">위원회는 검증과정에서 제기된 어떠한 사실에 대해서도 검증대상자에게 의견을 제출하거나 해명할 기회를 부여하여야 하며, 관련 절차를 사전에 알려주어야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="171137">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171137">
+								<label for="ck171137" title="제14조(조사 착수 및 기간) 선택/해제">
+								<input id="ck171137" type="checkbox" name="boxName" value="171137" style="border:0;" title="제14조(조사 착수 및 기간) 선택/해제" onclick="thisCheckJo('171137');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171137", "@171120@171131@171137@");
+									thisAddClass("ck171137", "@171120@171131@171137@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171137', 'joHistory171137', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171137);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조(조사 착수 및 기간)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 위원회가 2차 조사의 필요성을 인정한 경우, 그 필요성을 인정한 날로부터 30일 이내에 제2차 조사위원회를 구성하고, 조사에 착수하여야 한다. </span></div><div class="hang level1"><span style="0">② 제2차 조사위원회는 판정을 포함하여 조사 시작일로부터 90일 이내에 검증절차를 완료하도록 하여야 한다. </span></div><div class="hang level1"><span style="0">③ 제2차 조사위원회는 제2항의 기간 내에 조사를 완료할 수 없다고 판단할 경우 위원회에 그 사유를 설명하고 서면으로 기간연장을 요청하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000018" name="000018"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="171138">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171138">
+								<label for="ck171138" title="제15조(출석 및 자료제출 요구) 선택/해제">
+								<input id="ck171138" type="checkbox" name="boxName" value="171138" style="border:0;" title="제15조(출석 및 자료제출 요구) 선택/해제" onclick="thisCheckJo('171138');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171138", "@171120@171131@171138@");
+									thisAddClass("ck171138", "@171120@171131@171138@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171138', 'joHistory171138', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171138);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조(출석 및 자료제출 요구)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 제2차 조사위원회는 검증대상자·제보자 및 참고인에 대하여 진술을 위한 출석을 요구할 수 있으며, 이 경우 검증대상자는 반드시 응하여야 한다. </span></div><div class="hang level1"><span style="0">② 제2차 조사위원회는 검증대상자에게 자료의 제출을 요구할 수 있으며, 검증대상자는 정당한 사유가 없는 한 조사위원회가 요구한 자료를 제출하여야 한다. </span></div><div class="hang level1"><span style="0">③ 검증대상자가 제①항 내지 ②항의 조사에 응하지 않는 경우 위원회의 결정으로 제적, 면직, 징계, 학위취소 및 임용거부 등을 총장에게 건의할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000019" name="000019"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="171139">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171139">
+								<label for="ck171139" title="제16조(판정) 선택/해제">
+								<input id="ck171139" type="checkbox" name="boxName" value="171139" style="border:0;" title="제16조(판정) 선택/해제" onclick="thisCheckJo('171139');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171139", "@171120@171131@171139@");
+									thisAddClass("ck171139", "@171120@171131@171139@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171139', 'joHistory171139', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171139);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조(판정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 제2차 조사위원회는 이의제기 또는 변론의 내용을 토대로 합의를 통해 조사내용 및 결과를 확정한다. </span></div><div class="hang level1"><span style="0">② 조사내용 및 결과에 합의가 이루어지지 않을 경우 표결로 결정할 수 있으며, 이 경우 재적위원 과반수의 출석과 출석위원 3분의 2 이상의 찬성으로 의결한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000020" name="000020"></a>
+				<a id="c017000000" name="c017000000"></a>
+				<div class="JO" id="171140">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171140">
+								<label for="ck171140" title="제17조(조사 결과보고서의 제출) 선택/해제">
+								<input id="ck171140" type="checkbox" name="boxName" value="171140" style="border:0;" title="제17조(조사 결과보고서의 제출) 선택/해제" onclick="thisCheckJo('171140');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171140", "@171120@171131@171140@");
+									thisAddClass("ck171140", "@171120@171131@171140@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171140', 'joHistory171140', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171140);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제17조(조사 결과보고서의 제출)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 제2차 조사위원회는 판정 후 10일 이내에 최종조사 결과보고서(이하 "최종보고서"라 한다)를 위원회에 제출하여야 한다. </span></div><div class="hang level1"><span style="0">② 최종 보고서에는 다음 각 호의 사항이 포함되어야 한다. </span></div><div class="ho level2"><span style="0">1. 검증대상자의 신원정보 </span></div><div class="ho level2"><span style="0">2. 검증 대상자의 학위취득 사실여부 </span></div><div class="ho level2"><span style="0">3. 관련 증거 및 증인 </span></div><div class="ho level2"><span style="0">4. 조사결과에 대한 검증대상자 및 제보자의 이의제기 또는 변론 내용과 그에 대한 처리 결과 </span></div><div class="ho level2"><span style="0">5. 조사위원 명단 </span></div><div class="ho level2"><span style="0">6. 기타 필요한 사항 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000021" name="000021"></a>
+				<a id="c018000000" name="c018000000"></a>
+				<div class="JO" id="171141">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171141">
+								<label for="ck171141" title="제18조(조건부 신규임용 및 입학허가) 선택/해제">
+								<input id="ck171141" type="checkbox" name="boxName" value="171141" style="border:0;" title="제18조(조건부 신규임용 및 입학허가) 선택/해제" onclick="thisCheckJo('171141');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171141", "@171120@171131@171141@");
+									thisAddClass("ck171141", "@171120@171131@171141@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171141', 'joHistory171141', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171141);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제18조(조건부 신규임용 및 입학허가)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 학위검증의 장기화 등으로 인하여 검증대상자의 교육, 연구 및 학습활동에 장애가 있을 것으로 판단되는 경우 위원회는 조건부로 검증대상자의 신규임용 및 입학을 허가할 것을 총장에게 건의할 수 있다. </span></div><div class="hang level1"><span style="0">② 학위취득이 허위라고 판정된 경우 위원회는 제적, 면직, 징계, 학위취소 및 임용거부 등을 총장에게 건의할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000022" name="000022"></a>
+				<a id="c019000000" name="c019000000"></a>
+				<div class="JO" id="171142">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171142">
+								<label for="ck171142" title="제19조(제보자와 검증대상자의 권리보호 및 비밀엄수) 선택/해제">
+								<input id="ck171142" type="checkbox" name="boxName" value="171142" style="border:0;" title="제19조(제보자와 검증대상자의 권리보호 및 비밀엄수) 선택/해제" onclick="thisCheckJo('171142');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171142", "@171120@171131@171142@");
+									thisAddClass("ck171142", "@171120@171131@171142@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171142', 'joHistory171142', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171142);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제19조(제보자와 검증대상자의 권리보호 및 비밀엄수)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 위원회는 어떠한 경우에도 제보자의 신원을 직·간접적으로 노출시켜서는 아니 되며, 제보자의 보호를 위해 반드시 필요한 경우가 아니면 조사결과 보고서에 제보자의 성명 기타 인적사항을 포함시켜서는 안된다. </span></div><div class="hang level1"><span style="0">② 위원회는 제보자가 학위검증 관련 제보를 이유로 징계 등 신분상 불이익, 근무조건상의 차별, 부당한 압력 또는 위해 등을 받은 경우 피해를 원상회복하거나 제보자가 필요로 하는 조치 등을 취하여야 한다. </span></div><div class="hang level1"><span style="0">③ 위원회는 학위검증이 완료될 때까지 검증대상자의 명예나 권리가 침해되지 않도록 주의하여야 하며, 검증대상자의 학위의 진정성이 판명된 경우 검증대상자의 명예회복을 위해 노력하여야 한다. </span></div><div class="hang level1"><span style="0">④ 제보·조사·심의·의결 및 건의조치 등 검증과 관련된 일체의 사항은 비밀로 하며, 조사에 직·간접적으로 참여한 자 및 총장과 관계 교직원은 조사 및 직무수행 과정에서 취득한 모든 정보에 대하여 누설하여서는 아니 된다. 다만 합리적인 이유가 있는 경우 위원회의 의결을 거쳐 공개할 수 있다.<개정 2021. 3. 11.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000023" name="000023"></a>
+				<a id="c020000000" name="c020000000"></a>
+				<div class="JO" id="171143">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171143">
+								<label for="ck171143" title="제20조(비공개 원칙 및 정보공개청구권) 선택/해제">
+								<input id="ck171143" type="checkbox" name="boxName" value="171143" style="border:0;" title="제20조(비공개 원칙 및 정보공개청구권) 선택/해제" onclick="thisCheckJo('171143');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171143", "@171120@171131@171143@");
+									thisAddClass("ck171143", "@171120@171131@171143@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171143', 'joHistory171143', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171143);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제20조(비공개 원칙 및 정보공개청구권)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 제19조에 따른 최종보고서는 비공개를 원칙으로 하되, 검증대상자 및 제보자는 최종보고서의 열람 및 복사를 요구할 수 있다. </span></div><div class="hang level1"><span style="0">② 위원회는 제보자 보호 등 합리적인 이유가 있는 경우를 제외하고는 이에 응하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000024" name="000024"></a>
+				<a id="c021000000" name="c021000000"></a>
+				<div class="JO" id="171144">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171144">
+								<label for="ck171144" title="제21조(조사결과에 따른 조치) 선택/해제">
+								<input id="ck171144" type="checkbox" name="boxName" value="171144" style="border:0;" title="제21조(조사결과에 따른 조치) 선택/해제" onclick="thisCheckJo('171144');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171144", "@171120@171131@171144@");
+									thisAddClass("ck171144", "@171120@171131@171144@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171144', 'joHistory171144', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171144);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제21조(조사결과에 따른 조치)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 위원회는 제2차 조사위원회로부터 최종 조사결과 보고서를 제출 받은 후 7일 이내에 최종보고서의 승인 여부를 결정하여야 한다. </span></div><div class="hang level1"><span style="0">② 위원회는 검증대상자의 학위취득이 허위라는 제2차 조사위원회의 최종 보고서를 승인한 때에는 총장에게 징계 및 이에 상당한 제재조치를 건의하여야 한다. </span></div><div class="hang level1"><span style="0">③ 위원회는 본교 구성원이 고의 또는 중대한 과실로 당해 주장이나 증언에 반하는 사실을 간과하여 진실에 어긋나는 제보를 하였을 때에는 총장에게 이에 상응한 징계조치를 건의할 수 있다. </span></div><div class="hang level1"><span style="0">④ 제2항의 규정에 의한 상당한 제재조치 및 제4항의 규정에 의한 징계에 관한 세부사항은 따로 정한다. </span></div><div class="hang level1"><span style="0">⑤ 학위검증과 관련된 기록물은 조사완료 후 5년간 보관하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000025" name="000025"></a>
+				<a id="c022000000" name="c022000000"></a>
+				<div class="JO" id="171145">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171145">
+								<label for="ck171145" title="제22조(결과의 통지) 선택/해제">
+								<input id="ck171145" type="checkbox" name="boxName" value="171145" style="border:0;" title="제22조(결과의 통지) 선택/해제" onclick="thisCheckJo('171145');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171145", "@171120@171131@171145@");
+									thisAddClass("ck171145", "@171120@171131@171145@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171145', 'joHistory171145', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171145);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제22조(결과의 통지)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 위원회는 제1차 조사결과를 완료한 후 5일 이내에 학위검증결과를 검증대상자에게 통보하여야 한다. </span></div><div class="hang level1"><span style="0">②위원회는 제2차 조사위원회의 조사결과에 대한 위원회의 결정을 서면으로 작성하여 지체 없이 검증대상자 및 제보자에게 통지하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000026" name="000026"></a>
+				<a id="c023000000" name="c023000000"></a>
+				<div class="JO" id="171146">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171146">
+								<label for="ck171146" title="제23조(재심의) 선택/해제">
+								<input id="ck171146" type="checkbox" name="boxName" value="171146" style="border:0;" title="제23조(재심의) 선택/해제" onclick="thisCheckJo('171146');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171146", "@171120@171131@171146@");
+									thisAddClass("ck171146", "@171120@171131@171146@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171146', 'joHistory171146', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171146);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제23조(재심의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 검증대상자 또는 제보자는 위원회의 결정에 불복이 있을 경우 결정을 통지받은 날부터 30일 이내에 위원회에 이유를 기재하여 서면으로 재심의를 요청할 수 있다. </span></div><div class="hang level1"><span style="0">② 위원회는 재심의 요청이 있을 경우 10일 이내에 재심의 여부를 결정하고, 이를 서면으로 검증대상자 및 제보자에게 지체 없이 알려야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="27" name="27"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p171147">
+						<label for ="ck171147" title="제4장 보칙 선택/해제">
+						<input id="ck171147" type="checkbox" value="171147" style="border: 0;" title="제4장 보칙 선택/해제" onclick="thisCheckJo('171147');"/>
+						</label>
+					제4장 보칙</div>			
+					<script type="text/javascript">
+						thisAddDapth("p171147", "@171120@171147@@");
+						thisAddClass("ck171147", "@171120@171147@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000028" name="000028"></a>
+				<a id="c024000000" name="c024000000"></a>
+				<div class="JO" id="171148">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171148">
+								<label for="ck171148" title="제24조(경비) 선택/해제">
+								<input id="ck171148" type="checkbox" name="boxName" value="171148" style="border:0;" title="제24조(경비) 선택/해제" onclick="thisCheckJo('171148');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171148", "@171120@171147@171148@");
+									thisAddClass("ck171148", "@171120@171147@171148@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171148', 'joHistory171148', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171148);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제24조(경비)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">본교는 위원회의 운영에 필요한 경비를 예산의 범위 내에서 지급할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000029" name="000029"></a>
+				<a id="c025000000" name="c025000000"></a>
+				<div class="JO" id="171149">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p171149">
+								<label for="ck171149" title="제25조(운영세칙) 선택/해제">
+								<input id="ck171149" type="checkbox" name="boxName" value="171149" style="border:0;" title="제25조(운영세칙) 선택/해제" onclick="thisCheckJo('171149');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p171149", "@171120@171147@171149@");
+									thisAddClass("ck171149", "@171120@171147@171149@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=103&SEQ_HISTORY=3122&SEQ_CONTENTS=171149', 'joHistory171149', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(171149);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제25조(운영세칙)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">위원회 운영에 필요한 세부사항은 위원회의 심의를 거쳐 따로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="30"></a>
+				<a name=""></a>
+				<div id="p171150" class="addenda" align="center">
+				<label for ="ck171150" title="부 칙 <2011. 9. 2.> 선택/해제">
+				<input id="ck171150" type="checkbox" value="171150" style="border: 0;" title="부 칙 <2011. 9. 2.> 선택/해제" onclick="thisCheckJo('171150');"/>
+				</label>
+				<span class="addenda">부 칙 <2011. 9. 2.></span></div>
+				<div id="171150">
+                	<div class="none"><span style="0">이 규정은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="31"></a>
+				<a name=""></a>
+				<div id="p171151" class="addenda" align="center">
+				<label for ="ck171151" title="부 칙 <2013. 9. 1>  (직제규정 시행요령)   선택/해제">
+				<input id="ck171151" type="checkbox" value="171151" style="border: 0;" title="부 칙 <2013. 9. 1>  (직제규정 시행요령)   선택/해제" onclick="thisCheckJo('171151');"/>
+				</label>
+				<span class="addenda">부 칙 <2013. 9. 1>  (직제규정 시행요령)  </span></div>
+				<div id="171151">
+                	<div class="none"><span style="0">이 규정은 2013년 9월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="32"></a>
+				<a name=""></a>
+				<div id="p171152" class="addenda" align="center">
+				<label for ="ck171152" title="부 칙 <2021. 3. 11.> 선택/해제">
+				<input id="ck171152" type="checkbox" value="171152" style="border: 0;" title="부 칙 <2021. 3. 11.> 선택/해제" onclick="thisCheckJo('171152');"/>
+				</label>
+				<span class="addenda">부 칙 <2021. 3. 11.></span></div>
+				<div id="171152">
+                	<div class="none"><span style="0">이 규정은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

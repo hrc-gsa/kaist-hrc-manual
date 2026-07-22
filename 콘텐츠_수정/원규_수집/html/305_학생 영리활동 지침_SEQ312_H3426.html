@@ -1,0 +1,709 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=312&SEQ_HISTORY=3426&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3426">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">학생 영리활동 지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="209163" style="border: 0;" title="원규명 선택" /><center>학생 영리활동 지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 학생지원팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="209164">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p209164">
+								<label for="ck209164" title="제1조 (목적) 선택/해제">
+								<input id="ck209164" type="checkbox" name="boxName" value="209164" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('209164');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p209164", "@209163@209164@");
+									thisAddClass("ck209164", "@209163@209164@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=312&SEQ_HISTORY=3426&SEQ_CONTENTS=209164', 'joHistory209164', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(209164);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 학칙 제98조에 규정된 학생 영리활동의 금지에 관하여 필요한 사항을 규정함을 목적으로 한다. <개정 2003. 7.25, 2014. 2.27., 2022. 9. 28.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="209165">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p209165">
+								<label for="ck209165" title="제2조 (적용 대상) 선택/해제">
+								<input id="ck209165" type="checkbox" name="boxName" value="209165" style="border:0;" title="제2조 (적용 대상) 선택/해제" onclick="thisCheckJo('209165');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p209165", "@209163@209165@");
+									thisAddClass("ck209165", "@209163@209165@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=312&SEQ_HISTORY=3426&SEQ_CONTENTS=209165', 'joHistory209165', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(209165);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (적용 대상)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 각 과정의 재학생이 재산상 이득을 취할 목적으로 학기 중(방학기간 제외)에 타 기관에서 기간제 근로자로 근무하는 경우 이 지침을 적용한다. <개정 2003. 7.25., 2022. 9. 28.> </span></div><div class="none level0"><span style="0">[제목개정 2022. 9. 28.] </span></div><div class="hang level1"><span style="0">② 석·박사과정 재학생이 타 기관에서 기간의 정함이 없는 근로계약을 체결하여 영리활동을 할 경우에는 학생구분 변경지침을 따른다. <신설 2022. 9. 28.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="209166">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p209166">
+								<label for="ck209166" title="제3조 (영리활동의 허용범위) 선택/해제">
+								<input id="ck209166" type="checkbox" name="boxName" value="209166" style="border:0;" title="제3조 (영리활동의 허용범위) 선택/해제" onclick="thisCheckJo('209166');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p209166", "@209163@209166@");
+									thisAddClass("ck209166", "@209163@209166@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=312&SEQ_HISTORY=3426&SEQ_CONTENTS=209166', 'joHistory209166', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(209166);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (영리활동의 허용범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 각 과정의 재학생은 학업과 연구 활동에 지장이 없는 범위 내에서 다음 각호의 1에 해당하는 영리를 위한 다른 업무를 할 때는 총장의 승인을 얻어 활동할 수 있다. <개정 2003. 7.25., 2022. 9. 28.> </span></div><div class="ho level2"><span style="0">1. 학위논문 심사위원회에서 논문이 통과된 후 취업을 하기 위한 경우 </span></div><div class="ho level2"><span style="0">2. 삭제 <2022. 9. 28.> </span></div><div class="ho level2"><span style="0">3. 교육 및 연구수행에 밀접한 관련이 있는 기관 또는 산학협동에 크게 기여할 수 있는 기관에서 활동하기 위한 경우 </span></div><div class="ho level2"><span style="0">4. 재학 중 창업을 하는 경우. 다만, 박사과정으로 전문연구요원에 편입된 학생은 제외한다.<신설 2011.10.25., 개정 2014. 2.27> </span></div><div class="hang level1"><span style="0">② 학사과정 재학생은 정규직으로 타 기관에 종사할 수 없지만, 제3조 1항 제1호와 제4호에 해당할 때는 예외적으로 총장의 승인을 얻어 활동할 수 있다. <신설 2022. 9. 28.> </span></div><div class="none level0"><span style="0">[제목개정 2022. 9. 28.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="209167">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p209167">
+								<label for="ck209167" title="제4조 (영리활동의 승인신청) 선택/해제">
+								<input id="ck209167" type="checkbox" name="boxName" value="209167" style="border:0;" title="제4조 (영리활동의 승인신청) 선택/해제" onclick="thisCheckJo('209167');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p209167", "@209163@209167@");
+									thisAddClass("ck209167", "@209163@209167@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=312&SEQ_HISTORY=3426&SEQ_CONTENTS=209167', 'joHistory209167', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(209167);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (영리활동의 승인신청)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제3조의 규정에 의한 영리활동을 하고자 하는 자는 활동예정일 2주전에 학생 영리활동 신청서(별표 제1호)에 관련 증빙서류를 첨부하여 지도교수와 학과장을 거쳐 이를 학생지원팀에 제출하여야 한다. <개정 2000. 2. 1., 2022. 9. 28.> </span></div><div class="none level0"><span style="0">[제목개정 2022. 9. 28.] </span></div><div class="none level0"><span style="font-weight:bold;">제5조 </span><span style="0">삭제 <2022. 9. 28.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="209168">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p209168">
+								<label for="ck209168" title="제6조 (영리활동 위반자에 대한 조치) 선택/해제">
+								<input id="ck209168" type="checkbox" name="boxName" value="209168" style="border:0;" title="제6조 (영리활동 위반자에 대한 조치) 선택/해제" onclick="thisCheckJo('209168');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p209168", "@209163@209168@");
+									thisAddClass("ck209168", "@209163@209168@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=312&SEQ_HISTORY=3426&SEQ_CONTENTS=209168', 'joHistory209168', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(209168);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (영리활동 위반자에 대한 조치)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재학생이 정당한 절차를 거치지 아니하고 영리활동을 하였을 때는 고의성 여부, 취업 기간 등을 고려하여 해당 학생에 대해 징계를 요구할 수 있고, 학자금 또는 조교수당의 지급을 제한할 수 있다. <개정 2022. 9. 28.> </span></div><div class="none level0"><span style="0">[제목개정 2022. 9. 28.] </span></div><div class="none level0"><span style="font-weight:bold;">제7조 </span><span style="0">삭제 <2022. 9. 28.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="6"></a>
+				<a name=""></a>
+				<div id="p209169" class="addenda" align="center">
+				<label for ="ck209169" title="부 칙  선택/해제">
+				<input id="ck209169" type="checkbox" value="209169" style="border: 0;" title="부 칙  선택/해제" onclick="thisCheckJo('209169');"/>
+				</label>
+				<span class="addenda">부 칙 </span></div>
+				<div id="209169">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 1985년 10월 25일부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 지침 시행전에 무단 취업한 자가 이 지침 시행후 1개월 이내에 장학생 구분변경을 신청한 때에는 제6조 및 제7조의 규정에 불구하고 정당한 절차에 의하여 장학생 구분변경을 신청한 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="7"></a>
+				<a name=""></a>
+				<div id="p209170" class="addenda" align="center">
+				<label for ="ck209170" title="부 칙 <1993. 6.10> 선택/해제">
+				<input id="ck209170" type="checkbox" value="209170" style="border: 0;" title="부 칙 <1993. 6.10> 선택/해제" onclick="thisCheckJo('209170');"/>
+				</label>
+				<span class="addenda">부 칙 <1993. 6.10></span></div>
+				<div id="209170">
+                	<div class="none"><span style="0">(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="8"></a>
+				<a name=""></a>
+				<div id="p209171" class="addenda" align="center">
+				<label for ="ck209171" title="부 칙 <1993. 9. 1> 선택/해제">
+				<input id="ck209171" type="checkbox" value="209171" style="border: 0;" title="부 칙 <1993. 9. 1> 선택/해제" onclick="thisCheckJo('209171');"/>
+				</label>
+				<span class="addenda">부 칙 <1993. 9. 1></span></div>
+				<div id="209171">
+                	<div class="none"><span style="0">(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="9"></a>
+				<a name=""></a>
+				<div id="p209172" class="addenda" align="center">
+				<label for ="ck209172" title="부 칙 <2000. 2. 1> 선택/해제">
+				<input id="ck209172" type="checkbox" value="209172" style="border: 0;" title="부 칙 <2000. 2. 1> 선택/해제" onclick="thisCheckJo('209172');"/>
+				</label>
+				<span class="addenda">부 칙 <2000. 2. 1></span></div>
+				<div id="209172">
+                	<div class="none"><span style="0">(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="10"></a>
+				<a name=""></a>
+				<div id="p209173" class="addenda" align="center">
+				<label for ="ck209173" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck209173" type="checkbox" value="209173" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('209173');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="209173">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="11"></a>
+				<a name=""></a>
+				<div id="p209174" class="addenda" align="center">
+				<label for ="ck209174" title="부 칙(학생구분 변경지침) <2011.10.25> 선택/해제">
+				<input id="ck209174" type="checkbox" value="209174" style="border: 0;" title="부 칙(학생구분 변경지침) <2011.10.25> 선택/해제" onclick="thisCheckJo('209174');"/>
+				</label>
+				<span class="addenda">부 칙(학생구분 변경지침) <2011.10.25></span></div>
+				<div id="209174">
+                	<div class="none"><span style="0">제1조(시행일) 이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div><div class="none"><span style="0">제2조(다른 원규의 개정) 학생 과외활동 지침 중 일부를 다음과 같이 개정한다. </span></div><div class="none"><span style="0">제3조 제4호를 다음과 같이 신설한다. </span></div><div class="ho"><span style="0">4. 석사과정 국비학생 및 KAIST장학생이 재학 중 창업을 하는 경우로서, 그 창업 목적이 해당 학과에서 실시하는 교과과정의 실무중심교육에 연계되거나 창업지원대상으로 정부 또는 산업체 등 외부기관에서 선정된 경우 </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="12"></a>
+				<a name=""></a>
+				<div id="p209175" class="addenda" align="center">
+				<label for ="ck209175" title="부 칙(학생 창업운영 지침) <2014. 2.27>  선택/해제">
+				<input id="ck209175" type="checkbox" value="209175" style="border: 0;" title="부 칙(학생 창업운영 지침) <2014. 2.27>  선택/해제" onclick="thisCheckJo('209175');"/>
+				</label>
+				<span class="addenda">부 칙(학생 창업운영 지침) <2014. 2.27> </span></div>
+				<div id="209175">
+                	<div class="none"><span style="0">제1조 (시행일) 이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div><div class="none"><span style="0">제2조 (경과조치) 이 지침 시행 이전에 처리된 사항은 이 지침에 의하여 시행된 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="13"></a>
+				<a name=""></a>
+				<div id="p209176" class="addenda" align="center">
+				<label for ="ck209176" title="부 칙 <2022. 9. 28.> 선택/해제">
+				<input id="ck209176" type="checkbox" value="209176" style="border: 0;" title="부 칙 <2022. 9. 28.> 선택/해제" onclick="thisCheckJo('209176');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 9. 28.></span></div>
+				<div id="209176">
+                	<div class="none"><span style="0">제1조(시행일) 이 지침은 총장이 공포한 날부터 시행한다. </span></div><div class="none"><span style="0">제2조(경과조치) 이 지침 시행 이전에 처리된 사항은 이 지침에 의거 처리된 것으로 본다. </span></div><div class="none"><span style="0">제3조(다른 원규의 개정) ① 학생 창업운영지침 중 일부를 다음과 같이 개정한다. 제4조 제1항, 제2항, 제3항 중 ‘과외활동'을 ‘영리활동'으로 각 한다. </span></div><div class="hang"><span style="0">② 학연장려금 운영지침 중 일부를 다음과 같이 개정한다. 제5조 제2항 제2호 중 ‘과외활동'을 ‘영리활동'으로 각 한다. </span></div><div class="hang"><span style="0">③ 학생구분 변경지침 중 일부를 다음과 같이 개정한다. 제3조 제4항 중 ‘과외'를 ‘영리'로 각 한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제1호]학생 영리활동 신청서.hwp</span>
+						
+	                		<a href="javascript:fileDown('17038', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2023/3/upload_8272592149527854151_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

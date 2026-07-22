@@ -1,0 +1,2058 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3146">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">사택관리규정(MR 0708)</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="172225" style="border: 0;" title="원규명 선택" /><center>사택관리규정(MR 0708)</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 고객경영팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="172226" style="border: 0;" title="연혁 선택" />제정  1982. 7. 22.
+						</label>
+					</div>
+					<div class="history" style="display:none;">제정  1982. 7. 22.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="172227" style="border: 0;" title="연혁 선택" />개정  1982. 12. 3.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  1982. 12. 3.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="172228" style="border: 0;" title="연혁 선택" />개정   1983. 3. 1.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정   1983. 3. 1.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="172229" style="border: 0;" title="연혁 선택" />개정  1983. 10. 1.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  1983. 10. 1.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="172230" style="border: 0;" title="연혁 선택" />개정  1984. 7. 23.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  1984. 7. 23.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="172231" style="border: 0;" title="연혁 선택" />개정  1994. 1. 27.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  1994. 1. 27.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="172232" style="border: 0;" title="연혁 선택" />개정 1995. 10. 25.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1995. 10. 25.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="172233" style="border: 0;" title="연혁 선택" />개정  1997. 7. 24.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  1997. 7. 24.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="172234" style="border: 0;" title="연혁 선택" />개정  2003. 7. 25.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2003. 7. 25.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="172235" style="border: 0;" title="연혁 선택" />개정  2011. 7. 26.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2011. 7. 26.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="172236" style="border: 0;" title="연혁 선택" />개정  2021. 3. 11.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2021. 3. 11.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="172237">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172237">
+								<label for="ck172237" title="제1조 (목적) 선택/해제">
+								<input id="ck172237" type="checkbox" name="boxName" value="172237" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('172237');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172237", "@172225@172237@");
+									thisAddClass("ck172237", "@172225@172237@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172237', 'joHistory172237', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172237);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정은 한국과학기술원(이하"과학기술원"이라 한다) 사택의 관리운영에 관한 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="172238">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172238">
+								<label for="ck172238" title="제2조 (정의) 선택/해제">
+								<input id="ck172238" type="checkbox" name="boxName" value="172238" style="border:0;" title="제2조 (정의) 선택/해제" onclick="thisCheckJo('172238');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172238", "@172225@172238@");
+									thisAddClass("ck172238", "@172225@172238@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172238', 'joHistory172238', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172238);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정에서 사택이라 함은 과학기술원의 임원 및 교직원 및 기타 총장이 허가한 자와 그 동거가족의 주거용으로 사용 또는 사용하기로 결정한 건물과 대지 및 그 부속시설을 말한다. <개정 1995.10.25, 2003. 7.25., 2021. 3. 11.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="172239">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172239">
+								<label for="ck172239" title="제3조 (사택의 관리) 선택/해제">
+								<input id="ck172239" type="checkbox" name="boxName" value="172239" style="border:0;" title="제3조 (사택의 관리) 선택/해제" onclick="thisCheckJo('172239');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172239", "@172225@172239@");
+									thisAddClass("ck172239", "@172225@172239@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172239', 'joHistory172239', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172239);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (사택의 관리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">①사택의 관리는 후생복지 담당부서를 주무부서로 하되 주무부서의 요청에 따라 시설수리는 시설.설비담당부서에서, 통신은 통신담당부서에서 지원한다. <개정 1995.10.25> </span></div><div class="hang level1"><span style="0">②총장은 사택관리에 특별한 경우 예외적인 조치를 취할 수 있다. <신설 1995.10.25, 개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="172240">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172240">
+								<label for="ck172240" title="제4조 (사택의 구분) 선택/해제">
+								<input id="ck172240" type="checkbox" name="boxName" value="172240" style="border:0;" title="제4조 (사택의 구분) 선택/해제" onclick="thisCheckJo('172240');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172240", "@172225@172240@");
+									thisAddClass("ck172240", "@172225@172240@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172240', 'joHistory172240', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172240);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (사택의 구분)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">①사택은 공관, 일반사택과 독신료 및 임시사택으로 구분한다. </span></div><div class="hang level1"><span style="0">②공관은 임원등을 위하여 총장이 공관으로 지정한 사택을 말한다. <개정 1994. 1.27, 1995.10.25, 2003. 7.25> </span></div><div class="hang level1"><span style="0">③일반사택은 전임직 교원 및 선임급 이상 연구원을 위한 사택을 말하며 원내사택, 원외사택, 임차사택 및 임대사택으로 구분한다. <개정 1995.10.25, 1997.7.24> </span></div><div class="hang level1"><span style="0">④독신료는 과학기술원 직원으로 독신인 자를 위한 사택을 말한다. <개정 1995.10.25> </span></div><div class="hang level1"><span style="0">⑤임시사택은 장ㆍ단기 이용자를 위한 객원사택과 업무수행상 일시 이용하는 자를 위한 초빙숙소를 말한다. <개정 1995.10.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="172241">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172241">
+								<label for="ck172241" title="제5조 선택/해제">
+								<input id="ck172241" type="checkbox" name="boxName" value="172241" style="border:0;" title="제5조 선택/해제" onclick="thisCheckJo('172241');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172241", "@172225@172241@");
+									thisAddClass("ck172241", "@172225@172241@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172241', 'joHistory172241', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172241);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">"삭제" <1995.10.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="172242">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172242">
+								<label for="ck172242" title="제6조 (입주기준) 선택/해제">
+								<input id="ck172242" type="checkbox" name="boxName" value="172242" style="border:0;" title="제6조 (입주기준) 선택/해제" onclick="thisCheckJo('172242');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172242", "@172225@172242@");
+									thisAddClass("ck172242", "@172225@172242@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172242', 'joHistory172242', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172242);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (입주기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">①사택입주대상자 및 우선순위는 사택용도를 고려하여 복지위원회(이하 "위원회"라 한다)의 심의를 거쳐 총장이 결정한다. <개정 1995.10.25, 2003. 7.25> </span></div><div class="ho level2"><span style="0">1.～5. "삭제" <1995.10.25> </span></div><div class="hang level1"><span style="0">②"삭제" <1995.10.25> </span></div><div class="hang level1"><span style="0">③"삭제" <1994. 1.27> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="172243">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172243">
+								<label for="ck172243" title="제7조 (입주절차 및 기간) 선택/해제">
+								<input id="ck172243" type="checkbox" name="boxName" value="172243" style="border:0;" title="제7조 (입주절차 및 기간) 선택/해제" onclick="thisCheckJo('172243');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172243", "@172225@172243@");
+									thisAddClass("ck172243", "@172225@172243@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172243', 'joHistory172243', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172243);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (입주절차 및 기간)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">①입주희망자는 사택배정 주무부서에 사택입주를 신청하여야 한다. <개정 1994. 1.27, 1995.10.25> </span></div><div class="hang level1"><span style="0">②입주허가를 받은 자는 입주허가 통보를 받은 날로부터 30일 이내에 입주하여야 하며 입주시는 담당직원 입회하에 사택을 인수하여야 한다. <개정 2011. 7.26> </span></div><div class="hang level1"><span style="0">③일반사택의 입주기간은 부임일로부터 최대 5년까지로 한다. 다만, 입주기간의 연장이 필요하다고 인정될 때에는 위원회의 심의를 거쳐 총장의 허가를 받아 입주기간을 연장할 수 있다. <개정 1982.12. 3, 2003. 7.25, 2011. 7.26> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="172244">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172244">
+								<label for="ck172244" title="제8조 (주택자금융자) 선택/해제">
+								<input id="ck172244" type="checkbox" name="boxName" value="172244" style="border:0;" title="제8조 (주택자금융자) 선택/해제" onclick="thisCheckJo('172244');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172244", "@172225@172244@");
+									thisAddClass("ck172244", "@172225@172244@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172244', 'joHistory172244', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172244);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (주택자금융자)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">총장은 입주자 및 입주대상자가 무주택자로서 자기집을 마련코자 하는 경우 또는 임차하는 경우에 주택마련 자금을 융자할 수 있다. 이에 관한 사항은 총장이 따로 정한다. <개정 1995.10.25, 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="172245">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172245">
+								<label for="ck172245" title="제9조 (퇴거) 선택/해제">
+								<input id="ck172245" type="checkbox" name="boxName" value="172245" style="border:0;" title="제9조 (퇴거) 선택/해제" onclick="thisCheckJo('172245');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172245", "@172225@172245@");
+									thisAddClass("ck172245", "@172225@172245@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172245', 'joHistory172245', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172245);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (퇴거)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①총장이 특별히 인정하는 경우를 제외하고 다음 각호의 1에 해당하는 경우에는 사택입주 자격을 상실하게 되며 60일 이내에 퇴거해야 한다. 다만, 제7조제3항에 의하여 입주기간이 만료되는 경우에는 만료 후 30일 이내에 퇴거해야한다. <개정 1994. 1.27, 2003. 7.25, 2011. 7.26> </span></div><div class="none level0"><span style="0">사표를 제출하여 수리되었을 경우 </span></div><div class="none level0"><span style="0">교수 및 연구원 자격을 상실하였을 경우 </span></div><div class="none level0"><span style="0">1년 이상 무급휴직을 명하는 경우 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c023000000" name="c023000000"></a>
+				<div class="JO" id="172246">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172246">
+								<label for="ck172246" title="제23조 선택/해제">
+								<input id="ck172246" type="checkbox" name="boxName" value="172246" style="border:0;" title="제23조 선택/해제" onclick="thisCheckJo('172246');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172246", "@172225@172246@");
+									thisAddClass("ck172246", "@172225@172246@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172246', 'joHistory172246', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172246);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제23조</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">의 규정에 의하여 퇴거통보를 받았을 겨우 </span></div><div class="none level0"><span style="0">입주계약이 중도에 해지되었을 경우 <개정 2011. 7.26> </span></div><div class="hang level1"><span style="0">②입주자가 퇴거할 경우는 관계직원의 입회하에 사택 시설물의 이상유무를 확인후 사택을 인계해야 한다. </span></div><div class="hang level1"><span style="0">③제1항에 의하여 입주자격이 상실되었을지라도 입주기간의 연장이 필요하다고 인정될 때는 위원회의 심의를 거쳐 총장의 허가를 받아 입주기간을 연장할 수 있다. <개정 1982.12. 3, 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="172247">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172247">
+								<label for="ck172247" title="제10조 (입주자의 의무) 선택/해제">
+								<input id="ck172247" type="checkbox" name="boxName" value="172247" style="border:0;" title="제10조 (입주자의 의무) 선택/해제" onclick="thisCheckJo('172247');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172247", "@172225@172247@");
+									thisAddClass("ck172247", "@172225@172247@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172247', 'joHistory172247', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172247);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (입주자의 의무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①사택입주자는 다음 각호의 의무를 진다. </span></div><div class="none level0"><span style="0">입주자는 <a href="javascript:golink('3', '109', '','', '');">사택관리규정</a>을 성실히 준수해야 한다. </span></div><div class="none level0"><span style="0">입주자는 사택 및 부속시설을 보호 유지해야 하며 전기, 수도, 냉.난방을 낭비하지 않아야 한다. </span></div><div class="none level0"><span style="0">사택내의 질서를 문란하게 하는 행위를 하지 않아야 한다. </span></div><div class="hang level1"><span style="0">②입주자는 고의 또는 과실로 인하여 사택 및 부속시설을 파손하거나 망실하였을 때는 이를 변상해야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="172248">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172248">
+								<label for="ck172248" title="제11조 (금지사항) 선택/해제">
+								<input id="ck172248" type="checkbox" name="boxName" value="172248" style="border:0;" title="제11조 (금지사항) 선택/해제" onclick="thisCheckJo('172248');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172248", "@172225@172248@");
+									thisAddClass("ck172248", "@172225@172248@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172248', 'joHistory172248', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172248);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조 (금지사항)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①사택입주자는 다음 각호의 행위를 하여서는 안된다. </span></div><div class="none level0"><span style="0">사택사용권의 양도, 전대 또는 이에 유사한 일체의 행위 </span></div><div class="none level0"><span style="0">사택 및 부속시설의 구조변경등 원상을 변경하는 행위 </span></div><div class="none level0"><span style="0">사택시설내에서 위험물의 사용 및 보관 또는 타입주자에게 해를 미치게 하는 행위 </span></div><div class="none level0"><span style="0">사택내에서의 상행위 </span></div><div class="none level0"><span style="0">직계가족 이외의 자와 동거하는 행위 </span></div><div class="hang level1"><span style="0">②제1항의 제2호 및 제5호의 경우 특별히 총장의 허가를 받은 자는 예외로 한다. <개정 2003. 7.25, 2021. 3. 11.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="172249">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172249">
+								<label for="ck172249" title="제12조 선택/해제">
+								<input id="ck172249" type="checkbox" name="boxName" value="172249" style="border:0;" title="제12조 선택/해제" onclick="thisCheckJo('172249');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172249", "@172225@172249@");
+									thisAddClass("ck172249", "@172225@172249@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172249', 'joHistory172249', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172249);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">"삭제" <1995.10.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="172250">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172250">
+								<label for="ck172250" title="제13조 (출장, 연구연가등) 선택/해제">
+								<input id="ck172250" type="checkbox" name="boxName" value="172250" style="border:0;" title="제13조 (출장, 연구연가등) 선택/해제" onclick="thisCheckJo('172250');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172250", "@172225@172250@");
+									thisAddClass("ck172250", "@172225@172250@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172250', 'joHistory172250', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172250);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조 (출장, 연구연가등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">사택에 입주한 자가 장.단기 국내외 공무출장, 연구연가 및 병가중인 경우에는 사택 입주자격을 계속 보유한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="172251">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172251">
+								<label for="ck172251" title="제14조 (장기출장시 관리) 선택/해제">
+								<input id="ck172251" type="checkbox" name="boxName" value="172251" style="border:0;" title="제14조 (장기출장시 관리) 선택/해제" onclick="thisCheckJo('172251');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172251", "@172225@172251@");
+									thisAddClass("ck172251", "@172225@172251@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172251', 'joHistory172251', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172251);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조 (장기출장시 관리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">①장기출장시 원내 사택에는 관리인을 두지 않음을 원칙으로 하되 입주자의 필요에 의하여 관리인을 둘 경우 총장의 허가를 얻어야 한다. <개정 2003. 7.25> </span></div><div class="hang level1"><span style="0">②제1항의 경우 관리인은 필히 사택관리실에 그 인적사항을 등록하여야 하며 별도 관리인이 상주시에 발생한 사고에 대하여는 입주자가 책임을 져야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="172252">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172252">
+								<label for="ck172252" title="제15조 (이동입주) 선택/해제">
+								<input id="ck172252" type="checkbox" name="boxName" value="172252" style="border:0;" title="제15조 (이동입주) 선택/해제" onclick="thisCheckJo('172252');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172252", "@172225@172252@");
+									thisAddClass("ck172252", "@172225@172252@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172252', 'joHistory172252', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172252);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조 (이동입주)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">①사택에 입주한 자에게는 제6조의 입주기준상 변동사항이 있을지라도 배정일로부터 2년 이내에는 타 사택에 배정하지 아니함을 원칙으로 하되 대상자중 이주희망자가 없을 때에는 2년 미만 입주자중 제6조제1항에 의하여 이주 배정한다. <개정 1984. 7.23, 2021. 3. 11.> </span></div><div class="hang level1"><span style="0">②임차사택에 입주한 자에게는 사택 계약만료일이 6개월 미만으로 도래되어 있을 경우 제1항의 기간이 초과되었을지라도 타 사택에 배정하지 아니한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="172253">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172253">
+								<label for="ck172253" title="제16조 (이사비용부담) 선택/해제">
+								<input id="ck172253" type="checkbox" name="boxName" value="172253" style="border:0;" title="제16조 (이사비용부담) 선택/해제" onclick="thisCheckJo('172253');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172253", "@172225@172253@");
+									thisAddClass("ck172253", "@172225@172253@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172253', 'joHistory172253', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172253);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조 (이사비용부담)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">사택의 입주 및 퇴거시에 발생하는 이사비용은 입주자가 부담함을 원칙으로 한다. 다만, 과학기술원의 부득이한 사정에 따라 총장이 필요하다고 인정하여 이주시키는 경우에 한하여 과학기술원이 부담할 수 있다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000018" name="000018"></a>
+				<a id="c017000000" name="c017000000"></a>
+				<div class="JO" id="172254">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172254">
+								<label for="ck172254" title="제17조 (사택보조비 지급) 선택/해제">
+								<input id="ck172254" type="checkbox" name="boxName" value="172254" style="border:0;" title="제17조 (사택보조비 지급) 선택/해제" onclick="thisCheckJo('172254');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172254", "@172225@172254@");
+									thisAddClass("ck172254", "@172225@172254@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172254', 'joHistory172254', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172254);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제17조 (사택보조비 지급)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">과학기술원이 보유하고 있는 사택이 부족하여 입주하지 못하는 제5조 제1항의 해당자에게는 사택보조비를 지급할 수 있으며 그 금액 및 지급기간을 총장이 따로 정한다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000019" name="000019"></a>
+				<a id="c018000000" name="c018000000"></a>
+				<div class="JO" id="172255">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172255">
+								<label for="ck172255" title="제18조 (사택의 기본시설 대여) 선택/해제">
+								<input id="ck172255" type="checkbox" name="boxName" value="172255" style="border:0;" title="제18조 (사택의 기본시설 대여) 선택/해제" onclick="thisCheckJo('172255');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172255", "@172225@172255@");
+									thisAddClass("ck172255", "@172225@172255@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172255', 'joHistory172255', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172255);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제18조 (사택의 기본시설 대여)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">①사택의 내부 기본비품에 대하여는 과학기술원이 무상대여할 수 있으며 이에 따른 세부사항은 총장이 따로 정한다. <개정 1994. 1.27, 2003. 7.25> </span></div><div class="hang level1"><span style="0">②"삭제" <1994. 1.27> </span></div><div class="hang level1"><span style="0">③"삭제" <1994. 1.27> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000020" name="000020"></a>
+				<a id="c019000000" name="c019000000"></a>
+				<div class="JO" id="172256">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172256">
+								<label for="ck172256" title="제19조 (대수선비) 선택/해제">
+								<input id="ck172256" type="checkbox" name="boxName" value="172256" style="border:0;" title="제19조 (대수선비) 선택/해제" onclick="thisCheckJo('172256');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172256", "@172225@172256@");
+									thisAddClass("ck172256", "@172225@172256@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172256', 'joHistory172256', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172256);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제19조 (대수선비)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">①사택 및 부속시설의 보존을 위한 대수선비는 과학기술원이 부담한다. <개정 1995.10.25> </span></div><div class="ho level2"><span style="0">1.～3. "삭제" <1995.10.25> </span></div><div class="hang level1"><span style="0">②"삭제" <1995.10.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000021" name="000021"></a>
+				<a id="c020000000" name="c020000000"></a>
+				<div class="JO" id="172257">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172257">
+								<label for="ck172257" title="제20조 (대수선 신청) 선택/해제">
+								<input id="ck172257" type="checkbox" name="boxName" value="172257" style="border:0;" title="제20조 (대수선 신청) 선택/해제" onclick="thisCheckJo('172257');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172257", "@172225@172257@");
+									thisAddClass("ck172257", "@172225@172257@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172257', 'joHistory172257', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172257);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제20조 (대수선 신청)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">사택 및 부속시설의 대수선이 필요한 경우에는 주무부서에 신청하여야 한다. <개정 1994. 1.27, 1995.10.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000022" name="000022"></a>
+				<a id="c021000000" name="c021000000"></a>
+				<div class="JO" id="172258">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172258">
+								<label for="ck172258" title="제21조 (수리비 청산) 선택/해제">
+								<input id="ck172258" type="checkbox" name="boxName" value="172258" style="border:0;" title="제21조 (수리비 청산) 선택/해제" onclick="thisCheckJo('172258');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172258", "@172225@172258@");
+									thisAddClass("ck172258", "@172225@172258@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172258', 'joHistory172258', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172258);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제21조 (수리비 청산)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">입주자가 부담하여야 할 수리비는 작업완료후 실비로 즉시 청산하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000023" name="000023"></a>
+				<a id="c022000000" name="c022000000"></a>
+				<div class="JO" id="172259">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172259">
+								<label for="ck172259" title="제22조 (사택사용료 및 유지관리비) 선택/해제">
+								<input id="ck172259" type="checkbox" name="boxName" value="172259" style="border:0;" title="제22조 (사택사용료 및 유지관리비) 선택/해제" onclick="thisCheckJo('172259');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172259", "@172225@172259@");
+									thisAddClass("ck172259", "@172225@172259@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172259', 'joHistory172259', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172259);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제22조 (사택사용료 및 유지관리비)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①사택입주자는 과학기술원에서 정하는 임대료 등 사택사용료와 다음 각호의 요금을 부담하여야 한다. 다만, 공관입주자는 사택사용료를 부담하지 아니한다. <개정 1995.10.25> </span></div><div class="none level0"><span style="0">전기, 가스 전화료 등의 공공요금 </span></div><div class="none level0"><span style="0">청소, 소독, 방범, 시설 유지보수 관리비 등의 일반관리비 </span></div><div class="hang level1"><span style="0">②사택사용료 및 요금에 관한 사항은 총장이 따로 정한다. <개정 1995.10.25, 2003. 7.25> </span></div><div class="ho level2"><span style="0">1.～3. "삭제" <1995.10.25> </span></div><div class="hang level1"><span style="0">③"삭제" <1995.10.25> </span></div><div class="hang level1"><span style="0">④"삭제" <1995.10.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000024" name="000024"></a>
+				<a id="c023000000" name="c023000000"></a>
+				<div class="JO" id="172260">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172260">
+								<label for="ck172260" title="제23조 (사택운영위원회) 선택/해제">
+								<input id="ck172260" type="checkbox" name="boxName" value="172260" style="border:0;" title="제23조 (사택운영위원회) 선택/해제" onclick="thisCheckJo('172260');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172260", "@172225@172260@");
+									thisAddClass("ck172260", "@172225@172260@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172260', 'joHistory172260', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172260);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제23조 (사택운영위원회)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">①입주자 상호간의 공동생활의 질서유지에 필요한 사항을 심의하기 위하여 총장이 위촉하는 위원장 1인과 위원 10인 이내로 구성하는 사택운영위원회을 둘 수 있다. 다만, 이 기능을 실제로 발휘할 수 있는 협의기구가 있을 때는 총장은 이 협의기구에 사택운영위원회의 기능을 위탁 수행하게 할 수 있다. <개정 1995.10.25. 2003. 7.25> </span></div><div class="hang level1"><span style="0">②사택운영위원회는 공동생활의 질서를 유지하기 위하여 필요한 때에는 입주자에 대하여 퇴거, 시정 기타의 필요한 조치를 심의할 수 있다. <개정 1995.10.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000025" name="000025"></a>
+				<a id="c024000000" name="c024000000"></a>
+				<div class="JO" id="172261">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p172261">
+								<label for="ck172261" title="제24조 (세부사항) 선택/해제">
+								<input id="ck172261" type="checkbox" name="boxName" value="172261" style="border:0;" title="제24조 (세부사항) 선택/해제" onclick="thisCheckJo('172261');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p172261", "@172225@172261@");
+									thisAddClass("ck172261", "@172225@172261@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=109&SEQ_HISTORY=3146&SEQ_CONTENTS=172261', 'joHistory172261', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(172261);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제24조 (세부사항)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정의 시행에 필요한 세부사항은 총장이 따로 정한다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="26"></a>
+				<a name=""></a>
+				<div id="p172262" class="addenda" align="center">
+				<label for ="ck172262" title="부 칙  선택/해제">
+				<input id="ck172262" type="checkbox" value="172262" style="border: 0;" title="부 칙  선택/해제" onclick="thisCheckJo('172262');"/>
+				</label>
+				<span class="addenda">부 칙 </span></div>
+				<div id="172262">
+                	<div class="hang"><span style="0">①(시행일) 이 규정은 원장의 승인을 받은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(기입주자에 대한 경과조치) 이 규정 시행일 이전에 입주한 일반 입주자는 이 규정에 의하여 입주한 것으로 본다. 다만, 기입주자에 대한 입주기간은 제7조 제3항의 규정에 불구하고 원장이 따로 정한다. </span></div><div class="hang"><span style="0">③(폐지규정) 이 규정 시행일로부터 "교원<a href="javascript:golink('3', '109', '','', '');">사택관리규정</a>" 및 "사택관리(연구부문)규정"은 이를 폐지한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="27"></a>
+				<a name=""></a>
+				<div id="p172263" class="addenda" align="center">
+				<label for ="ck172263" title="부 칙 <1982.12. 3> 선택/해제">
+				<input id="ck172263" type="checkbox" value="172263" style="border: 0;" title="부 칙 <1982.12. 3> 선택/해제" onclick="thisCheckJo('172263');"/>
+				</label>
+				<span class="addenda">부 칙 <1982.12. 3></span></div>
+				<div id="172263">
+                	<div class="hang"><span style="0">①(시행일) 이 규정은 원장의 승인을 받은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 규정 시행 이전에 사택에 입주한 자는 이 규정에 의하여 입주한 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="28"></a>
+				<a name=""></a>
+				<div id="p172264" class="addenda" align="center">
+				<label for ="ck172264" title="부 칙 <1983. 3. 1> 선택/해제">
+				<input id="ck172264" type="checkbox" value="172264" style="border: 0;" title="부 칙 <1983. 3. 1> 선택/해제" onclick="thisCheckJo('172264');"/>
+				</label>
+				<span class="addenda">부 칙 <1983. 3. 1></span></div>
+				<div id="172264">
+                	<div class="none"><span style="0">(시행일) 이 규정은 원장의 승인을 받은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="29"></a>
+				<a name=""></a>
+				<div id="p172265" class="addenda" align="center">
+				<label for ="ck172265" title="부 칙 <1994. 1.27> 선택/해제">
+				<input id="ck172265" type="checkbox" value="172265" style="border: 0;" title="부 칙 <1994. 1.27> 선택/해제" onclick="thisCheckJo('172265');"/>
+				</label>
+				<span class="addenda">부 칙 <1994. 1.27></span></div>
+				<div id="172265">
+                	<div class="hang"><span style="0">①(시행일) 이 규정은 원장의 승인을 받은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 규정시행 이전에 시행된 사항은 이 규정에 의하여 시행한 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="30"></a>
+				<a name=""></a>
+				<div id="p172266" class="addenda" align="center">
+				<label for ="ck172266" title="부 칙 <1995.10.25> 선택/해제">
+				<input id="ck172266" type="checkbox" value="172266" style="border: 0;" title="부 칙 <1995.10.25> 선택/해제" onclick="thisCheckJo('172266');"/>
+				</label>
+				<span class="addenda">부 칙 <1995.10.25></span></div>
+				<div id="172266">
+                	<div class="hang"><span style="0">①(시행일) 이 규정은 원장이 공포한 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 규정 시행 이전에 시행된 사항은 이 규정에 의한 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="31"></a>
+				<a name=""></a>
+				<div id="p172267" class="addenda" align="center">
+				<label for ="ck172267" title="부 칙  선택/해제">
+				<input id="ck172267" type="checkbox" value="172267" style="border: 0;" title="부 칙  선택/해제" onclick="thisCheckJo('172267');"/>
+				</label>
+				<span class="addenda">부 칙 </span></div>
+				<div id="172267">
+                	<div class="none"><span style="0">(시행일) 이 규정은 1997년 7월 24일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="32"></a>
+				<a name=""></a>
+				<div id="p172268" class="addenda" align="center">
+				<label for ="ck172268" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck172268" type="checkbox" value="172268" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('172268');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="172268">
+                	<div class="none"><span style="0">(시행일) 이 규정은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="33"></a>
+				<a name=""></a>
+				<div id="p172269" class="addenda" align="center">
+				<label for ="ck172269" title="부 칙 <2011. 7.26> 선택/해제">
+				<input id="ck172269" type="checkbox" value="172269" style="border: 0;" title="부 칙 <2011. 7.26> 선택/해제" onclick="thisCheckJo('172269');"/>
+				</label>
+				<span class="addenda">부 칙 <2011. 7.26></span></div>
+				<div id="172269">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 규정은 총장의 승인을 받은 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">이 규정 시행 전에 입주한 자는 종전의 규정을 적용한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="36"></a>
+				<a name=""></a>
+				<div id="p172270" class="addenda" align="center">
+				<label for ="ck172270" title="부 칙 <2021. 3. 11.> 선택/해제">
+				<input id="ck172270" type="checkbox" value="172270" style="border: 0;" title="부 칙 <2021. 3. 11.> 선택/해제" onclick="thisCheckJo('172270');"/>
+				</label>
+				<span class="addenda">부 칙 <2021. 3. 11.></span></div>
+				<div id="172270">
+                	<div class="none"><span style="0">이 규정은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">별표 제1호사택입주신청서.hwp</span>
+						
+	                		<a href="javascript:fileDown('14636', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2021/3/upload_7888336474651683902_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">별표 제2호사택수리신청서.hwp</span>
+						
+	                		<a href="javascript:fileDown('14638', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2021/3/upload_7888336474651683902_3.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

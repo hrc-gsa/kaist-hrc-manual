@@ -1,0 +1,1188 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=128&SEQ_HISTORY=1061&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="1061">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">입학사정관제 운영요령</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="88546" style="border: 0;" title="원규명 선택" /><center>입학사정관제 운영요령</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 입학전형팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="88547">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88547">
+								<label for="ck88547" title="제1조(목적) 선택/해제">
+								<input id="ck88547" type="checkbox" name="boxName" value="88547" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('88547');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88547", "@88546@88547@");
+									thisAddClass("ck88547", "@88546@88547@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=128&SEQ_HISTORY=1061&SEQ_CONTENTS=88547', 'joHistory88547', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88547);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 요령은 한국과학기술원(이하 "과학기술원"이라 한다)의 입학사정관제 운영에 필요한 세부 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="88548">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88548">
+								<label for="ck88548" title="제2조(범위) 선택/해제">
+								<input id="ck88548" type="checkbox" name="boxName" value="88548" style="border:0;" title="제2조(범위) 선택/해제" onclick="thisCheckJo('88548');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88548", "@88546@88548@");
+									thisAddClass("ck88548", "@88546@88548@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=128&SEQ_HISTORY=1061&SEQ_CONTENTS=88548', 'joHistory88548', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88548);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 요령은 입학사정관제 학사과정 학생 선발 운영에 적용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="88549">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88549">
+								<label for="ck88549" title="제3조(용어의 정의) 선택/해제">
+								<input id="ck88549" type="checkbox" name="boxName" value="88549" style="border:0;" title="제3조(용어의 정의) 선택/해제" onclick="thisCheckJo('88549');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88549", "@88546@88549@");
+									thisAddClass("ck88549", "@88546@88549@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=128&SEQ_HISTORY=1061&SEQ_CONTENTS=88549', 'joHistory88549', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88549);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(용어의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① "입학사정관"이란 「초·중등교육법」 제25조의 학교생활기록, 인성·능력·소질·지도성 및 발전가능성과 역경극복 경험 등 학생의 다양한 특성과 경험을 입학전형자료로 생산·활용하여 학생을 선발하는 업무를 전담하는 교원 또는 직원을 말한다. </span></div><div class="hang level1"><span style="0">② "입학사정관제"란 입학사정관을 임용, 육성 및 활용하여 「입학사정관 인사운영지침」중 입학사정관 윤리강령에 따라 과학기술원의 설립이념과 인재 상에 부합하는 과학기술 인재를 공정하게 선발하고, 입학 후 학업과 학교생활의 적응을 지원하는 제도를 말한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="88550">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88550">
+								<label for="ck88550" title="제4조(역할 등) 선택/해제">
+								<input id="ck88550" type="checkbox" name="boxName" value="88550" style="border:0;" title="제4조(역할 등) 선택/해제" onclick="thisCheckJo('88550');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88550", "@88546@88550@");
+									thisAddClass("ck88550", "@88546@88550@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=128&SEQ_HISTORY=1061&SEQ_CONTENTS=88550', 'joHistory88550', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88550);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(역할 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">입학사정관의 역할과 기능은 다음 각 호와 같다. </span></div><div class="ho level2"><span style="0">1. 고교 및 과학기술원의 교육과정을 분석 및 관련 정보ㆍ자료를 관리함 </span></div><div class="ho level2"><span style="0">2. 학생선발 기본계획을 수립 및 학생선발 평가기준을 설계함 </span></div><div class="ho level2"><span style="0">3. 입학 후 학생들의 학업과 학교생활을 지원함 </span></div><div class="ho level2"><span style="0">4. 입학상담ㆍ홍보ㆍ입시지원을 담당함 </span></div><div class="ho level2"><span style="0">5. 고교-과학기술원 연계방안을 연구 및 시행함 </span></div><div class="ho level2"><span style="0">6. 입학사정관의 자체 역량 개발 및 입학사정관제를 분석 및 설계함 </span></div><div class="ho level2"><span style="0">7. 그 밖의 입학사정관제 운영에 관한 사항을 담당함 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="88551">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88551">
+								<label for="ck88551" title="제5조(입학사정관의 임용) 선택/해제">
+								<input id="ck88551" type="checkbox" name="boxName" value="88551" style="border:0;" title="제5조(입학사정관의 임용) 선택/해제" onclick="thisCheckJo('88551');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88551", "@88546@88551@");
+									thisAddClass("ck88551", "@88546@88551@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=128&SEQ_HISTORY=1061&SEQ_CONTENTS=88551', 'joHistory88551', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88551);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(입학사정관의 임용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">입학사정관의 임용은 「<a href="javascript:golink('3', '127', '','', '');">인사규정</a>」을 준용하되, 세부사항은 총장이 따로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="88552">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88552">
+								<label for="ck88552" title="제6조(입학사정관의 의무) 선택/해제">
+								<input id="ck88552" type="checkbox" name="boxName" value="88552" style="border:0;" title="제6조(입학사정관의 의무) 선택/해제" onclick="thisCheckJo('88552');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88552", "@88546@88552@");
+									thisAddClass("ck88552", "@88546@88552@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=128&SEQ_HISTORY=1061&SEQ_CONTENTS=88552', 'joHistory88552', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88552);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(입학사정관의 의무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">입학사정관은 「입학사정관 인사운영지침」중 입학사정관 윤리강령을 준수하여야 하며, 직무상 알게 된 대학 입학정보 및 비밀을 재직 중과 퇴직 후에 누설해서는 아니 된다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="88553">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88553">
+								<label for="ck88553" title="제7조(위원회 설치) 선택/해제">
+								<input id="ck88553" type="checkbox" name="boxName" value="88553" style="border:0;" title="제7조(위원회 설치) 선택/해제" onclick="thisCheckJo('88553');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88553", "@88546@88553@");
+									thisAddClass("ck88553", "@88546@88553@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=128&SEQ_HISTORY=1061&SEQ_CONTENTS=88553', 'joHistory88553', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88553);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(위원회 설치)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">입학사정관제 학생선발에 관한 모든 사항을 심의하기 위하여 학생선발위원회를, 입학사정관제 학생선발의 공정관리에 관한 모든 사항을 심의하기 위하여 대학입학전형 공정관리대책위원회를 각각 두되, 위원회 설치에 대해서는 따로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="88554">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88554">
+								<label for="ck88554" title="제8조(공정성 및 신뢰성 확보) 선택/해제">
+								<input id="ck88554" type="checkbox" name="boxName" value="88554" style="border:0;" title="제8조(공정성 및 신뢰성 확보) 선택/해제" onclick="thisCheckJo('88554');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88554", "@88546@88554@");
+									thisAddClass("ck88554", "@88546@88554@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=128&SEQ_HISTORY=1061&SEQ_CONTENTS=88554', 'joHistory88554', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88554);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(공정성 및 신뢰성 확보)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 입학사정관제 학생선발은 다양한 입학지원 자료를 수집하여 다수 평가자에 의한 다단계 평가를 원칙으로 하고, 신뢰성과 공정성을 최대한 확보하여야 하며, 세부 사정기준은 별도로 정한다. </span></div><div class="hang level1"><span style="0">② 학생선발위원회 및 대학입학전형 공정관리대책위원회 위원의 자녀가 입학 지원하였거나 예정인 경우에는 해당 심의에 참석할 수 없고, 심의 시 재적위원에서 제외한다. </span></div><div class="hang level1"><span style="0">③ 입학사정관제 학생선발절차에 참여하는 교원 및 직원의 자녀가 입학 지원한 경우에 해당 인은 모든 학생선발절차에 참여할 수 없고, 도중에 발견된 경우에는 지체 없이 해당 인을 위촉 해제 또는 교체하여야 한다. </span></div><div class="hang level1"><span style="0">④ 매년 학생선발절차에 참여하는 교원 및 직원은 별표 1 양식의 서약서를 입학처장에게 제출하고 성실히 담당 업무를 하여야 한다. 단, 불가피한 사유로 학생선발절차에 참여할 수 없는 경우에는 별표 2 양식의 불참사유서를 입학처장에게 제출하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="88555">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88555">
+								<label for="ck88555" title="제9조(이의신청처리) 선택/해제">
+								<input id="ck88555" type="checkbox" name="boxName" value="88555" style="border:0;" title="제9조(이의신청처리) 선택/해제" onclick="thisCheckJo('88555');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88555", "@88546@88555@");
+									thisAddClass("ck88555", "@88546@88555@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=128&SEQ_HISTORY=1061&SEQ_CONTENTS=88555', 'joHistory88555', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88555);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조(이의신청처리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 입학사정관제 학생선발 결과에 대한 이의신청은 지원자(부모 포함)가 별표 3 양식의 학생선발결과에 대한 이의신청서를 작성하여 발표일부터 3일 이내에 입학처장에게 제출하여야 한다. </span></div><div class="hang level1"><span style="0">② 이의신청 접수 후 15일 이내에 학생선발위원회는 심의 후 재심, 기각, 각하를 결정하고, 결정일부터 7일 이내에 신청인에게 서면으로 통지하여야 한다. 단, 재심으로 결정된 경우에는 학생선발위원회에서 즉시 심의하여 ‘가', ‘불가'로 결정하고, 총장의 승인을 얻어 후속 조치를 시행하며 그 결과를 시행일부터 3일 이내에 신청인에게 서면으로 통지하여야 한다. </span></div><div class="hang level1"><span style="0">③ 제2항의 결과는 다른 학생선발 결과에 영향을 미치지 아니하며, 그 결과에는  다시 이의신청을 할 수 없다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="88556">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88556">
+								<label for="ck88556" title="제10조(협의회 구성) 선택/해제">
+								<input id="ck88556" type="checkbox" name="boxName" value="88556" style="border:0;" title="제10조(협의회 구성) 선택/해제" onclick="thisCheckJo('88556');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88556", "@88546@88556@");
+									thisAddClass("ck88556", "@88546@88556@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=128&SEQ_HISTORY=1061&SEQ_CONTENTS=88556', 'joHistory88556', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88556);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조(협의회 구성)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">입학사정관제의 효율적인 운영을 위하여 관련 부서와의 협의회를 구성할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="88557">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88557">
+								<label for="ck88557" title="제11조(운영예산) 선택/해제">
+								<input id="ck88557" type="checkbox" name="boxName" value="88557" style="border:0;" title="제11조(운영예산) 선택/해제" onclick="thisCheckJo('88557');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88557", "@88546@88557@");
+									thisAddClass("ck88557", "@88546@88557@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=128&SEQ_HISTORY=1061&SEQ_CONTENTS=88557', 'joHistory88557', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88557);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조(운영예산)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">입학사정관제 운영예산은 국고지원금과 대응자금으로 구성한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="88558">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88558">
+								<label for="ck88558" title="제12조(자체감사) 선택/해제">
+								<input id="ck88558" type="checkbox" name="boxName" value="88558" style="border:0;" title="제12조(자체감사) 선택/해제" onclick="thisCheckJo('88558');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88558", "@88546@88558@");
+									thisAddClass("ck88558", "@88546@88558@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=128&SEQ_HISTORY=1061&SEQ_CONTENTS=88558', 'joHistory88558', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88558);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조(자체감사)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">입학사정관제 운영은 필요시 「<a href="javascript:golink('3', '161', '','', '');">한국과학기술원 감사규정</a>」에 따라 자체감사를 실시할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="88559">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p88559">
+								<label for="ck88559" title="제13조(준용규정) 선택/해제">
+								<input id="ck88559" type="checkbox" name="boxName" value="88559" style="border:0;" title="제13조(준용규정) 선택/해제" onclick="thisCheckJo('88559');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p88559", "@88546@88559@");
+									thisAddClass("ck88559", "@88546@88559@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=128&SEQ_HISTORY=1061&SEQ_CONTENTS=88559', 'joHistory88559', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(88559);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조(준용규정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">입학사정관제 운영에 관한 사항 중 이 요령에 정하지 않은 사항은 관련규정에 따른다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="14"></a>
+				<a name=""></a>
+				<div id="p88560" class="addenda" align="center">
+				<label for ="ck88560" title="부  칙 선택/해제">
+				<input id="ck88560" type="checkbox" value="88560" style="border: 0;" title="부  칙 선택/해제" onclick="thisCheckJo('88560');"/>
+				</label>
+				<span class="addenda">부  칙</span></div>
+				<div id="88560">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 요령은 총장의 승인을 받은 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(다른 원규의 개정)</div><div class="none"><span style="0"><a href="javascript:golink('3', '95', '','', '');">원규관리요령</a> 중 일부를 다음과 같이 개정한다. </span></div><div class="none"><span style="0">별표 9 중 입학관리팀의 규정/요령 명에 "<a href="javascript:golink('3', '128', '','', '');">입학사정관제 운영요령</a>"을 신설한다. </span></div></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 1] 서약서.hwp</span>
+						
+	                		<a href="javascript:fileDown('4897', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_219918914860585845_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 2] 불참사유서.hwp</span>
+						
+	                		<a href="javascript:fileDown('4899', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_219918914860585845_2.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 3] 학생선발결과에 대한 이의신청서.hwp</span>
+						
+	                		<a href="javascript:fileDown('4901', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X5','on'); return false;"  id="X5_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X5','off'); return false;" id="X5_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X5" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_219918914860585845_4.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

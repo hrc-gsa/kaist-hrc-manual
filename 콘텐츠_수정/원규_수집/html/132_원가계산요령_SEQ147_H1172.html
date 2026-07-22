@@ -1,0 +1,4058 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="1172">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">원가계산요령(MP 09-3)</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="94429" style="border: 0;" title="원규명 선택" /><center>원가계산요령(MP 09-3)</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 구매팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="94430" style="border: 0;" title="연혁 선택" />제정 1981. 6.13
+						</label>
+					</div>
+					<div class="history" style="display:none;">제정 1981. 6.13</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="94431" style="border: 0;" title="연혁 선택" />개정 1983.12. 1
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1983.12. 1</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="94432" style="border: 0;" title="연혁 선택" />개정 1985. 1. 8
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1985. 1. 8</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="94433" style="border: 0;" title="연혁 선택" />개정 1990.12.17
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1990.12.17</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="94434" style="border: 0;" title="연혁 선택" />개정 1997. 7.24
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1997. 7.24</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="94435" style="border: 0;" title="연혁 선택" />개정 2000. 2. 1 
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2000. 2. 1 </div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="94436" style="border: 0;" title="연혁 선택" />개정 2003. 7.25
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2003. 7.25</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="1" name="1"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p94437">
+						<label for ="ck94437" title="제 1 장  총   칙  선택/해제">
+						<input id="ck94437" type="checkbox" value="94437" style="border: 0;" title="제 1 장  총   칙  선택/해제" onclick="thisCheckJo('94437');"/>
+						</label>
+					제 1 장  총   칙 </div>			
+					<script type="text/javascript">
+						thisAddDapth("p94437", "@94429@94437@@");
+						thisAddClass("ck94437", "@94429@94437@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="94438">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94438">
+								<label for="ck94438" title="제1조 (목적) 선택/해제">
+								<input id="ck94438" type="checkbox" name="boxName" value="94438" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('94438');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94438", "@94429@94437@94438@");
+									thisAddClass("ck94438", "@94429@94437@94438@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94438', 'joHistory94438', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94438);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 요령은 <a href="javascript:golink('1', '148', 'c006000000', '', '');">회계규정 제6조</a>의 규정에 의거 한국과학기술원(이하 "과학기술원"이라 한다) 연구용역의 원가계산제도를 확립하고 그 절차를 정하여 실제원가를 정확 신속하게 계산함으로써 경영방침의 결정, 원가관리, 예산통제 및 재무회계에 대한 기간 손익계산의 자료를 제공함에 목적이 있다. <개정 1985. 1. 8> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="94439">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94439">
+								<label for="ck94439" title="제2조 (원가) 선택/해제">
+								<input id="ck94439" type="checkbox" name="boxName" value="94439" style="border:0;" title="제2조 (원가) 선택/해제" onclick="thisCheckJo('94439');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94439", "@94429@94437@94439@");
+									thisAddClass("ck94439", "@94429@94437@94439@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94439', 'joHistory94439', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94439);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (원가)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 요령에서 원가라 함은 연구용역(소액연구용역 및 일반기술 지원용역을 포함한다. 이하 같다)의 수행에 있어서 소비되는 제요소(이하 "원가요소"라 한다)의 화폐가치를 말한다. <개정 1985. 1. 8> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="94440">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94440">
+								<label for="ck94440" title="제3조 (원가계산단위) 선택/해제">
+								<input id="ck94440" type="checkbox" name="boxName" value="94440" style="border:0;" title="제3조 (원가계산단위) 선택/해제" onclick="thisCheckJo('94440');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94440", "@94429@94437@94440@");
+									thisAddClass("ck94440", "@94429@94437@94440@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94440', 'joHistory94440', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94440);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (원가계산단위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">원가계산단위는 별도로 정한 연구용역의 계정별로 구분하고 개별원가계산함을 원칙으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="94441">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94441">
+								<label for="ck94441" title="제4조 (원가계산기간) 선택/해제">
+								<input id="ck94441" type="checkbox" name="boxName" value="94441" style="border:0;" title="제4조 (원가계산기간) 선택/해제" onclick="thisCheckJo('94441');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94441", "@94429@94437@94441@");
+									thisAddClass("ck94441", "@94429@94437@94441@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94441', 'joHistory94441', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94441);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (원가계산기간)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①원가계산기간은 <a href="javascript:golink('1', '146', 'c003000000', '', '');">예산요령 제3조</a>의 규정을 준용한다. </span></div><div class="hang level1"><span style="0">②원가계산의 마감을 위하여 원가계산기간 완료후 10일간의 정리기간을 둘 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="94442">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94442">
+								<label for="ck94442" title="제5조 (원가의 계산) 선택/해제">
+								<input id="ck94442" type="checkbox" name="boxName" value="94442" style="border:0;" title="제5조 (원가의 계산) 선택/해제" onclick="thisCheckJo('94442');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94442", "@94429@94437@94442@");
+									thisAddClass("ck94442", "@94429@94437@94442@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94442', 'joHistory94442', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94442);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (원가의 계산)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">원가는 당해원가의 발생시점 또는 그 발생을 확인한 날을 기준하여 실제발생액에 의하여 당해원가계산 단위에 직접 계상되어야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="94443">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94443">
+								<label for="ck94443" title="제6조 (원가계산담당자) 선택/해제">
+								<input id="ck94443" type="checkbox" name="boxName" value="94443" style="border:0;" title="제6조 (원가계산담당자) 선택/해제" onclick="thisCheckJo('94443');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94443", "@94429@94437@94443@");
+									thisAddClass("ck94443", "@94429@94437@94443@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94443', 'joHistory94443', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94443);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (원가계산담당자)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">회계담당부서장은 과학기술원의 원가계산업무를 담당한다. <개정 1990.12.17> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="94444">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94444">
+								<label for="ck94444" title="제7조 (보고) 선택/해제">
+								<input id="ck94444" type="checkbox" name="boxName" value="94444" style="border:0;" title="제7조 (보고) 선택/해제" onclick="thisCheckJo('94444');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94444", "@94429@94437@94444@");
+									thisAddClass("ck94444", "@94429@94437@94444@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94444', 'joHistory94444', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94444);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (보고)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①원가계산담당자는 원가계산기간의 완료 또는 일정시점을 기준한 원가집계표를 소정양식에 의거 원가계산 단위별로 작성하고 이를 총장 또는 그 위임을 받은 자에게 보고하여야 한다. <개정 2003. 7.25> </span></div><div class="hang level1"><span style="0">②원가계산담당자는 매월 1회이상 원가계산단위별 예실대비표를 관계부서에 통보하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="9" name="9"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p94445">
+						<label for ="ck94445" title="제 2 장  원가요소 선택/해제">
+						<input id="ck94445" type="checkbox" value="94445" style="border: 0;" title="제 2 장  원가요소 선택/해제" onclick="thisCheckJo('94445');"/>
+						</label>
+					제 2 장  원가요소</div>			
+					<script type="text/javascript">
+						thisAddDapth("p94445", "@94429@94445@@");
+						thisAddClass("ck94445", "@94429@94445@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			<!-- 절 -->
+				<a id="10" name="10"></a>
+				<div class="JO">
+					
+					<div class="section" align="center" id="p94446" style="width:20%;">
+						<label for ="ck94446" title="제 1 절  직접원가요소 선택/해제">
+						<input id="ck94446" type="checkbox" value="94446" style="border: 0;" title="제 1 절  직접원가요소 선택/해제" onclick="thisCheckJo('94446');"/>
+						</label>
+					제 1 절  직접원가요소</div>
+					<script type="text/javascript">
+						thisAddDapth("p94446", "@94429@94445@94446@@");
+						thisAddClass("ck94446", "@94429@94445@94446@@");
+					</script>
+				</div>
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="94447">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94447">
+								<label for="ck94447" title="제8조 (인건비) 선택/해제">
+								<input id="ck94447" type="checkbox" name="boxName" value="94447" style="border:0;" title="제8조 (인건비) 선택/해제" onclick="thisCheckJo('94447');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94447", "@94429@94445@94446@94447@");
+									thisAddClass("ck94447", "@94429@94445@94446@94447@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94447', 'joHistory94447', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94447);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (인건비)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">인건비라 함은 과학기술원의 정규직원에 대하여 <a href="javascript:golink('1', '116', 'c002000000', '', '');">급여규정 제2조</a> 및 판공비류지급요령에 따라 지급되는 급여 및 연구활동비를 말한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="94448">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94448">
+								<label for="ck94448" title="제9조 (타임카드) 선택/해제">
+								<input id="ck94448" type="checkbox" name="boxName" value="94448" style="border:0;" title="제9조 (타임카드) 선택/해제" onclick="thisCheckJo('94448');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94448", "@94429@94445@94446@94448@");
+									thisAddClass("ck94448", "@94429@94445@94446@94448@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94448', 'joHistory94448', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94448);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (타임카드)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①인건비는 과학기술원 직원 각자가 작성한 타임카드에 의하여 배부한다. 다만, 총장이 필요하다고 인정하는 경우에는 따로 정하는 방법에 의할 수 있다. <개정 1983.12. 1, 2003. 7.25> </span></div><div class="hang level1"><span style="0">②타임카드는 월간타임카드와 일간타임카드로 구분한다. </span></div><div class="hang level1"><span style="0">③업무의 성질에 의거 일간 타임카드를 작성한 경우에도 월간타임카드를 작성하여야 한다. </span></div><div class="hang level1"><span style="0">④타임카드는 원가계산단위별 투입시간수의 표시 및 계정책임자의 승인이 있어야 한다. </span></div><div class="hang level1"><span style="0">⑤원가계산담당자는 매월 당월의 총근무시간수를 월 정상근무 시간수에 의하여 정하고 이를 관계자에게 통보하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="94449">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94449">
+								<label for="ck94449" title="제10조 (인건비의 배부) 선택/해제">
+								<input id="ck94449" type="checkbox" name="boxName" value="94449" style="border:0;" title="제10조 (인건비의 배부) 선택/해제" onclick="thisCheckJo('94449');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94449", "@94429@94445@94446@94449@");
+									thisAddClass("ck94449", "@94429@94445@94446@94449@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94449', 'joHistory94449', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94449);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (인건비의 배부)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①인건비의 배부기준은 다음 각호와 같다. </span></div><div class="ho level2"><span style="0">1. 개인별 월평균 인건비 계산 : </span></div><div class="none level0"><span style="0">개인별 월평균 인건비 =   연간 개인별 인건비 지급총예상액 / 12 </span></div><div class="none level0"><span style="0">단, 매월실지급인건비에 의한 개인별 월평균인건비의 배부를 위하여 원가계산담당자는 실행예산편성후 1개월 이내에 당해년도의 월간인건비배부율을 산정, 관계자에게 통보하여야 한다. </span></div><div class="ho level2"><span style="0">2. 개인별 시간당 평균임율의 계산 : </span></div><div class="none level0"><span style="0">개인별 시간당 평균임율 = 개인별월평균인건비 / 월 정상근무 시간수 </span></div><div class="ho level2"><span style="0">3. 원가계산단위별 배부인건비의 계산 : </span></div><div class="none level0"><span style="0">배부인건비 = 당해 원가계산에 의한 시간수 X 개인별 시간당평균임율 </span></div><div class="hang level1"><span style="0">②원가계산담당자는 제1항의 배부인건비에 대하여 인명별, 부서별, 계정별, 인건비집계표를 작성하고 이에 의거 매월 말일 기준으로 각 원가계산단위에 인건비를 종합 배부하여야 한다. 단, 연구용역의 재원이 정부출연금일 경우에는 동운용방침에 의거 별도의 운영비계정에 배부할 수 있다. </span></div><div class="ho level2"><span style="font-weight:bold;">2. 재료 및 기타경비 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="94450">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94450">
+								<label for="ck94450" title="제11조 (재료 및 기타경비) 선택/해제">
+								<input id="ck94450" type="checkbox" name="boxName" value="94450" style="border:0;" title="제11조 (재료 및 기타경비) 선택/해제" onclick="thisCheckJo('94450');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94450", "@94429@94445@94446@94450@");
+									thisAddClass("ck94450", "@94429@94445@94446@94450@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94450', 'joHistory94450', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94450);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조 (재료 및 기타경비)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①재료 및 기타경비라 함은 다음 각호의 경비를 말한다. </span></div><div class="ho level2"><span style="0">1. 수당(외부인건비) </span></div><div class="ho level2"><span style="0">2. 재 료 비 </span></div><div class="ho level2"><span style="0">3. 연구기기구입비 </span></div><div class="ho level2"><span style="0">4. 하 청 비 </span></div><div class="ho level2"><span style="0">5. 인 쇄 비 </span></div><div class="ho level2"><span style="0">6. 기타 경비 </span></div><div class="hang level1"><span style="0">②재료 및 기타경비의 원가인식은 당해 비목의 지급일시 기준으로 계산한다. 다만, 원가계산담당자가 필요하다고 인정되는 경우에는 발생시점을 기준으로 원가인식할 수도 있다. </span></div><div class="hang level1"><span style="0">③제1항 각호에 대한 경비구분은 총장의 승인에 의거 이를 가감할 수 있다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="94451">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94451">
+								<label for="ck94451" title="제12조 (수당) 선택/해제">
+								<input id="ck94451" type="checkbox" name="boxName" value="94451" style="border:0;" title="제12조 (수당) 선택/해제" onclick="thisCheckJo('94451');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94451", "@94429@94445@94446@94451@");
+									thisAddClass("ck94451", "@94429@94445@94446@94451@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94451', 'joHistory94451', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94451);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조 (수당)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">수당이라 함은 다음 각호의 사항을 말한다. </span></div><div class="ho level2"><span style="0">1. 발령등에 의한 위촉연구원에게 지급되는 월 일정액의 급여 </span></div><div class="ho level2"><span style="0">2. 계약등에 의하여 고용된 기능공 및 노무자등에 지급되는 일정액의 일당 또는 급여 </span></div><div class="ho level2"><span style="0">3. 기타 과학기술원 정규직원 이외에 대하여 일정액 지급의 외부 인건비적 성질의 지출등 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="94452">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94452">
+								<label for="ck94452" title="제13조 (재료비) 선택/해제">
+								<input id="ck94452" type="checkbox" name="boxName" value="94452" style="border:0;" title="제13조 (재료비) 선택/해제" onclick="thisCheckJo('94452');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94452", "@94429@94445@94446@94452@");
+									thisAddClass("ck94452", "@94429@94445@94446@94452@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94452', 'joHistory94452', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94452);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조 (재료비)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재료비라 함은 다음 각호의 비용을 말한다. </span></div><div class="ho level2"><span style="0">1. 국내외구매에 의한 재료의 취득원가 및 그 인수부대비 </span></div><div class="ho level2"><span style="0">2. 수리, 가공, 제작, 시제품등에 대한 대가 </span></div><div class="ho level2"><span style="0">3. 사무용품 및 기타 소모품비 </span></div><div class="ho level2"><span style="0">4. 기타 제1호내지 제3호에 유사한 내용의 대가 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="94453">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94453">
+								<label for="ck94453" title="제14조 (재료) 선택/해제">
+								<input id="ck94453" type="checkbox" name="boxName" value="94453" style="border:0;" title="제14조 (재료) 선택/해제" onclick="thisCheckJo('94453');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94453", "@94429@94445@94446@94453@");
+									thisAddClass("ck94453", "@94429@94445@94446@94453@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94453', 'joHistory94453', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94453);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조 (재료)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제13조 제1호에 정한 재료는 다음 각호의 1에 해당하는 것을 말한다. </span></div><div class="ho level2"><span style="0">1. 용역 또는 업무수행을 위하여 직접 소비되고 그 결과의 기본적 실체가 되어 재현하는 물품 </span></div><div class="ho level2"><span style="0">2. 용역 또는 업무수행의 결과에 기본적 실체는 형성하지 아니하고 보조적으로 소비되는 물품 </span></div><div class="ho level2"><span style="0">3. 내용년수 1년미만의 공구, 기구 및 비품 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000018" name="000018"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="94454">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94454">
+								<label for="ck94454" title="제15조 (재료비의 인식) 선택/해제">
+								<input id="ck94454" type="checkbox" name="boxName" value="94454" style="border:0;" title="제15조 (재료비의 인식) 선택/해제" onclick="thisCheckJo('94454');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94454", "@94429@94445@94446@94454@");
+									thisAddClass("ck94454", "@94429@94445@94446@94454@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94454', 'joHistory94454', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94454);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조 (재료비의 인식)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①재료비는 당해 재료의 구매(수리, 가공, 제작등을 포함)에 대하여 소정의 검수조서가 작성되고 계약등(외자포함)에 의한 대가(인수부대비 포함)가 지급되는 시점에 당해 원가계산단위의 원가로 인식한다. </span></div><div class="hang level1"><span style="0">②과학기술원 저장품 등에 대하여 소정의 재료비전표에 의하여 재료가 구입된 경우에는 재료비 전표의 집계표에 의하여 당해 원가계산단위의 원가로 인식한다. </span></div><div class="hang level1"><span style="0">③제2항의 재료비 전표는 원가계산담당자에게 매월 1회이상 송부하여야 하며, 원가계산 담당자는 즉시 이를 각 원가계산 단위별로 집계하여 배부하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000019" name="000019"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="94455">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94455">
+								<label for="ck94455" title="제16조 (연구기기구입비) 선택/해제">
+								<input id="ck94455" type="checkbox" name="boxName" value="94455" style="border:0;" title="제16조 (연구기기구입비) 선택/해제" onclick="thisCheckJo('94455');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94455", "@94429@94445@94446@94455@");
+									thisAddClass("ck94455", "@94429@94445@94446@94455@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94455', 'joHistory94455', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94455);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조 (연구기기구입비)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①연구기기구입비라 함은 당해용역 수행을 위하여 필요한 기기의 취득원가 및 인수부대비를 말한다. </span></div><div class="hang level1"><span style="0">②제1항의 기기라 함은 다음 각호의 1을 말한다. </span></div><div class="ho level2"><span style="0">1. 연구 및 기술용역 또는 업무수행에 사용되는 기기 </span></div><div class="ho level2"><span style="0">2. 내용년수 1년이상의 공기구 비품 </span></div><div class="ho level2"><span style="0">3. 계산기, 타자기 등 사무용 기기 </span></div><div class="ho level2"><span style="0">4. 기타 제1호내지 제3호에 유사한 기기 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000020" name="000020"></a>
+				<a id="c017000000" name="c017000000"></a>
+				<div class="JO" id="94456">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94456">
+								<label for="ck94456" title="제17조 (하청비) 선택/해제">
+								<input id="ck94456" type="checkbox" name="boxName" value="94456" style="border:0;" title="제17조 (하청비) 선택/해제" onclick="thisCheckJo('94456');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94456", "@94429@94445@94446@94456@");
+									thisAddClass("ck94456", "@94429@94445@94446@94456@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94456', 'joHistory94456', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94456);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제17조 (하청비)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">하청비라 함은 다음 각호의 1의 사항에 대하여 법인 또는 개인에게 도급하는 경우의 계약대가를 말한다. </span></div><div class="ho level2"><span style="0">1. 과학기술원의 수탁연구용역의 일부에 대한 조사연구 </span></div><div class="ho level2"><span style="0">2. 필요한 기술용역의 제공 </span></div><div class="ho level2"><span style="0">3 .Plant등 필요한 시설의 건설 </span></div><div class="ho level2"><span style="0">4. 기타 제1호 내지 제3호에 해당하는 경비를 말한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000021" name="000021"></a>
+				<a id="c018000000" name="c018000000"></a>
+				<div class="JO" id="94457">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94457">
+								<label for="ck94457" title="제18조 (인쇄비) 선택/해제">
+								<input id="ck94457" type="checkbox" name="boxName" value="94457" style="border:0;" title="제18조 (인쇄비) 선택/해제" onclick="thisCheckJo('94457');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94457", "@94429@94445@94446@94457@");
+									thisAddClass("ck94457", "@94429@94445@94446@94457@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94457', 'joHistory94457', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94457);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제18조 (인쇄비)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①인쇄비라 함은 다음 각호에 해당하는 경비를 말한다. </span></div><div class="ho level2"><span style="0">1. 보고서 인쇄비 </span></div><div class="ho level2"><span style="0">2. 공판인쇄비 </span></div><div class="ho level2"><span style="0">3. 사진의 현상 및 인화비 </span></div><div class="hang level1"><span style="0">②제1항의 인쇄비는 내외의 발생분을 포함한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000022" name="000022"></a>
+				<a id="c019000000" name="c019000000"></a>
+				<div class="JO" id="94458">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94458">
+								<label for="ck94458" title="제19조 (기타경비) 선택/해제">
+								<input id="ck94458" type="checkbox" name="boxName" value="94458" style="border:0;" title="제19조 (기타경비) 선택/해제" onclick="thisCheckJo('94458');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94458", "@94429@94445@94446@94458@");
+									thisAddClass("ck94458", "@94429@94445@94446@94458@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94458', 'joHistory94458', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94458);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제19조 (기타경비)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">기타경비라 함은 직접원가요소중 이 요령에서 그 내용을 구분하지 아니한 일체의 경비를 말한다. </span></div><div class="ho level2"><span style="font-weight:bold;">3. 여   비 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000023" name="000023"></a>
+				<a id="c020000000" name="c020000000"></a>
+				<div class="JO" id="94459">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94459">
+								<label for="ck94459" title="제20조 (여비) 선택/해제">
+								<input id="ck94459" type="checkbox" name="boxName" value="94459" style="border:0;" title="제20조 (여비) 선택/해제" onclick="thisCheckJo('94459');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94459", "@94429@94445@94446@94459@");
+									thisAddClass("ck94459", "@94429@94445@94446@94459@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94459', 'joHistory94459', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94459);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제20조 (여비)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">여비라 함은 국내외 출장에 대하여 <a href="javascript:golink('3', '122', '','', '');">여비규정</a>에 정한 출장비의 지급액 및 소정의 여비정산서에 의하여 정산 또는 추가지급되는 비용을 말한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000024" name="000024"></a>
+				<a id="c021000000" name="c021000000"></a>
+				<div class="JO" id="94460">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94460">
+								<label for="ck94460" title="제21조 (여비의 인식) 선택/해제">
+								<input id="ck94460" type="checkbox" name="boxName" value="94460" style="border:0;" title="제21조 (여비의 인식) 선택/해제" onclick="thisCheckJo('94460');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94460", "@94429@94445@94446@94460@");
+									thisAddClass("ck94460", "@94429@94445@94446@94460@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94460', 'joHistory94460', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94460);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제21조 (여비의 인식)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">여비는 지출되는 시점에 지출금액을 당해 원가계산단위에 계상한다. </span></div><div class="ho level2"><span style="font-weight:bold;">4. 기계사용료 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000025" name="000025"></a>
+				<a id="c022000000" name="c022000000"></a>
+				<div class="JO" id="94461">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94461">
+								<label for="ck94461" title="제22조 (기계사용료) 선택/해제">
+								<input id="ck94461" type="checkbox" name="boxName" value="94461" style="border:0;" title="제22조 (기계사용료) 선택/해제" onclick="thisCheckJo('94461');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94461", "@94429@94445@94446@94461@");
+									thisAddClass("ck94461", "@94429@94445@94446@94461@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94461', 'joHistory94461', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94461);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제22조 (기계사용료)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①기계사용료(Use Rate)라 함은 과학기술원내의 각 부서에서 보유하고 있는 기술장비를 사용할 경우에 보유부서를 포함한 모든 사용자가 반드시 부담하여야 하는 사용료를 말한다. </span></div><div class="hang level1"><span style="0">②장비사용료는 기술장비에 관련하여 발생하는 기술장비비용(감가상각비, 재료비, 수선유지비 등)을 실제로 그 기계를 사용하는 원가계산단위에 배부시키는데 의의가 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000026" name="000026"></a>
+				<a id="c023000000" name="c023000000"></a>
+				<div class="JO" id="94462">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94462">
+								<label for="ck94462" title="제23조 (장비사용료자산) 선택/해제">
+								<input id="ck94462" type="checkbox" name="boxName" value="94462" style="border:0;" title="제23조 (장비사용료자산) 선택/해제" onclick="thisCheckJo('94462');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94462", "@94429@94445@94446@94462@");
+									thisAddClass("ck94462", "@94429@94445@94446@94462@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94462', 'joHistory94462', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94462);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제23조 (장비사용료자산)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">취득가액 1,000,000원 이상의 다음 각호의 1의 자산은 장비사용료 지급의 대상자산이 된다. 다만, 장비보유부서의 장이 필요하다고 인정하는 경우에는 취득가액이 1,000,000원 미만일 때에도 장비사용료지급대상자산으로 운용할 수 있다. <개정 1983.12. 1> </span></div><div class="ho level2"><span style="0">1. 연구 혹은 기술용역에 사용되는 기계 </span></div><div class="ho level2"><span style="0">2. 행정부서 보유 장비중 그 사용료를 각 원가계산단위에 배부시킬 수 있는 기계 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000027" name="000027"></a>
+				<a id="c024000000" name="c024000000"></a>
+				<div class="JO" id="94463">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94463">
+								<label for="ck94463" title="제24조 (기술장비 도입, 운영에 관한 심의) 선택/해제">
+								<input id="ck94463" type="checkbox" name="boxName" value="94463" style="border:0;" title="제24조 (기술장비 도입, 운영에 관한 심의) 선택/해제" onclick="thisCheckJo('94463');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94463", "@94429@94445@94446@94463@");
+									thisAddClass("ck94463", "@94429@94445@94446@94463@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94463', 'joHistory94463', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94463);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제24조 (기술장비 도입, 운영에 관한 심의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①과학기술원의 기술장비 도입, 운영에 관한 사항은 기술장비심의위원회에서 심의한다. <개정 1995.10.25, 1997. 7.24, 2000. 2. 1> </span></div><div class="hang level1"><span style="0">②삭제 <1995.10.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000028" name="000028"></a>
+				<a id="c025000000" name="c025000000"></a>
+				<div class="JO" id="94464">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94464">
+								<label for="ck94464" title="제25조 선택/해제">
+								<input id="ck94464" type="checkbox" name="boxName" value="94464" style="border:0;" title="제25조 선택/해제" onclick="thisCheckJo('94464');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94464", "@94429@94445@94446@94464@");
+									thisAddClass("ck94464", "@94429@94445@94446@94464@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94464', 'joHistory94464', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94464);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제25조</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">삭제 <1985. 1. 8> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000029" name="000029"></a>
+				<a id="c026000000" name="c026000000"></a>
+				<div class="JO" id="94465">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94465">
+								<label for="ck94465" title="제26조 (장비사용료의 산출) 선택/해제">
+								<input id="ck94465" type="checkbox" name="boxName" value="94465" style="border:0;" title="제26조 (장비사용료의 산출) 선택/해제" onclick="thisCheckJo('94465');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94465", "@94429@94445@94446@94465@");
+									thisAddClass("ck94465", "@94429@94445@94446@94465@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94465', 'joHistory94465', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94465);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제26조 (장비사용료의 산출)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①장비보유부서의 장은 구입장비에 대하여 장비사용료 산출자료의뢰서를 회계담당부서의 장에게 송부하여야 한다. <개정 1983.12. 1, 1990.12.17.> </span></div><div class="hang level1"><span style="0">②장비보유부서의 장은 소정의 장비사용료 자료카드(별표 제1호)와 자산기록대장에 필요한 자료를 회계담당부서의 장에게 통보하여야 하며 정하여진 방법에 의하여 회계담당부서의 장의 협조를 받아 장비사용료를 산정하고 장비사용료카드(별표 제2호)를 작성하여 당해장비보유부서에서 보관하고 그 부본을 회계담당부서의 장에게 송부하여야 한다. <개정 1983.12. 1, 1990.12.17.> </span></div><div class="hang level1"><span style="0">③장비사용료산출에 전반적인 원칙과 정하여진 방법에 의할 수 없는 경우에는 정보기술위원회의 결정에 따른다. <개정 1985. 1. 8, 1997. 7.24> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000030" name="000030"></a>
+				<a id="c027000000" name="c027000000"></a>
+				<div class="JO" id="94466">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94466">
+								<label for="ck94466" title="제27조 (장비사용료 산출방법) 선택/해제">
+								<input id="ck94466" type="checkbox" name="boxName" value="94466" style="border:0;" title="제27조 (장비사용료 산출방법) 선택/해제" onclick="thisCheckJo('94466');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94466", "@94429@94445@94446@94466@");
+									thisAddClass("ck94466", "@94429@94445@94446@94466@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94466', 'joHistory94466', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94466);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제27조 (장비사용료 산출방법)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①장비사용료 산출의 일반공식은 다음과 같다. </span></div><div class="none level0"><span style="0">U = D+R / G + M + E + W + F </span></div><div class="none level0"><span style="0">U : 장비 사용료                D : 월간감가상각액 </span></div><div class="none level0"><span style="0">R : 월간수선유지비             M : 단위당 재료비 </span></div><div class="none level0"><span style="0">E : 단위당 전기료              W : 단위당 수도료 </span></div><div class="none level0"><span style="0">F : 단위당 연료 및 기타        G : 월간사용기준 단위 </span></div><div class="hang level1"><span style="0">②장비사용료의 산정은 제22조 제2항의 기술장비비용의 계정잔액이 최소가 되도록 하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000031" name="000031"></a>
+				<a id="c028000000" name="c028000000"></a>
+				<div class="JO" id="94467">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94467">
+								<label for="ck94467" title="제28조 (기계사용료의 인식) 선택/해제">
+								<input id="ck94467" type="checkbox" name="boxName" value="94467" style="border:0;" title="제28조 (기계사용료의 인식) 선택/해제" onclick="thisCheckJo('94467');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94467", "@94429@94445@94446@94467@");
+									thisAddClass("ck94467", "@94429@94445@94446@94467@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94467', 'joHistory94467', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94467);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제28조 (기계사용료의 인식)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①기계사용료는 소정의 기계사용료 전표의 집계표에 의하여 매월 1회이상 당해 원가계산단위에 계상한다. </span></div><div class="hang level1"><span style="0">②제1항의 기계사용료 전표는 매월 1회이상 원가계산 담당자에게 송부하여야 한다. </span></div><div class="ho level2"><span style="font-weight:bold;">5. 원내업무비 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000032" name="000032"></a>
+				<a id="c029000000" name="c029000000"></a>
+				<div class="JO" id="94468">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94468">
+								<label for="ck94468" title="제29조 (원내업무비) 선택/해제">
+								<input id="ck94468" type="checkbox" name="boxName" value="94468" style="border:0;" title="제29조 (원내업무비) 선택/해제" onclick="thisCheckJo('94468');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94468", "@94429@94445@94446@94468@");
+									thisAddClass("ck94468", "@94429@94445@94446@94468@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94468', 'joHistory94468', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94468);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제29조 (원내업무비)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①원내업무비라 함은 업무수행을 위하여 필요한 공작, 분석, 시험, 자료수집 및 기타 과학기술원내의 기술지원부서 또는 타 연구부서의 장에게 의뢰하는 경우의 그 대가를 말한다. </span></div><div class="hang level1"><span style="0">②원내업무비에 관한 원가는 제3장 제3절에 정한 바에 의한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000033" name="000033"></a>
+				<a id="c030000000" name="c030000000"></a>
+				<div class="JO" id="94469">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94469">
+								<label for="ck94469" title="제30조 (원내업무비의 인식) 선택/해제">
+								<input id="ck94469" type="checkbox" name="boxName" value="94469" style="border:0;" title="제30조 (원내업무비의 인식) 선택/해제" onclick="thisCheckJo('94469');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94469", "@94429@94445@94446@94469@");
+									thisAddClass("ck94469", "@94429@94445@94446@94469@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94469', 'joHistory94469', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94469);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제30조 (원내업무비의 인식)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">원내업무비는 당해 원내업무의 수행부서장이 작성한 원내 기술지원 완료통보에 의거 당해 원가계산단위에 계상한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			<!-- 절 -->
+				<a id="34" name="34"></a>
+				<div class="JO">
+					
+					<div class="section" align="center" id="p94470" style="width:20%;">
+						<label for ="ck94470" title="제 2 절  간접원가요소 선택/해제">
+						<input id="ck94470" type="checkbox" value="94470" style="border: 0;" title="제 2 절  간접원가요소 선택/해제" onclick="thisCheckJo('94470');"/>
+						</label>
+					제 2 절  간접원가요소</div>
+					<script type="text/javascript">
+						thisAddDapth("p94470", "@94429@94445@94470@@");
+						thisAddClass("ck94470", "@94429@94445@94470@@");
+					</script>
+				</div>
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000035" name="000035"></a>
+				<a id="c031000000" name="c031000000"></a>
+				<div class="JO" id="94471">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94471">
+								<label for="ck94471" title="제31조 (개발보전비흡수액) 선택/해제">
+								<input id="ck94471" type="checkbox" name="boxName" value="94471" style="border:0;" title="제31조 (개발보전비흡수액) 선택/해제" onclick="thisCheckJo('94471');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94471", "@94429@94445@94470@94471@");
+									thisAddClass("ck94471", "@94429@94445@94470@94471@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94471', 'joHistory94471', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94471);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제31조 (개발보전비흡수액)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">개발보전비흡수액(Development Fee)은 과학기술원 독립채산원칙의 관점에서 각 회계단위운영의 공통비중 연구용역원가전체에 배부되어야 할 성질의 비용(시설유지비, 금리비용등)을 일정한 배부율에 의거 각 원가계산단위에 배부시키는 간접원가요소이다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000036" name="000036"></a>
+				<a id="c032000000" name="c032000000"></a>
+				<div class="JO" id="94472">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94472">
+								<label for="ck94472" title="제32조 (개발보전비흡수율) 선택/해제">
+								<input id="ck94472" type="checkbox" name="boxName" value="94472" style="border:0;" title="제32조 (개발보전비흡수율) 선택/해제" onclick="thisCheckJo('94472');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94472", "@94429@94445@94470@94472@");
+									thisAddClass("ck94472", "@94429@94445@94470@94472@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94472', 'joHistory94472', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94472);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제32조 (개발보전비흡수율)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">개발보전비흡수율은 <a href="javascript:golink('1', '146', 'c006000000', '', '');">예산요령 제6조</a>의 예산편성담당자가 산정하고 총장의 승인을 얻어 시행한다. <개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000037" name="000037"></a>
+				<a id="c033000000" name="c033000000"></a>
+				<div class="JO" id="94473">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94473">
+								<label for="ck94473" title="제33조 (개발보전비흡수액의 인식) 선택/해제">
+								<input id="ck94473" type="checkbox" name="boxName" value="94473" style="border:0;" title="제33조 (개발보전비흡수액의 인식) 선택/해제" onclick="thisCheckJo('94473');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94473", "@94429@94445@94470@94473@");
+									thisAddClass("ck94473", "@94429@94445@94470@94473@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94473', 'joHistory94473', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94473);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제33조 (개발보전비흡수액의 인식)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">개발보전비흡수액은 당해기간 원가계산과정의 최종 시점에서 흡수율에 의거 흡수액을 산정하고 당해원가계산단위에 계상한다. </span></div><div class="ho level2"><span style="font-weight:bold;">2. 운영비 흡수액 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000038" name="000038"></a>
+				<a id="c034000000" name="c034000000"></a>
+				<div class="JO" id="94474">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94474">
+								<label for="ck94474" title="제34조 (운영비 흡수액) 선택/해제">
+								<input id="ck94474" type="checkbox" name="boxName" value="94474" style="border:0;" title="제34조 (운영비 흡수액) 선택/해제" onclick="thisCheckJo('94474');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94474", "@94429@94445@94470@94474@");
+									thisAddClass("ck94474", "@94429@94445@94470@94474@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94474', 'joHistory94474', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94474);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제34조 (운영비 흡수액)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">운영비 흡수액(Over Head)은 과학기술원 독립 채산원칙의 관점에서 각 회계단위운영의 공통비중 인건비와 관련하여 발생하는 성질의 비용(인적경비)을 일정한 배부율에 의거 각 원가계산단위에 인위적으로 배부시키는 간접 원가요소이다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000039" name="000039"></a>
+				<a id="c035000000" name="c035000000"></a>
+				<div class="JO" id="94475">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94475">
+								<label for="ck94475" title="제35조 (운영비 흡수율) 선택/해제">
+								<input id="ck94475" type="checkbox" name="boxName" value="94475" style="border:0;" title="제35조 (운영비 흡수율) 선택/해제" onclick="thisCheckJo('94475');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94475", "@94429@94445@94470@94475@");
+									thisAddClass("ck94475", "@94429@94445@94470@94475@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94475', 'joHistory94475', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94475);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제35조 (운영비 흡수율)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①운영비 흡수율은 <a href="javascript:golink('1', '146', 'c006000000', '', '');">예산요령 제6조</a>의 예산편성 담당자가 산정하고 총장의 승인을 얻어 시행한다. <개정 2003. 7.25> </span></div><div class="hang level1"><span style="0">②삭제 <1983.12. 1> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000040" name="000040"></a>
+				<a id="c036000000" name="c036000000"></a>
+				<div class="JO" id="94476">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94476">
+								<label for="ck94476" title="제36조 (운영비 흡수액의 인식) 선택/해제">
+								<input id="ck94476" type="checkbox" name="boxName" value="94476" style="border:0;" title="제36조 (운영비 흡수액의 인식) 선택/해제" onclick="thisCheckJo('94476');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94476", "@94429@94445@94470@94476@");
+									thisAddClass("ck94476", "@94429@94445@94470@94476@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94476', 'joHistory94476', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94476);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제36조 (운영비 흡수액의 인식)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">운영비 흡수액은 제8조의 규정의 인건비 인식시 흡수율에 의거 흡수액을 산정하고 당해 원가계산단위에 계상한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="41" name="41"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p94477">
+						<label for ="ck94477" title="제 3 장 특별원가계산 선택/해제">
+						<input id="ck94477" type="checkbox" value="94477" style="border: 0;" title="제 3 장 특별원가계산 선택/해제" onclick="thisCheckJo('94477');"/>
+						</label>
+					제 3 장 특별원가계산</div>			
+					<script type="text/javascript">
+						thisAddDapth("p94477", "@94429@94477@@");
+						thisAddClass("ck94477", "@94429@94477@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			<!-- 절 -->
+				<a id="42" name="42"></a>
+				<div class="JO">
+					
+					<div class="section" align="center" id="p94478" style="width:20%;">
+						<label for ="ck94478" title="제 1 절 소액 연구용역 선택/해제">
+						<input id="ck94478" type="checkbox" value="94478" style="border: 0;" title="제 1 절 소액 연구용역 선택/해제" onclick="thisCheckJo('94478');"/>
+						</label>
+					제 1 절 소액 연구용역</div>
+					<script type="text/javascript">
+						thisAddDapth("p94478", "@94429@94477@94478@@");
+						thisAddClass("ck94478", "@94429@94477@94478@@");
+					</script>
+				</div>
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000043" name="000043"></a>
+				<a id="c037000000" name="c037000000"></a>
+				<div class="JO" id="94479">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94479">
+								<label for="ck94479" title="제37조 선택/해제">
+								<input id="ck94479" type="checkbox" name="boxName" value="94479" style="border:0;" title="제37조 선택/해제" onclick="thisCheckJo('94479');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94479", "@94429@94477@94478@94479@");
+									thisAddClass("ck94479", "@94429@94477@94478@94479@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94479', 'joHistory94479', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94479);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제37조</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">삭제 <1985. 1. 8> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000044" name="000044"></a>
+				<a id="c038000000" name="c038000000"></a>
+				<div class="JO" id="94480">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94480">
+								<label for="ck94480" title="제38조 (원가계산단위) 선택/해제">
+								<input id="ck94480" type="checkbox" name="boxName" value="94480" style="border:0;" title="제38조 (원가계산단위) 선택/해제" onclick="thisCheckJo('94480');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94480", "@94429@94477@94478@94480@");
+									thisAddClass("ck94480", "@94429@94477@94478@94480@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94480', 'joHistory94480', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94480);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제38조 (원가계산단위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①연구업무 절차규정 제3조에 정한 소액연구용역의 원가계산은 소액연구용역 부서별 원가계산단위로 한다. <개정 1985. 1. 8> </span></div><div class="hang level1"><span style="0">②제1항의 소액연구용역 부서별계정이라 함은 소액연구용역에 대하여 개별 원가계산을 행하지 아니하고 소액연구용역의 수행부서별 총괄 계정을 말한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000045" name="000045"></a>
+				<a id="c039000000" name="c039000000"></a>
+				<div class="JO" id="94481">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94481">
+								<label for="ck94481" title="제39조 (원가요소) 선택/해제">
+								<input id="ck94481" type="checkbox" name="boxName" value="94481" style="border:0;" title="제39조 (원가요소) 선택/해제" onclick="thisCheckJo('94481');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94481", "@94429@94477@94478@94481@");
+									thisAddClass("ck94481", "@94429@94477@94478@94481@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94481', 'joHistory94481', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94481);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제39조 (원가요소)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">소액연구용역의 원가요소에 대하여는 제2장의 제규정이 정한 바를 준용한다. 다만, 제2장 제2절의 간접원가요소에 관한 제규정은 총장이 따로 정할 수 있다. <개정 1983.12. 1, 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000046" name="000046"></a>
+				<a id="c040000000" name="c040000000"></a>
+				<div class="JO" id="94482">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94482">
+								<label for="ck94482" title="제40조 (원가계산기간) 선택/해제">
+								<input id="ck94482" type="checkbox" name="boxName" value="94482" style="border:0;" title="제40조 (원가계산기간) 선택/해제" onclick="thisCheckJo('94482');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94482", "@94429@94477@94478@94482@");
+									thisAddClass("ck94482", "@94429@94477@94478@94482@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94482', 'joHistory94482', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94482);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제40조 (원가계산기간)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">소액연구용역의 원가계산기간은 일반예산의 회계년도에 준한다. 다만, 당해 소액연구용역의 계약기간이 2개 회계년도에 걸치는 경우에는 회게년도 종료일 기준에 의하여 발생원가의 귀속년도를 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000047" name="000047"></a>
+				<a id="c041000000" name="c041000000"></a>
+				<div class="JO" id="94483">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94483">
+								<label for="ck94483" title="제41조 (개별원가계산) 선택/해제">
+								<input id="ck94483" type="checkbox" name="boxName" value="94483" style="border:0;" title="제41조 (개별원가계산) 선택/해제" onclick="thisCheckJo('94483');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94483", "@94429@94477@94478@94483@");
+									thisAddClass("ck94483", "@94429@94477@94478@94483@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94483', 'joHistory94483', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94483);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제41조 (개별원가계산)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①소액연구용역의 실제발생액에 의한 개별원가계산은 당해 소액 연구용역의 수행부서장이 이를 행할 수 있다. </span></div><div class="hang level1"><span style="0">②개별원가계산의 절차는 별도로 정하는 절차에 의한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			<!-- 절 -->
+				<a id="48" name="48"></a>
+				<div class="JO">
+					
+					<div class="section" align="center" id="p94484" style="width:20%;">
+						<label for ="ck94484" title="제 2 절 일반기술지원용역 선택/해제">
+						<input id="ck94484" type="checkbox" value="94484" style="border: 0;" title="제 2 절 일반기술지원용역 선택/해제" onclick="thisCheckJo('94484');"/>
+						</label>
+					제 2 절 일반기술지원용역</div>
+					<script type="text/javascript">
+						thisAddDapth("p94484", "@94429@94477@94484@@");
+						thisAddClass("ck94484", "@94429@94477@94484@@");
+					</script>
+				</div>
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000049" name="000049"></a>
+				<a id="c042000000" name="c042000000"></a>
+				<div class="JO" id="94485">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94485">
+								<label for="ck94485" title="제42조 (일반기술지원용역) 선택/해제">
+								<input id="ck94485" type="checkbox" name="boxName" value="94485" style="border:0;" title="제42조 (일반기술지원용역) 선택/해제" onclick="thisCheckJo('94485');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94485", "@94429@94477@94484@94485@");
+									thisAddClass("ck94485", "@94429@94477@94484@94485@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94485', 'joHistory94485', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94485);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제42조 (일반기술지원용역)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">일반기술지원용역이라 함은 산업계와 일반기술지원계약 체결에 의하여 수시로 계약당사자의 요구에 의거하여 기술적자문 및 지도를 내용으로 하는 용역을 말한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000050" name="000050"></a>
+				<a id="c043000000" name="c043000000"></a>
+				<div class="JO" id="94486">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94486">
+								<label for="ck94486" title="제43조 (원가계산단위) 선택/해제">
+								<input id="ck94486" type="checkbox" name="boxName" value="94486" style="border:0;" title="제43조 (원가계산단위) 선택/해제" onclick="thisCheckJo('94486');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94486", "@94429@94477@94484@94486@");
+									thisAddClass("ck94486", "@94429@94477@94484@94486@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94486', 'joHistory94486', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94486);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제43조 (원가계산단위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">일반기술지원용역의 원가계산단위는 별도로 정한 일반기술 지원용역계산별로 구분하고 개별원가계산하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000051" name="000051"></a>
+				<a id="c044000000" name="c044000000"></a>
+				<div class="JO" id="94487">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94487">
+								<label for="ck94487" title="제44조 (원가계산) 선택/해제">
+								<input id="ck94487" type="checkbox" name="boxName" value="94487" style="border:0;" title="제44조 (원가계산) 선택/해제" onclick="thisCheckJo('94487');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94487", "@94429@94477@94484@94487@");
+									thisAddClass("ck94487", "@94429@94477@94484@94487@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94487', 'joHistory94487', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94487);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제44조 (원가계산)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①일반기술지원용역의 발생원가집계표를 위하여 일반기술지원부서별 원가집계계정을 별도로 정하고 발생원가를 부서별로 총괄계상한다. </span></div><div class="hang level1"><span style="0">② 제1항의 규정에 의하여 일반기술지원부서별 원가집계계정에 발생되는 배부차액은 원가계산의 손익으로 처리한다. </span></div><div class="hang level1"><span style="0">③실제발생액에 의한 개별원가계산에 관하여는 제41조의 규정을 준용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000052" name="000052"></a>
+				<a id="c045000000" name="c045000000"></a>
+				<div class="JO" id="94488">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94488">
+								<label for="ck94488" title="제45조 (원가요소) 선택/해제">
+								<input id="ck94488" type="checkbox" name="boxName" value="94488" style="border:0;" title="제45조 (원가요소) 선택/해제" onclick="thisCheckJo('94488');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94488", "@94429@94477@94484@94488@");
+									thisAddClass("ck94488", "@94429@94477@94484@94488@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94488', 'joHistory94488', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94488);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제45조 (원가요소)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">일반기술지원용역의 원가요소는 제2장의 제규정을 준용한다. 다만, 간접원가요소에 관한 제규정은 적용하지 아니한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000053" name="000053"></a>
+				<a id="c046000000" name="c046000000"></a>
+				<div class="JO" id="94489">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94489">
+								<label for="ck94489" title="제46조 (원가계산기간) 선택/해제">
+								<input id="ck94489" type="checkbox" name="boxName" value="94489" style="border:0;" title="제46조 (원가계산기간) 선택/해제" onclick="thisCheckJo('94489');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94489", "@94429@94477@94484@94489@");
+									thisAddClass("ck94489", "@94429@94477@94484@94489@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94489', 'joHistory94489', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94489);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제46조 (원가계산기간)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">일반기술지원용역의 원가계산기간은 일반예산의 회계년도에 준한다. 다만, 일반기술지원용역이 2개 회계년도의 종료일을 기준하여 발생원가의 귀속년도를 정하고, 일반기술지원 원가보고서 제출일자가 속하는 회계년도의 원가로 당해 원가계산단위에 계상한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000054" name="000054"></a>
+				<a id="c047000000" name="c047000000"></a>
+				<div class="JO" id="94490">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94490">
+								<label for="ck94490" title="제47조 (분개절차) 선택/해제">
+								<input id="ck94490" type="checkbox" name="boxName" value="94490" style="border:0;" title="제47조 (분개절차) 선택/해제" onclick="thisCheckJo('94490');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94490", "@94429@94477@94484@94490@");
+									thisAddClass("ck94490", "@94429@94477@94484@94490@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94490', 'joHistory94490', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94490);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제47조 (분개절차)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제44조에 대한 분개절차는 다음 각호와 같다. </span></div><div class="none level0"><span style="0">원가의 발생시 : </span></div><div class="none level0"><span style="0">Dr.(부서별 원가집계계정) XXX </span></div><div class="none level0"><span style="0">Cr.(현금예금)XXX </span></div><div class="none level0"><span style="0">Cr.(기    타)XXX </span></div><div class="none level0"><span style="0">일반기술지원원가보고서에 의거 배부하는 경우 : </span></div><div class="none level0"><span style="0">Dr.(당해원가계산단위) XXX </span></div><div class="none level0"><span style="0">(일반기술지원계정) </span></div><div class="none level0"><span style="0">Cr.(부서별 원가집계계정) XXX </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			<!-- 절 -->
+				<a id="55" name="55"></a>
+				<div class="JO">
+					
+					<div class="section" align="center" id="p94491" style="width:20%;">
+						<label for ="ck94491" title="제 3 절  원내지원업무 선택/해제">
+						<input id="ck94491" type="checkbox" value="94491" style="border: 0;" title="제 3 절  원내지원업무 선택/해제" onclick="thisCheckJo('94491');"/>
+						</label>
+					제 3 절  원내지원업무</div>
+					<script type="text/javascript">
+						thisAddDapth("p94491", "@94429@94477@94491@@");
+						thisAddClass("ck94491", "@94429@94477@94491@@");
+					</script>
+				</div>
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000056" name="000056"></a>
+				<a id="c048000000" name="c048000000"></a>
+				<div class="JO" id="94492">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94492">
+								<label for="ck94492" title="제48조 (원내지원업무) 선택/해제">
+								<input id="ck94492" type="checkbox" name="boxName" value="94492" style="border:0;" title="제48조 (원내지원업무) 선택/해제" onclick="thisCheckJo('94492');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94492", "@94429@94477@94491@94492@");
+									thisAddClass("ck94492", "@94429@94477@94491@94492@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94492', 'joHistory94492', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94492);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제48조 (원내지원업무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">원내지원업무라 함은 과학기술원의 기술지원부서가 과학기술원내의 각 부서장의 의뢰에 의하여 공작, 분석, 시험, 자료수집 및 기타 업무를 수행하여 제공하는 것을 말한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000057" name="000057"></a>
+				<a id="c049000000" name="c049000000"></a>
+				<div class="JO" id="94493">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94493">
+								<label for="ck94493" title="제49조 (원내 기술지원 의뢰서) 선택/해제">
+								<input id="ck94493" type="checkbox" name="boxName" value="94493" style="border:0;" title="제49조 (원내 기술지원 의뢰서) 선택/해제" onclick="thisCheckJo('94493');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94493", "@94429@94477@94491@94493@");
+									thisAddClass("ck94493", "@94429@94477@94491@94493@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94493', 'joHistory94493', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94493);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제49조 (원내 기술지원 의뢰서)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①원내지원업무를 필요로 하는 부서의 장은 소정의 원내 기술지원의뢰서에 의거 기술지원부서의 장에게 의뢰하여야 한다. </span></div><div class="hang level1"><span style="0">②기술지원부서의 장은 제1항의 원내기술지원의뢰서를 검토하여 예정원가를 산정하고 이를 원가계산담당자에게 송부하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000058" name="000058"></a>
+				<a id="c050000000" name="c050000000"></a>
+				<div class="JO" id="94494">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94494">
+								<label for="ck94494" title="제50조 (원가계산단위) 선택/해제">
+								<input id="ck94494" type="checkbox" name="boxName" value="94494" style="border:0;" title="제50조 (원가계산단위) 선택/해제" onclick="thisCheckJo('94494');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94494", "@94429@94477@94491@94494@");
+									thisAddClass("ck94494", "@94429@94477@94491@94494@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94494', 'joHistory94494', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94494);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제50조 (원가계산단위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">원내지원업무의 원가계산단위는 의뢰건별에 따라 기술지원부서의 장이 부여하는 작업번호로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000059" name="000059"></a>
+				<a id="c051000000" name="c051000000"></a>
+				<div class="JO" id="94495">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94495">
+								<label for="ck94495" title="제51조 (원가의 계산) 선택/해제">
+								<input id="ck94495" type="checkbox" name="boxName" value="94495" style="border:0;" title="제51조 (원가의 계산) 선택/해제" onclick="thisCheckJo('94495');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94495", "@94429@94477@94491@94495@");
+									thisAddClass("ck94495", "@94429@94477@94491@94495@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94495', 'joHistory94495', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94495);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제51조 (원가의 계산)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①원내지원업무에 대한 원가계산은 기술지원부서의 장이 산정한 예정원가에 의한다. </span></div><div class="hang level1"><span style="0">②원가계산담당자는 업무를 위해 발생한 실제원가를 별도로 정한 원내지원업무 부서별계정에 일괄 계상하고 기술지원부서의 장이 작성한 당해 지원업무의 완료통보에 의거 제1항의 예정원가를 원내 지원업무부서별계정에 차기하는 동시에 당해 원가계산단위의 원가로 인식하고 당해지원업무의 의뢰계정에 배부한다. </span></div><div class="hang level1"><span style="0">③원내지원업무 부서별계정의 배부차액은 원가계산의 손익으로 처리한다. </span></div><div class="hang level1"><span style="0">④실제발생액에 의한 개인원가계산에 관하여는 제41조의 규정을 준용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000060" name="000060"></a>
+				<a id="c052000000" name="c052000000"></a>
+				<div class="JO" id="94496">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94496">
+								<label for="ck94496" title="제52조 (원가요소) 선택/해제">
+								<input id="ck94496" type="checkbox" name="boxName" value="94496" style="border:0;" title="제52조 (원가요소) 선택/해제" onclick="thisCheckJo('94496');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94496", "@94429@94477@94491@94496@");
+									thisAddClass("ck94496", "@94429@94477@94491@94496@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94496', 'joHistory94496', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94496);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제52조 (원가요소)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">원내지원에 대한 원가요소는 제2장의 제규정을 준용한다. 다만, 간접원가요소에 관한 제규정은 적용하지 아니한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000061" name="000061"></a>
+				<a id="c053000000" name="c053000000"></a>
+				<div class="JO" id="94497">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94497">
+								<label for="ck94497" title="제53조 (원가계산기간) 선택/해제">
+								<input id="ck94497" type="checkbox" name="boxName" value="94497" style="border:0;" title="제53조 (원가계산기간) 선택/해제" onclick="thisCheckJo('94497');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94497", "@94429@94477@94491@94497@");
+									thisAddClass("ck94497", "@94429@94477@94491@94497@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94497', 'joHistory94497', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94497);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제53조 (원가계산기간)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">원내 지원업무의 원가계산기간은 일반예산의 회계년도에 준한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000062" name="000062"></a>
+				<a id="c054000000" name="c054000000"></a>
+				<div class="JO" id="94498">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94498">
+								<label for="ck94498" title="제54조 (재공품의 인식) 선택/해제">
+								<input id="ck94498" type="checkbox" name="boxName" value="94498" style="border:0;" title="제54조 (재공품의 인식) 선택/해제" onclick="thisCheckJo('94498');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94498", "@94429@94477@94491@94498@");
+									thisAddClass("ck94498", "@94429@94477@94491@94498@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94498', 'joHistory94498', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94498);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제54조 (재공품의 인식)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">원내지원업무의 수행기간이 2개년도 이상에 걸쳐서 수행 되는 경우 1회계년도말 결산시 당해 업무의 수행부서의 장은 소정의 재공품 원가보고서(별표 제3호)를 작성하여 원가계산담당자에게 송부하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000063" name="000063"></a>
+				<a id="c055000000" name="c055000000"></a>
+				<div class="JO" id="94499">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94499">
+								<label for="ck94499" title="제55조 (분개절차) 선택/해제">
+								<input id="ck94499" type="checkbox" name="boxName" value="94499" style="border:0;" title="제55조 (분개절차) 선택/해제" onclick="thisCheckJo('94499');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94499", "@94429@94477@94491@94499@");
+									thisAddClass("ck94499", "@94429@94477@94491@94499@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94499', 'joHistory94499', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94499);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제55조 (분개절차)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제51조 및 제54조에 대한 분개절차는 다음 각호와 같다. </span></div><div class="ho level2"><span style="0">1. 원가의 발생시 : </span></div><div class="none level0"><span style="0">Cr.(현금예금) </span></div><div class="none level0"><span style="0">Dr.(부서별 소액계정) </span></div><div class="none level0"><span style="0">Cr.(기    타) </span></div><div class="ho level2"><span style="0">2. 완료통보에 의거 의뢰계정에 배부하는 경우 : </span></div><div class="none level0"><span style="0">Dr.(의뢰계정)        Cr.(부서별 소액계정) </span></div><div class="ho level2"><span style="0">3. 결산시 재공품을 인식하는 경우 : </span></div><div class="none level0"><span style="0">Dr. (재 공 품)       Cr.(부서별 소액계정) </span></div><div class="none level0"><span style="0"> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			<!-- 절 -->
+				<a id="64" name="64"></a>
+				<div class="JO">
+					
+					<div class="section" align="center" id="p94500" style="width:20%;">
+						<label for ="ck94500" title="제 4 절  기   타 선택/해제">
+						<input id="ck94500" type="checkbox" value="94500" style="border: 0;" title="제 4 절  기   타 선택/해제" onclick="thisCheckJo('94500');"/>
+						</label>
+					제 4 절  기   타</div>
+					<script type="text/javascript">
+						thisAddDapth("p94500", "@94429@94477@94500@@");
+						thisAddClass("ck94500", "@94429@94477@94500@@");
+					</script>
+				</div>
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000065" name="000065"></a>
+				<a id="c056000000" name="c056000000"></a>
+				<div class="JO" id="94501">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94501">
+								<label for="ck94501" title="제56조 (공사등) 선택/해제">
+								<input id="ck94501" type="checkbox" name="boxName" value="94501" style="border:0;" title="제56조 (공사등) 선택/해제" onclick="thisCheckJo('94501');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94501", "@94429@94477@94500@94501@");
+									thisAddClass("ck94501", "@94429@94477@94500@94501@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94501', 'joHistory94501', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94501);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제56조 (공사등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">공사등이라 함은 다음 각호의 1을 말한다. </span></div><div class="ho level2"><span style="0">1. <a href="javascript:golink('1', '143', 'c037000000', '', '');">계약업무요령 제37조</a> 각호에 정한 자산등의 증감요인을 구성하는 도급 공사 </span></div><div class="ho level2"><span style="0">2. <a href="javascript:golink('1', '143', 'c035000000', '', '');">계약업무요령 제35조</a>의 규정에 의한 영선공사 </span></div><div class="ho level2"><span style="0">3. 제1호 및 제2호와 유사한 내용의 공사 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000066" name="000066"></a>
+				<a id="c057000000" name="c057000000"></a>
+				<div class="JO" id="94502">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94502">
+								<label for="ck94502" title="제57조 (원가계산단위) 선택/해제">
+								<input id="ck94502" type="checkbox" name="boxName" value="94502" style="border:0;" title="제57조 (원가계산단위) 선택/해제" onclick="thisCheckJo('94502');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94502", "@94429@94477@94500@94502@");
+									thisAddClass("ck94502", "@94429@94477@94500@94502@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94502', 'joHistory94502', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94502);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제57조 (원가계산단위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①공사등에 대한 원가계산단위는 단위공사별로 한다. </span></div><div class="hang level1"><span style="0">②원가계산단위의 계정부여는 회계담당부서의 장이 이를 결정하고 관계부서에 통보한다. <개정 1990.12.17> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000067" name="000067"></a>
+				<a id="c058000000" name="c058000000"></a>
+				<div class="JO" id="94503">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94503">
+								<label for="ck94503" title="제58조 (원가요소) 선택/해제">
+								<input id="ck94503" type="checkbox" name="boxName" value="94503" style="border:0;" title="제58조 (원가요소) 선택/해제" onclick="thisCheckJo('94503');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94503", "@94429@94477@94500@94503@");
+									thisAddClass("ck94503", "@94429@94477@94500@94503@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94503', 'joHistory94503', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94503);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제58조 (원가요소)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">공사등에 대한 원가요소는 제2장의 제규정이 정한 바에 의한다. 다만, 간접원가요소에 관한 규정은 적용하지 아니한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000068" name="000068"></a>
+				<a id="c059000000" name="c059000000"></a>
+				<div class="JO" id="94504">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94504">
+								<label for="ck94504" title="제59조 (원가계산기간) 선택/해제">
+								<input id="ck94504" type="checkbox" name="boxName" value="94504" style="border:0;" title="제59조 (원가계산기간) 선택/해제" onclick="thisCheckJo('94504');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94504", "@94429@94477@94500@94504@");
+									thisAddClass("ck94504", "@94429@94477@94500@94504@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94504', 'joHistory94504', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94504);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제59조 (원가계산기간)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①공사등에 대한 원가계산기간은 당해공사의 공사기간으로 한다. </span></div><div class="hang level1"><span style="0">②당해공사기간이 2개회계년도에 걸치는 경우에는 차기 회계년도로 이월하여야 한다. 다만, 당해공사의 성격이 수익적 지출의 경우에는 회계년도말 기준으로 발생원가를 당해 년도의 원가로 계상할 수도 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000069" name="000069"></a>
+				<a id="c060000000" name="c060000000"></a>
+				<div class="JO" id="94505">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94505">
+								<label for="ck94505" title="제60조 (원가계산) 선택/해제">
+								<input id="ck94505" type="checkbox" name="boxName" value="94505" style="border:0;" title="제60조 (원가계산) 선택/해제" onclick="thisCheckJo('94505');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94505", "@94429@94477@94500@94505@");
+									thisAddClass("ck94505", "@94429@94477@94500@94505@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94505', 'joHistory94505', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94505);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제60조 (원가계산)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①공사등의 구성원가 전액이 도급된 경우에는 도급금액을 원가로 인식한다. </span></div><div class="hang level1"><span style="0">②공사등의 구성원가중 일부는 도급되고 일부는 과학기술원에서 직영 또는 물자를 공급하는 경우에는 다음 각호의 방법에 의한다. </span></div><div class="ho level2"><span style="0">1. 도급분 : 당해원가계산단위의 하청비로 인식한다. </span></div><div class="ho level2"><span style="0">2. 직영분 : 제58조에 정한 바에 의한다. </span></div><div class="ho level2"><span style="0">3. 물자공급분 : 당해물자의 매입원가 및 인수부대비는 발생시점에 원가로 인식한다. </span></div><div class="ho level2"><span style="font-weight:bold;">2. 기  타 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000070" name="000070"></a>
+				<a id="c061000000" name="c061000000"></a>
+				<div class="JO" id="94506">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p94506">
+								<label for="ck94506" title="제61조 (기타 원가계산) 선택/해제">
+								<input id="ck94506" type="checkbox" name="boxName" value="94506" style="border:0;" title="제61조 (기타 원가계산) 선택/해제" onclick="thisCheckJo('94506');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p94506", "@94429@94477@94500@94506@");
+									thisAddClass("ck94506", "@94429@94477@94500@94506@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=147&SEQ_HISTORY=1172&SEQ_CONTENTS=94506', 'joHistory94506', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(94506);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제61조 (기타 원가계산)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①원가계산담당자는 필요한 항목의 원가계산을 행할 수 있다. </span></div><div class="hang level1"><span style="0">②제1항의 경우의 원가계산절차는 이 요령이 정하는 바에 의한다. <개정 1985. 1. 8> </span></div><div class="hang level1"><span style="0">③총장은 특수하다고 인정되는 연구나 항목의 경우에는 별도의 절차를 정할 수 있다. <신설 1985. 1. 5, 개정 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="71"></a>
+				<a name=""></a>
+				<div id="p94507" class="addenda" align="center">
+				<label for ="ck94507" title="부 칙  선택/해제">
+				<input id="ck94507" type="checkbox" value="94507" style="border: 0;" title="부 칙  선택/해제" onclick="thisCheckJo('94507');"/>
+				</label>
+				<span class="addenda">부 칙 </span></div>
+				<div id="94507">
+                	<div class="hang"><span style="0">①(시행일) 이 요령은 원장의 승인을 받는 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 요령 시행이전에 시행한 사항은 이 요령에 의한 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="72"></a>
+				<a name=""></a>
+				<div id="p94508" class="addenda" align="center">
+				<label for ="ck94508" title="부 칙 <1983.12. 1> 선택/해제">
+				<input id="ck94508" type="checkbox" value="94508" style="border: 0;" title="부 칙 <1983.12. 1> 선택/해제" onclick="thisCheckJo('94508');"/>
+				</label>
+				<span class="addenda">부 칙 <1983.12. 1></span></div>
+				<div id="94508">
+                	<div class="none"><span style="0">(시행일) 이 요령은 원장의 승인을 받은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="73"></a>
+				<a name=""></a>
+				<div id="p94509" class="addenda" align="center">
+				<label for ="ck94509" title="부 칙 <1985. 1. 8> 선택/해제">
+				<input id="ck94509" type="checkbox" value="94509" style="border: 0;" title="부 칙 <1985. 1. 8> 선택/해제" onclick="thisCheckJo('94509');"/>
+				</label>
+				<span class="addenda">부 칙 <1985. 1. 8></span></div>
+				<div id="94509">
+                	<div class="none"><span style="0">(시행일) 이 요령은 원장의 승인을 받은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="74"></a>
+				<a name=""></a>
+				<div id="p94510" class="addenda" align="center">
+				<label for ="ck94510" title="부 칙 <1990.12.17> 선택/해제">
+				<input id="ck94510" type="checkbox" value="94510" style="border: 0;" title="부 칙 <1990.12.17> 선택/해제" onclick="thisCheckJo('94510');"/>
+				</label>
+				<span class="addenda">부 칙 <1990.12.17></span></div>
+				<div id="94510">
+                	<div class="none"><span style="0">(시행일) 이 요령은 원장의 승인을 받은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="75"></a>
+				<a name=""></a>
+				<div id="p94511" class="addenda" align="center">
+				<label for ="ck94511" title="부 칙 <1995.10.25> 선택/해제">
+				<input id="ck94511" type="checkbox" value="94511" style="border: 0;" title="부 칙 <1995.10.25> 선택/해제" onclick="thisCheckJo('94511');"/>
+				</label>
+				<span class="addenda">부 칙 <1995.10.25></span></div>
+				<div id="94511">
+                	<div class="none"><span style="0">(시행일) 이 요령은 원장이 공포한 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="76"></a>
+				<a name=""></a>
+				<div id="p94512" class="addenda" align="center">
+				<label for ="ck94512" title="부 칙 <2000. 2. 1> 선택/해제">
+				<input id="ck94512" type="checkbox" value="94512" style="border: 0;" title="부 칙 <2000. 2. 1> 선택/해제" onclick="thisCheckJo('94512');"/>
+				</label>
+				<span class="addenda">부 칙 <2000. 2. 1></span></div>
+				<div id="94512">
+                	<div class="none"><span style="0">(시행일) 이 요령은 원장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="77"></a>
+				<a name=""></a>
+				<div id="p94513" class="addenda" align="center">
+				<label for ="ck94513" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck94513" type="checkbox" value="94513" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('94513');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="94513">
+                	<div class="none"><span style="0">(시행일) 이 요령은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file"> 별표 제1호 장비사용료 자료카드.hwp</span>
+						
+	                		<a href="javascript:fileDown('5777', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_3200192628619400372_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file"> 별표 제2호 장비사용료카드.hwp</span>
+						
+	                		<a href="javascript:fileDown('5779', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_3200192628619400372_2.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file"> 별표 제3호 제공품원가보고서.hwp</span>
+						
+	                		<a href="javascript:fileDown('5781', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X5','on'); return false;"  id="X5_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X5','off'); return false;" id="X5_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X5" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_3200192628619400372_4.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

@@ -1,0 +1,1316 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=193&SEQ_HISTORY=3580&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3580">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">납입금 징수지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="216613" style="border: 0;" title="원규명 선택" /><center>납입금 징수지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 학적팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="216614">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p216614">
+								<label for="ck216614" title="제1조 (목적) 선택/해제">
+								<input id="ck216614" type="checkbox" name="boxName" value="216614" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('216614');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p216614", "@216613@216614@");
+									thisAddClass("ck216614", "@216613@216614@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=193&SEQ_HISTORY=3580&SEQ_CONTENTS=216614', 'joHistory216614', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(216614);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 <a href="javascript:golink('1', '99', 'c011000000', '', '');">납입금 징수규정 제11조</a>(위임규정)의 규정에 의거하여 납입금의 징수에 관하여 필요한 세부사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="216615">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p216615">
+								<label for="ck216615" title="제2조 (납입금의 구분) 선택/해제">
+								<input id="ck216615" type="checkbox" name="boxName" value="216615" style="border:0;" title="제2조 (납입금의 구분) 선택/해제" onclick="thisCheckJo('216615');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p216615", "@216613@216615@");
+									thisAddClass("ck216615", "@216613@216615@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=193&SEQ_HISTORY=3580&SEQ_CONTENTS=216615', 'joHistory216615', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(216615);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (납입금의 구분)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">납입금은 이를 다음 각호와 같이 구분하여 징수한다. </span></div><div class="ho level2"><span style="0">1. 입학금 <개정 1998. 5. 19.> </span></div><div class="ho level2"><span style="0">2. 수업료 </span></div><div class="ho level2"><span style="0">3. 삭제 <1998. 5. 19.> </span></div><div class="ho level2"><span style="0">4. 삭제 <1998. 5. 19.> </span></div><div class="ho level2"><span style="0">5. 삭제 <1998. 5. 19.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="216616">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p216616">
+								<label for="ck216616" title="제3조 (납입금의 책정) 선택/해제">
+								<input id="ck216616" type="checkbox" name="boxName" value="216616" style="border:0;" title="제3조 (납입금의 책정) 선택/해제" onclick="thisCheckJo('216616');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p216616", "@216613@216616@");
+									thisAddClass("ck216616", "@216613@216616@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=193&SEQ_HISTORY=3580&SEQ_CONTENTS=216616', 'joHistory216616', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(216616);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (납입금의 책정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">납입금은 물가수준을 참작하여 등록금심의위원회의 심의를 거쳐 총장이 정한다. <개정 1997. 7. 25., 2003. 7. 25., 2011. 7. 29.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="216617">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p216617">
+								<label for="ck216617" title="제4조 (납입금의 징수 및 면제 등) 선택/해제">
+								<input id="ck216617" type="checkbox" name="boxName" value="216617" style="border:0;" title="제4조 (납입금의 징수 및 면제 등) 선택/해제" onclick="thisCheckJo('216617');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p216617", "@216613@216617@");
+									thisAddClass("ck216617", "@216613@216617@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=193&SEQ_HISTORY=3580&SEQ_CONTENTS=216617', 'joHistory216617', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(216617);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (납입금의 징수 및 면제 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0"><개정 2011. 7. 29.> </span></div><div class="hang level1"><span style="0">①삭제 <1997. 1. 1.> </span></div><div class="hang level1"><span style="0">② 학사과정 학생의 수업료에 대하여는 <a href="javascript:golink('1', '42', 'c087000000', '', '');">학칙 제87조</a>제2항 및 <a href="javascript:golink('1', '99', 'c004000000', '', '');">납입금징수규정 제4조</a>제2항에 따른다. <신설 2010. 12. 27., 개정 2011. 7. 29.> </span></div><div class="hang level1"><span style="0">③일반장학생에 대하여는 학생 소속기관의 성격(영리성여부)을 참작하여 총장이 정하는 바에 따라 납입금의 전부 또는 일부를 면제할 수 있다. <개정 1997. 1. 1., 2003. 7. 25.> </span></div><div class="hang level1"><span style="0">④KAIST 장학생에 대해서는 KAIST 장학생 교육조교로 임용된 자에 한하여 납입금의 전부 또는 일부를 면제할 수 있다.  <개정 1999. 3. 1., 2010. 12. 27.> </span></div><div class="hang level1"><span style="0">⑤휴학기간에는 면제한다 <신설 2008. 8. 19.> </span></div><div class="hang level1"><span style="0">⑥ 삭제 <2016. 8. 29.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="216618">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p216618">
+								<label for="ck216618" title="제5조 (납입금의 차액징수) 선택/해제">
+								<input id="ck216618" type="checkbox" name="boxName" value="216618" style="border:0;" title="제5조 (납입금의 차액징수) 선택/해제" onclick="thisCheckJo('216618');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p216618", "@216613@216618@");
+									thisAddClass("ck216618", "@216613@216618@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=193&SEQ_HISTORY=3580&SEQ_CONTENTS=216618', 'joHistory216618', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(216618);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (납입금의 차액징수)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①삭제 <2000. 4. 3.> </span></div><div class="hang level1"><span style="0">②수업료를 납부하고 휴학한 자가 복학할 경우에 수업료가 휴학전에 납입한 금액보다 증액된 경우에는 당해학기의 수업료는 그 차액을 징수한다. 다만, 병역, 기타 법령에 의한 그 의무 이행을 위하여 휴학한 경우에는 예외로 한다. <개정 1996. 5. 9, 1998. 5. 19.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="216619">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p216619">
+								<label for="ck216619" title="제6조 (납입금 반환기준) 선택/해제">
+								<input id="ck216619" type="checkbox" name="boxName" value="216619" style="border:0;" title="제6조 (납입금 반환기준) 선택/해제" onclick="thisCheckJo('216619');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p216619", "@216613@216619@");
+									thisAddClass("ck216619", "@216613@216619@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=193&SEQ_HISTORY=3580&SEQ_CONTENTS=216619', 'joHistory216619', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(216619);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (납입금 반환기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①<a href="javascript:golink('1', '99', 'c010000000', '', '');">납입금 징수규정 제10조</a> 제2항에 의한 납입금 반환기준을 아래와 같이 정한다. <신설 1996. 5. 9., 개정 2010. 9. 8., 2011. 7. 29., 2014. 8. 20.> </span></div><div class="none level0"><table cellpadding="0" cellspacing="0"><tbody><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:center;" width="252"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">사유발생일 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:center;" width="248"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">반환금액 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="252"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">수강신청변경기간까지 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="248"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">납부액의 전액 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="252"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">수강신청변경기간이 지난 날부터 학기개시일에서 30일까지 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="248"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">납부액의 5/6(입학금, 상조회비, 학생회비 제외) </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="252"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">학기 개시일에서 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">30일이 지난 날부터 60일까지 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="248"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">납부액의 2/3(  "   ) </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:justify;" width="252"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">학기 개시일에서 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">60일이 지난 날부터 90일까지 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="248"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">납부액의 1/2(  "   ) </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:justify;" width="252"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">학기 개시일에서 90일이 지난 날부터 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:center;" width="248"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">반환없 </span></p></td></tr></tbody></table></div><div class="hang level1"><span style="0">② 병역, 출산 및 육아로 인한 휴학은 제1항의 반환기준을 적용함을 원칙으로 하되, 휴학 신청자가 복학 학기로 기납부 납입금의 이월을 원할 경우 이를 허용한다. <신설 1996. 5. 9. 개정 2010. 9. 8, 2013. 7. 24.> </span></div><div class="hang level1"><span style="0">③ 제1항에 의한 납입금 반환은 별표 제2호의 납입금 반환신청서에 의하여 신청하여야 한다. <신설 2010. 9. 8.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="216620">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p216620">
+								<label for="ck216620" title="제7조 (연차초과수업료 징수 및 미 휴학파견자 징수유예) 선택/해제">
+								<input id="ck216620" type="checkbox" name="boxName" value="216620" style="border:0;" title="제7조 (연차초과수업료 징수 및 미 휴학파견자 징수유예) 선택/해제" onclick="thisCheckJo('216620');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p216620", "@216613@216620@");
+									thisAddClass("ck216620", "@216613@216620@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=193&SEQ_HISTORY=3580&SEQ_CONTENTS=216620', 'joHistory216620', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(216620);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (연차초과수업료 징수 및 미 휴학파견자 징수유예)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0"><신설 2001. 9. 1., 개정 2008. 8. 19, 2010. 12. 27.> </span></div><div class="hang level1"><span style="0">①  <a href="javascript:golink('1', '99', 'c004000000', '', '');">납입금 징수규정 제4조</a> 제5항에 의한 학사과정 학생의 연차초과수업료는, '대학등록금에 관한 규칙'(교육부령)을 준용하여 다음 각 호의 이수학점별 기준에 따라 징수한다. <개정 2011. 7. 29., 2013. 3. 23.> </span></div><div class="ho level2"><span style="0">1. 1학점부터 3학점까지는 해당학기 수업료의 9분의 1 해당액 <개정 2011. 7. 29., 2015. 1. 26.> </span></div><div class="ho level2"><span style="0">2. 4학점부터 6학점까지는 해당학기 수업료의 6분의 1해당액 <개정 2011. 7. .29., 2015. 1. 26.> </span></div><div class="ho level2"><span style="0">3. 7학점부터 9학점까지는 해당학기 수업료의 3분의 1해당액 <개정 2011. 7. .29., 2015. 1. 26.> </span></div><div class="ho level2"><span style="0">4. 10학점 이상은 해당학기 수업료의 2분의 1 <개정 2011. 7. 29., 2015. 1. .26.> </span></div><div class="hang level1"><span style="0">② <삭제 2016. 8. 29.> </span></div><div class="hang level1"><span style="0">③ 학사과정 학생 중 수업연한 이내에 부전공, 특별지정전공을 신청한 연차초과자에 대하여는 한 학기, 복수전공을 신청한 연차초과자에 대하여는 두 학기의 기간 동안 연차초과수업료의 징수를 유예한다. <개정 2014. 8. 20., 2019. 1. 21., 2023. 10. 31.> </span></div><div class="hang level1"><span style="0">④각 과정 미 휴학파견자에 대하여는 파견기간이 2개월(방학기간 제외) 이상인 경우에 한 학기의 기간 동안 연차초과수업료의 징수를 유예한다. <개정 2014. 11. 13> </span></div><div class="none level0"><span style="0">[제목개정 2014. 11. 13.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="8"></a>
+				<a name=""></a>
+				<div id="p216621" class="addenda" align="center">
+				<label for ="ck216621" title="부 칙 선택/해제">
+				<input id="ck216621" type="checkbox" value="216621" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('216621');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="216621">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1983년 3월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="9"></a>
+				<a name=""></a>
+				<div id="p216622" class="addenda" align="center">
+				<label for ="ck216622" title="부 칙 선택/해제">
+				<input id="ck216622" type="checkbox" value="216622" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('216622');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="216622">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 1992학년도 신입생부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 1991학년도 이전 입학생에 대하여는 종전 지침을 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="10"></a>
+				<a name=""></a>
+				<div id="p216623" class="addenda" align="center">
+				<label for ="ck216623" title="부 칙 <1993. 9. 1.> 선택/해제">
+				<input id="ck216623" type="checkbox" value="216623" style="border: 0;" title="부 칙 <1993. 9. 1.> 선택/해제" onclick="thisCheckJo('216623');"/>
+				</label>
+				<span class="addenda">부 칙 <1993. 9. 1.></span></div>
+				<div id="216623">
+                	<div class="none"><span style="0">(시행일) 이 지침은 원장의 승인을 받은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="11"></a>
+				<a name=""></a>
+				<div id="p216624" class="addenda" align="center">
+				<label for ="ck216624" title="부 칙 <1996. 5. 9.> 선택/해제">
+				<input id="ck216624" type="checkbox" value="216624" style="border: 0;" title="부 칙 <1996. 5. 9.> 선택/해제" onclick="thisCheckJo('216624');"/>
+				</label>
+				<span class="addenda">부 칙 <1996. 5. 9.></span></div>
+				<div id="216624">
+                	<div class="none"><span style="0">(시행일) 이 지침은 원장의 승인을 받은날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="12"></a>
+				<a name=""></a>
+				<div id="p216625" class="addenda" align="center">
+				<label for ="ck216625" title="부 칙 선택/해제">
+				<input id="ck216625" type="checkbox" value="216625" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('216625');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="216625">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1997년 1월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="13"></a>
+				<a name=""></a>
+				<div id="p216626" class="addenda" align="center">
+				<label for ="ck216626" title="부 칙 선택/해제">
+				<input id="ck216626" type="checkbox" value="216626" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('216626');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="216626">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1997년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="14"></a>
+				<a name=""></a>
+				<div id="p216627" class="addenda" align="center">
+				<label for ="ck216627" title="부 칙 <1998. 5. 19.> 선택/해제">
+				<input id="ck216627" type="checkbox" value="216627" style="border: 0;" title="부 칙 <1998. 5. 19.> 선택/해제" onclick="thisCheckJo('216627');"/>
+				</label>
+				<span class="addenda">부 칙 <1998. 5. 19.></span></div>
+				<div id="216627">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 원장의 승인을 받은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) </span></div><div class="none"><span style="0">각 과정 재학생에 대한 1998학년도 납입금의 징수는 종전 지침을 적용하며, 1999년 3월 1일부터는 이 지침을 적용한다. </span></div><div class="none"><span style="0">이 지침 시행당시 1996년 8월 이전에 입학한 석ㆍ박사과정 재학생에 대한 학점단위 수업료는 종전 지침에 따라 1학점당 30,000원을 징수한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="15"></a>
+				<a name=""></a>
+				<div id="p216628" class="addenda" align="center">
+				<label for ="ck216628" title="부 칙 선택/해제">
+				<input id="ck216628" type="checkbox" value="216628" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('216628');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="216628">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1999년 3월 1일부터 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="16"></a>
+				<a name=""></a>
+				<div id="p216629" class="addenda" align="center">
+				<label for ="ck216629" title="부 칙 선택/해제">
+				<input id="ck216629" type="checkbox" value="216629" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('216629');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="216629">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2000년 4월 3일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="17"></a>
+				<a name=""></a>
+				<div id="p216630" class="addenda" align="center">
+				<label for ="ck216630" title="부 칙 선택/해제">
+				<input id="ck216630" type="checkbox" value="216630" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('216630');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="216630">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2001년 9월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="18"></a>
+				<a name=""></a>
+				<div id="p216631" class="addenda" align="center">
+				<label for ="ck216631" title="부 칙 <2003. 7. 25.> 선택/해제">
+				<input id="ck216631" type="checkbox" value="216631" style="border: 0;" title="부 칙 <2003. 7. 25.> 선택/해제" onclick="thisCheckJo('216631');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7. 25.></span></div>
+				<div id="216631">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="19"></a>
+				<a name=""></a>
+				<div id="p216632" class="addenda" align="center">
+				<label for ="ck216632" title="    부 칙<2010. 9. 8.> 선택/해제">
+				<input id="ck216632" type="checkbox" value="216632" style="border: 0;" title="    부 칙<2010. 9. 8.> 선택/해제" onclick="thisCheckJo('216632');"/>
+				</label>
+				<span class="addenda">    부 칙<2010. 9. 8.></span></div>
+				<div id="216632">
+                	<div class="none"><span style="0">제1조(시행일) 이 지침은 총장의 승인을 얻은 날부터 시행한다. </span></div><div class="none"><span style="0">제2조(경과조치) <a href="javascript:golink('1', '99', 'c010000000', '', '');">납입금징수규정 제10조</a>(납입금 반환제한) 제1항제6호에 의하여 휴학하는 경우에는 2011학년도 봄학기부터 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="20"></a>
+				<a name=""></a>
+				<div id="p216633" class="addenda" align="center">
+				<label for ="ck216633" title="    부 칙<2010. 12. 27.> 선택/해제">
+				<input id="ck216633" type="checkbox" value="216633" style="border: 0;" title="    부 칙<2010. 12. 27.> 선택/해제" onclick="thisCheckJo('216633');"/>
+				</label>
+				<span class="addenda">    부 칙<2010. 12. 27.></span></div>
+				<div id="216633">
+                	<div class="none"><span style="0">제1조(시행일) 이 지침은 총장의 승인을 얻은 날부터 시행한다. </span></div><div class="none"><span style="0">제2조(경과조치) 제7조 제2항의 개정규정은  2011학년도 신입생부터 적용하며, 2010학년도 이전 입학생에 대하여는 종전 적용기준에 따라 부전공 신청자는 한 학기, 복수전공 신청자는 두 학기의 기간 동안 각각 징수를 유예한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="21"></a>
+				<a name=""></a>
+				<div id="p216634" class="addenda" align="center">
+				<label for ="ck216634" title="부 칙 <2011. 7. 29.> 선택/해제">
+				<input id="ck216634" type="checkbox" value="216634" style="border: 0;" title="부 칙 <2011. 7. 29.> 선택/해제" onclick="thisCheckJo('216634');"/>
+				</label>
+				<span class="addenda">부 칙 <2011. 7. 29.></span></div>
+				<div id="216634">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 얻어 2011학년도 가을학기부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="22"></a>
+				<a name=""></a>
+				<div id="p216635" class="addenda" align="center">
+				<label for ="ck216635" title="부 칙 <2011. 10. 25.> 선택/해제">
+				<input id="ck216635" type="checkbox" value="216635" style="border: 0;" title="부 칙 <2011. 10. 25.> 선택/해제" onclick="thisCheckJo('216635');"/>
+				</label>
+				<span class="addenda">부 칙 <2011. 10. 25.></span></div>
+				<div id="216635">
+                	<div class="none"><span style="0">이 지침은 2011학년도 가을학기부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="23"></a>
+				<a name=""></a>
+				<div id="p216636" class="addenda" align="center">
+				<label for ="ck216636" title="부 칙 <법률 제11690호,  2013. 3. 23.>  (정부조직법)   선택/해제">
+				<input id="ck216636" type="checkbox" value="216636" style="border: 0;" title="부 칙 <법률 제11690호,  2013. 3. 23.>  (정부조직법)   선택/해제" onclick="thisCheckJo('216636');"/>
+				</label>
+				<span class="addenda">부 칙 <법률 제11690호,  2013. 3. 23.>  (정부조직법)  </span></div>
+				<div id="216636">
+                	<div class="none"><span style="0">이 지침은 2013년 3월 23일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="24"></a>
+				<a name=""></a>
+				<div id="p216637" class="addenda" align="center">
+				<label for ="ck216637" title="부 칙 <2013. 7. 24.> 선택/해제">
+				<input id="ck216637" type="checkbox" value="216637" style="border: 0;" title="부 칙 <2013. 7. 24.> 선택/해제" onclick="thisCheckJo('216637');"/>
+				</label>
+				<span class="addenda">부 칙 <2013. 7. 24.></span></div>
+				<div id="216637">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="25"></a>
+				<a name=""></a>
+				<div id="p216638" class="addenda" align="center">
+				<label for ="ck216638" title="부 칙 <2013. 11. 22.> 선택/해제">
+				<input id="ck216638" type="checkbox" value="216638" style="border: 0;" title="부 칙 <2013. 11. 22.> 선택/해제" onclick="thisCheckJo('216638');"/>
+				</label>
+				<span class="addenda">부 칙 <2013. 11. 22.></span></div>
+				<div id="216638">
+                	<div class="none"><span style="0">제7조제3항은 2011학년도 입학생부터 적용하며, 2010학년도 이전 입학생에 대하여는 종전 적용기준에 따라 부전공 신청자는 한 학기, 복수전공 신청자는 두 학기의 기간 동안 각각 징수를 유예한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="26"></a>
+				<a name=""></a>
+				<div id="p216639" class="addenda" align="center">
+				<label for ="ck216639" title="부 칙 <2014. 8. 20.> 선택/해제">
+				<input id="ck216639" type="checkbox" value="216639" style="border: 0;" title="부 칙 <2014. 8. 20.> 선택/해제" onclick="thisCheckJo('216639');"/>
+				</label>
+				<span class="addenda">부 칙 <2014. 8. 20.></span></div>
+				<div id="216639">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="27"></a>
+				<a name=""></a>
+				<div id="p216640" class="addenda" align="center">
+				<label for ="ck216640" title="부 칙 <2014. 11. 13.> 선택/해제">
+				<input id="ck216640" type="checkbox" value="216640" style="border: 0;" title="부 칙 <2014. 11. 13.> 선택/해제" onclick="thisCheckJo('216640');"/>
+				</label>
+				<span class="addenda">부 칙 <2014. 11. 13.></span></div>
+				<div id="216640">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="28"></a>
+				<a name=""></a>
+				<div id="p216641" class="addenda" align="center">
+				<label for ="ck216641" title="    부  칙 <2015. 1. 26.> 선택/해제">
+				<input id="ck216641" type="checkbox" value="216641" style="border: 0;" title="    부  칙 <2015. 1. 26.> 선택/해제" onclick="thisCheckJo('216641');"/>
+				</label>
+				<span class="addenda">    부  칙 <2015. 1. 26.></span></div>
+				<div id="216641">
+                	<div class="none"><span style="0">이 지침은 2015년 봄학기부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="29"></a>
+				<a name=""></a>
+				<div id="p216642" class="addenda" align="center">
+				<label for ="ck216642" title="    부  칙<2016. 8. 29.> 선택/해제">
+				<input id="ck216642" type="checkbox" value="216642" style="border: 0;" title="    부  칙<2016. 8. 29.> 선택/해제" onclick="thisCheckJo('216642');"/>
+				</label>
+				<span class="addenda">    부  칙<2016. 8. 29.></span></div>
+				<div id="216642">
+                	<div class="none"><span style="0">제1조(시행일) 이 지침은 총장이 공포한 날부터 시행한다. </span></div><div class="none"><span style="0">제2조(적용시기 및 대상) 제4조 제6항 및 제7조 제2항의 개정지침은 2015학년도 </span></div><div class="none"><span style="0">이전 입학생에 대하여 2017학년도 1학기부터 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="30"></a>
+				<a name=""></a>
+				<div id="p216643" class="addenda" align="center">
+				<label for ="ck216643" title="   부  칙<2019. 1. 21.> 선택/해제">
+				<input id="ck216643" type="checkbox" value="216643" style="border: 0;" title="   부  칙<2019. 1. 21.> 선택/해제" onclick="thisCheckJo('216643');"/>
+				</label>
+				<span class="addenda">   부  칙<2019. 1. 21.></span></div>
+				<div id="216643">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="31"></a>
+				<a name=""></a>
+				<div id="p216644" class="addenda" align="center">
+				<label for ="ck216644" title="부 칙<2023. 10. 31.> 선택/해제">
+				<input id="ck216644" type="checkbox" value="216644" style="border: 0;" title="부 칙<2023. 10. 31.> 선택/해제" onclick="thisCheckJo('216644');"/>
+				</label>
+				<span class="addenda">부 칙<2023. 10. 31.></span></div>
+				<div id="216644">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제1호] 삭제.hwp</span>
+						
+	                		<a href="javascript:fileDown('17693', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2023/11/upload_2467980239061370145_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제2호] 납입금 반환 신청서.hwp</span>
+						
+	                		<a href="javascript:fileDown('17695', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2023/11/upload_2467980239061370145_3.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

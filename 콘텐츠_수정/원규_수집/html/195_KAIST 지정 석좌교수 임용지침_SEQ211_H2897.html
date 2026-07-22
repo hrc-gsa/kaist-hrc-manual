@@ -1,0 +1,881 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=211&SEQ_HISTORY=2897&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="2897">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">KAIST 지정 석좌교수 임용 지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="154015" style="border: 0;" title="원규명 선택" /><center>KAIST 지정 석좌교수 임용 지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 교무팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="154016">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p154016">
+								<label for="ck154016" title="제1조(목적) 선택/해제">
+								<input id="ck154016" type="checkbox" name="boxName" value="154016" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('154016');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p154016", "@154015@154016@");
+									thisAddClass("ck154016", "@154015@154016@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=211&SEQ_HISTORY=2897&SEQ_CONTENTS=154016', 'joHistory154016', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(154016);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 <a href="javascript:golink('1', '119', 'c002000000', '', '');">석좌제도 운영규정 제2조</a>에 의한 KAIST 지정 석좌교수의 임용 및 운영에 관하여 필요한 사항을 정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="154017">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p154017">
+								<label for="ck154017" title="제2조(자격) 선택/해제">
+								<input id="ck154017" type="checkbox" name="boxName" value="154017" style="border:0;" title="제2조(자격) 선택/해제" onclick="thisCheckJo('154017');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p154017", "@154015@154017@");
+									thisAddClass("ck154017", "@154015@154017@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=211&SEQ_HISTORY=2897&SEQ_CONTENTS=154017', 'joHistory154017', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(154017);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(자격)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">KAIST 지정 석좌교수는 교원 중 교육·연구·기여봉사 업적이 탁월하여 한국과학기술원(이하'KAIST'라 한다.) 발전에 크게 기여할 수 있는 자로 임용하되, 교육연구와 기여봉사 분야로 구분하여 임용할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="154018">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p154018">
+								<label for="ck154018" title="제3조(임용 및 명칭) 선택/해제">
+								<input id="ck154018" type="checkbox" name="boxName" value="154018" style="border:0;" title="제3조(임용 및 명칭) 선택/해제" onclick="thisCheckJo('154018');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p154018", "@154015@154018@");
+									thisAddClass("ck154018", "@154015@154018@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=211&SEQ_HISTORY=2897&SEQ_CONTENTS=154018', 'joHistory154018', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(154018);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(임용 및 명칭)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">KAIST 지정 석좌교수(KAIST Chair Professor)는 공로자 또는 공로기관의 명칭을 사용하여 대상자의 직급에 따라 ○○○석좌조교수, ○○○석좌부교수 또는 ○○○석좌교수로 임용한다. <개정 2010. 3. 1.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="154019">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p154019">
+								<label for="ck154019" title="제4조(임용절차) 선택/해제">
+								<input id="ck154019" type="checkbox" name="boxName" value="154019" style="border:0;" title="제4조(임용절차) 선택/해제" onclick="thisCheckJo('154019');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p154019", "@154015@154019@");
+									thisAddClass("ck154019", "@154015@154019@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=211&SEQ_HISTORY=2897&SEQ_CONTENTS=154019', 'joHistory154019', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(154019);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(임용절차)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① KAIST 지정석좌교수는 학부 또는 학과 교원인사심의회 및 단과대학 교원인사심의회의 심의 및 추천과 교원인사위원회의 심의를 거쳐 총장이 임명하고 이사회에 보고한다.  <개정 2011. 7. 26., 2013. 11. 22., 2020. 2. 7.> </span></div><div class="hang level1"><span style="0">②임용 시기는 매년 3월 1일 또는 9월 1일로 한다. 단, 신임교수 임용 시에는 시기를 조정할 수 있다. <개정 2013. 11. 22., 2020. 2. 7.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="154020">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p154020">
+								<label for="ck154020" title="제5조(임용) 선택/해제">
+								<input id="ck154020" type="checkbox" name="boxName" value="154020" style="border:0;" title="제5조(임용) 선택/해제" onclick="thisCheckJo('154020');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p154020", "@154015@154020@");
+									thisAddClass("ck154020", "@154015@154020@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=211&SEQ_HISTORY=2897&SEQ_CONTENTS=154020', 'joHistory154020', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(154020);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(임용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①임용기간은 3년으로 하고 재임용 할 수 있다.<개정 2010. 3. 1., 2011. 7. 26.> </span></div><div class="hang level1"><span style="0">② 조교수 또는 부교수에서 석좌교수로 임용된 자가 각각 부교수 또는 교수로 승진될 경우에는 별도의 심사 없이 석좌교수직을 계속 유지한다. <신설 2010. 3. 1., 2011. 7. 26., 2013. 11. 22.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="154021">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p154021">
+								<label for="ck154021" title="제6조(심사방법) 선택/해제">
+								<input id="ck154021" type="checkbox" name="boxName" value="154021" style="border:0;" title="제6조(심사방법) 선택/해제" onclick="thisCheckJo('154021');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p154021", "@154015@154021@");
+									thisAddClass("ck154021", "@154015@154021@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=211&SEQ_HISTORY=2897&SEQ_CONTENTS=154021', 'joHistory154021', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(154021);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(심사방법)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">각 인사관계위원회에서는 심사대상자의 교육ㆍ연구ㆍ기여봉사 업적과 추천서를 참조하여 심사한다. <개정 2010. 3. 1., 2013. 11. 22.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="154022">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p154022">
+								<label for="ck154022" title="제7조(임용인원) 선택/해제">
+								<input id="ck154022" type="checkbox" name="boxName" value="154022" style="border:0;" title="제7조(임용인원) 선택/해제" onclick="thisCheckJo('154022');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p154022", "@154015@154022@");
+									thisAddClass("ck154022", "@154015@154022@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=211&SEQ_HISTORY=2897&SEQ_CONTENTS=154022', 'joHistory154022', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(154022);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(임용인원)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">예산과 업적 등을 참고하여 임용인원을 조절하여 운영한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="154023">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p154023">
+								<label for="ck154023" title="제8조(처우) 선택/해제">
+								<input id="ck154023" type="checkbox" name="boxName" value="154023" style="border:0;" title="제8조(처우) 선택/해제" onclick="thisCheckJo('154023');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p154023", "@154015@154023@");
+									thisAddClass("ck154023", "@154015@154023@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=211&SEQ_HISTORY=2897&SEQ_CONTENTS=154023', 'joHistory154023', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(154023);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(처우)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">KAIST 지정석좌 교수에게는 연구비, 인센티브 등을 지급할 수 있다. <개정 2010. 3. 1., 2012. 1. 3., 2020. 2. 7.> </span></div><div class="none level0"><span style="font-weight:bold;">제9조 </span><span style="0">삭 제 <2010. 3. 1.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="154024">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p154024">
+								<label for="ck154024" title="제10조(기타) 선택/해제">
+								<input id="ck154024" type="checkbox" name="boxName" value="154024" style="border:0;" title="제10조(기타) 선택/해제" onclick="thisCheckJo('154024');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p154024", "@154015@154024@");
+									thisAddClass("ck154024", "@154015@154024@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=211&SEQ_HISTORY=2897&SEQ_CONTENTS=154024', 'joHistory154024', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(154024);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조(기타)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">단과대학별, 학과별 숫자의 균형을 이루도록 노력하되, 전체 임용교수의 약 50%는 IT융합분야에서 임용하도록 고려할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="154025">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p154025">
+								<label for="ck154025" title="제11조(기금) 선택/해제">
+								<input id="ck154025" type="checkbox" name="boxName" value="154025" style="border:0;" title="제11조(기금) 선택/해제" onclick="thisCheckJo('154025');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p154025", "@154015@154025@");
+									thisAddClass("ck154025", "@154015@154025@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=211&SEQ_HISTORY=2897&SEQ_CONTENTS=154025', 'joHistory154025', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(154025);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조(기금)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">석좌교수를 지원하기 위하여 자체기금을 별도로 설치한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="154026">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p154026">
+								<label for="ck154026" title="제12조(준용규정) 선택/해제">
+								<input id="ck154026" type="checkbox" name="boxName" value="154026" style="border:0;" title="제12조(준용규정) 선택/해제" onclick="thisCheckJo('154026');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p154026", "@154015@154026@");
+									thisAddClass("ck154026", "@154015@154026@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=211&SEQ_HISTORY=2897&SEQ_CONTENTS=154026', 'joHistory154026', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(154026);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조(준용규정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">KAIST 지정 석좌교수의 임용, 처우 등에 관하여 이 규정에 정한 것을 제외하고는 KAIST의 관계규정 및 지침을 준용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="12"></a>
+				<a name=""></a>
+				<div id="p154027" class="addenda" align="center">
+				<label for ="ck154027" title="부 칙 <2009. 12. 28.> 선택/해제">
+				<input id="ck154027" type="checkbox" value="154027" style="border: 0;" title="부 칙 <2009. 12. 28.> 선택/해제" onclick="thisCheckJo('154027');"/>
+				</label>
+				<span class="addenda">부 칙 <2009. 12. 28.></span></div>
+				<div id="154027">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 얻은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="13"></a>
+				<a name=""></a>
+				<div id="p154028" class="addenda" align="center">
+				<label for ="ck154028" title="부 칙 <2010. 3. 1.> 선택/해제">
+				<input id="ck154028" type="checkbox" value="154028" style="border: 0;" title="부 칙 <2010. 3. 1.> 선택/해제" onclick="thisCheckJo('154028');"/>
+				</label>
+				<span class="addenda">부 칙 <2010. 3. 1.></span></div>
+				<div id="154028">
+                	<div class="none"><span style="0">이 지침은 2010년 3월 1일부로 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="14"></a>
+				<a name=""></a>
+				<div id="p154029" class="addenda" align="center">
+				<label for ="ck154029" title="부 칙 <2011. 7. 26.> 선택/해제">
+				<input id="ck154029" type="checkbox" value="154029" style="border: 0;" title="부 칙 <2011. 7. 26.> 선택/해제" onclick="thisCheckJo('154029');"/>
+				</label>
+				<span class="addenda">부 칙 <2011. 7. 26.></span></div>
+				<div id="154029">
+                	<div class="none"><span style="0">제1조(시행일) 이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div><div class="none"><span style="0">제2조(경과조치) 이 지침 시행 이전에 처리된 사항은 이 지침에 의한 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="15"></a>
+				<a name=""></a>
+				<div id="p154030" class="addenda" align="center">
+				<label for ="ck154030" title="부 칙 <2012. 1. 3.> 선택/해제">
+				<input id="ck154030" type="checkbox" value="154030" style="border: 0;" title="부 칙 <2012. 1. 3.> 선택/해제" onclick="thisCheckJo('154030');"/>
+				</label>
+				<span class="addenda">부 칙 <2012. 1. 3.></span></div>
+				<div id="154030">
+                	<div class="none"><span style="0">제1조(시행일) 이 지침은 총장의 승인을 받은 날로부터 시행한다. </span></div><div class="none"><span style="0">제2조(경과조치) 이 지침 시행 이전에 처리된 사항은 이 지침에 의하여 처리된 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="16"></a>
+				<a name=""></a>
+				<div id="p154031" class="addenda" align="center">
+				<label for ="ck154031" title="부 칙 <2013. 11. 22.> (석좌제도 운영규정) 선택/해제">
+				<input id="ck154031" type="checkbox" value="154031" style="border: 0;" title="부 칙 <2013. 11. 22.> (석좌제도 운영규정) 선택/해제" onclick="thisCheckJo('154031');"/>
+				</label>
+				<span class="addenda">부 칙 <2013. 11. 22.> (석좌제도 운영규정)</span></div>
+				<div id="154031">
+                	<div class="none"><span style="0">제1조(시행일) 이 지침은 총장의 승인을 받은 날로부터 시행한다. </span></div><div class="none"><span style="0">제2조(경과조치) 이 지침 시행 이전에 처리된 사항은 이 지침에 의하여 처리된 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="17"></a>
+				<a name=""></a>
+				<div id="p154032" class="addenda" align="center">
+				<label for ="ck154032" title="부 칙 <2020. 2. 7.> 선택/해제">
+				<input id="ck154032" type="checkbox" value="154032" style="border: 0;" title="부 칙 <2020. 2. 7.> 선택/해제" onclick="thisCheckJo('154032');"/>
+				</label>
+				<span class="addenda">부 칙 <2020. 2. 7.></span></div>
+				<div id="154032">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

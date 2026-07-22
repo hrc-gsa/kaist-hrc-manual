@@ -1,0 +1,1307 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=36&SEQ_HISTORY=3287&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3287">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">이사회 운영규칙</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="236621" style="border: 0;" title="원규명 선택" /><center>이사회 운영규칙</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 기획팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="236622" style="border: 0;" title="연혁 선택" />제정 1990.11. 8
+						</label>
+					</div>
+					<div class="history" style="display:none;">제정 1990.11. 8</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="236623" style="border: 0;" title="연혁 선택" />개정 1991. 3.29
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1991. 3.29</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="236624" style="border: 0;" title="연혁 선택" />개정 1991. 6.11
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1991. 6.11</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="236625" style="border: 0;" title="연혁 선택" />개정 1992. 3.31
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1992. 3.31</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="236626" style="border: 0;" title="연혁 선택" />개정 1996. 9. 9
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1996. 9. 9</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="236627" style="border: 0;" title="연혁 선택" />개정 2003. 2.27
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2003. 2.27</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="236628" style="border: 0;" title="연혁 선택" />개정 2003. 7.25
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2003. 7.25</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="236629" style="border: 0;" title="연혁 선택" />개정 2003.12.29
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2003.12.29</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="236630" style="border: 0;" title="연혁 선택" />개정 2004. 7.29
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2004. 7.29</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="236631" style="border: 0;" title="연혁 선택" />개정 2005. 1.13
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2005. 1.13</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="236632" style="border: 0;" title="연혁 선택" />개정 2008. 3.31
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2008. 3.31</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="236633" style="border: 0;" title="연혁 선택" />개정 2009. 6.30
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2009. 6.30</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="236634" style="border: 0;" title="연혁 선택" />전면개정 2009.9.30
+						</label>
+					</div>
+					<div class="history" style="display:none;">전면개정 2009.9.30</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="236635" style="border: 0;" title="연혁 선택" />개정 2010. 5.14
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2010. 5.14</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="236636" style="border: 0;" title="연혁 선택" />개정 2013. 3.23
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2013. 3.23</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="236637" style="border: 0;" title="연혁 선택" />개정 2016. 4.15
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2016. 4.15</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="236638" style="border: 0;" title="연혁 선택" />개정 2021. 12. 20.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2021. 12. 20.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="236639">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p236639">
+								<label for="ck236639" title="제1조 (목적) 선택/해제">
+								<input id="ck236639" type="checkbox" name="boxName" value="236639" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('236639');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p236639", "@236621@236639@");
+									thisAddClass("ck236639", "@236621@236639@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=36&SEQ_HISTORY=3287&SEQ_CONTENTS=236639', 'joHistory236639', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(236639);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규칙은 정관 제56조에 따라 한국과학기술원(이하 "과학기술원"이라 한다)의 이사회 운영에 관하여 필요한 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="236640">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p236640">
+								<label for="ck236640" title="제2조 (이사회의 의장) 선택/해제">
+								<input id="ck236640" type="checkbox" name="boxName" value="236640" style="border:0;" title="제2조 (이사회의 의장) 선택/해제" onclick="thisCheckJo('236640');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p236640", "@236621@236640@");
+									thisAddClass("ck236640", "@236621@236640@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=36&SEQ_HISTORY=3287&SEQ_CONTENTS=236640', 'joHistory236640', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(236640);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (이사회의 의장)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①이사회의 의장은 이사장이 되며 의결권을 가진다. </span></div><div class="hang level1"><span style="0">②의장이 유고로 출석하지 못한 때에는 부이사장이 의장의 직무를 대행한다. </span></div><div class="hang level1"><span style="0">③이사장, 부이사장이 모두 유고 또는 결원으로 출석하지 못한 때에는 출석이사 과반수 이상 지명을 받은 이사가 의장의 직무를 대행한다. <개정 2016.4.15.><개정 1991. 6.11, 2003. 2.27, 2005. 1.13, 2008. 3.31, 2009. 6.30, 2010. 5.14, 2013. 3.23> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="236641">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p236641">
+								<label for="ck236641" title="제3조 (소위원회) 선택/해제">
+								<input id="ck236641" type="checkbox" name="boxName" value="236641" style="border:0;" title="제3조 (소위원회) 선택/해제" onclick="thisCheckJo('236641');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p236641", "@236621@236641@");
+									thisAddClass("ck236641", "@236621@236641@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=36&SEQ_HISTORY=3287&SEQ_CONTENTS=236641', 'joHistory236641', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(236641);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (소위원회)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①이사회를 보다 효율적으로 운영하기 위하여 이사회에 인사ㆍ학사 소위원회와 기획ㆍ재정 소위원회를 둔다. </span></div><div class="hang level1"><span style="0">②소위원회는 위원장 1인과 위원 6인 이내로 구성하고 위원장 및 위원은 이사 중에서 이사회가 선임한다. </span></div><div class="hang level1"><span style="0">③소위원회는 위원장이 소집한다. </span></div><div class="hang level1"><span style="0">④소위원회의 의결은 출석위원 과반수이상의 찬성으로 의결한다. <개정 2016.4.15.> </span></div><div class="hang level1"><span style="0">⑤소위원회에서 심의된 사항은 다음 이사회에 보고하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="236642">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p236642">
+								<label for="ck236642" title="제4조 (간사 및 서기) 선택/해제">
+								<input id="ck236642" type="checkbox" name="boxName" value="236642" style="border:0;" title="제4조 (간사 및 서기) 선택/해제" onclick="thisCheckJo('236642');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p236642", "@236621@236642@");
+									thisAddClass("ck236642", "@236621@236642@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=36&SEQ_HISTORY=3287&SEQ_CONTENTS=236642', 'joHistory236642', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(236642);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (간사 및 서기)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이사회 및 소위원회의 회무를 담당하기 위하여 간사와 약간 명의 서기를 두되 과학기술원의 교직원 중에서 총장이 임명한다. 이 경우에 이사회 직무에 대한 보수는 따로 지급하지 아니한다. <개정 2003. 7.25., 2021. 12. 20., 2021. 12. 20.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="236643">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p236643">
+								<label for="ck236643" title="제5조 (의사록) 선택/해제">
+								<input id="ck236643" type="checkbox" name="boxName" value="236643" style="border:0;" title="제5조 (의사록) 선택/해제" onclick="thisCheckJo('236643');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p236643", "@236621@236643@");
+									thisAddClass("ck236643", "@236621@236643@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=36&SEQ_HISTORY=3287&SEQ_CONTENTS=236643', 'joHistory236643', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(236643);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (의사록)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①이사회의 의사에 관하여는 그 의사경과의 요지 및 결과를 기재한 의사록을 작성하여 의장 및 출석이사 2인 이상의 기명날인을 받아 보존하여야 하며 그 사본을 각 이사에게 배부하고 차기이사회에 보고한다. </span></div><div class="hang level1"><span style="0">②소위원회의 의사록은 위원장 및 출석위원 2인 이상의 기명날인을 받아 보존하여야 하며 그 사본을 각 소위원회 위원에게 배부하고 차기 이사회 및 소위원회에 보고한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="236644">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p236644">
+								<label for="ck236644" title="제6조 (제반경비지원) 선택/해제">
+								<input id="ck236644" type="checkbox" name="boxName" value="236644" style="border:0;" title="제6조 (제반경비지원) 선택/해제" onclick="thisCheckJo('236644');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p236644", "@236621@236644@");
+									thisAddClass("ck236644", "@236621@236644@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=36&SEQ_HISTORY=3287&SEQ_CONTENTS=236644', 'joHistory236644', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(236644);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (제반경비지원)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①예산의 범위 내에서 이사회 참석경비 등 이사들의 활동에 필요한 제반경비를 지원할 수 있다. <신설 1996. 9. 9> </span></div><div class="hang level1"><span style="0">②이사회의 원활한 운영을 위하여 필요한 경우 이사장에게 제반사항을 지원할 수 있다. <신설 1996. 9. 9> </span></div><div class="hang level1"><span style="0">③제1항 또는 제2항의 규정에 의하여 지급하는 제반 경비는 해당 이사의 계좌로 입금 처리함을 원칙으로 하되, 선임직 이사로서 국외에 거주하는 등 특수한 사정이 있는 경우에 한하여 직접지급을 할 수 있다. <신설 2009. 6.30> </span></div><div class="hang level1"><span style="0">④제1항부터 제3항까지의 규정에도 불구하고 당연직 이사에 대하여는 이사회 참석 수당을 지급하지 아니한다. <신설 2009. 6.30> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="8"></a>
+				<a name=""></a>
+				<div id="p236645" class="addenda" align="center">
+				<label for ="ck236645" title="부 칙 <1990.11. 8> 선택/해제">
+				<input id="ck236645" type="checkbox" value="236645" style="border: 0;" title="부 칙 <1990.11. 8> 선택/해제" onclick="thisCheckJo('236645');"/>
+				</label>
+				<span class="addenda">부 칙 <1990.11. 8></span></div>
+				<div id="236645">
+                	<div class="hang"><span style="0">①이 규칙은 이사회 승인을 받은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②이 규칙의 시행과 동시에 인사 소위원회와 기금관리 소위원회를 폐지한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="9"></a>
+				<a name=""></a>
+				<div id="p236646" class="addenda" align="center">
+				<label for ="ck236646" title="부 칙 <1991. 3.29> 선택/해제">
+				<input id="ck236646" type="checkbox" value="236646" style="border: 0;" title="부 칙 <1991. 3.29> 선택/해제" onclick="thisCheckJo('236646');"/>
+				</label>
+				<span class="addenda">부 칙 <1991. 3.29></span></div>
+				<div id="236646">
+                	<div class="none"><span style="0">(시행일) 이 규칙은 이사회 승인을 받은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="10"></a>
+				<a name=""></a>
+				<div id="p236647" class="addenda" align="center">
+				<label for ="ck236647" title="부 칙 <1991. 6.11> 선택/해제">
+				<input id="ck236647" type="checkbox" value="236647" style="border: 0;" title="부 칙 <1991. 6.11> 선택/해제" onclick="thisCheckJo('236647');"/>
+				</label>
+				<span class="addenda">부 칙 <1991. 6.11></span></div>
+				<div id="236647">
+                	<div class="none"><span style="0">(시행일) 이 규칙은 이사회 승인을 받은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="11"></a>
+				<a name=""></a>
+				<div id="p236648" class="addenda" align="center">
+				<label for ="ck236648" title="부 칙 <1992. 3.31> 선택/해제">
+				<input id="ck236648" type="checkbox" value="236648" style="border: 0;" title="부 칙 <1992. 3.31> 선택/해제" onclick="thisCheckJo('236648');"/>
+				</label>
+				<span class="addenda">부 칙 <1992. 3.31></span></div>
+				<div id="236648">
+                	<div class="none"><span style="0">(시행일) 이 규칙은 이사회의 승인을 받은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="12"></a>
+				<a name=""></a>
+				<div id="p236649" class="addenda" align="center">
+				<label for ="ck236649" title="부 칙 <1996. 9. 9> 선택/해제">
+				<input id="ck236649" type="checkbox" value="236649" style="border: 0;" title="부 칙 <1996. 9. 9> 선택/해제" onclick="thisCheckJo('236649');"/>
+				</label>
+				<span class="addenda">부 칙 <1996. 9. 9></span></div>
+				<div id="236649">
+                	<div class="none"><span style="0">(시행일) 이 규칙은 이사회의 승인을 받은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="13"></a>
+				<a name=""></a>
+				<div id="p236650" class="addenda" align="center">
+				<label for ="ck236650" title="부 칙 <2003. 2.27> 선택/해제">
+				<input id="ck236650" type="checkbox" value="236650" style="border: 0;" title="부 칙 <2003. 2.27> 선택/해제" onclick="thisCheckJo('236650');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 2.27></span></div>
+				<div id="236650">
+                	<div class="none"><span style="0">(시행일) 이 규칙은 2003년 2월 27일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="14"></a>
+				<a name=""></a>
+				<div id="p236651" class="addenda" align="center">
+				<label for ="ck236651" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck236651" type="checkbox" value="236651" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('236651');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="236651">
+                	<div class="none"><span style="0">(시행일) 이 규칙은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="15"></a>
+				<a name=""></a>
+				<div id="p236652" class="addenda" align="center">
+				<label for ="ck236652" title="부 칙 <2003.12.29> 선택/해제">
+				<input id="ck236652" type="checkbox" value="236652" style="border: 0;" title="부 칙 <2003.12.29> 선택/해제" onclick="thisCheckJo('236652');"/>
+				</label>
+				<span class="addenda">부 칙 <2003.12.29></span></div>
+				<div id="236652">
+                	<div class="none"><span style="0">(시행일) 이 규칙은 이사회의 승인을 받은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="16"></a>
+				<a name=""></a>
+				<div id="p236653" class="addenda" align="center">
+				<label for ="ck236653" title="부 칙 <2004. 7.29> 선택/해제">
+				<input id="ck236653" type="checkbox" value="236653" style="border: 0;" title="부 칙 <2004. 7.29> 선택/해제" onclick="thisCheckJo('236653');"/>
+				</label>
+				<span class="addenda">부 칙 <2004. 7.29></span></div>
+				<div id="236653">
+                	<div class="none"><span style="0">(시행일) 이 규칙은 이사회의 승인을 얻어 총장이 공포한 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="17"></a>
+				<a name=""></a>
+				<div id="p236654" class="addenda" align="center">
+				<label for ="ck236654" title="부 칙 <2005. 1.13> 선택/해제">
+				<input id="ck236654" type="checkbox" value="236654" style="border: 0;" title="부 칙 <2005. 1.13> 선택/해제" onclick="thisCheckJo('236654');"/>
+				</label>
+				<span class="addenda">부 칙 <2005. 1.13></span></div>
+				<div id="236654">
+                	<div class="none"><span style="0">(시행일) 이 규칙은 이사회의 승인을 얻어 총장이 공포한 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="18"></a>
+				<a name=""></a>
+				<div id="p236655" class="addenda" align="center">
+				<label for ="ck236655" title="부 칙 <2008. 3.31> (정부조직법 개정사항 원규반영) 선택/해제">
+				<input id="ck236655" type="checkbox" value="236655" style="border: 0;" title="부 칙 <2008. 3.31> (정부조직법 개정사항 원규반영) 선택/해제" onclick="thisCheckJo('236655');"/>
+				</label>
+				<span class="addenda">부 칙 <2008. 3.31> (정부조직법 개정사항 원규반영)</span></div>
+				<div id="236655">
+                	<div class="none"><span style="0">(시행일) 이 규정은 2008. 3. 31부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="19"></a>
+				<a name=""></a>
+				<div id="p236656" class="addenda" align="center">
+				<label for ="ck236656" title="부 칙 <2009. 6.30> 선택/해제">
+				<input id="ck236656" type="checkbox" value="236656" style="border: 0;" title="부 칙 <2009. 6.30> 선택/해제" onclick="thisCheckJo('236656');"/>
+				</label>
+				<span class="addenda">부 칙 <2009. 6.30></span></div>
+				<div id="236656">
+                	<div class="none"><span style="0">이 규칙은 이사회의 승인을 얻어 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="20"></a>
+				<a name=""></a>
+				<div id="p236657" class="addenda" align="center">
+				<label for ="ck236657" title="   부 칙 <2009. 9.30> 선택/해제">
+				<input id="ck236657" type="checkbox" value="236657" style="border: 0;" title="   부 칙 <2009. 9.30> 선택/해제" onclick="thisCheckJo('236657');"/>
+				</label>
+				<span class="addenda">   부 칙 <2009. 9.30></span></div>
+				<div id="236657">
+                	<div class="none"><span style="0">이 규칙은 이사회의 승인을 얻어 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="21"></a>
+				<a name=""></a>
+				<div id="p236658" class="addenda" align="center">
+				<label for ="ck236658" title="   부 칙 <2010. 5.14> 선택/해제">
+				<input id="ck236658" type="checkbox" value="236658" style="border: 0;" title="   부 칙 <2010. 5.14> 선택/해제" onclick="thisCheckJo('236658');"/>
+				</label>
+				<span class="addenda">   부 칙 <2010. 5.14></span></div>
+				<div id="236658">
+                	<div class="none"><span style="0">이 규칙은 2010년 5월 14일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="22"></a>
+				<a name=""></a>
+				<div id="p236659" class="addenda" align="center">
+				<label for ="ck236659" title="부 칙 <법률 제11690호,  2013.3.23>  (정부조직법) 선택/해제">
+				<input id="ck236659" type="checkbox" value="236659" style="border: 0;" title="부 칙 <법률 제11690호,  2013.3.23>  (정부조직법) 선택/해제" onclick="thisCheckJo('236659');"/>
+				</label>
+				<span class="addenda">부 칙 <법률 제11690호,  2013.3.23>  (정부조직법)</span></div>
+				<div id="236659">
+                	<div class="none"><span style="0">이 규칙은 2013년 3월 23일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="23"></a>
+				<a name=""></a>
+				<div id="p236660" class="addenda" align="center">
+				<label for ="ck236660" title="부 칙<2016.4.15.> (한국과학기술원 정관) 선택/해제">
+				<input id="ck236660" type="checkbox" value="236660" style="border: 0;" title="부 칙<2016.4.15.> (한국과학기술원 정관) 선택/해제" onclick="thisCheckJo('236660');"/>
+				</label>
+				<span class="addenda">부 칙<2016.4.15.> (한국과학기술원 정관)</span></div>
+				<div id="236660">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 정관은 미래창조과학부장관의 인가를 받아 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(다른 원규의 개정)</div><div class="hang"><span style="0">①이사회 운영규칙 중 일부를 다음과 같이 개정한다. </span></div></div><div class="JO"><div class="article">제2조</div><div class="none"><span style="0">제2항 중 "당연직 이사인 미래창조과학부 과학기술인재관이"을 "출석이사 과반수 이상 지명을 받은 이사가"로 한다. </span></div></div><div class="JO"><div class="article">제3조</div><div class="none"><span style="0">제4항 "재적위원 과반수이상"을 "출석위원 과반수 이상"으로 한다. </span></div><div class="hang"><span style="0">②고등과학원 운영규정 중 일부를 다음과 같이 개정한다. </span></div></div><div class="JO"><div class="article">제21조</div><div class="none"><span style="0">제1항 중 "정부가 지정하는 공인회계사"를 "미래창조과학부장관이 지정하는 공인회계사 또는 회계법인"으로 한다. </span></div><div class="hang"><span style="0">③나노종합기술원 운영규정 중 일부를 다음과 같이 개정한다. </span></div></div><div class="JO"><div class="article">제28조</div><div class="none"><span style="0">제1항 중 "정부가 지정하는 공인회계사"를 "미래창조과학부장관이 지정하는 공인회계사 또는 회계법인"으로 한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="30"></a>
+				<a name=""></a>
+				<div id="p236661" class="addenda" align="center">
+				<label for ="ck236661" title="부 칙 <2021. 12. 21.> 선택/해제">
+				<input id="ck236661" type="checkbox" value="236661" style="border: 0;" title="부 칙 <2021. 12. 21.> 선택/해제" onclick="thisCheckJo('236661');"/>
+				</label>
+				<span class="addenda">부 칙 <2021. 12. 21.></span></div>
+				<div id="236661">
+                	<div class="none"><span style="0">이 규칙은 이사회의 승인을 얻어 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

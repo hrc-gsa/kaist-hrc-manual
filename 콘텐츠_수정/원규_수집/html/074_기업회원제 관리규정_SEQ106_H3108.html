@@ -1,0 +1,637 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=106&SEQ_HISTORY=3108&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3108">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">기업회원제 관리규정</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="170289" style="border: 0;" title="원규명 선택" /><center>기업회원제 관리규정</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 산학협력센터
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="170290">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170290">
+								<label for="ck170290" title="제1조(목적) 선택/해제">
+								<input id="ck170290" type="checkbox" name="boxName" value="170290" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('170290');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170290", "@170289@170290@");
+									thisAddClass("ck170290", "@170289@170290@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=106&SEQ_HISTORY=3108&SEQ_CONTENTS=170290', 'joHistory170290', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170290);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정은 한국과학기술원(이하 "과학기술원"이라 한다)의 기업회원제에 관한 운영 및 관리에 관하여 필요한 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="170291">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170291">
+								<label for="ck170291" title="제2조(용어의 정의) 선택/해제">
+								<input id="ck170291" type="checkbox" name="boxName" value="170291" style="border:0;" title="제2조(용어의 정의) 선택/해제" onclick="thisCheckJo('170291');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170291", "@170289@170291@");
+									thisAddClass("ck170291", "@170289@170291@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=106&SEQ_HISTORY=3108&SEQ_CONTENTS=170291', 'joHistory170291', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170291);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(용어의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정에서 사용하는 용어의 정의는 다음 각 호와 같다. </span></div><div class="ho level2"><span style="0">1. 회원제 기업 : 과학기술원과 산업체간 원활한 산학협력을 촉진하기 위해 협약한 서비스 내역에 따른 회비를 납입하고, 해당 서비스를 제공받는 기업을 말한다.  <개정 2021. 2. 26.> </span></div><div class="ho level2"><span style="0">2. 회비 : 서비스 내역에 따라 정해진 금액을 말한다.<개정 2021. 2. 26.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="170292">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170292">
+								<label for="ck170292" title="제3조(제공 서비스) 선택/해제">
+								<input id="ck170292" type="checkbox" name="boxName" value="170292" style="border:0;" title="제3조(제공 서비스) 선택/해제" onclick="thisCheckJo('170292');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170292", "@170289@170292@");
+									thisAddClass("ck170292", "@170289@170292@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=106&SEQ_HISTORY=3108&SEQ_CONTENTS=170292', 'joHistory170292', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170292);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(제공 서비스)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">회원제 기업에는 다음 각 호의 서비스를 제공할 수 있다. </span></div><div class="ho level2"><span style="0">1. 미래사업에 대한 전략적 기획 </span></div><div class="ho level2"><span style="0">2. 정기적 기술세미나 </span></div><div class="ho level2"><span style="0">3. 기업 애로사항 상담 </span></div><div class="ho level2"><span style="0">4. 미공개 특허정보 제공 </span></div><div class="ho level2"><span style="0">5. 그 밖에 회원제 기업에 필요한 제반 사항 등 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="170293">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170293">
+								<label for="ck170293" title="제4조(협약기간) 선택/해제">
+								<input id="ck170293" type="checkbox" name="boxName" value="170293" style="border:0;" title="제4조(협약기간) 선택/해제" onclick="thisCheckJo('170293');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170293", "@170289@170293@");
+									thisAddClass("ck170293", "@170289@170293@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=106&SEQ_HISTORY=3108&SEQ_CONTENTS=170293', 'joHistory170293', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170293);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(협약기간)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">협약기간은 협약일부터 1년 이상으로 하되, 과학기술원과 회원제 기업과의 합의로 조정할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="170294">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170294">
+								<label for="ck170294" title="제5조(협약체결) 선택/해제">
+								<input id="ck170294" type="checkbox" name="boxName" value="170294" style="border:0;" title="제5조(협약체결) 선택/해제" onclick="thisCheckJo('170294');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170294", "@170289@170294@");
+									thisAddClass("ck170294", "@170289@170294@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=106&SEQ_HISTORY=3108&SEQ_CONTENTS=170294', 'joHistory170294', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170294);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(협약체결)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">주무부서는 기업회원제 가입을 희망하는 기업에 대한 제공서비스 조건을 설정하고 총장의 승인을 얻어 협약을 체결한다.<개정 2021. 2. 26.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="170295">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170295">
+								<label for="ck170295" title="제6조(협약의 해지) 선택/해제">
+								<input id="ck170295" type="checkbox" name="boxName" value="170295" style="border:0;" title="제6조(협약의 해지) 선택/해제" onclick="thisCheckJo('170295');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170295", "@170289@170295@");
+									thisAddClass("ck170295", "@170289@170295@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=106&SEQ_HISTORY=3108&SEQ_CONTENTS=170295', 'joHistory170295', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170295);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(협약의 해지)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 과학기술원은 다음 각 호에 따라 기업회원제 협약을 해지할 수 있다. </span></div><div class="ho level2"><span style="0">1. 회원제 기업의 조업 중단 등 생산을 포기한 것으로 인정될 경우 </span></div><div class="ho level2"><span style="0">2. 협약체결 이후 정당한 이유 없이 1개월 이상 회비를 납부하지 아니하거나 협약상의 의무를 위반한 경우 </span></div><div class="hang level1"><span style="0">② 회원제 기업이 기업회원제 협약의 해지를 요청하는 경우, 주무부서는 제반 서비스 내용을 검토한 후 적절한 조치를 취하여야 한다. <개정 2021. 2. 26.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="170296">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170296">
+								<label for="ck170296" title="제7조(비밀의 유지) 선택/해제">
+								<input id="ck170296" type="checkbox" name="boxName" value="170296" style="border:0;" title="제7조(비밀의 유지) 선택/해제" onclick="thisCheckJo('170296');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170296", "@170289@170296@");
+									thisAddClass("ck170296", "@170289@170296@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=106&SEQ_HISTORY=3108&SEQ_CONTENTS=170296', 'joHistory170296', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170296);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(비밀의 유지)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">회원제 기업에 대한 서비스 제공자와 해당업무에 종사하는 자, 회원제 기업은 그 서비스 제공 내용에 대한 비밀을 지켜야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="170297">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p170297">
+								<label for="ck170297" title="제8조(세부사항) 선택/해제">
+								<input id="ck170297" type="checkbox" name="boxName" value="170297" style="border:0;" title="제8조(세부사항) 선택/해제" onclick="thisCheckJo('170297');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p170297", "@170289@170297@");
+									thisAddClass("ck170297", "@170289@170297@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=106&SEQ_HISTORY=3108&SEQ_CONTENTS=170297', 'joHistory170297', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(170297);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(세부사항)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">회비의 책정 및 사용을 포함한 그 밖에 기업회원제 운영에 필요한 세부사항은 총장이 별도로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="9"></a>
+				<a name=""></a>
+				<div id="p170298" class="addenda" align="center">
+				<label for ="ck170298" title=" 부   칙 <2011. 6. 8> 선택/해제">
+				<input id="ck170298" type="checkbox" value="170298" style="border: 0;" title=" 부   칙 <2011. 6. 8> 선택/해제" onclick="thisCheckJo('170298');"/>
+				</label>
+				<span class="addenda"> 부   칙 <2011. 6. 8></span></div>
+				<div id="170298">
+                	<div class="none"><span style="0">제1조(시행일) 이 규정은 총장의 승인을 받은 날부터 시행한다. </span></div><div class="none"><span style="0">제2조(다른 원규의 개정) <a href="javascript:golink('3', '95', '','', '');">원규관리요령</a> 중 일부를 다음과 같이 개정한다. </span></div><div class="none"><table cellpadding="0" cellspacing="0"><tbody><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:center;" width="179"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">원규주무부서 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:center;" width="179"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">규 정 / 요 령 명 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:center;" width="179"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">지 침 명 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:center;" width="179"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">협력사업추진팀 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:center;" width="179"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0"><a href="javascript:golink('3', '106', '','', '');">기업회원제 관리규정</a> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:center;" width="179"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0"> </span></p></td></tr></tbody></table></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="10"></a>
+				<a name=""></a>
+				<div id="p170299" class="addenda" align="center">
+				<label for ="ck170299" title=" 부   칙 <2021. 2. 26.> 선택/해제">
+				<input id="ck170299" type="checkbox" value="170299" style="border: 0;" title=" 부   칙 <2021. 2. 26.> 선택/해제" onclick="thisCheckJo('170299');"/>
+				</label>
+				<span class="addenda"> 부   칙 <2021. 2. 26.></span></div>
+				<div id="170299">
+                	<div class="none"><span style="0">이 규정은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

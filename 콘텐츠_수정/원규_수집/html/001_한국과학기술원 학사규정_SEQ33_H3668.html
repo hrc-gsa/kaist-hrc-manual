@@ -1,0 +1,2002 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3668">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">한국과학기술원 학사규정</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="225683" style="border: 0;" title="원규명 선택" /><center>한국과학기술원 학사규정</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 기획팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="225684" style="border: 0;" title="연혁 선택" />제정 1971.12.31 대통령령 제05926호
+						</label>
+					</div>
+					<div class="history" style="display:none;">제정 1971.12.31 대통령령 제05926호</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="225685" style="border: 0;" title="연혁 선택" />개정 1979. 1. 6 대통령령 제09279호
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1979. 1. 6 대통령령 제09279호</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="225686" style="border: 0;" title="연혁 선택" />개정 1981. 1. 5 대통령령 제10144호
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1981. 1. 5 대통령령 제10144호</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="225687" style="border: 0;" title="연혁 선택" />개정 1985. 6.11 대통령령 제11704호
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1985. 6.11 대통령령 제11704호</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="225688" style="border: 0;" title="연혁 선택" />개정 1989. 7. 4 대통령령 제12749호
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1989. 7. 4 대통령령 제12749호</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="225689" style="border: 0;" title="연혁 선택" />개정 1991. 2. 1 대통령령 제13282호
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1991. 2. 1 대통령령 제13282호</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="225690" style="border: 0;" title="연혁 선택" />개정 1993. 5.26 대통령령 제13893호
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1993. 5.26 대통령령 제13893호</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="225691" style="border: 0;" title="연혁 선택" />개정 2001. 1.29 대통령령 제17115호
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2001. 1.29 대통령령 제17115호</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="225692" style="border: 0;" title="연혁 선택" />개정 2001. 7.30 대통령령 제17322호
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2001. 7.30 대통령령 제17322호</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="225693" style="border: 0;" title="연혁 선택" />개정 2008. 2.29 대통령령 제20740호
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2008. 2.29 대통령령 제20740호</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="225694" style="border: 0;" title="연혁 선택" />개정 2012. 8.13 대통령령 제24028호
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2012. 8.13 대통령령 제24028호</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="225695" style="border: 0;" title="연혁 선택" />개정 2013. 3.23 대통령령 제24472호
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2013. 3.23 대통령령 제24472호</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="225696" style="border: 0;" title="연혁 선택" />개정 2014.11.19 대통령령 제25751호
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2014.11.19 대통령령 제25751호</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="225697" style="border: 0;" title="연혁 선택" />개정 2017. 7.26 대통령령 제28210호
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2017. 7.26 대통령령 제28210호</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="225698" style="border: 0;" title="연혁 선택" />개정 2024. 1. 9 대통령령 제34103호
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2024. 1. 9 대통령령 제34103호</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="225699">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225699">
+								<label for="ck225699" title="제1조(목적) 선택/해제">
+								<input id="ck225699" type="checkbox" name="boxName" value="225699" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('225699');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225699", "@225683@225699@");
+									thisAddClass("ck225699", "@225683@225699@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225699', 'joHistory225699', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225699);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 영은 「<a href="javascript:golink('1', '34', 'c014000000', '', '');">한국과학기술원법」 제14조</a>에 따라 한국과학기술원에 두는 박사ㆍ전문석사ㆍ석사과정의 학사(學事) 운영 및 학사과정(學士課程)의 교육을 위하여 한국과학기술원에 설치하는 대학의 학사 운영에 필요한 사항을 규정함을 목적으로 한다.[전문개정 2012.8.13] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="225700">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225700">
+								<label for="ck225700" title="제2조(정의) 선택/해제">
+								<input id="ck225700" type="checkbox" name="boxName" value="225700" style="border:0;" title="제2조(정의) 선택/해제" onclick="thisCheckJo('225700');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225700", "@225683@225700@");
+									thisAddClass("ck225700", "@225683@225700@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225700', 'joHistory225700', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225700);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 영에서 사용하는 용어의 뜻은 다음과 같다. </span></div><div class="ho level2"><span style="0">1. "연구실적연수"란 4년제 대학 이상의 교육기관 또는 한국과학기술원(이하 "과학기술원"이라 한다)의 총장(이하 "총장"이라 한다)이 인정하는 연구기관에서 임용 예정 전공분야나 이와 밀접한 관련이 있는 분야의 연구에 종사한 연수(年數)를 말한다. </span></div><div class="ho level2"><span style="0">2. "교육경력연수"란 4년제 대학 이상의 교육기관에서 임용 예정 전공분야나 이와 밀접한 관련이 있는 분야의 교육에 종사한 연수를 말한다. </span></div><div class="ho level2"><span style="0">3. "실무경력연수"란 정부, 「공공기관의 운영에 관한 법률」 제4조에 따른 공공기관 또는 총장이 인정하는 기관에서 임용 예정 전공분야나 이와 밀접한 관련이 있는 분야의 업무에 종사한 연수를 말한다.[전문개정 2012.8.13] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="225701">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225701">
+								<label for="ck225701" title="제3조(대학의 명칭 등) 선택/해제">
+								<input id="ck225701" type="checkbox" name="boxName" value="225701" style="border:0;" title="제3조(대학의 명칭 등) 선택/해제" onclick="thisCheckJo('225701');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225701", "@225683@225701@");
+									thisAddClass("ck225701", "@225683@225701@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225701', 'joHistory225701', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225701);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(대학의 명칭 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 「<a href="javascript:golink('3', '34', '','', '');">한국과학기술원법</a>」(이하 "법"이라 한다) 제14조제3항에 따른 대학의 명칭은 과학기술대학(이하 "대학"이라 한다)이라 한다. </span></div><div class="hang level1"><span style="0">② 대학에 학장을 두며, 학장은 총장이 임명한다. </span></div><div class="hang level1"><span style="0">③ 학장은 총장의 명을 받아 대학의 교무를 총괄하고, 소속 직원을 지휘ㆍ감독하며, 학생을 지도한다.[전문개정 2012.8.13] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c003002000" name="c003002000"></a>
+				<div class="JO" id="225702">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225702">
+								<label for="ck225702" title="제3조의2(조직) 선택/해제">
+								<input id="ck225702" type="checkbox" name="boxName" value="225702" style="border:0;" title="제3조의2(조직) 선택/해제" onclick="thisCheckJo('225702');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225702", "@225683@225702@");
+									thisAddClass("ck225702", "@225683@225702@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225702', 'joHistory225702', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225702);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조의2(조직)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">대학의 조직을 포함한 과학기술원의 조직에 관한 사항은 총장이 정한다. [전문개정 2012.8.13] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="225703">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225703">
+								<label for="ck225703" title="제4조(교원의 구분) 선택/해제">
+								<input id="ck225703" type="checkbox" name="boxName" value="225703" style="border:0;" title="제4조(교원의 구분) 선택/해제" onclick="thisCheckJo('225703');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225703", "@225683@225703@");
+									thisAddClass("ck225703", "@225683@225703@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225703', 'joHistory225703', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225703);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(교원의 구분)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">법 제15조에 따른 교원은 전임직과 비전임직으로 구분한다.[전문개정 2012.8.13] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="225704">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225704">
+								<label for="ck225704" title="제5조(교원의 자격기준) 선택/해제">
+								<input id="ck225704" type="checkbox" name="boxName" value="225704" style="border:0;" title="제5조(교원의 자격기준) 선택/해제" onclick="thisCheckJo('225704');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225704", "@225683@225704@");
+									thisAddClass("ck225704", "@225683@225704@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225704', 'joHistory225704', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225704);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(교원의 자격기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 과학기술원 및 대학의 교원은 연구지도력, 교육능력, 교육자적인 식견과 인격을 갖춘 대한민국 국민 또는 외국인으로서 다음 각 호의 구분에 따른 요건을 갖춘 사람이어야 한다. </span></div><div class="ho level2"><span style="0">1. 조교수: 박사학위를 취득한 사람 </span></div><div class="ho level2"><span style="0">2. 부교수: 박사학위를 취득한 후 연구실적연수나 교육경력연수가 3년 이상인 사람 </span></div><div class="ho level2"><span style="0">3. 교수: 박사학위를 취득한 후 연구실적연수나 교육경력연수가 7년 이상인 사람 </span></div><div class="hang level1"><span style="0">② 제1항 각 호의 연구실적연수와 교육경력연수는 서로 합산할 수 있다. </span></div><div class="hang level1"><span style="0">③ 강사에 관한 사항은 과학기술원의 학교규칙(이하 "<a href="javascript:golink('3', '42', '','', '');">학칙</a>"이라 한다)으로 정한다.[전문개정 2012.8.13] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="225705">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225705">
+								<label for="ck225705" title="제6조(특별임용, 특별승진) 선택/해제">
+								<input id="ck225705" type="checkbox" name="boxName" value="225705" style="border:0;" title="제6조(특별임용, 특별승진) 선택/해제" onclick="thisCheckJo('225705');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225705", "@225683@225705@");
+									thisAddClass("ck225705", "@225683@225705@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225705', 'joHistory225705', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225705);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(특별임용, 특별승진)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 총장은 교원의 임용 및 승진에 있어서 연구업적이 현저하다고 인정되는 사람을 제5조제1항 각 호에도 불구하고 이사회의 의결을 거쳐 특별임용하거나 특별승진시킬 수 있다. </span></div><div class="hang level1"><span style="0">② 총장은 박사학위 취득자를 임용하기 곤란한 학과 또는 실무경력이 특히 필요한 학과의 교원을 충원하기 위하여 필요한 경우에는 제5조에도 불구하고 이사회의 의결을 거쳐 4년제 대학을 졸업하였거나 이와 같은 수준 이상의 자격을 갖춘 사람으로서 연구실적연수ㆍ교육경력연수 또는 실무경력연수를 합산한 경력이 5년 이상인 사람은 조교수로, 8년 이상인 사람은 부교수로, 12년 이상인 사람은 교수로 각각 특별임용할 수 있다.[전문개정 2012.8.13] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="225706">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225706">
+								<label for="ck225706" title="제7조(정년퇴직) 선택/해제">
+								<input id="ck225706" type="checkbox" name="boxName" value="225706" style="border:0;" title="제7조(정년퇴직) 선택/해제" onclick="thisCheckJo('225706');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225706", "@225683@225706@");
+									thisAddClass("ck225706", "@225683@225706@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225706', 'joHistory225706', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225706);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(정년퇴직)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 전임직 교원에 대해서는 정년제를 실시하여야 한다. </span></div><div class="hang level1"><span style="0">② 정년제 실시에 관한 세부 사항은 이사회의 의결을 거쳐 <a href="javascript:golink('3', '42', '','', '');">학칙</a>으로 정한다.[전문개정 2012.8.13] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="225707">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225707">
+								<label for="ck225707" title="제8조(명예교수) 선택/해제">
+								<input id="ck225707" type="checkbox" name="boxName" value="225707" style="border:0;" title="제8조(명예교수) 선택/해제" onclick="thisCheckJo('225707');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225707", "@225683@225707@");
+									thisAddClass("ck225707", "@225683@225707@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225707', 'joHistory225707', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225707);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(명예교수)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제7조에 따라 정년퇴직한 사람 중 업적이 현저하며 인격과 덕망이 높고 과학기술원의 발전에 이바지한 사람은 명예교수로 추대할 수 있다.[전문개정 2012.8.13] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="225708">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225708">
+								<label for="ck225708" title="제9조(자격심사와 업적평가) 선택/해제">
+								<input id="ck225708" type="checkbox" name="boxName" value="225708" style="border:0;" title="제9조(자격심사와 업적평가) 선택/해제" onclick="thisCheckJo('225708');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225708", "@225683@225708@");
+									thisAddClass("ck225708", "@225683@225708@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225708', 'joHistory225708', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225708);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조(자격심사와 업적평가)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 총장은 교원의 자격을 심사하고 그 업적을 평가한다. </span></div><div class="hang level1"><span style="0">② 제1항에 따른 심사와 평가에 관한 기준은 교원에 관한 인사사항을 심의하는 관계 위원회의 심의를 거쳐 총장이 정한다.[전문개정 2012.8.13] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="225709">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225709">
+								<label for="ck225709" title="제10조(수업일수 및 학기) 선택/해제">
+								<input id="ck225709" type="checkbox" name="boxName" value="225709" style="border:0;" title="제10조(수업일수 및 학기) 선택/해제" onclick="thisCheckJo('225709');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225709", "@225683@225709@");
+									thisAddClass("ck225709", "@225683@225709@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225709', 'joHistory225709', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225709);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조(수업일수 및 학기)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">과학기술원의 연간 수업일수는 32주 이상으로 하고 학기는 2학기제를 원칙으로 하며, 필요에 따라 2학기 이상의 다학기제(多學期制)로 할 수 있다.[전문개정 2012.8.13] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="225710">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225710">
+								<label for="ck225710" title="제11조(이수단위ㆍ이수방법ㆍ수업연한ㆍ재학연한 등) 선택/해제">
+								<input id="ck225710" type="checkbox" name="boxName" value="225710" style="border:0;" title="제11조(이수단위ㆍ이수방법ㆍ수업연한ㆍ재학연한 등) 선택/해제" onclick="thisCheckJo('225710');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225710", "@225683@225710@");
+									thisAddClass("ck225710", "@225683@225710@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225710', 'joHistory225710', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225710);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조(이수단위ㆍ이수방법ㆍ수업연한ㆍ재학연한 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">교과의 이수단위는 학점으로 하고, 각 과정의 이수방법ㆍ수업연한 및 재학연한은 <a href="javascript:golink('3', '42', '','', '');">학칙</a>으로 정한다.[전문개정 2012.8.13] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="225711">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225711">
+								<label for="ck225711" title="제12조(학과ㆍ전공 및 교과) 선택/해제">
+								<input id="ck225711" type="checkbox" name="boxName" value="225711" style="border:0;" title="제12조(학과ㆍ전공 및 교과) 선택/해제" onclick="thisCheckJo('225711');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225711", "@225683@225711@");
+									thisAddClass("ck225711", "@225683@225711@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225711', 'joHistory225711', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225711);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조(학과ㆍ전공 및 교과)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">과학기술원의 각 과정의 학과ㆍ전공 및 교과목은 과학과 기술의 발전 상황을 고려하여 <a href="javascript:golink('3', '42', '','', '');">학칙</a>으로 정한다.[전문개정 2012.8.13] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="225712">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225712">
+								<label for="ck225712" title="제13조(학위수여) 선택/해제">
+								<input id="ck225712" type="checkbox" name="boxName" value="225712" style="border:0;" title="제13조(학위수여) 선택/해제" onclick="thisCheckJo('225712');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225712", "@225683@225712@");
+									thisAddClass("ck225712", "@225683@225712@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225712', 'joHistory225712', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225712);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조(학위수여)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 과학기술원에서 정해진 과정을 마치고, 일정한 시험에 합격한 사람에게는 박사ㆍ전문석사ㆍ석사 또는 학사의 학위를 수여한다. </span></div><div class="hang level1"><span style="0">② 제1항의 학위수여에 필요한 사항은 <a href="javascript:golink('3', '42', '','', '');">학칙</a>으로 정한다.[전문개정 2012.8.13] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c013002000" name="c013002000"></a>
+				<div class="JO" id="225713">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225713">
+								<label for="ck225713" title="제13조의2 삭제 <2001.7.30> 선택/해제">
+								<input id="ck225713" type="checkbox" name="boxName" value="225713" style="border:0;" title="제13조의2 삭제 <2001.7.30> 선택/해제" onclick="thisCheckJo('225713');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225713", "@225683@225713@");
+									thisAddClass("ck225713", "@225683@225713@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225713', 'joHistory225713', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225713);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조의2 삭제 <2001.7.30></td>
+							</tr>
+						</table>
+					</div>
+					
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c013003000" name="c013003000"></a>
+				<div class="JO" id="225714">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225714">
+								<label for="ck225714" title="제13조의3(전문석사의 종류) 선택/해제">
+								<input id="ck225714" type="checkbox" name="boxName" value="225714" style="border:0;" title="제13조의3(전문석사의 종류) 선택/해제" onclick="thisCheckJo('225714');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225714", "@225683@225714@");
+									thisAddClass("ck225714", "@225683@225714@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225714', 'joHistory225714', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225714);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조의3(전문석사의 종류)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">법 제14조제4항에 따른 전문석사의 종류는 「고등교육법 시행령」 제43조제2항에 따른다. 이 경우 "석사"는 "전문석사"로 본다.[전문개정 2012.8.13] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000018" name="000018"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="225715">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225715">
+								<label for="ck225715" title="제14조(학생정원) 선택/해제">
+								<input id="ck225715" type="checkbox" name="boxName" value="225715" style="border:0;" title="제14조(학생정원) 선택/해제" onclick="thisCheckJo('225715');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225715", "@225683@225715@");
+									thisAddClass("ck225715", "@225683@225715@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225715', 'joHistory225715', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225715);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조(학생정원)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">과학기술원의 학생정원은 과학기술자의 수요 전망과 과학기술원의 수용 능력에 따라 조정하여 정하고, 과정별ㆍ학과별ㆍ전공별 학생정원은 <a href="javascript:golink('3', '42', '','', '');">학칙</a>으로 정한다.[전문개정 2012.8.13] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000019" name="000019"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="225716">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225716">
+								<label for="ck225716" title="제15조(정원 보고) 선택/해제">
+								<input id="ck225716" type="checkbox" name="boxName" value="225716" style="border:0;" title="제15조(정원 보고) 선택/해제" onclick="thisCheckJo('225716');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225716", "@225683@225716@");
+									thisAddClass("ck225716", "@225683@225716@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225716', 'joHistory225716', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225716);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조(정원 보고)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 총장은 정원계획을 수립하고, 입학시험 전에 교육부장관과 과학기술정보통신부장관에게 보고하여야 한다.<개정 2013. 3.23., 2014.11.19., 2017. 7. 26> </span></div><div class="hang level1"><span style="0">② 총장은 입학등록을 한 사람의 명단을 입학등록 마감일부터 30일 이내에 교육부장관과 과학기술정보통신부장관에게 보고하여야 한다.<개정 2013. 3.23., 2014.11.19., 2017. 7.26>[전문개정 2012.8.13.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000020" name="000020"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="225717">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225717">
+								<label for="ck225717" title="제16조(입학자격) 선택/해제">
+								<input id="ck225717" type="checkbox" name="boxName" value="225717" style="border:0;" title="제16조(입학자격) 선택/해제" onclick="thisCheckJo('225717');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225717", "@225683@225717@");
+									thisAddClass("ck225717", "@225683@225717@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225717', 'joHistory225717', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225717);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조(입학자격)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 대학에 입학할 수 있는 사람은 다음 각 호의 어느 하나에 해당하는 사람이어야 한다. </span></div><div class="ho level2"><span style="0">1. 고등학교 졸업자 또는 이와 같은 수준 이상의 학력이 있다고 교육부장관이 인정하는 사람 <개정 2013. 3.23> </span></div><div class="ho level2"><span style="0">2. 외국에서 「초ㆍ중등교육법」 제2조제3호의 고등학교에 상당하는 교육과정을 마친 사람 </span></div><div class="ho level2"><span style="0">3. 다음 각 목의 어느 하나에 해당하는 사람으로서 과학기술 분야에 탁월한 능력이 있다고 과학영재선발위원회가 인정하는 사람 <개정 2024. 1. 9.> </span></div><div class="mok level3"><span style="0">가. 고등학교 2학년 수료자 <신설 2024. 1. 9.> </span></div><div class="mok level3"><span style="0">나. 「영재교육 진흥법」 제6조제1항에 따라 지정되거나 설립된 영재학교에 재학 중인 사람 <신설 2024. 1. 9.> </span></div><div class="mok level3"><span style="0">다. 「영재교육 진흥법」 제16조제2항에 따라 선정된 영재교육특례자 <신설 2024. 1. 9.> </span></div><div class="hang level1"><span style="0">② 과학기술원의 석사ㆍ전문석사과정에 입학할 수 있는 사람은 다음 각 호의 어느 하나에 해당하는 사람이어야 한다. </span></div><div class="ho level2"><span style="0">1. 4년제 대학 졸업자로서 학사 이상의 학위 취득자 또는 학위 취득 예정자 </span></div><div class="ho level2"><span style="0">2. 외국의 4년제 대학 졸업자 또는 졸업 예정자 </span></div><div class="ho level2"><span style="0">3. 교육부장관이 제1호에 따른 자격과 같은 수준 이상의 학력이 있다고 인정하는 사람 <개정 2013. 3.23> </span></div><div class="hang level1"><span style="0">③ 과학기술원의 박사과정에 입학할 수 있는 사람은 다음 각 호의 어느 하나에 해당하는 사람이어야 한다. </span></div><div class="ho level2"><span style="0">1. 석사 이상의 학위 취득자 또는 학위 취득 예정자 </span></div><div class="ho level2"><span style="0">2. 외국 대학에서 석사과정과 같은 수준 이상이라고 인정되는 과정을 마친 사람 </span></div><div class="ho level2"><span style="0">3. 과학기술원의 석사ㆍ전문석사과정의 재학생으로서 그 성적이 월등하여 학사ㆍ연구심의위원회에서 인정받은 사람 </span></div><div class="hang level1"><span style="0">④ 제1항제3호의 과학영재선발위원회의 구성 및 운영 등에 필요한 사항은 과학기술정통부령으로 정한다.[전문개정 2012.8.13., 개정 2013. 3.23, 2017. 7.26] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000021" name="000021"></a>
+				<a id="c017000000" name="c017000000"></a>
+				<div class="JO" id="225718">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225718">
+								<label for="ck225718" title="제17조(입학방법) 선택/해제">
+								<input id="ck225718" type="checkbox" name="boxName" value="225718" style="border:0;" title="제17조(입학방법) 선택/해제" onclick="thisCheckJo('225718');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225718", "@225683@225718@");
+									thisAddClass("ck225718", "@225683@225718@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225718', 'joHistory225718', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225718);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제17조(입학방법)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">대학 입학전형의 시기ㆍ과목 및 배점 등 입학방법에 관한 사항은 <a href="javascript:golink('3', '42', '','', '');">학칙</a>으로 정한다.[전문개정 2012.8.13] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000022" name="000022"></a>
+				<a id="c018000000" name="c018000000"></a>
+				<div class="JO" id="225719">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225719">
+								<label for="ck225719" title="제18조(외국인 학생) 선택/해제">
+								<input id="ck225719" type="checkbox" name="boxName" value="225719" style="border:0;" title="제18조(외국인 학생) 선택/해제" onclick="thisCheckJo('225719');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225719", "@225683@225719@");
+									thisAddClass("ck225719", "@225683@225719@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225719', 'joHistory225719', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225719);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제18조(외국인 학생)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">총장은 국내외의 고등학교, 대학, 대학원을 졸업한 외국인에 대하여 그 학교의 종류와 수업연한 등에 관한 조사를 하고, 학사ㆍ연구심의위원회의 심의를 거쳐 제16조에 해당하는 사람에 한정하여 입학자격을 인정할 수 있다.[전문개정 2012.8.13] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000023" name="000023"></a>
+				<a id="c019000000" name="c019000000"></a>
+				<div class="JO" id="225720">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225720">
+								<label for="ck225720" title="제19조(교육경비 감면 및 학자금 지급) 선택/해제">
+								<input id="ck225720" type="checkbox" name="boxName" value="225720" style="border:0;" title="제19조(교육경비 감면 및 학자금 지급) 선택/해제" onclick="thisCheckJo('225720');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225720", "@225683@225720@");
+									thisAddClass("ck225720", "@225683@225720@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225720', 'joHistory225720', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225720);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제19조(교육경비 감면 및 학자금 지급)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">과학기술원의 각 과정의 학생에 대해서는 수업료 등 교육경비를 감면하거나 학자금을 지급할 수 있다.[전문개정 2012.8.13] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000024" name="000024"></a>
+				<a id="c020000000" name="c020000000"></a>
+				<div class="JO" id="225721">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p225721">
+								<label for="ck225721" title="제20조(위임규정) 선택/해제">
+								<input id="ck225721" type="checkbox" name="boxName" value="225721" style="border:0;" title="제20조(위임규정) 선택/해제" onclick="thisCheckJo('225721');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p225721", "@225683@225721@");
+									thisAddClass("ck225721", "@225683@225721@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=33&SEQ_HISTORY=3668&SEQ_CONTENTS=225721', 'joHistory225721', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(225721);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제20조(위임규정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 영 시행에 필요한 사항은 <a href="javascript:golink('3', '42', '','', '');">학칙</a>으로 정한다.[전문개정 2012.8.13] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="25"></a>
+				<a name=""></a>
+				<div id="p225722" class="addenda" align="center">
+				<label for ="ck225722" title="부 칙 <제5926호, 1971.12.31> 선택/해제">
+				<input id="ck225722" type="checkbox" value="225722" style="border: 0;" title="부 칙 <제5926호, 1971.12.31> 선택/해제" onclick="thisCheckJo('225722');"/>
+				</label>
+				<span class="addenda">부 칙 <제5926호, 1971.12.31></span></div>
+				<div id="225722">
+                	<div class="none"><span style="0">이 영은 공포한 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="26"></a>
+				<a name=""></a>
+				<div id="p225723" class="addenda" align="center">
+				<label for ="ck225723" title="부 칙 <제9279호, 1979. 1. 6> 선택/해제">
+				<input id="ck225723" type="checkbox" value="225723" style="border: 0;" title="부 칙 <제9279호, 1979. 1. 6> 선택/해제" onclick="thisCheckJo('225723');"/>
+				</label>
+				<span class="addenda">부 칙 <제9279호, 1979. 1. 6></span></div>
+				<div id="225723">
+                	<div class="none"><span style="0">이 영은 공포한 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="27"></a>
+				<a name=""></a>
+				<div id="p225724" class="addenda" align="center">
+				<label for ="ck225724" title="부 칙 (한국과학기술원법시행령) <제10144호, 1981. 1. 5> 선택/해제">
+				<input id="ck225724" type="checkbox" value="225724" style="border: 0;" title="부 칙 (한국과학기술원법시행령) <제10144호, 1981. 1. 5> 선택/해제" onclick="thisCheckJo('225724');"/>
+				</label>
+				<span class="addenda">부 칙 (한국과학기술원법시행령) <제10144호, 1981. 1. 5></span></div>
+				<div id="225724">
+                	<div class="hang"><span style="0">①(시행일) 이 영은 공포한 날로부터 시행한다. </span></div><div class="hang"><span style="0">② 및 ③생략 </span></div><div class="hang"><span style="0">④(다른 법령의 개정) 한국과학원학사규정중 다음과 같이 개정한다. </span></div><div class="none"><span style="0">제명 "한국과학원학사규정"을 "<a href="javascript:golink('3', '33', '','', '');">한국과학기술원학사규정</a>"으로 하고, 제1조중 "한국과학원법시행령(이하 "영"이라 한다) 제20조"를 "<a href="javascript:golink('3', '35', '','', '');">한국과학기술원법시행령</a>(이하 "영"이라 한다) 제17조"로, "한국과학원(이하 "과학원"이라 한다)"을 "한국과학기술원(이하 "과학기술원"이라 한다)"으로 하며, 제3조를 삭제하고, 제4조중 "법 제12조"를 "법 제15조"로 한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="28"></a>
+				<a name=""></a>
+				<div id="p225725" class="addenda" align="center">
+				<label for ="ck225725" title="부 칙 <제11704호, 1985. 6.11> 선택/해제">
+				<input id="ck225725" type="checkbox" value="225725" style="border: 0;" title="부 칙 <제11704호, 1985. 6.11> 선택/해제" onclick="thisCheckJo('225725');"/>
+				</label>
+				<span class="addenda">부 칙 <제11704호, 1985. 6.11></span></div>
+				<div id="225725">
+                	<div class="hang"><span style="0">①(시행일) 이 영은 1985년 6월 15일부터 시행한다. </span></div><div class="hang"><span style="0">②(다른 법령의 개정) <a href="javascript:golink('3', '35', '','', '');">한국과학기술원법시행령</a>중 다음과 같이 개정한다. </span></div><div class="JO"><div class="article">제17조 내지 제20조를 삭제한다.</div><div class="hang"><span style="0">③(법의 시행일) 법률 제3,778호 <a href="javascript:golink('3', '34', '','', '');">한국과학기술원법</a>중개정법률은 1985년 6월 15일부터 시행한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="30"></a>
+				<a name=""></a>
+				<div id="p225726" class="addenda" align="center">
+				<label for ="ck225726" title="부 칙 <제12749호, 1989. 7. 4> 선택/해제">
+				<input id="ck225726" type="checkbox" value="225726" style="border: 0;" title="부 칙 <제12749호, 1989. 7. 4> 선택/해제" onclick="thisCheckJo('225726');"/>
+				</label>
+				<span class="addenda">부 칙 <제12749호, 1989. 7. 4></span></div>
+				<div id="225726">
+                	<div class="hang"><span style="0">①(시행일) 이 영은 공포한 날로부터 시행한다. 다만, 제10조의 개정규정은 1990년 3월 1일부터 시행한다. </span></div><div class="hang"><span style="0">②(폐지법령) 한국과학기술대학의조직과학사운영에관한규정은 이를 폐지한다. </span></div><div class="hang"><span style="0">③(한국과학기술대학 재학생의 신분에 관한 경과조치) 이 영 시행당시의 한국과학기술대학의 재학생은 이 영에 의한 과학기술대학의 재학생으로 본다. </span></div><div class="hang"><span style="0">④(다른 법령의 개정) 교육법시행령중 다음과 같이 개정한다. </span></div><div class="JO"><div class="article">제81조</div><div class="none"><span style="0">제1항 제4호를 다음과 같이 한다. </span></div><div class="ho"><span style="0">4. <a href="javascript:golink('1', '33', 'c016000000', '', '');">한국과학기술원학사규정 제16조</a> 제1항 제3호에 해당하는 자로서 과학기술대학의 입학전형에 합격하여 등록한 자 </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="32"></a>
+				<a name=""></a>
+				<div id="p225727" class="addenda" align="center">
+				<label for ="ck225727" title="부 칙 (교육부와그소속기관직제) <제13282호, 1991. 2. 1> 선택/해제">
+				<input id="ck225727" type="checkbox" value="225727" style="border: 0;" title="부 칙 (교육부와그소속기관직제) <제13282호, 1991. 2. 1> 선택/해제" onclick="thisCheckJo('225727');"/>
+				</label>
+				<span class="addenda">부 칙 (교육부와그소속기관직제) <제13282호, 1991. 2. 1></span></div>
+				<div id="225727">
+                	<div class="JO"><div class="article">제1조 (시행일)</div><div class="none"><span style="0">이 영은 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조 (다른 법령의 폐지)</div><div class="none"><span style="0">생략 </span></div></div><div class="JO"><div class="article">제3조</div><div class="none"><span style="0">및 제4조 생략 </span></div></div><div class="JO"><div class="article">제5조 (다른 법령의 개정)</div><div class="hang"><span style="0">①내지 <78>생략 </span></div><div class="none"><span style="0"><79><a href="javascript:golink('3', '33', '','', '');">한국과학기술원학사규정</a>중 다음과 같이 개정한다. </span></div></div><div class="JO"><div class="article">제15조</div><div class="none"><span style="0">및 제16조제1항·제2항중 "문교부장관"을 각각 "교육부장관"으로 한다. </span></div><div class="none"><span style="0"><80>내지 <148>생략 </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="38"></a>
+				<a name=""></a>
+				<div id="p225728" class="addenda" align="center">
+				<label for ="ck225728" title="부 칙 (교육법시행령) <제13893호, 1993. 5.26> 선택/해제">
+				<input id="ck225728" type="checkbox" value="225728" style="border: 0;" title="부 칙 (교육법시행령) <제13893호, 1993. 5.26> 선택/해제" onclick="thisCheckJo('225728');"/>
+				</label>
+				<span class="addenda">부 칙 (교육법시행령) <제13893호, 1993. 5.26></span></div>
+				<div id="225728">
+                	<div class="JO"><div class="article">제1조 (시행일)</div><div class="none"><span style="0">이 영은 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조</div><div class="none"><span style="0">생략 </span></div></div><div class="JO"><div class="article">제3조 (다른 법령의 개정)</div><div class="hang"><span style="0">①생략 </span></div><div class="hang"><span style="0">②<a href="javascript:golink('3', '33', '','', '');">한국과학기술원학사규정</a>중 다음과 같이 개정한다. </span></div></div><div class="JO"><div class="article">제17조</div><div class="none"><span style="0">제1항중 "대학입학학력고사"를 "대학수학능력시험"으로 한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="43"></a>
+				<a name=""></a>
+				<div id="p225729" class="addenda" align="center">
+				<label for ="ck225729" title="부 칙 (교육인적자원부와그소속기관직제) <제17115호, 2001. 1.29> 선택/해제">
+				<input id="ck225729" type="checkbox" value="225729" style="border: 0;" title="부 칙 (교육인적자원부와그소속기관직제) <제17115호, 2001. 1.29> 선택/해제" onclick="thisCheckJo('225729');"/>
+				</label>
+				<span class="addenda">부 칙 (교육인적자원부와그소속기관직제) <제17115호, 2001. 1.29></span></div>
+				<div id="225729">
+                	<div class="JO"><div class="article">제1조 (시행일)</div><div class="none"><span style="0">이 영은 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조 내지 제4조</div><div class="none"><span style="0">생략 </span></div></div><div class="JO"><div class="article">제5조 (다른 법령의 개정)</div><div class="hang"><span style="0">①내지 <116>생략 </span></div><div class="none"><span style="0"><117><a href="javascript:golink('3', '33', '','', '');">한국과학기술원학사규정</a>중 다음과 같이 개정한다. </span></div></div><div class="JO"><div class="article">제15조</div><div class="none"><span style="0">제1항·제2항 및 제16조 제1항 제1호·제2항 제3호중 "교육부장관"을 각각 "교육인적자원부장관"으로 한다. </span></div><div class="none"><span style="0"><118>내지 <152>생략 </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="48"></a>
+				<a name=""></a>
+				<div id="p225730" class="addenda" align="center">
+				<label for ="ck225730" title="부 칙 <제17322호, 2001. 7.30> 선택/해제">
+				<input id="ck225730" type="checkbox" value="225730" style="border: 0;" title="부 칙 <제17322호, 2001. 7.30> 선택/해제" onclick="thisCheckJo('225730');"/>
+				</label>
+				<span class="addenda">부 칙 <제17322호, 2001. 7.30></span></div>
+				<div id="225730">
+                	<div class="none"><span style="0">이 영은 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="49"></a>
+				<a name=""></a>
+				<div id="p225731" class="addenda" align="center">
+				<label for ="ck225731" title="부 칙 <제20740호, 2008. 2.29> 선택/해제">
+				<input id="ck225731" type="checkbox" value="225731" style="border: 0;" title="부 칙 <제20740호, 2008. 2.29> 선택/해제" onclick="thisCheckJo('225731');"/>
+				</label>
+				<span class="addenda">부 칙 <제20740호, 2008. 2.29></span></div>
+				<div id="225731">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 영은 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조 내지 제6조</div><div class="none"><span style="0">생략 </span></div></div><div class="JO"><div class="article">제7조(다른 법령의 개정)</div><div class="hang"><span style="0">① ~  생략 </span></div><div class="none"><span style="0"><a href="javascript:golink('3', '33', '','', '');">한국과학기술원학사규정</a> 일부를 다음과 같이 개정한다. </span></div></div><div class="JO"><div class="article">제15조</div><div class="none"><span style="0">제1항 중 "과학기술부장관과 교육인적자원부장관에게 각각 보고하여야 한다."를 "교육과학기술부장관에게 보고하여야 한다."로 한다. </span></div></div><div class="JO"><div class="article">제15조</div><div class="none"><span style="0">제2항 중 "과학기술부장관과 교육인적자원부장관에게 보고하여야 한다."를 "교육과학기술부장관에게 보고하여야 한다."로 한다. </span></div></div><div class="JO"><div class="article">제16조</div><div class="none"><span style="0">제1항제1호ㆍ제2항제3호 중 "교육인적자원부장관"을 각각 "교육과학기술부장관"으로 하고, 같은 조 제4항 중 "과학기술부령"을 "교육과학기술부령"으로 한다. </span></div><div class="none"><span style="0">~  생략 </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="56"></a>
+				<a name=""></a>
+				<div id="p225732" class="addenda" align="center">
+				<label for ="ck225732" title="부칙  <제24028호, 2012.8.13> 선택/해제">
+				<input id="ck225732" type="checkbox" value="225732" style="border: 0;" title="부칙  <제24028호, 2012.8.13> 선택/해제" onclick="thisCheckJo('225732');"/>
+				</label>
+				<span class="addenda">부칙  <제24028호, 2012.8.13></span></div>
+				<div id="225732">
+                	<div class="none"><span style="0">이 영은 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="57"></a>
+				<a name=""></a>
+				<div id="p225733" class="addenda" align="center">
+				<label for ="ck225733" title="부칙  <제24472호, 2013. 3.23> 선택/해제">
+				<input id="ck225733" type="checkbox" value="225733" style="border: 0;" title="부칙  <제24472호, 2013. 3.23> 선택/해제" onclick="thisCheckJo('225733');"/>
+				</label>
+				<span class="addenda">부칙  <제24472호, 2013. 3.23></span></div>
+				<div id="225733">
+                	<div class="none"><span style="0">이 영은 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="58"></a>
+				<a name=""></a>
+				<div id="p225734" class="addenda" align="center">
+				<label for ="ck225734" title="부      칙 <대통령령 제28210호,  2017.7.26.>  (과학기술정보통신부와 그 소속기관 직제) 선택/해제">
+				<input id="ck225734" type="checkbox" value="225734" style="border: 0;" title="부      칙 <대통령령 제28210호,  2017.7.26.>  (과학기술정보통신부와 그 소속기관 직제) 선택/해제" onclick="thisCheckJo('225734');"/>
+				</label>
+				<span class="addenda">부      칙 <대통령령 제28210호,  2017.7.26.>  (과학기술정보통신부와 그 소속기관 직제)</span></div>
+				<div id="225734">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 영은 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조부터 제5조까지</div><div class="none"><span style="0">생략 </span></div></div><div class="JO"><div class="article">제6조(다른 법령의 개정)</div><div class="hang"><span style="0">①부터 <65>까지 생략 </span></div><div class="none"><span style="0"><66> <a href="javascript:golink('3', '33', '','', '');">한국과학기술원 학사규정</a> 일부를 다음과 같이 개정한다. </span></div></div><div class="JO"><div class="article">제15조</div><div class="none"><span style="0">제1항 및 제2항 중 "미래창조과학부장관"을 각각 "과학기술정보통신부장관"으로 한다. </span></div></div><div class="JO"><div class="article">제16조</div><div class="none"><span style="0">제4항 중 "미래창조과학부령"을 "과학기술정보통신부령"으로 한다. </span></div><div class="none"><span style="0"><67>부터 <70>까지 생략 </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="64"></a>
+				<a name=""></a>
+				<div id="p225735" class="addenda" align="center">
+				<label for ="ck225735" title="부 칙 <대통령령 제34103호, 2024.1.9.> 선택/해제">
+				<input id="ck225735" type="checkbox" value="225735" style="border: 0;" title="부 칙 <대통령령 제34103호, 2024.1.9.> 선택/해제" onclick="thisCheckJo('225735');"/>
+				</label>
+				<span class="addenda">부 칙 <대통령령 제34103호, 2024.1.9.></span></div>
+				<div id="225735">
+                	<div class="none"><span style="0">이 영은 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

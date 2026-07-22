@@ -1,0 +1,1163 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=62&SEQ_HISTORY=3235&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3235">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">부설기관 운영규정(GR0102)</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="233093" style="border: 0;" title="원규명 선택" /><center>부설기관 운영규정(GR0102)</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 기획팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="233094" style="border: 0;" title="연혁 선택" />제정 1981. 3.31
+						</label>
+					</div>
+					<div class="history" style="display:none;">제정 1981. 3.31</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="233095" style="border: 0;" title="연혁 선택" />개정 1985.12.27
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1985.12.27</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="233096" style="border: 0;" title="연혁 선택" />전면개정 1996. 7. 8
+						</label>
+					</div>
+					<div class="history" style="display:none;">전면개정 1996. 7. 8</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="233097" style="border: 0;" title="연혁 선택" />개정 2003. 2.27
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2003. 2.27</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="233098" style="border: 0;" title="연혁 선택" />개정 2003. 7.25
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2003. 7.25</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="233099" style="border: 0;" title="연혁 선택" />개정 2008. 3.31
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2008. 3.31</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="233100" style="border: 0;" title="연혁 선택" />개정 2013. 3.23
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2013. 3.23</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="233101" style="border: 0;" title="연혁 선택" />개정 2016. 4. 4
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2016. 4. 4</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="233102" style="border: 0;" title="연혁 선택" />개정 2017. 9.14
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2017. 9.14</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="233103" style="border: 0;" title="연혁 선택" />개정 2020. 1.15
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2020. 1.15</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="233104" style="border: 0;" title="연혁 선택" />개정 2021. 9. 3
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2021. 9. 3</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="233105">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p233105">
+								<label for="ck233105" title="제1조 (목적) 선택/해제">
+								<input id="ck233105" type="checkbox" name="boxName" value="233105" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('233105');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p233105", "@233093@233105@");
+									thisAddClass("ck233105", "@233093@233105@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=62&SEQ_HISTORY=3235&SEQ_CONTENTS=233105', 'joHistory233105', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(233105);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정은 정관 제2조의 목적 및 제4조의 사항을 수행하기 위하여 직제규정 제31조의 규정에 의하여 설치된 한국과학기술원(이하"과학기술원"이라 한다) 부설기관(이하 "부설기관"이라 한다)의 운영에 관한 사항을 규정함을 목적으로 한다. <개정 1996. 7. 8> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="233106">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p233106">
+								<label for="ck233106" title="제2조 (부설기관의 조직) 선택/해제">
+								<input id="ck233106" type="checkbox" name="boxName" value="233106" style="border:0;" title="제2조 (부설기관의 조직) 선택/해제" onclick="thisCheckJo('233106');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p233106", "@233093@233106@");
+									thisAddClass("ck233106", "@233093@233106@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=62&SEQ_HISTORY=3235&SEQ_CONTENTS=233106', 'joHistory233106', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(233106);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (부설기관의 조직)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①삭제 <1996. 7. 8> </span></div><div class="hang level1"><span style="0">②부설기관의 장은 필요에 따라 고유한 조직단위를 둘 수 있으며 이에 대하여는 별도요령으로 정한다. <개정 1996. 7. 8> </span></div><div class="hang level1"><span style="0">③부설기관의 장은 소관사업에 대한 자문에 응하게 하기 위하여 필요한 위원회를 둘 수 있다. <개정 1996. 7. 8> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="233107">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p233107">
+								<label for="ck233107" title="제3조 (부설기관의 장) 선택/해제">
+								<input id="ck233107" type="checkbox" name="boxName" value="233107" style="border:0;" title="제3조 (부설기관의 장) 선택/해제" onclick="thisCheckJo('233107');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p233107", "@233093@233107@");
+									thisAddClass("ck233107", "@233093@233107@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=62&SEQ_HISTORY=3235&SEQ_CONTENTS=233107', 'joHistory233107', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(233107);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (부설기관의 장)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①부설기관의 장은 총장이 임명하되 이사회의 의결을 거쳐 과학기술정보통신부장관의 승인을 받아야 하며, 임기는 3년으로 하며 연임할 수 있다. 다만, 정관 제47조에 따라 설치된 과학영재학교의 장은 과학영재학교 학칙으로 정한다. <개정 1985.12.27, 1996. 7. 8, 2003. 2.27, 2003. 7.25, 2008. 3.31, 2013. 3.23, 2017. 9. 14, 2020. 1. 15> <단서 신설 2016.4.4.> </span></div><div class="hang level1"><span style="0">②부설기관의 장은 임기가 만료되더라도 후임자가 임명될 때까지는 부설기관의 장으로서 직무를 수행한다. <신설 2021. 9. 3.> </span></div><div class="none level1"><span style="0">[종전 제2항은 제3항으로 이동 <2021. 9. 3.>] </span></div><div class="hang level1"><span style="0">③부설기관의 장은 이 규정 또는 총장이 위임한 범위내에서 부설기관을 대표하여 소관사무를 수행한다. <개정 1996. 7. 8, 2003. 7.25> </span></div><div class="none level1"><span style="0">[제2항에서 이동, 종전 제3항은 제4항으로 이동 <2021. 9. 3.>] </span></div><div class="hang level1"><span style="0">④부설기관의 장은 소관사무분야에 대한 년도별 사업계획을 수립하여 총장의 승인을 받아 수행한다. <개정 1996. 7. 8, 2003. 7.25> </span></div><div class="none level1"><span style="0">[제3항에서 이동, 종전 제4항은 제5항으로 이동 <2021. 9. 3.>] </span></div><div class="hang level1"><span style="0">⑤부설기관장의 정년에 대하여는 인사규정의 정년규정을 적용하지 아니한다. <신설 2016.4.4.> </span></div><div class="none level1"><span style="0">[제4항에서 이동 <2021. 9. 3.>] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="233108">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p233108">
+								<label for="ck233108" title="제4조 (예산 및 회계) 선택/해제">
+								<input id="ck233108" type="checkbox" name="boxName" value="233108" style="border:0;" title="제4조 (예산 및 회계) 선택/해제" onclick="thisCheckJo('233108');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p233108", "@233093@233108@");
+									thisAddClass("ck233108", "@233093@233108@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=62&SEQ_HISTORY=3235&SEQ_CONTENTS=233108', 'joHistory233108', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(233108);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (예산 및 회계)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①부설기관의 예산은 당해사업에 설정된 재원 범위내에서 별도로 편성하여 이사회의 승인을 얻음으로써 확정된다. <개정 1996. 7. 8> </span></div><div class="hang level1"><span style="0">②확정된 예산의 수행에 있어서는 사업의 특수성에 따라 자율성을 인정하며, 독립회계체제로 운영함을 원칙으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="233109">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p233109">
+								<label for="ck233109" title="제5조 (권한의 위임) 선택/해제">
+								<input id="ck233109" type="checkbox" name="boxName" value="233109" style="border:0;" title="제5조 (권한의 위임) 선택/해제" onclick="thisCheckJo('233109');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p233109", "@233093@233109@");
+									thisAddClass("ck233109", "@233093@233109@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=62&SEQ_HISTORY=3235&SEQ_CONTENTS=233109', 'joHistory233109', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(233109);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (권한의 위임)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">총장은 필요에 따라 부설기관의 장에게 부설기관 사무수행에 관한 제8조에 표기한 일부를 위임할 수 있다. <개정 1996. 7. 8, 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="233110">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p233110">
+								<label for="ck233110" title="제6조 (책임) 선택/해제">
+								<input id="ck233110" type="checkbox" name="boxName" value="233110" style="border:0;" title="제6조 (책임) 선택/해제" onclick="thisCheckJo('233110');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p233110", "@233093@233110@");
+									thisAddClass("ck233110", "@233093@233110@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=62&SEQ_HISTORY=3235&SEQ_CONTENTS=233110', 'joHistory233110', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(233110);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (책임)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①부설기관의 장은 총장에 대하여 소관 부설기관 운영에 대하여 책임을 진다. <개정 1996. 7. 8, 2003. 7.25> </span></div><div class="hang level1"><span style="0">②부설기관의 장은 소관사업별로 한국과학기술원법에서 정한 과학기술원의 자료제출 의무규정에 의한 제자료를 총장에게 제출하여야 한다. <개정 1996. 7. 8, 2003. 7.25> </span></div><div class="hang level1"><span style="0">③부설기관의 장은 총장에 대하여 매분기별 또는 지시가 있을 때는 수시로 사업 추진사항을 보고하여야 한다. <개정 1996. 7. 8, 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="233111">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p233111">
+								<label for="ck233111" title="제7조 (인원, 시설, 기재의 활용) 선택/해제">
+								<input id="ck233111" type="checkbox" name="boxName" value="233111" style="border:0;" title="제7조 (인원, 시설, 기재의 활용) 선택/해제" onclick="thisCheckJo('233111');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p233111", "@233093@233111@");
+									thisAddClass("ck233111", "@233093@233111@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=62&SEQ_HISTORY=3235&SEQ_CONTENTS=233111', 'joHistory233111', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(233111);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (인원, 시설, 기재의 활용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">부설기관이 과학기술원의 인원, 시설 및 기재를 사용코자 할 때에는 과학기술원의 제규정이 정하는 내부 거래방식에 준하여 이를 활용할 수 있으며 총장이 정한 일정율의 간접비용을 부담한다. <개정 1996. 7. 8, 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="233112">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p233112">
+								<label for="ck233112" title="제8조 (업무조정) 선택/해제">
+								<input id="ck233112" type="checkbox" name="boxName" value="233112" style="border:0;" title="제8조 (업무조정) 선택/해제" onclick="thisCheckJo('233112');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p233112", "@233093@233112@");
+									thisAddClass("ck233112", "@233093@233112@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=62&SEQ_HISTORY=3235&SEQ_CONTENTS=233112', 'joHistory233112', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(233112);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (업무조정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">부설기관의 장은 소관사무를 수행함에 있어 다음 각호에 표기 하는 사항에 관하여는 총장의 승인을 얻어 실시하여야 한다. <개정 1996. 7. 8, 2003. 7.25> </span></div><div class="ho level2"><span style="0">1. 예산 및 자금계획에 관한 사항 </span></div><div class="ho level2"><span style="0">2. 중요한 인사 및 조직에 관한 사항 </span></div><div class="ho level2"><span style="0">3. 과학기술원 채무부담 발생원인 행위에 관한 사항 </span></div><div class="ho level2"><span style="0">4. 주요 고정자산 취득에 관한 사항 </span></div><div class="ho level2"><span style="0">5. 기타 과학기술원 운영에 중대한 영향을 주는 사항 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="233113">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p233113">
+								<label for="ck233113" title="제9조 (제규정과의 관계) 선택/해제">
+								<input id="ck233113" type="checkbox" name="boxName" value="233113" style="border:0;" title="제9조 (제규정과의 관계) 선택/해제" onclick="thisCheckJo('233113');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p233113", "@233093@233113@");
+									thisAddClass("ck233113", "@233093@233113@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=62&SEQ_HISTORY=3235&SEQ_CONTENTS=233113', 'joHistory233113', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(233113);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (제규정과의 관계)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①부설기관은 이 규정에 규정하지 않는 사항에 대하여는 과학기술원법, 동시행령, 정관 및 관계규정에 따라 사무를 수행하여야 한다. <개정 1996. 7. 8> </span></div><div class="hang level1"><span style="0">②부설기관은 소관사업을 수행함에 있어 그 사업의 특수성에 따라 필요한 별도규정 또는 요령을 둘 수 있다. <개정 1996. 7. 8> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="11"></a>
+				<a name=""></a>
+				<div id="p233114" class="addenda" align="center">
+				<label for ="ck233114" title="부 칙 선택/해제">
+				<input id="ck233114" type="checkbox" value="233114" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('233114');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="233114">
+                	<div class="none"><span style="0">(시행일) 이 규정은 이사회의 승인을 받은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="12"></a>
+				<a name=""></a>
+				<div id="p233115" class="addenda" align="center">
+				<label for ="ck233115" title="부 칙 <1985.12.27> 선택/해제">
+				<input id="ck233115" type="checkbox" value="233115" style="border: 0;" title="부 칙 <1985.12.27> 선택/해제" onclick="thisCheckJo('233115');"/>
+				</label>
+				<span class="addenda">부 칙 <1985.12.27></span></div>
+				<div id="233115">
+                	<div class="none"><span style="0">(시행일) 이 규정은 이사회의 승인을 받은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="13"></a>
+				<a name=""></a>
+				<div id="p233116" class="addenda" align="center">
+				<label for ="ck233116" title="부 칙 <1996. 7. 8> 선택/해제">
+				<input id="ck233116" type="checkbox" value="233116" style="border: 0;" title="부 칙 <1996. 7. 8> 선택/해제" onclick="thisCheckJo('233116');"/>
+				</label>
+				<span class="addenda">부 칙 <1996. 7. 8></span></div>
+				<div id="233116">
+                	<div class="hang"><span style="0">①(시행일) 이 규정은 이사회의 승인을 얻어 원장이 공포한 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(다른규정의 개정) 인사규정 중 다음과 같이 개정한다. </span></div><div class="JO"><div class="article">제7조의 2항 중 "부설기관 장"을 삭제한다.</div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="15"></a>
+				<a name=""></a>
+				<div id="p233117" class="addenda" align="center">
+				<label for ="ck233117" title="부 칙 <2003. 2.27> 선택/해제">
+				<input id="ck233117" type="checkbox" value="233117" style="border: 0;" title="부 칙 <2003. 2.27> 선택/해제" onclick="thisCheckJo('233117');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 2.27></span></div>
+				<div id="233117">
+                	<div class="none"><span style="0">(시행일) 이 규정은 2003년 2월 27일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="16"></a>
+				<a name=""></a>
+				<div id="p233118" class="addenda" align="center">
+				<label for ="ck233118" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck233118" type="checkbox" value="233118" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('233118');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="233118">
+                	<div class="none"><span style="0">(시행일) 이 규정은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="17"></a>
+				<a name=""></a>
+				<div id="p233119" class="addenda" align="center">
+				<label for ="ck233119" title="부 칙 <2008. 3.31> (정부조직법 개정사항 원규반영) 선택/해제">
+				<input id="ck233119" type="checkbox" value="233119" style="border: 0;" title="부 칙 <2008. 3.31> (정부조직법 개정사항 원규반영) 선택/해제" onclick="thisCheckJo('233119');"/>
+				</label>
+				<span class="addenda">부 칙 <2008. 3.31> (정부조직법 개정사항 원규반영)</span></div>
+				<div id="233119">
+                	<div class="none"><span style="0">(시행일) 이 규정은 2008. 3. 31부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="18"></a>
+				<a name=""></a>
+				<div id="p233120" class="addenda" align="center">
+				<label for ="ck233120" title="부 칙 <법률 제11690호,  2013.3.23>  (정부조직법) 선택/해제">
+				<input id="ck233120" type="checkbox" value="233120" style="border: 0;" title="부 칙 <법률 제11690호,  2013.3.23>  (정부조직법) 선택/해제" onclick="thisCheckJo('233120');"/>
+				</label>
+				<span class="addenda">부 칙 <법률 제11690호,  2013.3.23>  (정부조직법)</span></div>
+				<div id="233120">
+                	<div class="none"><span style="0">이 규정은 2013년 3월 23일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="19"></a>
+				<a name=""></a>
+				<div id="p233121" class="addenda" align="center">
+				<label for ="ck233121" title="부 칙<2016.4.4.> 선택/해제">
+				<input id="ck233121" type="checkbox" value="233121" style="border: 0;" title="부 칙<2016.4.4.> 선택/해제" onclick="thisCheckJo('233121');"/>
+				</label>
+				<span class="addenda">부 칙<2016.4.4.></span></div>
+				<div id="233121">
+                	<div class="none"><span style="0">이 규정은 이사회의 승인을 얻어 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="20"></a>
+				<a name=""></a>
+				<div id="p233122" class="addenda" align="center">
+				<label for ="ck233122" title="부 칙 <2017.9.14.> (한국과학기술원 정관) 선택/해제">
+				<input id="ck233122" type="checkbox" value="233122" style="border: 0;" title="부 칙 <2017.9.14.> (한국과학기술원 정관) 선택/해제" onclick="thisCheckJo('233122');"/>
+				</label>
+				<span class="addenda">부 칙 <2017.9.14.> (한국과학기술원 정관)</span></div>
+				<div id="233122">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 정관은 과학기술정보통신부장관의 인가를 받아 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(다른 원규의 개정)</div><div class="hang"><span style="0">①부터 ③까지 생략 </span></div><div class="hang"><span style="0">④ 부설기관 운영규정 중 일부를 다음과 같이 개정한다. </span></div></div><div class="JO"><div class="article">제3조</div><div class="none"><span style="0">제1항 중 "미래창조과학부장관"을"과학기술정보통신부장관"으로 한다. </span></div><div class="hang"><span style="0">⑤부터 ⑩까지 생략 </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="24"></a>
+				<a name=""></a>
+				<div id="p233123" class="addenda" align="center">
+				<label for ="ck233123" title="부 칙 <2020. 1. 15.> (한국과학기술원 정관) 선택/해제">
+				<input id="ck233123" type="checkbox" value="233123" style="border: 0;" title="부 칙 <2020. 1. 15.> (한국과학기술원 정관) 선택/해제" onclick="thisCheckJo('233123');"/>
+				</label>
+				<span class="addenda">부 칙 <2020. 1. 15.> (한국과학기술원 정관)</span></div>
+				<div id="233123">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 정관은 과학기술정보통신부장관의 인가를 받아 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(다른 원규의 개정)</div><div class="hang"><span style="0">①생략 </span></div><div class="hang"><span style="0">② 부설기관 운영규정 중 일부를 다음과 같이 개정한다. </span></div></div><div class="JO"><div class="article">제3조</div><div class="none"><span style="0">제1항 중 "정관 제31조의3"을 "정관 제47조"로 한다. </span></div><div class="hang"><span style="0">③생략 </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="28"></a>
+				<a name=""></a>
+				<div id="p233124" class="addenda" align="center">
+				<label for ="ck233124" title="부 칙 <2021. 9. 3.> (한국과학기술원 정관) 선택/해제">
+				<input id="ck233124" type="checkbox" value="233124" style="border: 0;" title="부 칙 <2021. 9. 3.> (한국과학기술원 정관) 선택/해제" onclick="thisCheckJo('233124');"/>
+				</label>
+				<span class="addenda">부 칙 <2021. 9. 3.> (한국과학기술원 정관)</span></div>
+				<div id="233124">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 정관은 과학기술정보통신부장관의 인가를 받아 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(다른 원규의 개정)</div><div class="hang"><span style="0">① 부설기관 운영규정 중 일부를 다음과 같이 개정한다. 제3조 제2항을 제3항으로, 제3항을 제4항으로, 제4항을 제5항으로 각 하고, 제2항에 "부설기관의 장은 임기가 만료되더라도 후임자가 임명될 때까지는 부설기관의 장으로서 직무를 수행한다."를 신설한다. </span></div><div class="hang"><span style="0">②부터 ⑤까지 생략 </span></div></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

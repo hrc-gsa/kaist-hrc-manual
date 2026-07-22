@@ -1,0 +1,443 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=264&SEQ_HISTORY=2010&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="2010">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">학과 행정인력 정원 책정지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="121764" style="border: 0;" title="원규명 선택" /><center>학과 행정인력 정원 책정지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 인사팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="121765">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p121765">
+								<label for="ck121765" title="제1조 (목적) 선택/해제">
+								<input id="ck121765" type="checkbox" name="boxName" value="121765" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('121765');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p121765", "@121764@121765@");
+									thisAddClass("ck121765", "@121764@121765@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=264&SEQ_HISTORY=2010&SEQ_CONTENTS=121765', 'joHistory121765', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(121765);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 <a href="javascript:golink('1', '67', 'c010000000', '', '');">조직 및 정원관리요령 제10조</a> 제5항에 따라 학과 행정인력 정원책정에 대한 합리적, 객관적 기준을 정하여 동 정원을 효율적으로 관리하고자 함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="121766">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p121766">
+								<label for="ck121766" title="제2조 (적용범위) 선택/해제">
+								<input id="ck121766" type="checkbox" name="boxName" value="121766" style="border:0;" title="제2조 (적용범위) 선택/해제" onclick="thisCheckJo('121766');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p121766", "@121764@121766@");
+									thisAddClass("ck121766", "@121764@121766@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=264&SEQ_HISTORY=2010&SEQ_CONTENTS=121766', 'joHistory121766', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(121766);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (적용범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 학과(학과가 없는 경우에는 학부. 이하 ‘학과'라 한다)의 행정인력(행정직, 기술직, 사무원, 기능원 및 사무보조원(사환))에 대하여 적용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="121767">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p121767">
+								<label for="ck121767" title="제3조 (책정원칙) 선택/해제">
+								<input id="ck121767" type="checkbox" name="boxName" value="121767" style="border:0;" title="제3조 (책정원칙) 선택/해제" onclick="thisCheckJo('121767');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p121767", "@121764@121767@");
+									thisAddClass("ck121767", "@121764@121767@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=264&SEQ_HISTORY=2010&SEQ_CONTENTS=121767', 'joHistory121767', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(121767);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (책정원칙)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">정원은 다음 각호의 원칙에 따라 책정한다. </span></div><div class="ho level2"><span style="0">1. 기준의 다양화 </span></div><div class="ho level2"><span style="0">2. 기준별 기본값 설정 </span></div><div class="ho level2"><span style="0">3. 기준별 가중치 부여 </span></div><div class="ho level2"><span style="0">4. 기준별 항목값의 점수화 </span></div><div class="ho level2"><span style="0">5. 총점주의(기준별 산정점수 합산) </span></div><div class="ho level2"><span style="0">6. 책정정원의 세분화 </span></div><div class="ho level2"><span style="0">7. 정원배정의 현실화 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="121768">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p121768">
+								<label for="ck121768" title="제4조 (책정방법) 선택/해제">
+								<input id="ck121768" type="checkbox" name="boxName" value="121768" style="border:0;" title="제4조 (책정방법) 선택/해제" onclick="thisCheckJo('121768');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p121768", "@121764@121768@");
+									thisAddClass("ck121768", "@121764@121768@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=264&SEQ_HISTORY=2010&SEQ_CONTENTS=121768', 'joHistory121768', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(121768);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (책정방법)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①모든 학과에 공통적으로 기술직(또는 기능원) 1명, 사무원 1명 및 사무보조원(사환) 1명의 정원을 책정한다. 다만, 기술지원이 불필요한 학과는 기술직(또는 기능원)을 책정하지 아니한다. </span></div><div class="hang level1"><span style="0">②행정직 정원은 사무원 4명이상인 학과의 요청이 있을 경우 제5조의 기준Ⅳ를 고려하여 책정한다. 이 경우 행정직 정원은 해당 정원규모만큼 해당학과 사무원 정원과 대체하며, 학과장을 보좌하여 학과사무실 총괄, 학과발전계획, 학과기금조성, 학과행사, 학과장 지시사항 등의 업무를 수행한다. </span></div><div class="hang level1"><span style="0">③기술직(또는 기능원) 정원은 학과의 기술장비 보유규모 및 활용도 등을 고려하여 해당학과 사무원 정원 한도내에서 별도로 책정한다. </span></div><div class="hang level1"><span style="0">④사무원 정원은 제5조 내지 제7조에 의하여 책정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="121769">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p121769">
+								<label for="ck121769" title="제5조 (책정기준) 선택/해제">
+								<input id="ck121769" type="checkbox" name="boxName" value="121769" style="border:0;" title="제5조 (책정기준) 선택/해제" onclick="thisCheckJo('121769');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p121769", "@121764@121769@");
+									thisAddClass("ck121769", "@121764@121769@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=264&SEQ_HISTORY=2010&SEQ_CONTENTS=121769', 'joHistory121769', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(121769);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (책정기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">사무원 정원책정 기준은 다음표에 따른다. </span></div><div class="none level0"><table cellpadding="0" cellspacing="0"><tbody><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:center;" width="39"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">구분 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:center;" width="50"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">기준 </span></p></td><td colspan="2" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:center;" width="251"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">항        목 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:center;" width="84"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">기본값 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:center;" width="58"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">가중치 </span></p></td></tr><tr><td colspan="1" rowspan="4" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="39"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">기 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">본 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">기 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">준 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="50"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">Ⅰ </span></p></td><td colspan="2" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="251"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">전임직 교원수(명) </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:right;" width="84"><p class="none level0" level="0" ordinal="" style="text-align:right;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">10명 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:right;" width="58"><p class="none level0" level="0" ordinal="" style="text-align:right;margin-right:25pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">45% </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="50"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">Ⅱ </span></p></td><td colspan="2" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="251"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">재  학  생  수(명) </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:right;" width="84"><p class="none level0" level="0" ordinal="" style="text-align:right;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">150명 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:right;" width="58"><p class="none level0" level="0" ordinal="" style="text-align:right;margin-right:25pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">40% </span></p></td></tr><tr><td colspan="1" rowspan="2" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="50"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">Ⅲ </span></p></td><td colspan="1" rowspan="2" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="80"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">연구 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">실적 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="171"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">A－계 약 고(원) </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:right;" width="84"><p class="none level0" level="0" ordinal="" style="text-align:right;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">20억원/년 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:right;" width="58"><p class="none level0" level="0" ordinal="" style="text-align:right;margin-right:25pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">5% </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:center;" width="171"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">B－계약건수(건) </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:right;" width="84"><p class="none level0" level="0" ordinal="" style="text-align:right;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">30건/년 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 1pt;border-bottom:solid #000000 1pt;text-align:right;" width="58"><p class="none level0" level="0" ordinal="" style="text-align:right;margin-right:25pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">10% </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:center;" width="39"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">특 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">별 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">기 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">준 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:center;" width="50"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">Ⅳ </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">(특별 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">고려 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">사항) </span></p></td><td colspan="2" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:justify;" width="251"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">· 전공 또는 학제전공 Program 운영 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">· 원 발전에 기여도 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">· 발전 가능성 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:26pt;margin-left:-35pt;margin-right:-10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">－ 학과발전 전략 수립 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:26pt;margin-left:-35pt;margin-right:-10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">－ 학과 기금조성 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:26pt;margin-left:-35pt;margin-right:-10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">－ 외부평가 등 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">· 사회적 수요 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">· 비전임직 교원수(명예교수 포함) 등 </span></p></td><td colspan="2" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:center;" width="142"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">정원관계위원회에서 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:120%;" type="none"><span style="0">심의ㆍ결정 </span></p></td></tr></tbody></table></div><div class="none level0"><span style="0">주)*산정기준 : 정원 책정조정심의 시점(다만, 연구실적은 전년도 1년간 실적기준) </span></div><div class="none level0"><span style="0">*연구실적은 기본연구 포함. </span></div><div class="none level0"><span style="0">*기준별 가중치는 업무량에 대한 영향비중 변화에 따라 연동화 </span></div>
+				</div>
+	        
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

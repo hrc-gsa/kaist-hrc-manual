@@ -1,0 +1,1478 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=255&SEQ_HISTORY=3815&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3815">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">KAIST 연구원 산하 연구조직 운영지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="244105" style="border: 0;" title="원규명 선택" /><center>KAIST 연구원 산하 연구조직 운영지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : KI 운영팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="244106">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p244106">
+								<label for="ck244106" title="제1조(목적) 선택/해제">
+								<input id="ck244106" type="checkbox" name="boxName" value="244106" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('244106');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p244106", "@244105@244106@");
+									thisAddClass("ck244106", "@244105@244106@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=255&SEQ_HISTORY=3815&SEQ_CONTENTS=244106', 'joHistory244106', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(244106);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">본 지침은 <a href="javascript:golink('1', '45', 'c004000000', '', '');">KAIST 연구원 운영 규정 제4조</a>, 제6조 및 제16조에 규정된 KAIST 연구원 산하 연구조직의 설치 또는 폐쇄 등에 관한 세부사항을 정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="244107">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p244107">
+								<label for="ck244107" title="제2조(KAIST 연구원 산하 연구조직) 선택/해제">
+								<input id="ck244107" type="checkbox" name="boxName" value="244107" style="border:0;" title="제2조(KAIST 연구원 산하 연구조직) 선택/해제" onclick="thisCheckJo('244107');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p244107", "@244105@244107@");
+									thisAddClass("ck244107", "@244105@244107@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=255&SEQ_HISTORY=3815&SEQ_CONTENTS=244107', 'joHistory244107', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(244107);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(KAIST 연구원 산하 연구조직)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">KAIST 연구원의 목적인 세계적 수준의 대형융합연구를 수행하기 위한 KAIST 연구소, KI 연구센터 등을 설치할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="244108">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p244108">
+								<label for="ck244108" title="제3조(설치 신청자격) 선택/해제">
+								<input id="ck244108" type="checkbox" name="boxName" value="244108" style="border:0;" title="제3조(설치 신청자격) 선택/해제" onclick="thisCheckJo('244108');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p244108", "@244105@244108@");
+									thisAddClass("ck244108", "@244105@244108@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=255&SEQ_HISTORY=3815&SEQ_CONTENTS=244108', 'joHistory244108', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(244108);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(설치 신청자격)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">KAIST 연구소, KI 연구센터 및 일반연구센터 설치신청 자격은 다음 각 호와 같다. <개정 2015. 7. 29.> </span></div><div class="ho level2"><span style="0">1. KAIST 연구소 </span></div><div class="none level2"><span style="0">융합연구 분야의 거대과학ㆍ기술을 위한 연구조직, 일정 규모 이상의 융합연구 실적이 있는 KI 연구센터, 기타 KAIST 및 KAIST 연구원 발전에 기여할 수 있는 융합연구조직 </span></div><div class="ho level2"><span style="0">2. KI 연구센터 </span></div><div class="none level2"><span style="0">대형융합연구과제 수주 연구조직 또는 향후 융합연구로 큰 발전이 기대되는 연구조직 </span></div><div class="ho level2"><span style="0">3. 일반연구센터 </span></div><div class="none level2"><span style="0">특정한 연구사업을 공동협력으로 수행하기 위하여 KAIST 연구소 및 KI 연구센터에 소속되는 연구조직 <신설 2015. 7. 29.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="244109">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p244109">
+								<label for="ck244109" title="제4조(설치절차) 선택/해제">
+								<input id="ck244109" type="checkbox" name="boxName" value="244109" style="border:0;" title="제4조(설치절차) 선택/해제" onclick="thisCheckJo('244109');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p244109", "@244105@244109@");
+									thisAddClass("ck244109", "@244105@244109@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=255&SEQ_HISTORY=3815&SEQ_CONTENTS=244109', 'joHistory244109', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(244109);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(설치절차)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">KAIST 연구원 산하 조직 설치 절차는 다음 각 호와 같다. </span></div><div class="ho level2"><span style="0">1. KAIST 연구소 </span></div><div class="none level2"><span style="0">설립목적, 사업계획, 예산운영, 참여교수 등을 포함한 설치계획서를 제출하여 연구원 운영 자문위원회 심의를 거쳐 총장의 승인을 얻어야 한다. <개정 2016. 2. 26.> </span></div><div class="ho level2"><span style="0">2. KI 연구센터 </span></div><div class="none level2"><span style="0">설립목적, 사업계획, 예산운영, 참여교수 등을 포함한 설치계획서를 제출하여 KI 연구소장회의의 심의를 거쳐 KAIST 연구원장의 승인을 얻어야 한다. <개정 2016. 2. 26.> </span></div><div class="ho level2"><span style="0">3. 일반연구센터 </span></div><div class="none level2"><span style="0">KAIST 연구소장(KI 연구센터장)은 설립목적, 사업계획, 예산운영, 참여교수 등을 포함한 설치계획서를 제출하여 KAIST 연구원장의 승인을 얻어야 한다. </span></div><div class="none level2"><span style="0"><신설 2015. 7. 29.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="244110">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p244110">
+								<label for="ck244110" title="제5조(평가) 선택/해제">
+								<input id="ck244110" type="checkbox" name="boxName" value="244110" style="border:0;" title="제5조(평가) 선택/해제" onclick="thisCheckJo('244110');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p244110", "@244105@244110@");
+									thisAddClass("ck244110", "@244105@244110@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=255&SEQ_HISTORY=3815&SEQ_CONTENTS=244110', 'joHistory244110', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(244110);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(평가)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①연구원장은 매년 1회 이상 KAIST 연구소 및 KI 연구센터 (KAIST 연구원 직속)를 평가하고, 그 결과를 총장에게 보고하여야 한다. </span></div><div class="hang level1"><span style="0">② KAIST 연구소 및 KI 연구센터 평가는 다음 각 항목의 우수성을 평가한다. </span></div><div class="ho level2"><span style="0">1. 연구실적: 융합연구 아이디어 도출, 연구비 확보, 기타 </span></div><div class="ho level2"><span style="0">2. 연구소 운영: 운영의 내실화, 연구조직 운영 </span></div><div class="ho level2"><span style="0">3. 인력확보 및 활용: 신임교원 유치실적, 연구인력 유치실적 </span></div><div class="ho level2"><span style="0">4. 산학협력 및 대외교류 </span></div><div class="ho level2"><span style="0">5. 홍보: 대내외 홍보 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="244111">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p244111">
+								<label for="ck244111" title="제6조(폐쇄절차) 선택/해제">
+								<input id="ck244111" type="checkbox" name="boxName" value="244111" style="border:0;" title="제6조(폐쇄절차) 선택/해제" onclick="thisCheckJo('244111');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p244111", "@244105@244111@");
+									thisAddClass("ck244111", "@244105@244111@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=255&SEQ_HISTORY=3815&SEQ_CONTENTS=244111', 'joHistory244111', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(244111);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(폐쇄절차)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①KI 융합연구의 활성을 촉진하기 위해 다음 각 호에 해당되는 KAIST 연구소의 폐쇄는 연구원 운영 자문위원회 심의를 거쳐 총장 승인을 얻어야 한다. <개정 2016. 2. 26.> </span></div><div class="ho level2"><span style="0">1. 융합연구 환경변화, 연구 분야의 특성 등으로 인하여 융합연구 활동이 어렵다고 판단되는 경우 </span></div><div class="ho level2"><span style="0">2. 정기 평가 결과 최하등급을 연속 2회 받은 경우 </span></div><div class="hang level1"><span style="0">② 융합연구 환경변화, 연구 분야의 특성 등으로 인하여 융합연구 활동이 어렵다고 판단되는 KI연구센터의 폐쇄는 KI 연구소장회의 심의를 거쳐 KAIST 연구원장의 승인을 얻어야 한다. <개정 2016. 2. 26.> </span></div><div class="hang level1"><span style="0">③ KAIST 연구소(KI 연구센터) 소속 일반연구센터의 폐쇄는 KAIST 연구원장의 승인을 얻어야 한다. <신설 2015. 7. 29.> <개정 2016. 2. 26.> </span></div><div class="none level1"><span style="0">➃ 폐쇄 조치 된 KAIST 연구소, KI 연구센터의 연구 공간 및 고정형대형기자재 등은 2개월 이내 KAIST 연구원에 반납하여야 한다. <신설 2016. 2. 26.> </span></div><div class="none level1"><span style="0">[제목변경 2016. 2. 26.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="244112">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p244112">
+								<label for="ck244112" title="제7조(연구자원배분) 선택/해제">
+								<input id="ck244112" type="checkbox" name="boxName" value="244112" style="border:0;" title="제7조(연구자원배분) 선택/해제" onclick="thisCheckJo('244112');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p244112", "@244105@244112@");
+									thisAddClass("ck244112", "@244105@244112@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=255&SEQ_HISTORY=3815&SEQ_CONTENTS=244112', 'joHistory244112', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(244112);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(연구자원배분)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① KAIST 연구소는 30평 이내의 기본 스페이스 및 기관고유사업비 등을 배정 받을 수 있다. </span></div><div class="hang level1"><span style="0">② KAIST 연구원 직속 KI 연구센터는 10평 이내의 기본 스페이스 및 기관고유사업비 등을 배정 받을 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="244113">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p244113">
+								<label for="ck244113" title="제8조(연구조직 현황) 선택/해제">
+								<input id="ck244113" type="checkbox" name="boxName" value="244113" style="border:0;" title="제8조(연구조직 현황) 선택/해제" onclick="thisCheckJo('244113');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p244113", "@244105@244113@");
+									thisAddClass("ck244113", "@244105@244113@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=255&SEQ_HISTORY=3815&SEQ_CONTENTS=244113', 'joHistory244113', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(244113);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(연구조직 현황)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">KAIST 연구원 밑에 별표와 같은 연구조직을 둔다. </span></div><div class=""><span style="0">[본조신설 2013. 8. 29.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="10"></a>
+				<a name=""></a>
+				<div id="p244114" class="addenda" align="center">
+				<label for ="ck244114" title="부 칙 선택/해제">
+				<input id="ck244114" type="checkbox" value="244114" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('244114');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="244114">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 받은 날로부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">이 지침 이전에 설립ㆍ운영 중인 KAIST 연구원 산하 연구조직은 이 지침에 의해서 설립된 것으로 본다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="13"></a>
+				<a name=""></a>
+				<div id="p244115" class="addenda" align="center">
+				<label for ="ck244115" title="부 칙 <2013. 8. 29.> 선택/해제">
+				<input id="ck244115" type="checkbox" value="244115" style="border: 0;" title="부 칙 <2013. 8. 29.> 선택/해제" onclick="thisCheckJo('244115');"/>
+				</label>
+				<span class="addenda">부 칙 <2013. 8. 29.></span></div>
+				<div id="244115">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="14"></a>
+				<a name=""></a>
+				<div id="p244116" class="addenda" align="center">
+				<label for ="ck244116" title="부 칙 <2013. 11. 28.> 선택/해제">
+				<input id="ck244116" type="checkbox" value="244116" style="border: 0;" title="부 칙 <2013. 11. 28.> 선택/해제" onclick="thisCheckJo('244116');"/>
+				</label>
+				<span class="addenda">부 칙 <2013. 11. 28.></span></div>
+				<div id="244116">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="15"></a>
+				<a name=""></a>
+				<div id="p244117" class="addenda" align="center">
+				<label for ="ck244117" title="부 칙 <2014. 10. 10.> 선택/해제">
+				<input id="ck244117" type="checkbox" value="244117" style="border: 0;" title="부 칙 <2014. 10. 10.> 선택/해제" onclick="thisCheckJo('244117');"/>
+				</label>
+				<span class="addenda">부 칙 <2014. 10. 10.></span></div>
+				<div id="244117">
+                	<div class="none"><span style="0">이 지침은 2014년 9월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="16"></a>
+				<a name=""></a>
+				<div id="p244118" class="addenda" align="center">
+				<label for ="ck244118" title="부 칙 <2015. 6. 18.> 선택/해제">
+				<input id="ck244118" type="checkbox" value="244118" style="border: 0;" title="부 칙 <2015. 6. 18.> 선택/해제" onclick="thisCheckJo('244118');"/>
+				</label>
+				<span class="addenda">부 칙 <2015. 6. 18.></span></div>
+				<div id="244118">
+                	<div class="none"><span style="0">이 지침은 2015년 6월 19일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="17"></a>
+				<a name=""></a>
+				<div id="p244119" class="addenda" align="center">
+				<label for ="ck244119" title="부 칙< 2015. 7. 29.> 선택/해제">
+				<input id="ck244119" type="checkbox" value="244119" style="border: 0;" title="부 칙< 2015. 7. 29.> 선택/해제" onclick="thisCheckJo('244119');"/>
+				</label>
+				<span class="addenda">부 칙< 2015. 7. 29.></span></div>
+				<div id="244119">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. 단, 별표는 2015년 8월 1일부로 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="18"></a>
+				<a name=""></a>
+				<div id="p244120" class="addenda" align="center">
+				<label for ="ck244120" title="부 칙<2015. 8. 10.> 선택/해제">
+				<input id="ck244120" type="checkbox" value="244120" style="border: 0;" title="부 칙<2015. 8. 10.> 선택/해제" onclick="thisCheckJo('244120');"/>
+				</label>
+				<span class="addenda">부 칙<2015. 8. 10.></span></div>
+				<div id="244120">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="19"></a>
+				<a name=""></a>
+				<div id="p244121" class="addenda" align="center">
+				<label for ="ck244121" title="부 칙<2016. 1. 7.> 선택/해제">
+				<input id="ck244121" type="checkbox" value="244121" style="border: 0;" title="부 칙<2016. 1. 7.> 선택/해제" onclick="thisCheckJo('244121');"/>
+				</label>
+				<span class="addenda">부 칙<2016. 1. 7.></span></div>
+				<div id="244121">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. 다만, KAIST 재난학 연구소는 2015년 12월 31일에 폐쇄한 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="20"></a>
+				<a name=""></a>
+				<div id="p244122" class="addenda" align="center">
+				<label for ="ck244122" title="부 칙<2016. 2. 26.> 선택/해제">
+				<input id="ck244122" type="checkbox" value="244122" style="border: 0;" title="부 칙<2016. 2. 26.> 선택/해제" onclick="thisCheckJo('244122');"/>
+				</label>
+				<span class="addenda">부 칙<2016. 2. 26.></span></div>
+				<div id="244122">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. 다만, KAIST 연구원 산하 KAIST 연구소 명칭변경은 2016년 3월 1일부터 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="21"></a>
+				<a name=""></a>
+				<div id="p244123" class="addenda" align="center">
+				<label for ="ck244123" title="부 칙<2016. 3. 17.> 선택/해제">
+				<input id="ck244123" type="checkbox" value="244123" style="border: 0;" title="부 칙<2016. 3. 17.> 선택/해제" onclick="thisCheckJo('244123');"/>
+				</label>
+				<span class="addenda">부 칙<2016. 3. 17.></span></div>
+				<div id="244123">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. 다만, Fire Buster 연구사업팀 폐쇄일은 2016년 2월 29일로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="22"></a>
+				<a name=""></a>
+				<div id="p244124" class="addenda" align="center">
+				<label for ="ck244124" title="부 칙<2016. 3. 31.> 선택/해제">
+				<input id="ck244124" type="checkbox" value="244124" style="border: 0;" title="부 칙<2016. 3. 31.> 선택/해제" onclick="thisCheckJo('244124');"/>
+				</label>
+				<span class="addenda">부 칙<2016. 3. 31.></span></div>
+				<div id="244124">
+                	<div class="none"><span style="0">이 지침은 2016년 4월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="23"></a>
+				<a name=""></a>
+				<div id="p244125" class="addenda" align="center">
+				<label for ="ck244125" title="부 칙<2016. 4. 8.> 선택/해제">
+				<input id="ck244125" type="checkbox" value="244125" style="border: 0;" title="부 칙<2016. 4. 8.> 선택/해제" onclick="thisCheckJo('244125');"/>
+				</label>
+				<span class="addenda">부 칙<2016. 4. 8.></span></div>
+				<div id="244125">
+                	<div class="none"><span style="0">이 지침은 2016년 4월 30일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="24"></a>
+				<a name=""></a>
+				<div id="p244126" class="addenda" align="center">
+				<label for ="ck244126" title="부 칙<2016. 10. 28.> 선택/해제">
+				<input id="ck244126" type="checkbox" value="244126" style="border: 0;" title="부 칙<2016. 10. 28.> 선택/해제" onclick="thisCheckJo('244126');"/>
+				</label>
+				<span class="addenda">부 칙<2016. 10. 28.></span></div>
+				<div id="244126">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. 단, 일반연구센터 폐쇄일은 2016년 10월 31일, 설치일은 2016년 11월 1일로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="25"></a>
+				<a name=""></a>
+				<div id="p244127" class="addenda" align="center">
+				<label for ="ck244127" title="부 칙<2016. 10. 28.> 선택/해제">
+				<input id="ck244127" type="checkbox" value="244127" style="border: 0;" title="부 칙<2016. 10. 28.> 선택/해제" onclick="thisCheckJo('244127');"/>
+				</label>
+				<span class="addenda">부 칙<2016. 10. 28.></span></div>
+				<div id="244127">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. 단, 일반연구센터 폐쇄일은 2016년 10월 31일, 설치일은 2016년 11월 1일로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="26"></a>
+				<a name=""></a>
+				<div id="p244128" class="addenda" align="center">
+				<label for ="ck244128" title="부 칙<2017. 5. 23.> 선택/해제">
+				<input id="ck244128" type="checkbox" value="244128" style="border: 0;" title="부 칙<2017. 5. 23.> 선택/해제" onclick="thisCheckJo('244128');"/>
+				</label>
+				<span class="addenda">부 칙<2017. 5. 23.></span></div>
+				<div id="244128">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. 단, KAIST 인공지능연구소 설치일은 2017년 5월 16일로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="27"></a>
+				<a name=""></a>
+				<div id="p244129" class="addenda" align="center">
+				<label for ="ck244129" title="부 칙<2017. 7. 26.> 선택/해제">
+				<input id="ck244129" type="checkbox" value="244129" style="border: 0;" title="부 칙<2017. 7. 26.> 선택/해제" onclick="thisCheckJo('244129');"/>
+				</label>
+				<span class="addenda">부 칙<2017. 7. 26.></span></div>
+				<div id="244129">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="28"></a>
+				<a name=""></a>
+				<div id="p244130" class="addenda" align="center">
+				<label for ="ck244130" title="부 칙<2017. 10. 12.> 선택/해제">
+				<input id="ck244130" type="checkbox" value="244130" style="border: 0;" title="부 칙<2017. 10. 12.> 선택/해제" onclick="thisCheckJo('244130');"/>
+				</label>
+				<span class="addenda">부 칙<2017. 10. 12.></span></div>
+				<div id="244130">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="29"></a>
+				<a name=""></a>
+				<div id="p244131" class="addenda" align="center">
+				<label for ="ck244131" title="부 칙<2018. 3. 23.> 선택/해제">
+				<input id="ck244131" type="checkbox" value="244131" style="border: 0;" title="부 칙<2018. 3. 23.> 선택/해제" onclick="thisCheckJo('244131');"/>
+				</label>
+				<span class="addenda">부 칙<2018. 3. 23.></span></div>
+				<div id="244131">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="30"></a>
+				<a name=""></a>
+				<div id="p244132" class="addenda" align="center">
+				<label for ="ck244132" title="부 칙<2019. 1. 25.> 선택/해제">
+				<input id="ck244132" type="checkbox" value="244132" style="border: 0;" title="부 칙<2019. 1. 25.> 선택/해제" onclick="thisCheckJo('244132');"/>
+				</label>
+				<span class="addenda">부 칙<2019. 1. 25.></span></div>
+				<div id="244132">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="31"></a>
+				<a name=""></a>
+				<div id="p244133" class="addenda" align="center">
+				<label for ="ck244133" title="부 칙<2019. 6. 11.> 선택/해제">
+				<input id="ck244133" type="checkbox" value="244133" style="border: 0;" title="부 칙<2019. 6. 11.> 선택/해제" onclick="thisCheckJo('244133');"/>
+				</label>
+				<span class="addenda">부 칙<2019. 6. 11.></span></div>
+				<div id="244133">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="32"></a>
+				<a name=""></a>
+				<div id="p244134" class="addenda" align="center">
+				<label for ="ck244134" title="부 칙<2020. 4. 14.> 선택/해제">
+				<input id="ck244134" type="checkbox" value="244134" style="border: 0;" title="부 칙<2020. 4. 14.> 선택/해제" onclick="thisCheckJo('244134');"/>
+				</label>
+				<span class="addenda">부 칙<2020. 4. 14.></span></div>
+				<div id="244134">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="33"></a>
+				<a name=""></a>
+				<div id="p244135" class="addenda" align="center">
+				<label for ="ck244135" title="부 칙<2020. 5. 6.> 선택/해제">
+				<input id="ck244135" type="checkbox" value="244135" style="border: 0;" title="부 칙<2020. 5. 6.> 선택/해제" onclick="thisCheckJo('244135');"/>
+				</label>
+				<span class="addenda">부 칙<2020. 5. 6.></span></div>
+				<div id="244135">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. 다만, KI 융합연구혁신센터 폐쇄일은 2020년 4월 27일로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="34"></a>
+				<a name=""></a>
+				<div id="p244136" class="addenda" align="center">
+				<label for ="ck244136" title="부 칙<2021. 2. 9.> 선택/해제">
+				<input id="ck244136" type="checkbox" value="244136" style="border: 0;" title="부 칙<2021. 2. 9.> 선택/해제" onclick="thisCheckJo('244136');"/>
+				</label>
+				<span class="addenda">부 칙<2021. 2. 9.></span></div>
+				<div id="244136">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. 다만, 3차원 나노구조 물성제어 연구센터의 설치일은 2021년 2월 2일로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="35"></a>
+				<a name=""></a>
+				<div id="p244137" class="addenda" align="center">
+				<label for ="ck244137" title="부 칙<2021. 3. 11.> 선택/해제">
+				<input id="ck244137" type="checkbox" value="244137" style="border: 0;" title="부 칙<2021. 3. 11.> 선택/해제" onclick="thisCheckJo('244137');"/>
+				</label>
+				<span class="addenda">부 칙<2021. 3. 11.></span></div>
+				<div id="244137">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. 다만, 제조 AI 빅데이터센터의 설치일은 2021년 2월 23일로 보고, 지능형 디지털 동반자 연구센터의 폐쇄일은 2021년 2월 24일로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="36"></a>
+				<a name=""></a>
+				<div id="p244138" class="addenda" align="center">
+				<label for ="ck244138" title="부 칙 <2021. 8. 20.> 선택/해제">
+				<input id="ck244138" type="checkbox" value="244138" style="border: 0;" title="부 칙 <2021. 8. 20.> 선택/해제" onclick="thisCheckJo('244138');"/>
+				</label>
+				<span class="addenda">부 칙 <2021. 8. 20.></span></div>
+				<div id="244138">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. 다만, 제조 AI 빅데이터센터의 폐쇄일은 2021년 7월 30일로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="37"></a>
+				<a name=""></a>
+				<div id="p244139" class="addenda" align="center">
+				<label for ="ck244139" title="부 칙 <2022. 3. 16.> 선택/해제">
+				<input id="ck244139" type="checkbox" value="244139" style="border: 0;" title="부 칙 <2022. 3. 16.> 선택/해제" onclick="thisCheckJo('244139');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 3. 16.></span></div>
+				<div id="244139">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. 단, KAIST 인공지능연구소 및 차세대 기계학습 연구센터의 폐쇄일은 2022년 2월 28일로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="38"></a>
+				<a name=""></a>
+				<div id="p244140" class="addenda" align="center">
+				<label for ="ck244140" title="부 칙 <2022. 6. 30.> 선택/해제">
+				<input id="ck244140" type="checkbox" value="244140" style="border: 0;" title="부 칙 <2022. 6. 30.> 선택/해제" onclick="thisCheckJo('244140');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 6. 30.></span></div>
+				<div id="244140">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. 단, PIM 반도체설계연구센터의 설치일은 2022년 6월 1일로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="39"></a>
+				<a name=""></a>
+				<div id="p244141" class="addenda" align="center">
+				<label for ="ck244141" title="부 칙 <2023. 2. 28.> 선택/해제">
+				<input id="ck244141" type="checkbox" value="244141" style="border: 0;" title="부 칙 <2023. 2. 28.> 선택/해제" onclick="thisCheckJo('244141');"/>
+				</label>
+				<span class="addenda">부 칙 <2023. 2. 28.></span></div>
+				<div id="244141">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. 단, 3차원 나노구조 물성제어 연구센터의 폐쇄일은 2023년 2월 14일로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="40"></a>
+				<a name=""></a>
+				<div id="p244142" class="addenda" align="center">
+				<label for ="ck244142" title="부 칙 <2023. 4. 20.> 선택/해제">
+				<input id="ck244142" type="checkbox" value="244142" style="border: 0;" title="부 칙 <2023. 4. 20.> 선택/해제" onclick="thisCheckJo('244142');"/>
+				</label>
+				<span class="addenda">부 칙 <2023. 4. 20.></span></div>
+				<div id="244142">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. 단, mRNA/DNA 기반 의약품 개발 생산 지원센터의 설치일은 2023년 4월 1일로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="41"></a>
+				<a name=""></a>
+				<div id="p244143" class="addenda" align="center">
+				<label for ="ck244143" title="부 칙 <2023. 8. 9.> 선택/해제">
+				<input id="ck244143" type="checkbox" value="244143" style="border: 0;" title="부 칙 <2023. 8. 9.> 선택/해제" onclick="thisCheckJo('244143');"/>
+				</label>
+				<span class="addenda">부 칙 <2023. 8. 9.></span></div>
+				<div id="244143">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. 단, 사우디 아람코-카이스트 CO2연구센터의 소속변경일은 2023년 7월 28일로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="42"></a>
+				<a name=""></a>
+				<div id="p244144" class="addenda" align="center">
+				<label for ="ck244144" title="부 칙 <2024. 7. 8.> 선택/해제">
+				<input id="ck244144" type="checkbox" value="244144" style="border: 0;" title="부 칙 <2024. 7. 8.> 선택/해제" onclick="thisCheckJo('244144');"/>
+				</label>
+				<span class="addenda">부 칙 <2024. 7. 8.></span></div>
+				<div id="244144">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. 다만, 4차 산업혁명 지능정보센터의 폐쇄일은 2024년 4월 30일, mRNA/DNA 기반 의약품 개발 생산 지원센터의 소속변경에 따른 이관일은 2024년 5월 2일, 전염병 대비센터의 소속변경에 따른 이관일은 2024년 6월 18일로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="43"></a>
+				<a name=""></a>
+				<div id="p244145" class="addenda" align="center">
+				<label for ="ck244145" title="부 칙 <2024. 11. 4.> 선택/해제">
+				<input id="ck244145" type="checkbox" value="244145" style="border: 0;" title="부 칙 <2024. 11. 4.> 선택/해제" onclick="thisCheckJo('244145');"/>
+				</label>
+				<span class="addenda">부 칙 <2024. 11. 4.></span></div>
+				<div id="244145">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. 다만, 지능형 군집센터의 이관일은 2024년 10월 1일로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="44"></a>
+				<a name=""></a>
+				<div id="p244146" class="addenda" align="center">
+				<label for ="ck244146" title="부 칙 <2025. 10. 2.> 선택/해제">
+				<input id="ck244146" type="checkbox" value="244146" style="border: 0;" title="부 칙 <2025. 10. 2.> 선택/해제" onclick="thisCheckJo('244146');"/>
+				</label>
+				<span class="addenda">부 칙 <2025. 10. 2.></span></div>
+				<div id="244146">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표] 연구조직 현황.hwp</span>
+						
+	                		<a href="javascript:fileDown('19616', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2025/10/upload_2794017832431119277_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

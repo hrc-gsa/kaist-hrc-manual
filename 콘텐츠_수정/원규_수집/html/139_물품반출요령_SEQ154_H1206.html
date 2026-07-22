@@ -1,0 +1,1188 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=154&SEQ_HISTORY=1206&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="1206">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">물품반출요령(MP 10-5)</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="96382" style="border: 0;" title="원규명 선택" /><center>물품반출요령(MP 10-5)</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 회계팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="96383" style="border: 0;" title="연혁 선택" />제정 1981. 6. 4
+						</label>
+					</div>
+					<div class="history" style="display:none;">제정 1981. 6. 4</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="96384" style="border: 0;" title="연혁 선택" />개정 1982.12. 3
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1982.12. 3</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="96385" style="border: 0;" title="연혁 선택" />개정 1990. 8.27 
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1990. 8.27 </div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="96386" style="border: 0;" title="연혁 선택" />개정 2003. 7.25개정 2012. 5. 9
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2003. 7.25개정 2012. 5. 9</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="96387">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96387">
+								<label for="ck96387" title="제1조 (목적) 선택/해제">
+								<input id="ck96387" type="checkbox" name="boxName" value="96387" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('96387');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96387", "@96382@96387@");
+									thisAddClass("ck96387", "@96382@96387@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=154&SEQ_HISTORY=1206&SEQ_CONTENTS=96387', 'joHistory96387', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96387);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 요령은 한국과학기술원(이하 "과학기술원"이라 한다)의 자산을 보호.관리함에 필요한 제방침과 절차중에서 물품의 반출에 관한 사항을 정함으로써 자산의 사후관리업무, 연구계약의 이행, 보안업무취급 기타 물품의 관리 및 보호에 관한 업무 등을 수행함에 있어 물품반출 과정에서의 차질을 예방하는데 기여함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="96388">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96388">
+								<label for="ck96388" title="제2조 (용어의 정의) 선택/해제">
+								<input id="ck96388" type="checkbox" name="boxName" value="96388" style="border:0;" title="제2조 (용어의 정의) 선택/해제" onclick="thisCheckJo('96388');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96388", "@96382@96388@");
+									thisAddClass("ck96388", "@96382@96388@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=154&SEQ_HISTORY=1206&SEQ_CONTENTS=96388', 'joHistory96388', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96388);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (용어의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 요령에서 물품의 반출이라 함은 일상운행하는 차량을 제외한 물건을 과학기술원이 관리하는 지역 밖으로 옮기는 것을 말한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="96389">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96389">
+								<label for="ck96389" title="제3조 (물품 반출지시) 선택/해제">
+								<input id="ck96389" type="checkbox" name="boxName" value="96389" style="border:0;" title="제3조 (물품 반출지시) 선택/해제" onclick="thisCheckJo('96389');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96389", "@96382@96389@");
+									thisAddClass("ck96389", "@96382@96389@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=154&SEQ_HISTORY=1206&SEQ_CONTENTS=96389', 'joHistory96389', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96389);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (물품 반출지시)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①과학기술원이 관리하는 물품을 반출하고자 하는 자는 물품반출지시서(별표 제1호, 이하 "반출지시서"라 한다)를 받아야 한다. 다만, 과학기술원내의 물품불출은 재료비전표 및 재고보충.반납서(별표 제3호)로 대신할 수 있다. <개정 1982.12. 3> </span></div><div class="hang level1"><span style="0">②제1항의 반출지시는 다음과 같이 구분하여 행한다. <개정 1990. 8.27> </span></div><div class="none level0"><table cellpadding="0" cellspacing="0"><tbody><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:center;" width="176"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0">반출지시자 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 2pt;border-bottom:solid #000000 1pt;text-align:center;" width="331"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0">반  출  대  상  물  품 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2pt;border-right:solid #000000 1pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:justify;" width="176"><p class="ho level2" level="2" ordinal="1." style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="ho"><span style="0">1. 각 학과장/전공책임교수 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0"><개정 2003. 7.25> </span></p><p class="ho level2" level="2" ordinal="2." style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="ho"><span style="0">2. 학생지도 담당교수 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0"> </span></p><p class="ho level2" level="2" ordinal="3." style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="ho"><span style="0">3. 삭제 </span></p><p class="ho level2" level="2" ordinal="4." style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="ho"><span style="0">4. 연구관리담당부서장 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0"><개정 2003. 7.25, 2012. 5. 9> </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0"> </span></p><p class="ho level2" level="2" ordinal="5." style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="ho"><span style="0">5. 원서관리담당부서장 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0"><개정 2003. 7.25> </span></p><p class="ho level2" level="2" ordinal="6." style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="ho"><span style="0">6. 시설담당부서장 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0"> </span></p><p class="ho level2" level="2" ordinal="7." style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="ho"><span style="0">7. 복리후생담당부서장 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0"> </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0"> </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0"> </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0"> </span></p><p class="ho level2" level="2" ordinal="8." style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="ho"><span style="0">8. 자재담당부서장 및 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-11pt;margin-left:12pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0">관계부서장 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0"> </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0"> </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1pt;border-right:solid #000000 2pt;border-top:solid #000000 1pt;border-bottom:solid #000000 2pt;text-align:justify;" width="331"><p class="dann level4" level="4" ordinal="1)" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="dann"><span style="0">1) 학과의 교육연구, 실험실습용으로 교수 또는 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0">학생이 반출하는 기기류의 비품 </span></p><p class="dann level4" level="4" ordinal="2)" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="dann"><span style="0">2) 학과의 교육연구, 실험 실습용으로 교수 또는 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0">학생이 반출하는 소모성 용품 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0">삭제 <1990. 8.27> </span></p><p class="dann level4" level="4" ordinal="3)" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="dann"><span style="0">3) 연구결과의 제출 또는 보고 등을 위하여 반출되는 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0">물품(처장급 이상에 대한 보고를 마친 것이라야 함) </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0"><개정 1990. 8.27> </span></p><p class="dann level4" level="4" ordinal="1)" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="dann"><span style="0">1) 잡지, 원서류 <개정 1990. 8.27> </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0"> </span></p><p class="dann level4" level="4" ordinal="1)" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="dann"><span style="0">1) 건물장비 및 시설설비 기타 시설담당부서장의 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0">계정책임에 속하는 물품 </span></p><p class="dann level4" level="4" ordinal="1)" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="dann"><span style="0">1) 상조조합을 통해 반출되는 물품 </span></p><p class="dann level4" level="4" ordinal="2)" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="dann"><span style="0">2) 상조조합 관리하의 세탁물 및 요수리 집기류 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0">위 제(1)내지 제(6)에 속하지 아니하는 물품으로서 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0">자재담당부서장 및 관계부서의 장의 관리 또는 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="none"><span style="0">계정책임에 속하는 다음 물품 </span></p><p class="dann level4" level="4" ordinal="1)" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="dann"><span style="0">1) 공기구, 비품 및 기기장비 </span></p><p class="dann level4" level="4" ordinal="2)" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="dann"><span style="0">2) 수리계획에 의거 반출되는 요수리품 </span></p><p class="dann level4" level="4" ordinal="3)" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="dann"><span style="0">3) 매각처분에 의하여 반출되는 불용품 및 폐품 </span></p><p class="dann level4" level="4" ordinal="4)" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="dann"><span style="0">4) 대여 및 기증물품 </span></p><p class="dann level4" level="4" ordinal="5)" style="text-align:justify;text-indent:-17pt;margin-left:18pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:140%;" type="dann"><span style="0">5) 기타 <개정 1990. 8.27> </span></p></td></tr></tbody></table></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="96390">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96390">
+								<label for="ck96390" title="제4조 (반출지시자의 책임) 선택/해제">
+								<input id="ck96390" type="checkbox" name="boxName" value="96390" style="border:0;" title="제4조 (반출지시자의 책임) 선택/해제" onclick="thisCheckJo('96390');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96390", "@96382@96390@");
+									thisAddClass("ck96390", "@96382@96390@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=154&SEQ_HISTORY=1206&SEQ_CONTENTS=96390', 'joHistory96390', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96390);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (반출지시자의 책임)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①물품의 반출을 발의하는 물품반출발의자는 반출지시서에 의하여 다음 각호의 사항을 확인하고 물품의 반출을 발의하여야 하며, 반출지시자는 반출발의자의 확인에 따라 관계부서의 협조 또는 재가가 필요할 경우 이를 마친후 반출을 지시하여야 한다. <개정 1982.12. 3> </span></div><div class="ho level2"><span style="0">1. 수탁계약의 이행사항으로서 이전 또는 이관하는 것인지의 여부(연구업무절차규정에 의거 - 해당되면 연구계약담당부서에 이관) <개정 1982.12. 3> </span></div><div class="ho level2"><span style="0">2. 외부계약에 의한 발주에 필요한 사항인지의 여부(<a href="javascript:golink('3', '143', '','', '');">계약업무요령</a>에 의거 - 해당되면 외주계약부서의 협조 요함) </span></div><div class="ho level2"><span style="0">3. 관세감면사후관리대상물품인지 여부(<a href="javascript:golink('1', '150', 'c006000000', '', '');">관세감면물품사후관리요령 제6조</a> 제2항 제5호 및 제8조에 의거 - 해당되면 외자관리부서의 협조 요함) <개정 2003. 7.25> </span></div><div class="ho level2"><span style="0">4. 보안업무대상물품인지의 여부(정부보안업무규정 제25조에 의거 - 해당되면 보안관리부서의 협조 요함) </span></div><div class="ho level2"><span style="0">5. 반출사유와 물품금액에 따라 소정의 결재가 필요한지의 여부(이 요령 및 <a href="javascript:golink('3', '149', '','', '');">고정자산관리 요령</a>등에 의거) </span></div><div class="ho level2"><span style="0">6. 교원의 자체연구 및 수탁연구수행에 필요한 물품인지의 여부 </span></div><div class="ho level2"><span style="0">7. 학생논문연구 및 학위 프로젝트 수행에 필요한 물품인지의 여부 </span></div><div class="hang level1"><span style="0">②반출지시자는 그 권한에 속한 물품의 반출지시를 할 경우라도 타부서의 물품사용에 지장이 없는 지를 고려하여야 하며 반출원인에 따라 반출물품을 합법적이며 타당하게 관리 및 처리하여야 할 책임이 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="96391">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96391">
+								<label for="ck96391" title="제5조 (물품반출확인) 선택/해제">
+								<input id="ck96391" type="checkbox" name="boxName" value="96391" style="border:0;" title="제5조 (물품반출확인) 선택/해제" onclick="thisCheckJo('96391');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96391", "@96382@96391@");
+									thisAddClass("ck96391", "@96382@96391@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=154&SEQ_HISTORY=1206&SEQ_CONTENTS=96391', 'joHistory96391', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96391);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (물품반출확인)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">과학기술원이 관리하지 아니하는 물품을 반출하는 경우, 그 식별과 경비업무에 도움을 주기 위하여 과학기술원의 관계부서장은 물품 반출확인서(별표 제2호 이하 "반출확인서"라 한다.)를 발급할 수 있다. </span></div><div class="none level0"><span style="0">반출확인 대상 물품의 예 </span></div><div class="ho level2"><span style="0">1. project 수행을 위해 반입된 후 다시 반출되는 업자소유의 물품 </span></div><div class="ho level2"><span style="0">2. 검수에 불합격되어 반출되는 납품물자 </span></div><div class="ho level2"><span style="0">3. 내용물 사용후 업자에게 반환하는 공병류 </span></div><div class="ho level2"><span style="0">4. 장비의 수리 및 설치를 위해 반입된 후 다시 반출되는 업자 소유물품 </span></div><div class="ho level2"><span style="0">5. 건설 및 용역업자 소유물품 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="96392">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96392">
+								<label for="ck96392" title="제6조 (반출지시서 및 반출확인서의 처리) 선택/해제">
+								<input id="ck96392" type="checkbox" name="boxName" value="96392" style="border:0;" title="제6조 (반출지시서 및 반출확인서의 처리) 선택/해제" onclick="thisCheckJo('96392');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96392", "@96382@96392@");
+									thisAddClass("ck96392", "@96382@96392@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=154&SEQ_HISTORY=1206&SEQ_CONTENTS=96392', 'joHistory96392', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96392);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (반출지시서 및 반출확인서의 처리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①반출지시서는 다음 각호와 같이 처리한다. </span></div><div class="ho level2"><span style="0">1. 반출지시서는 2부를 작성하여 1부(원본)는 발행부서에 보관하고 1부는 건물경비 근무자에게 제시한 후 최종 경비근무자에게 수교한다. </span></div><div class="ho level2"><span style="0">2. 경비근무자는 반출지시서의 양식에 따라 필요한 관계자의 서명 또는 날인이 흠되었는지의 여부와 반출내용물의 일치여부를 확인서명한 후 보안담당부서장 경유 자재담당부서장에게 송달한다. </span></div><div class="ho level2"><span style="0">3. 경비근무자는 반출지시서의 양식, 반출품 내용의 일치여부, 필요한 관계자의 서명, 날인 등에 흠결이 있을 때에는 반출지시자에게 연락하여 보완한다. </span></div><div class="hang level1"><span style="0">②반출확인서는 2부를 작성하여 제1항 제1호 내지 제3호의 규정에 준하여 조치한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="96393">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96393">
+								<label for="ck96393" title="제7조 (물품의 반출) 선택/해제">
+								<input id="ck96393" type="checkbox" name="boxName" value="96393" style="border:0;" title="제7조 (물품의 반출) 선택/해제" onclick="thisCheckJo('96393');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96393", "@96382@96393@");
+									thisAddClass("ck96393", "@96382@96393@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=154&SEQ_HISTORY=1206&SEQ_CONTENTS=96393', 'joHistory96393', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96393);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (물품의 반출)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">물품의 반출은 일과시간중에 함을 원칙으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="96394">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96394">
+								<label for="ck96394" title="제8조 (물품의 재반입) 선택/해제">
+								<input id="ck96394" type="checkbox" name="boxName" value="96394" style="border:0;" title="제8조 (물품의 재반입) 선택/해제" onclick="thisCheckJo('96394');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96394", "@96382@96394@");
+									thisAddClass("ck96394", "@96382@96394@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=154&SEQ_HISTORY=1206&SEQ_CONTENTS=96394', 'joHistory96394', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96394);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (물품의 재반입)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①반출한 물품을 재반입한 경우 반출지시자는 반출지시서 원본에 재반입사실을 기록확인하여 자재담당부서장에게 송달하여야 한다. 다만, 반출지시서에 기재된 품목중 일부만 재반입 하였을 경우에는 일단 기록확인한 후 최종물품이 재반입 되었을 때 함께 자재담당부서장에게 송달한다. </span></div><div class="hang level1"><span style="0">②자재담당부서장은 이 요령에 정한 반출지시서에 의거 물품반출 및 재반입 기록을 정확히 유지하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="96395">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p96395">
+								<label for="ck96395" title="제9조 (세부사항) 선택/해제">
+								<input id="ck96395" type="checkbox" name="boxName" value="96395" style="border:0;" title="제9조 (세부사항) 선택/해제" onclick="thisCheckJo('96395');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p96395", "@96382@96395@");
+									thisAddClass("ck96395", "@96382@96395@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=154&SEQ_HISTORY=1206&SEQ_CONTENTS=96395', 'joHistory96395', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(96395);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (세부사항)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①이 요령의 시행에 필요한 세부적인 사항은 자재담당부서장과 보안담당부서장이 협조하여 행한다. </span></div><div class="hang level1"><span style="0">②자재담당부서장은 이 요령에서 정한 양식을 통일인쇄하여 각 부서에 배포한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="10"></a>
+				<a name=""></a>
+				<div id="p96396" class="addenda" align="center">
+				<label for ="ck96396" title="부 칙  선택/해제">
+				<input id="ck96396" type="checkbox" value="96396" style="border: 0;" title="부 칙  선택/해제" onclick="thisCheckJo('96396');"/>
+				</label>
+				<span class="addenda">부 칙 </span></div>
+				<div id="96396">
+                	<div class="hang"><span style="0">①(시행일) 이 요령은 원장의 승인을 받는 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 요령 시행이전에 실시한 사항은 이 요령에 의한 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="11"></a>
+				<a name=""></a>
+				<div id="p96397" class="addenda" align="center">
+				<label for ="ck96397" title="부 칙 <1982.12. 3> 선택/해제">
+				<input id="ck96397" type="checkbox" value="96397" style="border: 0;" title="부 칙 <1982.12. 3> 선택/해제" onclick="thisCheckJo('96397');"/>
+				</label>
+				<span class="addenda">부 칙 <1982.12. 3></span></div>
+				<div id="96397">
+                	<div class="none"><span style="0">(시행일) 이 요령은 원장의 승인을 받은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="12"></a>
+				<a name=""></a>
+				<div id="p96398" class="addenda" align="center">
+				<label for ="ck96398" title="부 칙 <1990. 8.27> 선택/해제">
+				<input id="ck96398" type="checkbox" value="96398" style="border: 0;" title="부 칙 <1990. 8.27> 선택/해제" onclick="thisCheckJo('96398');"/>
+				</label>
+				<span class="addenda">부 칙 <1990. 8.27></span></div>
+				<div id="96398">
+                	<div class="none"><span style="0">(시행일) 이 요령은 원장의 승인을 받은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="13"></a>
+				<a name=""></a>
+				<div id="p96399" class="addenda" align="center">
+				<label for ="ck96399" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck96399" type="checkbox" value="96399" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('96399');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="96399">
+                	<div class="none"><span style="0">(시행일) 이 요령은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="14"></a>
+				<a name=""></a>
+				<div id="p96400" class="addenda" align="center">
+				<label for ="ck96400" title="부 칙(직제규정 시행요령) <2012. 5. 9> 선택/해제">
+				<input id="ck96400" type="checkbox" value="96400" style="border: 0;" title="부 칙(직제규정 시행요령) <2012. 5. 9> 선택/해제" onclick="thisCheckJo('96400');"/>
+				</label>
+				<span class="addenda">부 칙(직제규정 시행요령) <2012. 5. 9></span></div>
+				<div id="96400">
+                	<div class="none"><span style="0">(시행일) 이 요령은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file"> 별표 제1호 물품반출지시서.hwp</span>
+						
+	                		<a href="javascript:fileDown('6117', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_3472935150539035371_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file"> 별표 제2호 물품반출확인서.hwp</span>
+						
+	                		<a href="javascript:fileDown('6119', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_3472935150539035371_2.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file"> 별표 제3호 재고 보충 반납서.hwp</span>
+						
+	                		<a href="javascript:fileDown('6121', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X5','on'); return false;"  id="X5_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X5','off'); return false;" id="X5_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X5" style="display: none;">
+								<td><img src="/lmxdata/attach/2018/10/upload_3472935150539035371_4.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

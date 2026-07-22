@@ -1,0 +1,1094 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=235&SEQ_HISTORY=3534&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3534">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">학부생 연구참여(URP) 프로그램 운영지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="211295" style="border: 0;" title="원규명 선택" /><center>학부생 연구참여(URP) 프로그램 운영지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 연구정책전략팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="211296">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211296">
+								<label for="ck211296" title="제1조(목적) 선택/해제">
+								<input id="ck211296" type="checkbox" name="boxName" value="211296" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('211296');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211296", "@211295@211296@");
+									thisAddClass("ck211296", "@211295@211296@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=235&SEQ_HISTORY=3534&SEQ_CONTENTS=211296', 'joHistory211296', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211296);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 학부생 연구참여 프로그램(이하 ‘URP 프로그램'이라 한다) 운영에 관한 세부사항을 정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="211297">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211297">
+								<label for="ck211297" title="제2조(지원자격) 선택/해제">
+								<input id="ck211297" type="checkbox" name="boxName" value="211297" style="border:0;" title="제2조(지원자격) 선택/해제" onclick="thisCheckJo('211297');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211297", "@211295@211297@");
+									thisAddClass("ck211297", "@211295@211297@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=235&SEQ_HISTORY=3534&SEQ_CONTENTS=211297', 'joHistory211297', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211297);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(지원자격)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① URP 프로그램의 지원 자격은 한국과학기술원(이하 ‘과학기술원'이라 한다)에 재학 중인 학사과정 학생으로 한다. </span></div><div class="hang level1"><span style="0">② URP 프로그램을 신청하고자 하는 학생은 재학 중 총 2회까지 개별연구과제에 참여할 수 있고, 동일 학기 내 개별연구과제 및 그룹세미나를 동시에 신청할 수 없다. 단, 재학기간 중 그룹세미나 참여는 횟수에 제한을 두지 아니한다. </span></div><div class="hang level1"><span style="0">③ 휴학 및 인턴 중이거나 교환학생으로 해외에 거주중인 학생은 URP 프로그램에 참여할 수 없다. 단, 계절학기에 연구 참여가 가능하면서, 정규학기에 복학 예정인 학생은 지도교수 확인서를 제출하고 주관부서의 승인을 얻어 URP 프로그램에 참여할 수 있다. <개정 2023. 5. 22.> </span></div><div class="hang level1"><span style="0">④ 특별한 사유가 있는 경우에는 총장의 승인을 얻어 타 대학 학생들도 참여할 수 있다. <신설 2023. 5. 22.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="211298">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211298">
+								<label for="ck211298" title="제3조(지도교수 및 조교자격) 선택/해제">
+								<input id="ck211298" type="checkbox" name="boxName" value="211298" style="border:0;" title="제3조(지도교수 및 조교자격) 선택/해제" onclick="thisCheckJo('211298');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211298", "@211295@211298@");
+									thisAddClass("ck211298", "@211295@211298@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=235&SEQ_HISTORY=3534&SEQ_CONTENTS=211298', 'joHistory211298', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211298);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(지도교수 및 조교자격)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 지도교수는 과학기술원에 소속된 교원이어야 하고, 학생의 소속에 관계없이 지도할 수 있다. </span></div><div class="hang level1"><span style="0">② 조교는 해당 지도교수와 학생이 논의하여 대학원생 또는 연구원으로 선정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="211299">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211299">
+								<label for="ck211299" title="제4조(참여 학생 및 지도교수의 의무) 선택/해제">
+								<input id="ck211299" type="checkbox" name="boxName" value="211299" style="border:0;" title="제4조(참여 학생 및 지도교수의 의무) 선택/해제" onclick="thisCheckJo('211299');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211299", "@211295@211299@");
+									thisAddClass("ck211299", "@211295@211299@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=235&SEQ_HISTORY=3534&SEQ_CONTENTS=211299', 'joHistory211299', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211299);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(참여 학생 및 지도교수의 의무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 참여 학생은 참여기간 동안 성실히 연구를 수행하여야 하며 과제종료일 이후 7일 이내에 지도교수의 승인을 거쳐 URP 프로그램 주관부서에 최종보고서와 연구비 정산서를 제출하여야 한다. </span></div><div class="hang level1"><span style="0">② 참여 학생은 연구비를 사용함에 있어 투명하게 집행하여야 하고, 지도교수는 계정을 관리ㆍ감독하여야 한다. </span></div><div class="hang level1"><span style="0">③ 지도교수는 최종보고서를 제출한 학생에 대하여 URP 프로그램 학점을 부여할 수 있고, 주관부서에서 요청하는 학생 평가 자료를 작성하여 제출하여야 한다. </span></div><div class="hang level1"><span style="0">④ 과제수행 중에 파견, 휴학, 자퇴, 제적 등으로 인하여 연구 과제를 정상적으로 수행할 수 없는 경우에는 과제 수행을 중단하고 지급된 장학금, 지도수당 및 연구비를 환수한다. 단, 주관부서에서 논의하여 부득이한 사정이라 판단되는 경우, 중단된 시점에 따라 지원 된 금액 중 일부만 환수하도록 한다. <개정 2015.11.26.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="211300">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211300">
+								<label for="ck211300" title="제5조(URP 운영ㆍ평가위원회) 선택/해제">
+								<input id="ck211300" type="checkbox" name="boxName" value="211300" style="border:0;" title="제5조(URP 운영ㆍ평가위원회) 선택/해제" onclick="thisCheckJo('211300');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211300", "@211295@211300@");
+									thisAddClass("ck211300", "@211295@211300@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=235&SEQ_HISTORY=3534&SEQ_CONTENTS=211300', 'joHistory211300', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211300);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(URP 운영ㆍ평가위원회)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① URP 프로그램의 운영 및 심의를 위하여 URP 운영ㆍ평가위원회(이하‘운영ㆍ평가위원회'라 한다)를 둔다. </span></div><div class="hang level1"><span style="0">② 운영ㆍ평가위원장은 연구처장으로 하고, 위원은 전임직 교원 중에서 연구처장이 임명한다. </span></div><div class="hang level1"><span style="0">③ 운영ㆍ평가위원의 임기는 2년으로 하며 연임할 수 있다. </span></div><div class="hang level1"><span style="0">④ 운영ㆍ평가위원회는 간사 1인을 두며, 연구처장이 직원 중에서 임명한다. </span></div><div class="hang level1"><span style="0">⑤ 운영ㆍ평가위원회는 운영에 필요한 제반경비를 지원받을 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="211301">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211301">
+								<label for="ck211301" title="제6조(운영ㆍ평가위원회의 기능) 선택/해제">
+								<input id="ck211301" type="checkbox" name="boxName" value="211301" style="border:0;" title="제6조(운영ㆍ평가위원회의 기능) 선택/해제" onclick="thisCheckJo('211301');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211301", "@211295@211301@");
+									thisAddClass("ck211301", "@211295@211301@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=235&SEQ_HISTORY=3534&SEQ_CONTENTS=211301', 'joHistory211301', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211301);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(운영ㆍ평가위원회의 기능)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">운영/평가위원회는 다음 각 호의 사항을 심의한다. </span></div><div class="ho level2"><span style="0">1. 프로그램의 총괄 운영 방침에 관한 사항 </span></div><div class="ho level2"><span style="0">2. 프로그램 운영에 관한 주요 사항 </span></div><div class="ho level2"><span style="0">3. 기타 위원장이 필요하다고 인정하는 사항 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="211302">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211302">
+								<label for="ck211302" title="제7조(개설시기) 선택/해제">
+								<input id="ck211302" type="checkbox" name="boxName" value="211302" style="border:0;" title="제7조(개설시기) 선택/해제" onclick="thisCheckJo('211302');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211302", "@211295@211302@");
+									thisAddClass("ck211302", "@211295@211302@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=235&SEQ_HISTORY=3534&SEQ_CONTENTS=211302', 'joHistory211302', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211302);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(개설시기)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">URP 프로그램은 장기연구(1년)와 단기연구(5~6개월)로 나누며, 장기연구는 직전 계절학기를 포함한 봄학기에, 단기연구는 직전 계절학기를 포함한 봄ㆍ가을학기에 개설한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="211303">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211303">
+								<label for="ck211303" title="제8조(프로그램의 구분) 선택/해제">
+								<input id="ck211303" type="checkbox" name="boxName" value="211303" style="border:0;" title="제8조(프로그램의 구분) 선택/해제" onclick="thisCheckJo('211303');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211303", "@211295@211303@");
+									thisAddClass("ck211303", "@211295@211303@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=235&SEQ_HISTORY=3534&SEQ_CONTENTS=211303', 'joHistory211303', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211303);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(프로그램의 구분)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① URP 프로그램은 단독 또는 2~3명의 학생이 연구에 직접 참여하는 ‘개별연구과제'와 5인 이상의 학생이 관심주제에 대해 토론하는 ‘그룹세미나'로 운영한다. </span></div><div class="hang level1"><span style="0">② 개별연구과제는 연구테마가 학부생 본인의 의해 제시된 경우에는 ‘창의과제'로, 지도교수 및 조교에 의해 제시된 경우에는 ‘연구과제'로 구분한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="211304">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211304">
+								<label for="ck211304" title="제9조(진행절차) 선택/해제">
+								<input id="ck211304" type="checkbox" name="boxName" value="211304" style="border:0;" title="제9조(진행절차) 선택/해제" onclick="thisCheckJo('211304');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211304", "@211295@211304@");
+									thisAddClass("ck211304", "@211295@211304@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=235&SEQ_HISTORY=3534&SEQ_CONTENTS=211304', 'joHistory211304', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211304);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조(진행절차)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">모집인원 및 선정절차는 주관부서의 심의를 통해 결정하며, 결정된 사항을 공고 후 연구계획서를 접수한다.<개정 2023.5.22.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="211305">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211305">
+								<label for="ck211305" title="제10조(중간평가) 선택/해제">
+								<input id="ck211305" type="checkbox" name="boxName" value="211305" style="border:0;" title="제10조(중간평가) 선택/해제" onclick="thisCheckJo('211305');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211305", "@211295@211305@");
+									thisAddClass("ck211305", "@211295@211305@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=235&SEQ_HISTORY=3534&SEQ_CONTENTS=211305', 'joHistory211305', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211305);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조(중간평가)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 계절학기 종료 후 참여 학생은 주관부서에서 지정한 날까지 중간보고서를 제출하여야 한다. </span></div><div class="hang level1"><span style="0">② 지도교수는 계절학기 종료 후 중간 평가를 통하여 연구의 지속여부를 결정하여야 하며, 중간평가표를 작성하여 주관부서로 제출하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="211306">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211306">
+								<label for="ck211306" title="제11조(교과목 수강) 선택/해제">
+								<input id="ck211306" type="checkbox" name="boxName" value="211306" style="border:0;" title="제11조(교과목 수강) 선택/해제" onclick="thisCheckJo('211306');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211306", "@211295@211306@");
+									thisAddClass("ck211306", "@211295@211306@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=235&SEQ_HISTORY=3534&SEQ_CONTENTS=211306', 'joHistory211306', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211306);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조(교과목 수강)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 개별연구과제 참여자로 선정되는 학생은 해당 봄ㆍ가을 정규학기에 URP 프로그램 교과목을 수강신청하여야 한다. </span></div><div class="hang level1"><span style="0">② URP 프로그램 교과목은 매 정규학기에 개설되며 직전 계절학기 종료 후 지도교수의 중간평가를 통과한 학생에게 수강자격이 주어진다. </span></div><div class="hang level1"><span style="0">③ URP 프로그램 교과목은 신청유형 및 학년에 따라 각 호와 같이 구분한다. </span></div><div class="ho level2"><span style="0">1. URP(A) : 개별연구과제의 ‘팀연구' 및 ‘단독연구'를 수행하는 학생 (졸업요건 인정이 불필요한 3학년 2학기 이상 학생 포함) <개정 2023. 5. 12.> </span></div><div class="ho level2"><span style="0">2. URP(B) : 3학년 2학기 이상의 개별연구과제의‘단독연구'를 수행하는 학생 중 졸업연구를 대체하고자 하는 학생 </span></div><div class="hang level1"><span style="0">④ URP 프로그램과 졸업연구 과목을 동시에 수강하고자 할 경우, URP 프로그램 지도교수와 다른 교수를 졸업연구 지도교수로 선정하여야 한다. 단, URP 프로그램과 졸업연구 과목의 지도교수가 같은 경우에는 다른 주제의 연구를 수행하는 경우에 한하여 중복 수강을 허용할 수 있으며, 참여 학생은 이에 대한 확인서를 주관부서로 별도로 제출해야 한다. <개정 2023. 5. 22.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="211307">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211307">
+								<label for="ck211307" title="제12조(계획서 내용의 변경) 선택/해제">
+								<input id="ck211307" type="checkbox" name="boxName" value="211307" style="border:0;" title="제12조(계획서 내용의 변경) 선택/해제" onclick="thisCheckJo('211307');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211307", "@211295@211307@");
+									thisAddClass("ck211307", "@211295@211307@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=235&SEQ_HISTORY=3534&SEQ_CONTENTS=211307', 'joHistory211307', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211307);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조(계획서 내용의 변경)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">연구 수행 중 연구주제, 지도교수 및 조교의 변경이 불가피한 경우, 참여 학생은 내용 변경 신청서를 작성하여 지도교수 및 학과장의 승인을 받은 후 URP 프로그램의 주관부서에 제출하여야 한다. <개정 2023. 5. 22.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="211308">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211308">
+								<label for="ck211308" title="제13조(최종평가) 선택/해제">
+								<input id="ck211308" type="checkbox" name="boxName" value="211308" style="border:0;" title="제13조(최종평가) 선택/해제" onclick="thisCheckJo('211308');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211308", "@211295@211308@");
+									thisAddClass("ck211308", "@211295@211308@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=235&SEQ_HISTORY=3534&SEQ_CONTENTS=211308', 'joHistory211308', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211308);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조(최종평가)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 최종보고서를 제출한 학생은 주관부서에서 개최하는 연구성과 발표회에 참여하여 연구결과물을 전시 및 발표하여야 한다. </span></div><div class="hang level1"><span style="0">② 최종평가 후 성과가 우수한 과제는 우수과제로 선정하여 포상할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="211309">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211309">
+								<label for="ck211309" title="제14조(후속연구) 선택/해제">
+								<input id="ck211309" type="checkbox" name="boxName" value="211309" style="border:0;" title="제14조(후속연구) 선택/해제" onclick="thisCheckJo('211309');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211309", "@211295@211309@");
+									thisAddClass("ck211309", "@211295@211309@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=235&SEQ_HISTORY=3534&SEQ_CONTENTS=211309', 'joHistory211309', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211309);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조(후속연구)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">연구성과 발표회에서 선정된 우수과제 중 후속 연구를 진행하고자 하는 학생은 후속 연구계획서를 작성, 주관부서에 제출 후 심의를 통하여 추가 지원을 받을 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="211310">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211310">
+								<label for="ck211310" title="제15조(장학금 및 수당) 선택/해제">
+								<input id="ck211310" type="checkbox" name="boxName" value="211310" style="border:0;" title="제15조(장학금 및 수당) 선택/해제" onclick="thisCheckJo('211310');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211310", "@211295@211310@");
+									thisAddClass("ck211310", "@211295@211310@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=235&SEQ_HISTORY=3534&SEQ_CONTENTS=211310', 'joHistory211310', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211310);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조(장학금 및 수당)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① URP 프로그램 참여자로 선정된 학생에게 장학금과 연구비를 지원하며, 지도교수와 조교에게는 지도 수당을 각각 지급한다. </span></div><div class="hang level1"><span style="0">② 매 학기 구체적인 지원 금액은 해당 학기 프로그램 공고를 통해 시행한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="211311">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211311">
+								<label for="ck211311" title="제16조(연구비 집행 및 관리) 선택/해제">
+								<input id="ck211311" type="checkbox" name="boxName" value="211311" style="border:0;" title="제16조(연구비 집행 및 관리) 선택/해제" onclick="thisCheckJo('211311');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211311", "@211295@211311@");
+									thisAddClass("ck211311", "@211295@211311@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=235&SEQ_HISTORY=3534&SEQ_CONTENTS=211311', 'joHistory211311', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211311);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조(연구비 집행 및 관리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① URP 프로그램의 연구비 계정책임자는 참여 학생의 지도교수로 한다. </span></div><div class="hang level1"><span style="0">② 연구비 집행은 과제 및 세미나 수행과 직접적으로 연관된 항목에 한하여 가능하며, 개별연구과제의 회의비는 총 연구비의 15%를 초과하여 지출할 수 없다. <개정 2015.11.26.> </span></div><div class="hang level1"><span style="0">③ 본 지침에 명시하지 않은 세부적인 집행기준은 과학기술원 실행예산 집행기준 및 국가연구개발사업의 관리 등에 관련된 규정을 준용한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c017000000" name="c017000000"></a>
+				<div class="JO" id="211312">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211312">
+								<label for="ck211312" title="제17조(세부사항) 선택/해제">
+								<input id="ck211312" type="checkbox" name="boxName" value="211312" style="border:0;" title="제17조(세부사항) 선택/해제" onclick="thisCheckJo('211312');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211312", "@211295@211312@");
+									thisAddClass("ck211312", "@211295@211312@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=235&SEQ_HISTORY=3534&SEQ_CONTENTS=211312', 'joHistory211312', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211312);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제17조(세부사항)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">본 지침에 정하지 아니한 세부사항은 주관부서에서 별도로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="18"></a>
+				<a name=""></a>
+				<div id="p211313" class="addenda" align="center">
+				<label for ="ck211313" title="부 칙 <2013. 5.16> 선택/해제">
+				<input id="ck211313" type="checkbox" value="211313" style="border: 0;" title="부 칙 <2013. 5.16> 선택/해제" onclick="thisCheckJo('211313');"/>
+				</label>
+				<span class="addenda">부 칙 <2013. 5.16></span></div>
+				<div id="211313">
+                	<div class="none"><span style="0">제1조(시행일) 이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div><div class="none"><span style="0">제2조(경과조치) 이 지침 시행 이전에 처리된 사항은 이 지침에 의하여 처리된 것으로 본다. </span></div><div class="none"><span style="0">제3조(다른 원규의 개정) <a href="javascript:golink('3', '95', '','', '');">원규관리요령</a> 별표 제9호 중 연구진흥팀의 지침명 란에 <a href="javascript:golink('3', '235', '','', '');">학부생 연구참여(URP) 프로그램 운영지침</a>을 신설한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="19"></a>
+				<a name=""></a>
+				<div id="p211314" class="addenda" align="center">
+				<label for ="ck211314" title="부 칙 <2015.11.26.> 선택/해제">
+				<input id="ck211314" type="checkbox" value="211314" style="border: 0;" title="부 칙 <2015.11.26.> 선택/해제" onclick="thisCheckJo('211314');"/>
+				</label>
+				<span class="addenda">부 칙 <2015.11.26.></span></div>
+				<div id="211314">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="20"></a>
+				<a name=""></a>
+				<div id="p211315" class="addenda" align="center">
+				<label for ="ck211315" title="부 칙 <2023. 5. 22.> 선택/해제">
+				<input id="ck211315" type="checkbox" value="211315" style="border: 0;" title="부 칙 <2023. 5. 22.> 선택/해제" onclick="thisCheckJo('211315');"/>
+				</label>
+				<span class="addenda">부 칙 <2023. 5. 22.></span></div>
+				<div id="211315">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

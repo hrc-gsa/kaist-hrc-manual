@@ -1,0 +1,1231 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=690&SEQ_HISTORY=3704&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3704">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">직원 인력운영지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="229231" style="border: 0;" title="원규명 선택" /><center>직원 인력운영지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 인사팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="229232" style="border: 0;" title="연혁 선택" />제정  2022. 1. 28.
+						</label>
+					</div>
+					<div class="history" style="display:none;">제정  2022. 1. 28.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="229233" style="border: 0;" title="연혁 선택" />개정 2023. 10. 31.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2023. 10. 31.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="229234" style="border: 0;" title="연혁 선택" />개정 2024. 11. 11.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2024. 11. 11.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="2" name="2"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p229235">
+						<label for ="ck229235" title="제1장 총칙 선택/해제">
+						<input id="ck229235" type="checkbox" value="229235" style="border: 0;" title="제1장 총칙 선택/해제" onclick="thisCheckJo('229235');"/>
+						</label>
+					제1장 총칙</div>			
+					<script type="text/javascript">
+						thisAddDapth("p229235", "@229231@229235@@");
+						thisAddClass("ck229235", "@229231@229235@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="229236">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p229236">
+								<label for="ck229236" title="제1조(목적) 선택/해제">
+								<input id="ck229236" type="checkbox" name="boxName" value="229236" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('229236');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p229236", "@229231@229235@229236@");
+									thisAddClass("ck229236", "@229231@229235@229236@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=690&SEQ_HISTORY=3704&SEQ_CONTENTS=229236', 'joHistory229236', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(229236);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 한국과학기술원(이하 "과학기술원"이라 한다) 직원의 인력운영에 대한 방향과 기준 등을 명확하게 제시하여 조직의 성과를 극대화하고 개인의 능력을 최대한 발휘할 수 있도록 도모함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="229237">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p229237">
+								<label for="ck229237" title="제2조(적용범위) 선택/해제">
+								<input id="ck229237" type="checkbox" name="boxName" value="229237" style="border:0;" title="제2조(적용범위) 선택/해제" onclick="thisCheckJo('229237');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p229237", "@229231@229235@229237@");
+									thisAddClass("ck229237", "@229231@229235@229237@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=690&SEQ_HISTORY=3704&SEQ_CONTENTS=229237', 'joHistory229237', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(229237);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(적용범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">직원의 인력운영에 관하여 다른 규정에 특별히 정함이 있는 경우를 제외하고는 이 지침에 의한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="229238">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p229238">
+								<label for="ck229238" title="제3조(용어의 정의) 선택/해제">
+								<input id="ck229238" type="checkbox" name="boxName" value="229238" style="border:0;" title="제3조(용어의 정의) 선택/해제" onclick="thisCheckJo('229238');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p229238", "@229231@229235@229238@");
+									thisAddClass("ck229238", "@229231@229235@229238@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=690&SEQ_HISTORY=3704&SEQ_CONTENTS=229238', 'joHistory229238', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(229238);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(용어의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침에서 사용하는 용어의 정의는 다음 각호와 같다. </span></div><div class="ho level2"><span style="0">1. 본부조직이라 함은 기능별·분야별 정책과 제도를 다루거나 사업별 진흥과 관리 기능을 핵심적으로 수행하는 조직 단위를 말한다. </span></div><div class="ho level2"><span style="0">2. 접점조직이라 함은 교육·연구 현장에서 교수·학생 등을 근접에서 지원하고 제도를 집행하는 기능을 주로 수행하는 조직 단위를 말한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="229239">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p229239">
+								<label for="ck229239" title="제4조(인력운영 방향) 선택/해제">
+								<input id="ck229239" type="checkbox" name="boxName" value="229239" style="border:0;" title="제4조(인력운영 방향) 선택/해제" onclick="thisCheckJo('229239');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p229239", "@229231@229235@229239@");
+									thisAddClass("ck229239", "@229231@229235@229239@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=690&SEQ_HISTORY=3704&SEQ_CONTENTS=229239', 'joHistory229239', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(229239);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(인력운영 방향)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 총장은 직원이 최대한의 능력을 발휘할 수 있도록 적재적소에 인력을 배치하고, 조직의 성과향상과 연계되는 합리적이고 공정한 인력운영 제도를 구축하기 위하여 노력한다. </span></div><div class="hang level1"><span style="0">② 인력은 개인별·부서별 직무의 균형을 이루도록 운영하고, 본부조직과 접점조직 간의 적절한 순환을 통해 전문분야를 탐색하면서 종합적인 사고를 갖춘 전문가로 성장할 수 있도록 운영한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="229240">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p229240">
+								<label for="ck229240" title="제5조(인력운영 총괄) 선택/해제">
+								<input id="ck229240" type="checkbox" name="boxName" value="229240" style="border:0;" title="제5조(인력운영 총괄) 선택/해제" onclick="thisCheckJo('229240');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p229240", "@229231@229235@229240@");
+									thisAddClass("ck229240", "@229231@229235@229240@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=690&SEQ_HISTORY=3704&SEQ_CONTENTS=229240', 'joHistory229240', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(229240);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(인력운영 총괄)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 직원의 인력운영에 관한 정책과 제도의 수립·운영에 관한 중요한 사항은 교학부총장이 총괄한다. </span></div><div class="hang level1"><span style="0">② 행정처장은 직원 인력운영의 효과적이고 균형 있는 개선·발전을 위하여 필요한 조사·연구를 하고, 직원 인력운영 계획의 수립 및 운영을 총괄한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="229241">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p229241">
+								<label for="ck229241" title="제6조(인력운영 책임) 선택/해제">
+								<input id="ck229241" type="checkbox" name="boxName" value="229241" style="border:0;" title="제6조(인력운영 책임) 선택/해제" onclick="thisCheckJo('229241');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p229241", "@229231@229235@229241@");
+									thisAddClass("ck229241", "@229231@229235@229241@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=690&SEQ_HISTORY=3704&SEQ_CONTENTS=229241', 'joHistory229241', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(229241);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(인력운영 책임)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 부서장은 소속 직원의 적성과 능력을 고려하여 직무를 적절하게 부여·관리하고, 자신의 능력을 최대로 발휘할 수 있도록 지원하여야 한다. </span></div><div class="hang level1"><span style="0">② 부서장은 직무수행을 통해 소속 직원이 전문가로 성장·발전하면서 조직의 성과와 조화롭게 발현되도록 유도하고 지도하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="229242">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p229242">
+								<label for="ck229242" title="제7조(직무능력 향상) 선택/해제">
+								<input id="ck229242" type="checkbox" name="boxName" value="229242" style="border:0;" title="제7조(직무능력 향상) 선택/해제" onclick="thisCheckJo('229242');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p229242", "@229231@229235@229242@");
+									thisAddClass("ck229242", "@229231@229235@229242@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=690&SEQ_HISTORY=3704&SEQ_CONTENTS=229242', 'joHistory229242', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(229242);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(직무능력 향상)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 직원은 부여된 직무를 충실하게 수행하여야 하며, 전문가로 성장·발전하도록 끊임없이 자신의 직무능력을 향상시켜야 한다. </span></div><div class="hang level1"><span style="0">② 직원은 관련되는 직무에 대하여 협력하여야 하며, 직무와 관련되는 활동에도 성실히 참여하여야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="10" name="10"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p229243">
+						<label for ="ck229243" title="제2장 인력의 순환 선택/해제">
+						<input id="ck229243" type="checkbox" value="229243" style="border: 0;" title="제2장 인력의 순환 선택/해제" onclick="thisCheckJo('229243');"/>
+						</label>
+					제2장 인력의 순환</div>			
+					<script type="text/javascript">
+						thisAddDapth("p229243", "@229231@229243@@");
+						thisAddClass("ck229243", "@229231@229243@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="229244">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p229244">
+								<label for="ck229244" title="제8조(인력순환 기준) 선택/해제">
+								<input id="ck229244" type="checkbox" name="boxName" value="229244" style="border:0;" title="제8조(인력순환 기준) 선택/해제" onclick="thisCheckJo('229244');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p229244", "@229231@229243@229244@");
+									thisAddClass("ck229244", "@229231@229243@229244@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=690&SEQ_HISTORY=3704&SEQ_CONTENTS=229244', 'joHistory229244', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(229244);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(인력순환 기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 직원이 다양한 직무의 경험을 통해 전문분야를 탐색하면서 종합적인 사고와 역량을 갖춘 전문가로 성장·발전할 수 있도록 다음 각호의 기준에 따라 인력을 순환하여 배치한다. 다만, 직무의 특성 등에 따라 순환배치가 적절하지 않다고 인정되는 경우에는 그러하지 아니한다. </span></div><div class="ho level2"><span style="0">1. 원급 : 동일 부서에서 2년 이상 근무하는 경우 <개정 2024. 11. 11.> </span></div><div class="ho level2"><span style="0">2. 선입급 : 동일 부서에서 3년 이상 근무하는 경우 <개정 2024. 11. 11.> </span></div><div class="ho level2"><span style="0">3. 삭제 <2024. 11. 11.> </span></div><div class="hang level1"><span style="0">② 제1항의 인력순환 기준에 따라 본부조직과 접점조직을 적절하게 순환하도록 하되, 직종·직급 등에 따라 그 기준을 달리 정하여 운영할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="229245">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p229245">
+								<label for="ck229245" title="제9조(인력순환 절차) 선택/해제">
+								<input id="ck229245" type="checkbox" name="boxName" value="229245" style="border:0;" title="제9조(인력순환 절차) 선택/해제" onclick="thisCheckJo('229245');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p229245", "@229231@229243@229245@");
+									thisAddClass("ck229245", "@229231@229243@229245@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=690&SEQ_HISTORY=3704&SEQ_CONTENTS=229245', 'joHistory229245', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(229245);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조(인력순환 절차)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 행정처에서는 다음 각호의 사항이 포함된 인력순환계획을 수립하여 안내한다. </span></div><div class="ho level2"><span style="0">1. 인력순환의 방향과 기준 </span></div><div class="ho level2"><span style="0">2. 인력순환 대상자 현황 </span></div><div class="ho level2"><span style="0">3. 기타 인력순환에 필요한 사항 </span></div><div class="hang level1"><span style="0">② 행정처에서는 인력순환계획을 확정하는 과정에서 필요한 경우에는 관계 부서장과 관계 직원 등의 의견을 수렴할 수 있다. </span></div><div class="hang level1"><span style="0">③ 행정처에서는 제1항 및 제2항에 따라 인력순환에 대한 내용을 종합적으로 검토하여 이를 확정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="229246">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p229246">
+								<label for="ck229246" title="제10조(인력순환 시기) 선택/해제">
+								<input id="ck229246" type="checkbox" name="boxName" value="229246" style="border:0;" title="제10조(인력순환 시기) 선택/해제" onclick="thisCheckJo('229246');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p229246", "@229231@229243@229246@");
+									thisAddClass("ck229246", "@229231@229243@229246@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=690&SEQ_HISTORY=3704&SEQ_CONTENTS=229246', 'joHistory229246', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(229246);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조(인력순환 시기)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 인력의 순환은 다음 각호의 시기에 하되, 제1호의 시기에 집중적으로 시행하고, 제2호의 시기에는 보완적으로 시행한다. <개정 2023. 10. 31.> </span></div><div class="ho level2"><span style="0">1. 매년 7월 1일부 </span></div><div class="ho level2"><span style="0">2. 매년 1월 1일부 </span></div><div class="ho level2"><span style="0">3. 긴급하게 실시할 필요가 있는 경우 </span></div><div class="hang level1"><span style="0">② 제1항에도 불구하고 특별한 사정이 있는 경우에는 인력순환의 시기를 달리할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="229247">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p229247">
+								<label for="ck229247" title="제11조(전보 예고제) 선택/해제">
+								<input id="ck229247" type="checkbox" name="boxName" value="229247" style="border:0;" title="제11조(전보 예고제) 선택/해제" onclick="thisCheckJo('229247');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p229247", "@229231@229243@229247@");
+									thisAddClass("ck229247", "@229231@229243@229247@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=690&SEQ_HISTORY=3704&SEQ_CONTENTS=229247', 'joHistory229247', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(229247);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조(전보 예고제)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 인력순환을 미리 준비하고 순환 예정부서의 직무를 사전에 파악·적응할 수 있도록 유도하기 위하여 인력순환에 따른 전보를 예고할 수 있다. </span></div><div class="hang level1"><span style="0">② 전보 예고제의 운영에 관한 세부적인 사항은 총장이 따로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="15" name="15"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p229248">
+						<label for ="ck229248" title="제3장 부서장 선택/해제">
+						<input id="ck229248" type="checkbox" value="229248" style="border: 0;" title="제3장 부서장 선택/해제" onclick="thisCheckJo('229248');"/>
+						</label>
+					제3장 부서장</div>			
+					<script type="text/javascript">
+						thisAddDapth("p229248", "@229231@229248@@");
+						thisAddClass("ck229248", "@229231@229248@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="229249">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p229249">
+								<label for="ck229249" title="제12조(팀장 후보발굴) 선택/해제">
+								<input id="ck229249" type="checkbox" name="boxName" value="229249" style="border:0;" title="제12조(팀장 후보발굴) 선택/해제" onclick="thisCheckJo('229249');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p229249", "@229231@229248@229249@");
+									thisAddClass("ck229249", "@229231@229248@229249@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=690&SEQ_HISTORY=3704&SEQ_CONTENTS=229249', 'joHistory229249', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(229249);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조(팀장 후보발굴)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">팀장에 대한 신규 수요가 발생할 경우 직무능력과 리더십을 갖춘 팀장 후보를 발굴·검증하기 위하여 위원회를 구성하여 운영할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="229250">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p229250">
+								<label for="ck229250" title="제13조(팀장 역량평가) 선택/해제">
+								<input id="ck229250" type="checkbox" name="boxName" value="229250" style="border:0;" title="제13조(팀장 역량평가) 선택/해제" onclick="thisCheckJo('229250');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p229250", "@229231@229248@229250@");
+									thisAddClass("ck229250", "@229231@229248@229250@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=690&SEQ_HISTORY=3704&SEQ_CONTENTS=229250', 'joHistory229250', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(229250);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조(팀장 역량평가)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 팀장의 부서운영에 대한 책임을 강화하고, 리더십에 대한 성찰과 발전을 도모하기 위하여 매년 팀장 역량평가를 시행할 수 있다. </span></div><div class="hang level1"><span style="0">② 팀장에 대한 역량평가는 상향평가, 하향평가, 동료평가, 발표평가 등의 방법을 통해 팀장의 역량을 종합적으로 평가할 수 있다. </span></div><div class="hang level1"><span style="0">③ 팀장 역량평가의 방법과 절차 등에 관한 세부적인 사항은 총장이 따로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000018" name="000018"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="229251">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p229251">
+								<label for="ck229251" title="제14조(팀장 역량평가 후속조치) 선택/해제">
+								<input id="ck229251" type="checkbox" name="boxName" value="229251" style="border:0;" title="제14조(팀장 역량평가 후속조치) 선택/해제" onclick="thisCheckJo('229251');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p229251", "@229231@229248@229251@");
+									thisAddClass("ck229251", "@229231@229248@229251@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=690&SEQ_HISTORY=3704&SEQ_CONTENTS=229251', 'joHistory229251', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(229251);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조(팀장 역량평가 후속조치)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">역량평가를 통해 평가 결과가 미흡한 팀장에 대해서는 역량의 향상을 위한 교육·훈련을 받도록 할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="19" name="19"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p229252">
+						<label for ="ck229252" title="제4장 기타 사항 선택/해제">
+						<input id="ck229252" type="checkbox" value="229252" style="border: 0;" title="제4장 기타 사항 선택/해제" onclick="thisCheckJo('229252');"/>
+						</label>
+					제4장 기타 사항</div>			
+					<script type="text/javascript">
+						thisAddDapth("p229252", "@229231@229252@@");
+						thisAddClass("ck229252", "@229231@229252@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000020" name="000020"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="229253">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p229253">
+								<label for="ck229253" title="제15조(적정인력 유지·대응) 선택/해제">
+								<input id="ck229253" type="checkbox" name="boxName" value="229253" style="border:0;" title="제15조(적정인력 유지·대응) 선택/해제" onclick="thisCheckJo('229253');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p229253", "@229231@229252@229253@");
+									thisAddClass("ck229253", "@229231@229252@229253@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=690&SEQ_HISTORY=3704&SEQ_CONTENTS=229253', 'joHistory229253', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(229253);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조(적정인력 유지·대응)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 총장은 직무에 따른 직원의 인력이 적정하게 관리되고 유지되도록 하여야 한다. </span></div><div class="hang level1"><span style="0">② 총장은 긴급하거나 전략적인 업무 등의 수요에 대응하고 휴직, 휴가, 연수, 파견 등의 인력운영을 위하여 일정 비율의 인력을 별도로 관리·운영할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000021" name="000021"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="229254">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p229254">
+								<label for="ck229254" title="제16조(기타) 선택/해제">
+								<input id="ck229254" type="checkbox" name="boxName" value="229254" style="border:0;" title="제16조(기타) 선택/해제" onclick="thisCheckJo('229254');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p229254", "@229231@229252@229254@");
+									thisAddClass("ck229254", "@229231@229252@229254@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=690&SEQ_HISTORY=3704&SEQ_CONTENTS=229254', 'joHistory229254', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(229254);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조(기타)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침에 명시되어 있지 않은 세부적인 사항은 총장이 따로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="22"></a>
+				<a name=""></a>
+				<div id="p229255" class="addenda" align="center">
+				<label for ="ck229255" title="부 칙 <2022. 1. 28.> 선택/해제">
+				<input id="ck229255" type="checkbox" value="229255" style="border: 0;" title="부 칙 <2022. 1. 28.> 선택/해제" onclick="thisCheckJo('229255');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 1. 28.></span></div>
+				<div id="229255">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 2022년 1월 1일부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">이 지침 시행 이전에 시행된 사항은 이 지침에 의거 시행된 것으로 본다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="25"></a>
+				<a name=""></a>
+				<div id="p229256" class="addenda" align="center">
+				<label for ="ck229256" title="부 칙 <2023. 10. 31.> 선택/해제">
+				<input id="ck229256" type="checkbox" value="229256" style="border: 0;" title="부 칙 <2023. 10. 31.> 선택/해제" onclick="thisCheckJo('229256');"/>
+				</label>
+				<span class="addenda">부 칙 <2023. 10. 31.></span></div>
+				<div id="229256">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="26"></a>
+				<a name=""></a>
+				<div id="p229257" class="addenda" align="center">
+				<label for ="ck229257" title="부 칙 <2024. 11. 11.> 선택/해제">
+				<input id="ck229257" type="checkbox" value="229257" style="border: 0;" title="부 칙 <2024. 11. 11.> 선택/해제" onclick="thisCheckJo('229257');"/>
+				</label>
+				<span class="addenda">부 칙 <2024. 11. 11.></span></div>
+				<div id="229257">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

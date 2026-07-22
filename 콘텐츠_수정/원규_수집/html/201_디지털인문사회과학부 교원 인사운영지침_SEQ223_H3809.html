@@ -1,0 +1,1804 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=223&SEQ_HISTORY=3809&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3809">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">디지털인문사회과학부 교원 인사운영지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="241234" style="border: 0;" title="원규명 선택" /><center>디지털인문사회과학부 교원 인사운영지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 교무팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="241235">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241235">
+								<label for="ck241235" title="제1조 (목적) 선택/해제">
+								<input id="ck241235" type="checkbox" name="boxName" value="241235" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('241235');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241235", "@241234@241235@");
+									thisAddClass("ck241235", "@241234@241235@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=223&SEQ_HISTORY=3809&SEQ_CONTENTS=241235', 'joHistory241235', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241235);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 <a href="javascript:golink('1', '115', 'c003000000', '', '');">교원인사 운영요령 제3조</a>의 규정에 의하여 디지털인문사회과학부에 소속된 전임직 교원(이하 "인문사회과학부 교원"이라 한다)의 인사에 관한 특별한 사항을 규정함으로써 교원충원의 원활과 인사운영의 공정을 기하고 아울러 합리적이며, 능률적인 인사운영을 기하게 함을 목적으로 한다. <개정 2002. 3. 28., 2002. 12. 27., 2013. 7. 24., 2015. 2. 26., 2022. 4. 5.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="241236">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241236">
+								<label for="ck241236" title="제2조 선택/해제">
+								<input id="ck241236" type="checkbox" name="boxName" value="241236" style="border:0;" title="제2조 선택/해제" onclick="thisCheckJo('241236');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241236", "@241234@241236@");
+									thisAddClass("ck241236", "@241234@241236@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=223&SEQ_HISTORY=3809&SEQ_CONTENTS=241236', 'joHistory241236', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241236);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">삭제 <2013. 7. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="241237">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241237">
+								<label for="ck241237" title="제3조 선택/해제">
+								<input id="ck241237" type="checkbox" name="boxName" value="241237" style="border:0;" title="제3조 선택/해제" onclick="thisCheckJo('241237');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241237", "@241234@241237@");
+									thisAddClass("ck241237", "@241234@241237@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=223&SEQ_HISTORY=3809&SEQ_CONTENTS=241237', 'joHistory241237', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241237);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">삭제 <1997. 7. 25.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="241238">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241238">
+								<label for="ck241238" title="제4조 (직급 책정기준) 선택/해제">
+								<input id="ck241238" type="checkbox" name="boxName" value="241238" style="border:0;" title="제4조 (직급 책정기준) 선택/해제" onclick="thisCheckJo('241238');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241238", "@241234@241238@");
+									thisAddClass("ck241238", "@241234@241238@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=223&SEQ_HISTORY=3809&SEQ_CONTENTS=241238', 'joHistory241238', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241238);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (직급 책정기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">디지털인문사회과학부 교원의 신규임용에 있어서 직급책정의 최소기준은 다음표와 같다. <개정 2001. 10. 15., 2002. 12. 27., 2003. 2. 27., 2006. 12. 19., 2013. 7. 24., 2015. 2. 26., 2022. 4. 5.> </span></div><div class="none level0"><table cellpadding="0" cellspacing="0"><tbody><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="60"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:150%;" type="none"><span style="0">직    급 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="420"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:150%;" type="none"><span style="0">직 급 책 정    최 소 기 준 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="60"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:150%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="420"><p class="none level0" level="0" ordinal="" style="text-align:center;text-indent:-15pt;margin-left:15pt;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:150%;" type="none"><span style="0"><삭제 2017. 3. 14.> </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="60"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:150%;" type="none"><span style="0">조 교 수 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:justify;" width="420"><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-15pt;margin-left:15pt;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:150%;" type="none"><span style="0">· 박사학위 취득자 또는 석사학위 취득 후 인정경력년수 만 5년 이상(1년 이상의 교육경력 포함) </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="60"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:150%;" type="none"><span style="0">부 교 수 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:justify;" width="420"><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-15pt;margin-left:15pt;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:150%;" type="none"><span style="0">· 박사학위 취득 후 인정경력년수 만 4년 이상 또는 석사학위 취득 후 인정경력년수 만 10년 이상(2년 이상의 교육경력 포함) </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:none #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="60"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:150%;" type="none"><span style="0">교    수 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:none #000000 1px;border-bottom:solid #000000 2px;text-align:justify;" width="420"><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-15pt;margin-left:15pt;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:150%;" type="none"><span style="0">· 박사학위 취득 후 인정경력년수 만 10년 이상 또는 석사학위 취득 후 인정경력년수 만 16년 이상(3년 이상의 교육경력 포함) </span></p></td></tr></tbody></table></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="241239">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241239">
+								<label for="ck241239" title="제5조 (호봉책정기준) 선택/해제">
+								<input id="ck241239" type="checkbox" name="boxName" value="241239" style="border:0;" title="제5조 (호봉책정기준) 선택/해제" onclick="thisCheckJo('241239');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241239", "@241234@241239@");
+									thisAddClass("ck241239", "@241234@241239@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=223&SEQ_HISTORY=3809&SEQ_CONTENTS=241239', 'joHistory241239', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241239);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (호봉책정기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①디지털인문사회과학부교원의 신규임용에 있어서 석사학위 취득자의 각 직급별 호봉책정의 기준과 범위는 다음표와 같다. <개정 2013. 7. 24., 2015. 2. 26., 2022. 4. 5.> </span></div><div class="none level1"><table cellpadding="0" cellspacing="0"><tbody><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="59"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">인    정 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">경력년수 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">0 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">1 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">2 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">3 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">4 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">5 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">6 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">7 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">8 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">9 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">10 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">11 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">12 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">13 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">14 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">15 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">16 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">… </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">19 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">… </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">24 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">… </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">40 </span></p></td></tr><tr><td colspan="24" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="482"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"><삭제 2017.3.14.> </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="59"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">조 교 수 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">호    봉 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">1 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">2 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">3 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">4 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">5 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">6 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">7 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">8 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">9 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">10 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">11 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">12 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">… </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">15 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="59"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">부 교 수 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">호    봉 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">1 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">2 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">3 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">4 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">5 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">6 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">7 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">… </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">10 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">… </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">15 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="59"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">교   수 </span></p><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">호    봉 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">1 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">… </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">4 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">… </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">9 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">… </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="19"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:130%;" type="none"><span style="0">25 </span></p></td></tr></tbody></table></div><div class="hang level1"><span style="0">②디지털인문사회과학부 교원의 신규임용에 있어서 박사학위 취득자의 각 직급별 호봉책정의 기준과 범위는 <a href="javascript:golink('1', '115', 'c008000000', '', '');">교원인사 운영요령 제8조</a>의 규정에 의한다. <개정 2013. 7. 24., 2015. 2. 26., 2022. 4. 5.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="241240">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241240">
+								<label for="ck241240" title="제6조 (업적 평가) 선택/해제">
+								<input id="ck241240" type="checkbox" name="boxName" value="241240" style="border:0;" title="제6조 (업적 평가) 선택/해제" onclick="thisCheckJo('241240');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241240", "@241234@241240@");
+									thisAddClass("ck241240", "@241234@241240@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=223&SEQ_HISTORY=3809&SEQ_CONTENTS=241240', 'joHistory241240', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241240);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (업적 평가)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①교육, 연구, 산학협력 및 기여봉사 업적은 <a href="javascript:golink('1', '115', 'c010000000', '', '');">교원인사 운영요령 제10조</a>, 제12조, 제24조 및 제26조에 따라 준용하여 평가하되, 평가서식은 별표 제1호 및 별표 제2호에 따른다. <개정 2002. 12. 27., 2013. 7. 24., 2017. 3. 14.> </span></div><div class="hang level1"><span style="0">②제1항의 연구실적 중 논문 및 저서 등의 인정기준은 다음 각 호에 따른다. <개정 2002. 12. 27., 2013. 5. 16., 2016. 2. 26.> </span></div><div class="ho level2"><span style="0">1. 전문학술지 또는 저서에 심사위원회나 편집위원회의 심사를 거쳐 게재된 논문 및 국제학술회의 발표 논문 <개정 2002. 12. 27., 2013. 5. 16.> </span></div><div class="ho level2"><span style="0">2. 삭제 <2002. 12. 27.> </span></div><div class="ho level2"><span style="0">3. 학부 교원인사심의회가 인정하는 전문적 저서,역서 및 Book Chapters  <개정 2002. 12. 27., 2006. 10. 2., 2013. 5. 16., 2013. 11. 22., 2017. 3. 14.> </span></div><div class="ho level2"><span style="0">4. 삭제 <2002. 12. 27.> </span></div><div class="ho level2"><span style="0">5. 기타 실적 <신설 2016. 2. 26.> </span></div><div class="hang level1"><span style="0">③ 삭제 <2002. 12. 27.> </span></div><div class="hang level1"><span style="0">④ 삭제 <2013. 5. 16.> </span></div><div class="hang level1"><span style="0">⑤ 제2항의 연구실적에 대한 세부적인 평가기준은 디지털인문사회과학부에서 정하되, 학부 교원인사심의회와 단과대학 교원인사심의회의 심의를 거쳐 교원인사위원회의 동의를 얻어야 한다. <개정 1997. 7. 25., 2001. 11. 1., 2002. 12. 27., 2006. 10. 2., 2013. 5. 16., 2013. 11. 22., 2015. 2. 26., 2016. 2. 26., 2017. 3. 14., 2022. 4. 5.> </span></div><div class="none level1"><span style="0">[제목변경 2017. 3. 14.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="241241">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241241">
+								<label for="ck241241" title="제7조 선택/해제">
+								<input id="ck241241" type="checkbox" name="boxName" value="241241" style="border:0;" title="제7조 선택/해제" onclick="thisCheckJo('241241');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241241", "@241234@241241@");
+									thisAddClass("ck241241", "@241234@241241@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=223&SEQ_HISTORY=3809&SEQ_CONTENTS=241241', 'joHistory241241', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241241);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">삭제 <2013. 5. 16.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="241242">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241242">
+								<label for="ck241242" title="제8조 (승진요건) 선택/해제">
+								<input id="ck241242" type="checkbox" name="boxName" value="241242" style="border:0;" title="제8조 (승진요건) 선택/해제" onclick="thisCheckJo('241242');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241242", "@241234@241242@");
+									thisAddClass("ck241242", "@241234@241242@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=223&SEQ_HISTORY=3809&SEQ_CONTENTS=241242', 'joHistory241242', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241242);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (승진요건)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">디지털인문사회과학부 교원의 승진임용은 다음 표의 요건에 해당하는 자로서 교육, 연구 및 산학협력 활동이 현저한 자 또는 과학기술원 발전에 공헌이 큰 자에 대하여 행하되, 특히 교양·인문사회분야 교육의 중요성을 고려하여 <a href="javascript:golink('1', '115', 'c012000000', '', '');">교원인사운영요령 제12조</a> 제1항에 제시되어 있는 강의실적 및 교육에의 기여를 중시한다. <개정 2001. 10. 15., 2002. 12. 27., 2006. 12. 19., 2013. 7. 24., 2015. 2. 26., 2017. 3. 14., 2022. 4. 5.> </span></div><div class="none level0"><table cellpadding="0" cellspacing="0"><tbody><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="64"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:150%;" type="none"><span style="0">직    급 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="420"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:150%;" type="none"><span style="0">승 진 심 사  최 소 요 건 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="64"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:150%;" type="none"><span style="0">교    수 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:none #000000 1px;text-align:justify;" width="420"><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-15pt;margin-left:25pt;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:150%;" type="none"><span style="0">· 부교수로서 4년(부교수로 신규 임용된자는 2년)이상 재직하고 6호봉 이상인 자 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-15pt;margin-left:25pt;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:150%;" type="none"><span style="0">· 박사학위 취득 후 인정경력년수 10년 이상인 자 또는 석사학위 취득 후 인정경력년수 16년 이상인 자 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:center;" width="64"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:150%;" type="none"><span style="0">부 교 수 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:none #000000 1px;border-bottom:none #000000 1px;text-align:justify;" width="420"><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-15pt;margin-left:25pt;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:150%;" type="none"><span style="0">· 조교수로서 2년 이상 재직하고 4호봉 이상인 자 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;text-indent:-15pt;margin-left:25pt;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:150%;" type="none"><span style="0">· 박사학위 취득 후 인정경력년수 4년 이상인 자 또는 석사학위 취득 후 인정경력년수 10년 이상인 자 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:none #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="64"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:150%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:none #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="420"><p class="none level0" level="0" ordinal="" style="text-align:center;text-indent:-15pt;margin-left:25pt;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:150%;" type="none"><span style="0"><삭제 2017. 3. 14.> </span></p></td></tr></tbody></table></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="241243">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241243">
+								<label for="ck241243" title="제9조 (인정경력년수의 산정기준) 선택/해제">
+								<input id="ck241243" type="checkbox" name="boxName" value="241243" style="border:0;" title="제9조 (인정경력년수의 산정기준) 선택/해제" onclick="thisCheckJo('241243');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241243", "@241234@241243@");
+									thisAddClass("ck241243", "@241234@241243@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=223&SEQ_HISTORY=3809&SEQ_CONTENTS=241243', 'joHistory241243', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241243);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (인정경력년수의 산정기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">인정경력년수는 학위취득후 교육 및 연구기관, 산업체 등에서의 실무경력년수를 임용예정일을 기준으로 계산하여 산정하되, 심사대상자가 처음 승진시 선택한 학위취득일을 기준으로 그 이후의 승진심사를 한다. <개정 2017. 3. 14.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="241244">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241244">
+								<label for="ck241244" title="제10조 (승급기준) 선택/해제">
+								<input id="ck241244" type="checkbox" name="boxName" value="241244" style="border:0;" title="제10조 (승급기준) 선택/해제" onclick="thisCheckJo('241244');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241244", "@241234@241244@");
+									thisAddClass("ck241244", "@241234@241244@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=223&SEQ_HISTORY=3809&SEQ_CONTENTS=241244', 'joHistory241244', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241244);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (승급기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">학부장은 승급심사대상자의 교육, 연구 또는 산학협력 업적을 종합평가하여 승급기간 1년 동안 다음 각 호에 해당하는 경우 1년에 1호봉의 승급을 인정한다. <개정 2001. 11. 1., 2002. 12. 27., 2013. 5. 16., 2013. 11. 22., 2017. 3 .14.> </span></div><div class="ho level2"><span style="0">1. 최소한 12학점(영어교육과목의 경우, 강의시간을 학점 수로 인정)의 책임강의를 수행하고 논문 1편 또는 이에 상응한다고 학부 교원인사심의회에서 인정하는 연구 또는 산학협력 업적을 갖춘 경우 <신설 2002. 12. 27., 개정 2006. 10. 2., 2013. 5. 16., 2013. 11. 22., 2014. 4. 28., 2017. 3. 14.> </span></div><div class="ho level2"><span style="0">2. 책임강의학점을 포함하여 총 18학점(영어교육과목의 경우, 강의시간을 학점 수로 인정) 이상의 강의를 수행한 경우 <신설 2002. 12. 27., 2014. 4. 28.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="241245">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241245">
+								<label for="ck241245" title="제11조 (승급감안사항) 선택/해제">
+								<input id="ck241245" type="checkbox" name="boxName" value="241245" style="border:0;" title="제11조 (승급감안사항) 선택/해제" onclick="thisCheckJo('241245');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241245", "@241234@241245@");
+									thisAddClass("ck241245", "@241234@241245@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=223&SEQ_HISTORY=3809&SEQ_CONTENTS=241245', 'joHistory241245', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241245);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조 (승급감안사항)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">체육담당교원의 원내ㆍ외 체육활동 실적은 총장이 정하는 바에 따라 이를 평가하여 교육연구실적으로 인정할 수 있다. <개정 2002. 12. 27., 2013. 11. 22.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="241246">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241246">
+								<label for="ck241246" title="제12조 선택/해제">
+								<input id="ck241246" type="checkbox" name="boxName" value="241246" style="border:0;" title="제12조 선택/해제" onclick="thisCheckJo('241246');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241246", "@241234@241246@");
+									thisAddClass("ck241246", "@241234@241246@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=223&SEQ_HISTORY=3809&SEQ_CONTENTS=241246', 'joHistory241246', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241246);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">삭제 <1997. 7. 25.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="241247">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241247">
+								<label for="ck241247" title="제13조 (준용규정) 선택/해제">
+								<input id="ck241247" type="checkbox" name="boxName" value="241247" style="border:0;" title="제13조 (준용규정) 선택/해제" onclick="thisCheckJo('241247');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241247", "@241234@241247@");
+									thisAddClass("ck241247", "@241234@241247@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=223&SEQ_HISTORY=3809&SEQ_CONTENTS=241247', 'joHistory241247', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241247);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조 (준용규정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">디지털인문사회과학부 교원의 인사에 관하여는 이 지침에 규정된 것을 제외하고는 <a href="javascript:golink('3', '115', '','', '');">교원인사 운영요령</a> 중 관계규정을 준용한다. <개정 2013.  7. 24, 2015. 2. 26., 2022. 4. 5.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="15"></a>
+				<a name=""></a>
+				<div id="p241248" class="addenda" align="center">
+				<label for ="ck241248" title="부 칙 선택/해제">
+				<input id="ck241248" type="checkbox" value="241248" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('241248');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="241248">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 1989년 9월 1일부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 지침 시행당시 교양과정실 및 산업디자인전공에 소속된 교원은 이 지침에 의한 교양과정 교원으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="16"></a>
+				<a name=""></a>
+				<div id="p241249" class="addenda" align="center">
+				<label for ="ck241249" title="부 칙 선택/해제">
+				<input id="ck241249" type="checkbox" value="241249" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('241249');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="241249">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1990년 7월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="17"></a>
+				<a name=""></a>
+				<div id="p241250" class="addenda" align="center">
+				<label for ="ck241250" title="부 칙 <1993. 2. 16.> 선택/해제">
+				<input id="ck241250" type="checkbox" value="241250" style="border: 0;" title="부 칙 <1993. 2. 16.> 선택/해제" onclick="thisCheckJo('241250');"/>
+				</label>
+				<span class="addenda">부 칙 <1993. 2. 16.></span></div>
+				<div id="241250">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 1993년 3월 1일부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 지침 제8조(승진요건)등 승진에 관련된 규정은 이 지침 시행당시 교원에 대하여는 1995년 3월 1일부터 적용하고 그 전에는 종전의 지침에 의한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="18"></a>
+				<a name=""></a>
+				<div id="p241251" class="addenda" align="center">
+				<label for ="ck241251" title="부 칙 선택/해제">
+				<input id="ck241251" type="checkbox" value="241251" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('241251');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="241251">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1995년 3월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="19"></a>
+				<a name=""></a>
+				<div id="p241252" class="addenda" align="center">
+				<label for ="ck241252" title="부 칙 선택/해제">
+				<input id="ck241252" type="checkbox" value="241252" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('241252');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="241252">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1997년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="20"></a>
+				<a name=""></a>
+				<div id="p241253" class="addenda" align="center">
+				<label for ="ck241253" title="부 칙 <2000. 2. 1> 선택/해제">
+				<input id="ck241253" type="checkbox" value="241253" style="border: 0;" title="부 칙 <2000. 2. 1> 선택/해제" onclick="thisCheckJo('241253');"/>
+				</label>
+				<span class="addenda">부 칙 <2000. 2. 1></span></div>
+				<div id="241253">
+                	<div class="none"><span style="0">(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="21"></a>
+				<a name=""></a>
+				<div id="p241254" class="addenda" align="center">
+				<label for ="ck241254" title="부 칙 선택/해제">
+				<input id="ck241254" type="checkbox" value="241254" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('241254');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="241254">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2001년 2월 15일부터로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="22"></a>
+				<a name=""></a>
+				<div id="p241255" class="addenda" align="center">
+				<label for ="ck241255" title="부 칙 <2001. 10. 15.> 선택/해제">
+				<input id="ck241255" type="checkbox" value="241255" style="border: 0;" title="부 칙 <2001. 10. 15.> 선택/해제" onclick="thisCheckJo('241255');"/>
+				</label>
+				<span class="addenda">부 칙 <2001. 10. 15.></span></div>
+				<div id="241255">
+                	<div class="none"><span style="0">(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="23"></a>
+				<a name=""></a>
+				<div id="p241256" class="addenda" align="center">
+				<label for ="ck241256" title="부 칙 <2001. 11. 1.> 선택/해제">
+				<input id="ck241256" type="checkbox" value="241256" style="border: 0;" title="부 칙 <2001. 11. 1.> 선택/해제" onclick="thisCheckJo('241256');"/>
+				</label>
+				<span class="addenda">부 칙 <2001. 11. 1.></span></div>
+				<div id="241256">
+                	<div class="none"><span style="0">(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="24"></a>
+				<a name=""></a>
+				<div id="p241257" class="addenda" align="center">
+				<label for ="ck241257" title="부 칙 <2002. 3. 28.> 선택/해제">
+				<input id="ck241257" type="checkbox" value="241257" style="border: 0;" title="부 칙 <2002. 3. 28.> 선택/해제" onclick="thisCheckJo('241257');"/>
+				</label>
+				<span class="addenda">부 칙 <2002. 3. 28.></span></div>
+				<div id="241257">
+                	<div class="none"><span style="0">(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="25"></a>
+				<a name=""></a>
+				<div id="p241258" class="addenda" align="center">
+				<label for ="ck241258" title="부 칙 <2002. 12. 27.> 선택/해제">
+				<input id="ck241258" type="checkbox" value="241258" style="border: 0;" title="부 칙 <2002. 12. 27.> 선택/해제" onclick="thisCheckJo('241258');"/>
+				</label>
+				<span class="addenda">부 칙 <2002. 12. 27.></span></div>
+				<div id="241258">
+                	<div class="none"><span style="0">(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="26"></a>
+				<a name=""></a>
+				<div id="p241259" class="addenda" align="center">
+				<label for ="ck241259" title="부 칙 <2003. 2. 27.> 선택/해제">
+				<input id="ck241259" type="checkbox" value="241259" style="border: 0;" title="부 칙 <2003. 2. 27.> 선택/해제" onclick="thisCheckJo('241259');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 2. 27.></span></div>
+				<div id="241259">
+                	<div class="none"><span style="0">(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="27"></a>
+				<a name=""></a>
+				<div id="p241260" class="addenda" align="center">
+				<label for ="ck241260" title="부 칙 <2005. 12. 23.> 선택/해제">
+				<input id="ck241260" type="checkbox" value="241260" style="border: 0;" title="부 칙 <2005. 12. 23.> 선택/해제" onclick="thisCheckJo('241260');"/>
+				</label>
+				<span class="addenda">부 칙 <2005. 12. 23.></span></div>
+				<div id="241260">
+                	<div class="none"><span style="0">(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="28"></a>
+				<a name=""></a>
+				<div id="p241261" class="addenda" align="center">
+				<label for ="ck241261" title="부 칙 <2006. 10. 2.> 선택/해제">
+				<input id="ck241261" type="checkbox" value="241261" style="border: 0;" title="부 칙 <2006. 10. 2.> 선택/해제" onclick="thisCheckJo('241261');"/>
+				</label>
+				<span class="addenda">부 칙 <2006. 10. 2.></span></div>
+				<div id="241261">
+                	<div class="none"><span style="0">(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="29"></a>
+				<a name=""></a>
+				<div id="p241262" class="addenda" align="center">
+				<label for ="ck241262" title="부 칙 <2006. 12. 19.> 선택/해제">
+				<input id="ck241262" type="checkbox" value="241262" style="border: 0;" title="부 칙 <2006. 12. 19.> 선택/해제" onclick="thisCheckJo('241262');"/>
+				</label>
+				<span class="addenda">부 칙 <2006. 12. 19.></span></div>
+				<div id="241262">
+                	<div class="none"><span style="0">(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="30"></a>
+				<a name=""></a>
+				<div id="p241263" class="addenda" align="center">
+				<label for ="ck241263" title="부 칙 <2009. 12. 2.> 선택/해제">
+				<input id="ck241263" type="checkbox" value="241263" style="border: 0;" title="부 칙 <2009. 12. 2.> 선택/해제" onclick="thisCheckJo('241263');"/>
+				</label>
+				<span class="addenda">부 칙 <2009. 12. 2.></span></div>
+				<div id="241263">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 얻은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="31"></a>
+				<a name=""></a>
+				<div id="p241264" class="addenda" align="center">
+				<label for ="ck241264" title="부 칙 <2013. 5. 16.> 선택/해제">
+				<input id="ck241264" type="checkbox" value="241264" style="border: 0;" title="부 칙 <2013. 5. 16.> 선택/해제" onclick="thisCheckJo('241264');"/>
+				</label>
+				<span class="addenda">부 칙 <2013. 5. 16.></span></div>
+				<div id="241264">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">이 지침 시행 이전에 처리된 사항은 이 지침에 의하여 처리된 것으로 본다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="34"></a>
+				<a name=""></a>
+				<div id="p241265" class="addenda" align="center">
+				<label for ="ck241265" title="부 칙 <2013. 7. 24.> 선택/해제">
+				<input id="ck241265" type="checkbox" value="241265" style="border: 0;" title="부 칙 <2013. 7. 24.> 선택/해제" onclick="thisCheckJo('241265');"/>
+				</label>
+				<span class="addenda">부 칙 <2013. 7. 24.></span></div>
+				<div id="241265">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">이 지침 시행 이전에 처리된 사항은 이 지침에 의하여 처리된 것으로 본다. </span></div></div><div class="JO"><div class="article">제3조(다른 원규의 개정)</div><div class="none"><span style="0"><a href="javascript:golink('3', '95', '','', '');">원규관리요령</a> 별표 9 중 원규별 소관 주무부서의 교무팀 지침란에 교양과정교원 인사운영지침을 삭제하고 인문사회과학과 교원 인사운영지침으로 한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="38"></a>
+				<a name=""></a>
+				<div id="p241266" class="addenda" align="center">
+				<label for ="ck241266" title="부  칙 <2013. 11. 22.> (교원인사위원회 규정) 선택/해제">
+				<input id="ck241266" type="checkbox" value="241266" style="border: 0;" title="부  칙 <2013. 11. 22.> (교원인사위원회 규정) 선택/해제" onclick="thisCheckJo('241266');"/>
+				</label>
+				<span class="addenda">부  칙 <2013. 11. 22.> (교원인사위원회 규정)</span></div>
+				<div id="241266">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">이 지침 시행 이전에 처리된 사항은 이 지침에 의한 것으로 본다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="41"></a>
+				<a name=""></a>
+				<div id="p241267" class="addenda" align="center">
+				<label for ="ck241267" title="부  칙 <2014. 4. 28.> 선택/해제">
+				<input id="ck241267" type="checkbox" value="241267" style="border: 0;" title="부  칙 <2014. 4. 28.> 선택/해제" onclick="thisCheckJo('241267');"/>
+				</label>
+				<span class="addenda">부  칙 <2014. 4. 28.></span></div>
+				<div id="241267">
+                	<div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="42"></a>
+				<a name=""></a>
+				<div id="p241268" class="addenda" align="center">
+				<label for ="ck241268" title="부  칙 <2015. 2. 26.> 선택/해제">
+				<input id="ck241268" type="checkbox" value="241268" style="border: 0;" title="부  칙 <2015. 2. 26.> 선택/해제" onclick="thisCheckJo('241268');"/>
+				</label>
+				<span class="addenda">부  칙 <2015. 2. 26.></span></div>
+				<div id="241268">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">이 지침 시행 당시에 부교수 재직 중 장기근속호봉을 받은 교원은     제7조에도 불구하고 교수 직급 승진심사 최소요건을 부교수 7호봉으로 한다. </span></div></div><div class="JO"><div class="article">제3조 (<a href="javascript:golink('3', '70', '','', '');">직제규정시행요령</a>에 의한 원규개정)</div><div class="none"><span style="0">인문사회과학과 교원 인사운영지침 중 일부를 다음과 같이 개정한다. </span></div><div class="none"><span style="0">규정명을 인문사회과학부 교원 인사운영지침으로 한다. </span></div></div><div class="JO"><div class="article">제1조</div><div class="none"><span style="0">, 제4조, 제5조 제1항 및 제2항, 제6조 제5항, 제8조 및 제13조의 "인문사회과학과"를 "인문사회 과학부"로 한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="47"></a>
+				<a name=""></a>
+				<div id="p241269" class="addenda" align="center">
+				<label for ="ck241269" title="부  칙 <2015. 9. 24.> 선택/해제">
+				<input id="ck241269" type="checkbox" value="241269" style="border: 0;" title="부  칙 <2015. 9. 24.> 선택/해제" onclick="thisCheckJo('241269');"/>
+				</label>
+				<span class="addenda">부  칙 <2015. 9. 24.></span></div>
+				<div id="241269">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="48"></a>
+				<a name=""></a>
+				<div id="p241270" class="addenda" align="center">
+				<label for ="ck241270" title="부  칙 <2016. 2. 26.> 선택/해제">
+				<input id="ck241270" type="checkbox" value="241270" style="border: 0;" title="부  칙 <2016. 2. 26.> 선택/해제" onclick="thisCheckJo('241270');"/>
+				</label>
+				<span class="addenda">부  칙 <2016. 2. 26.></span></div>
+				<div id="241270">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="49"></a>
+				<a name=""></a>
+				<div id="p241271" class="addenda" align="center">
+				<label for ="ck241271" title="부  칙 <2017. 3. 14.> 선택/해제">
+				<input id="ck241271" type="checkbox" value="241271" style="border: 0;" title="부  칙 <2017. 3. 14.> 선택/해제" onclick="thisCheckJo('241271');"/>
+				</label>
+				<span class="addenda">부  칙 <2017. 3. 14.></span></div>
+				<div id="241271">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. 다만 산학협력 업적 신설에 따른 재계약, 승진, 영년직 임용 및 승급 심사 관련 규정은 2017년 9월 1일부 심사 시부터 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="50"></a>
+				<a name=""></a>
+				<div id="p241272" class="addenda" align="center">
+				<label for ="ck241272" title="부  칙 <2018. 4. 23.> (교원인사 운영요령) 선택/해제">
+				<input id="ck241272" type="checkbox" value="241272" style="border: 0;" title="부  칙 <2018. 4. 23.> (교원인사 운영요령) 선택/해제" onclick="thisCheckJo('241272');"/>
+				</label>
+				<span class="addenda">부  칙 <2018. 4. 23.> (교원인사 운영요령)</span></div>
+				<div id="241272">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 요령은 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(다른 원규의 개정)</div><div class="hang"><span style="0">① <a href="javascript:golink('3', '216', '','', '');">문화기술대학원 및 산업디자인학과 교원인사 운영지침</a>을 다음과 같이 개정한다. </span></div><div class="none"><span style="0">별표 제2호 산업디자인학과 교수 인사 심의자료 중 "영년직임용"을 "정년보장"으로, "재계약"을 "재임용"으로, "현직급(계약)"을 "현직급(임용)"으로 각각 한다. </span></div><div class="none"><span style="0">별표 제2호 산업디자인학과 교수 인사 심의자료 중 8. 산학협력 업적의 (2)세부자료, (라)창업실적에 다음을 신설한다. </span></div><div class="none"><span style="0">※지도 중인 대학원생 및 연수연구원이 소속 연구실의 연구성과를 활용하여 창업한 경우 창업실적 포함 가능(대학원생 등 창업실적임을 별도 표기) </span></div><div class="hang"><span style="0">②인문사회과학부 <a href="javascript:golink('3', '115', '','', '');">교원 인사 운영요령</a> 지침을 다음과 같이 개정한다. </span></div><div class="none"><span style="0">별표 제2호 교원 인사 심의자료 중 "영년직임용"을 "정년보장"으로, "재계약"을 "재임용"으로, "현직급(계약)"을 "현직급(임용)"으로 각각 한다. </span></div><div class="none"><span style="0">별표 제2호 교원 인사 심의자료 중 8. 산학협력 업적의 (2)세부자료, (라)창업실적에 다음을 신설한다. </span></div><div class="none"><span style="0">※지도 중인 대학원생 및 연수연구원이 소속 연구실의 연구성과를 활용하여 창업한 경우 창업실적 포함 가능(대학원생 등 창업실적임을 별도 표기) </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="53"></a>
+				<a name=""></a>
+				<div id="p241273" class="addenda" align="center">
+				<label for ="ck241273" title="부  칙 <2019. 4. 5.> (교원인사 운영요령) 선택/해제">
+				<input id="ck241273" type="checkbox" value="241273" style="border: 0;" title="부  칙 <2019. 4. 5.> (교원인사 운영요령) 선택/해제" onclick="thisCheckJo('241273');"/>
+				</label>
+				<span class="addenda">부  칙 <2019. 4. 5.> (교원인사 운영요령)</span></div>
+				<div id="241273">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 요령은 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(다른 원규의 개정)</div><div class="none"><span style="0"><a href="javascript:golink('3', '216', '','', '');">문화기술대학원 및 산업디자인학과 교원인사 운영지침</a> 중 별표 제2호와 인문사회과학부 교원 인사운영지침 중 별표 제2호에 주요업적 기술서를 신설한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="56"></a>
+				<a name=""></a>
+				<div id="p241274" class="addenda" align="center">
+				<label for ="ck241274" title="부  칙 <2021. 7. 26.> 선택/해제">
+				<input id="ck241274" type="checkbox" value="241274" style="border: 0;" title="부  칙 <2021. 7. 26.> 선택/해제" onclick="thisCheckJo('241274');"/>
+				</label>
+				<span class="addenda">부  칙 <2021. 7. 26.></span></div>
+				<div id="241274">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="57"></a>
+				<a name=""></a>
+				<div id="p241275" class="addenda" align="center">
+				<label for ="ck241275" title="부  칙 <2022. 1. 28.> 선택/해제">
+				<input id="ck241275" type="checkbox" value="241275" style="border: 0;" title="부  칙 <2022. 1. 28.> 선택/해제" onclick="thisCheckJo('241275');"/>
+				</label>
+				<span class="addenda">부  칙 <2022. 1. 28.></span></div>
+				<div id="241275">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="58"></a>
+				<a name=""></a>
+				<div id="p241276" class="addenda" align="center">
+				<label for ="ck241276" title="부 칙 <2022. 4. 5.> (학칙) 선택/해제">
+				<input id="ck241276" type="checkbox" value="241276" style="border: 0;" title="부 칙 <2022. 4. 5.> (학칙) 선택/해제" onclick="thisCheckJo('241276');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 4. 5.> (학칙)</span></div>
+				<div id="241276">
+                	<div class="JO"><div class="article">제1조 (시행일)</div><div class="none"><span style="0">이 <a href="javascript:golink('3', '42', '','', '');">학칙</a>은 과학기술정보통신부 장관의 승인을 얻어 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조 (다른 원규의 개정)</div><div class="hang"><span style="0">①부터 ⑥까지 생략 </span></div><div class="hang"><span style="0">⑦ 인문사회과학부 교원 인사운영지침 중 일부를 다음과 같이 개정한다. </span></div><div class="none"><span style="0">제목, 제1조, 제4조, 제5조 제1항, 제2항, 제6조 제5항, 제8조, 제13조 중 ‘인문사회과학부'를 ‘디지털인문사회과학부'로 각 한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="61"></a>
+				<a name=""></a>
+				<div id="p241277" class="addenda" align="center">
+				<label for ="ck241277" title="부 칙 <2023. 3. 28.> 선택/해제">
+				<input id="ck241277" type="checkbox" value="241277" style="border: 0;" title="부 칙 <2023. 3. 28.> 선택/해제" onclick="thisCheckJo('241277');"/>
+				</label>
+				<span class="addenda">부 칙 <2023. 3. 28.></span></div>
+				<div id="241277">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="62"></a>
+				<a name=""></a>
+				<div id="p241278" class="addenda" align="center">
+				<label for ="ck241278" title="부 칙 <2025. 3. 19.> (교원인사 운영요령) 선택/해제">
+				<input id="ck241278" type="checkbox" value="241278" style="border: 0;" title="부 칙 <2025. 3. 19.> (교원인사 운영요령) 선택/해제" onclick="thisCheckJo('241278');"/>
+				</label>
+				<span class="addenda">부 칙 <2025. 3. 19.> (교원인사 운영요령)</span></div>
+				<div id="241278">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 요령은 총장이 공포한 날로부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(다른 원규의 개정)</div><div class="hang"><span style="0">① <a href="javascript:golink('3', '216', '','', '');">문화기술대학원 및 산업디자인학과 교원 인사 운영지침</a>을 다음과 같이 개정한다. </span></div><div class="none"><span style="0">별표 제2호의 교수 인사심의 주요업적 기술서 중 "최대 2페이지"를 "최대 4페이지"로 한다. </span></div><div class="none"><span style="0">별표 제2호의 산업디자인학과 교수 인사 심의자료 중 6. 교육 업적의 (3) 자기기술서, 7. 연구 업적의 (3) 자기기술서, 8. 산학협력 업적의 (3) 자기기술서, 9. 기여봉사 업적의 (3) 자기기술서 항목을 삭제한다. </span></div><div class="none"><span style="0">별표 제4호의 교수 인사심의 주요업적 기술서 중 "최대 2페이지"를 "최대 4페이지"로 한다. </span></div><div class="none"><span style="0">별표 제4호의 문화기술대학원 예술 분야 교수 인사 심의자료 중 6. 교육 업적의 (3) 자기기술서, 7. 연구 업적의 (3) 자기기술서, 8. 산학협력 업적의 (3) 자기기술서, 9. 기여봉사 업적의 (3) 자기기술서 항목을 삭제한다. </span></div><div class="hang"><span style="0">② <a href="javascript:golink('3', '223', '','', '');">디지털인문사회과학부 교원 인사운영지침</a>을 다음과 같이 개정한다. </span></div><div class="none"><span style="0">별표 제2호의 교수 인사심의 주요업적 기술서 중 "최대 2페이지"를 "최대 4페이지"로 한다. </span></div><div class="none"><span style="0">별표 제2호의 교원 인사 심의자료 중 6. 교육 업적의 (3) 자기기술서, 7. 연구 업적의 (3) 자기기술서, 8. 산학협력 업적의 (3) 자기기술서, 9. 기여봉사 업적의 (3) 자기기술서 항목을 삭제한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="65"></a>
+				<a name=""></a>
+				<div id="p241279" class="addenda" align="center">
+				<label for ="ck241279" title="부 칙 <2025. 8. 19.> (교원인사 운영요령) 선택/해제">
+				<input id="ck241279" type="checkbox" value="241279" style="border: 0;" title="부 칙 <2025. 8. 19.> (교원인사 운영요령) 선택/해제" onclick="thisCheckJo('241279');"/>
+				</label>
+				<span class="addenda">부 칙 <2025. 8. 19.> (교원인사 운영요령)</span></div>
+				<div id="241279">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 요령은 총장이 공포한 날로부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(다른 원규의 개정)</div><div class="hang"><span style="0">① <a href="javascript:golink('3', '216', '','', '');">문화기술대학원 및 산업디자인학과 교원 인사 운영지침</a>을 다음과 같이 개정한다. </span></div><div class="none"><span style="0">별표 제2호의 산업디자인학과 교수 인사 심의자료 중 6. 교육 업적의 (2) 세부 자료의 (나) 학생 배출 실적에 "석ㆍ박사 졸업생 중 외국인 인원" 및 "석ㆍ박사 지도학생 중 외국인 인원"을 신설한다. </span></div><div class="none"><span style="0">별표 제4호의 문화기술대학원 예술 분야 교수 인사 심의자료 중 6. 교육 업적의 (2) 세부 자료의 (나) 학생 배출 실적에 "석ㆍ박사 졸업생 중 외국인 인원" 및 "석ㆍ박사 지도학생 중 외국인 인원"을 신설한다. </span></div><div class="hang"><span style="0">② <a href="javascript:golink('3', '223', '','', '');">디지털인문사회과학부 교원 인사운영지침</a>을 다음과 같이 개정한다. </span></div><div class="none"><span style="0">별표 제2호의 교원 인사 심의자료 중 6. 교육 업적의 (2) 세부 자료의 (나) 학생 배출 실적에 "석ㆍ박사 졸업생 중 외국인 인원" 및 "석ㆍ박사 지도학생 중 외국인 인원"을 신설한다. </span></div></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제1호] 교원 신규임용 평가서.hwp</span>
+						
+	                		<a href="javascript:fileDown('19518', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2025/8/upload_6210684825917568326_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제2호] 교원 인사 심의자료.hwp</span>
+						
+	                		<a href="javascript:fileDown('19520', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2025/8/upload_6210684825917568326_3.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

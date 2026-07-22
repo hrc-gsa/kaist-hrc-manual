@@ -1,0 +1,1098 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=266&SEQ_HISTORY=3865&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3865">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">건설사업 운영지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="250186" style="border: 0;" title="원규명 선택" /><center>건설사업 운영지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 건설팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="250187">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p250187">
+								<label for="ck250187" title="제1조 (목적) 선택/해제">
+								<input id="ck250187" type="checkbox" name="boxName" value="250187" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('250187');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p250187", "@250186@250187@");
+									thisAddClass("ck250187", "@250186@250187@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=266&SEQ_HISTORY=3865&SEQ_CONTENTS=250187', 'joHistory250187', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(250187);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 한국과학기술원(이하 "과학기술원"이라 한다)의 건설사업을 효율적으로 운영하기 위하여 필요한 사항을 정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="250188">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p250188">
+								<label for="ck250188" title="제2조 (적용범위) 선택/해제">
+								<input id="ck250188" type="checkbox" name="boxName" value="250188" style="border:0;" title="제2조 (적용범위) 선택/해제" onclick="thisCheckJo('250188');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p250188", "@250186@250188@");
+									thisAddClass("ck250188", "@250186@250188@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=266&SEQ_HISTORY=3865&SEQ_CONTENTS=250188', 'joHistory250188', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(250188);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (적용범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①건설사업운영에 특별한 규정이 있는 경우를 제외하고는 이 지침에 의한다. </span></div><div class="hang level1"><span style="0">②이 지침은 다음 각호의 경우에 적용한다. </span></div><div class="ho level2"><span style="0">1. 과학기술원에서 시행하거나 부설기관으로부터 위탁받아 시행하는 건설사업<개정 2019. 8. 26.> </span></div><div class="ho level2"><span style="0">2. 부설기관에서 과학기술원 부지를 활용하여 시행하는 건설사업 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="250189">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p250189">
+								<label for="ck250189" title="제3조 (용어의 정의) 선택/해제">
+								<input id="ck250189" type="checkbox" name="boxName" value="250189" style="border:0;" title="제3조 (용어의 정의) 선택/해제" onclick="thisCheckJo('250189');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p250189", "@250186@250189@");
+									thisAddClass("ck250189", "@250186@250189@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=266&SEQ_HISTORY=3865&SEQ_CONTENTS=250189', 'joHistory250189', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(250189);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (용어의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침에서 사용하는 용어의 정의는 다음 각 호와 같다. </span></div><div class="ho level2"><span style="0">1. ‘건설사업'이라 함은 관계법령에서 규정하는 도시개발사업, 토목공사, 건물을 신ㆍ증축·리모델링하는 건설 공사 일체를 말한다. <개정 2010.12.10., 2019. 8. 26.> </span></div><div class="ho level2"><span style="0">2. ‘부설기관 건설사업'이라 함은 부설기관으로부터 건설사업을 위탁받아 과학기술원이 시행하는 건설사업과 부설기관에서 과학기술원 부지를 활용하여 시행하는 건설사업을 말한다. </span></div><div class="ho level2"><span style="0">3. ‘건설사업비'라 함은 부지매입비, 공사비, 시설부대비, 설계ㆍ감리비, 비품ㆍ장비구입비 및 기타 자산취득가에 포함되는 일체비용(수수료, 공고료, 분담금 등)을 말한다.<개정 2010.12.10.> </span></div><div class="ho level2"><span style="0">4. 삭제<2019. 8. 26.> </span></div><div class="ho level2"><span style="0">5. ‘건설인력'이라 함은 과학기술원의 건설주관부서 기술분야인력외에 건설사업의 필요에 따라 소요되는 시설주관부서 기술분야인력, 서울캠퍼스 및 문지캠퍼스 기술인력, 부설기관소속 기술분야인력 일체를 말한다. <개정 2010.12.10., 2019. 8. 26.> </span></div><div class="ho level2"><span style="0">6. ‘수요부서'라 함은 건설사업 추진을 의뢰하는 학부, 학과, 연구센터 등 학사 및 연구조직의 단위부서를 말한다.<신설 2019. 8. 26.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="250190">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p250190">
+								<label for="ck250190" title="제4조 (건설사업 추진과정 및 심의) 선택/해제">
+								<input id="ck250190" type="checkbox" name="boxName" value="250190" style="border:0;" title="제4조 (건설사업 추진과정 및 심의) 선택/해제" onclick="thisCheckJo('250190');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p250190", "@250186@250190@");
+									thisAddClass("ck250190", "@250186@250190@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=266&SEQ_HISTORY=3865&SEQ_CONTENTS=250190', 'joHistory250190', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(250190);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (건설사업 추진과정 및 심의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①건설사업의 추진과정은 사업기획단계, 설계단계, 시공단계, 사후관리단계로 구분하며, 사업추진 중 심의가 필요한 다음 각 호의 사항에 대하여 건설위원회의 심의를 받아야 한다. <개정 2010.12.10., 2019. 8. 26.> </span></div><div class="ho level2"><span style="0">1. 사업목적 및 필요성, 사업기간, 총사업비 및 예산 확보계획, 건물 내부공간 사용계획 등이 포함된 사업계획서 <개정 2010.12.10.> </span></div><div class="ho level2"><span style="0">2. 건축물의 배치시 주변 공간과의 환경 및 경관 영향성, 주차, 이해당사자의 의견이 포함된 검토보고서 및 심의요청서 <개정 2010.12.10.> </span></div><div class="ho level2"><span style="0">3. 이미 승인받은 건설사업의 사업계획(규모, 총사업비, 사용목적 등) 변경시   사업비의 적성성 및 예산확보 계획을 포함한 사업계획 변경 <개정 2010.12.10.> </span></div><div class="ho level2"><span style="0">4. 삭제<2019. 8. 26.> </span></div><div class="ho level2"><span style="0">5. 건물 명칭 부여·변경, 건물명 외벽 사인 설치 허용과 건물 위치선정에 관한 사항 <신설 2011.12.12., 개정 2026. 2. 20.> </span></div><div class="hang level1"><span style="0">②설계공모, 설계변경, 건설기술용역 평가, 안전점검 등의 사항을 심의 및 자문하기 위하여 별표 제1호에 따라 전문가로 구성된 별도의 위원회를 구성할 수 있다. <개정 2010.12.10., 2019. 8. 26.> </span></div><div class="hang level1"><span style="0">③건설위원회는 제1항 제5호를 심의하기 위하여 의견수렴이 필요하다고 판단되는 경우 관련부서에 의견수렴을 요청하여야 한다. <신설 2011.12.12.> </span></div><div class="hang level1"><span style="0">④건물 신축 또는 증축 비용의 전부 또는 일부를 기부금을 통해 조달하는 경우에는 기부자의 의사를 존중하여 건물의 명칭을 정할 수 있다. <개정 2021. 1. 11., 2026. 2. 20.> </span></div><div class="hang level1"><span style="0">⑤건물 외벽사인 설치기준은 별표 제3호의 규정을 따른다. <신설 2026. 2. 20.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="250191">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p250191">
+								<label for="ck250191" title="제5조 (건설업무의 분담) 선택/해제">
+								<input id="ck250191" type="checkbox" name="boxName" value="250191" style="border:0;" title="제5조 (건설업무의 분담) 선택/해제" onclick="thisCheckJo('250191');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p250191", "@250186@250191@");
+									thisAddClass("ck250191", "@250186@250191@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=266&SEQ_HISTORY=3865&SEQ_CONTENTS=250191', 'joHistory250191', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(250191);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (건설업무의 분담)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①과학기술원 건설사업은 건설주관부서에서 담당한다. </span></div><div class="hang level1"><span style="0">②수요부서 및 부설기관 위탁 건설사업은 다음 각 호와 같이 업무를 분담한다.<개정 2019. 8. 26.> </span></div><div class="ho level2"><span style="0">1. 사업계획 및 예산 : 수요부서, 부설기관<개정 2019. 8. 26.> </span></div><div class="ho level2"><span style="0">2. 설계ㆍ공사 집행 : 건설주관부서 </span></div><div class="ho level2"><span style="0">3. 설계ㆍ공사 계약 : 계약주관부서 </span></div><div class="ho level2"><span style="0">4. 건설관련 인ㆍ허가(대덕연구개발특구 입주 승인, 도시관리계획변경 인가, 교통영향개선대책수립 인가, 건축허가, 착공신고, 사용승인 등) : 건설주관부서 <개정 2010.12.10.> </span></div><div class="ho level2"><span style="0">5. 결산(취득신고) : 건설주관부서 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="250192">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p250192">
+								<label for="ck250192" title="제6조 (건설인력활용) 선택/해제">
+								<input id="ck250192" type="checkbox" name="boxName" value="250192" style="border:0;" title="제6조 (건설인력활용) 선택/해제" onclick="thisCheckJo('250192');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p250192", "@250186@250192@");
+									thisAddClass("ck250192", "@250186@250192@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=266&SEQ_HISTORY=3865&SEQ_CONTENTS=250192', 'joHistory250192', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(250192);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (건설인력활용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①건설업무를 효율적으로 수행하기 위하여 다음 각 호의 인력을 활용할 수 있다. </span></div><div class="ho level2"><span style="0">1. 제3조 5호의 건설인력 <개정 2000. 2. 1, 2010.12.10.><신설 2019. 8. 26.> </span></div><div class="ho level2"><span style="0">2. <삭제 2019. 8. 26.> </span></div><div class="ho level2"><span style="0">3. <삭제 2019. 8. 26.> </span></div><div class="hang level1"><span style="0">②건설주관부서는 건설기술 진흥법 제39조제2항 및 같은 법 시행령 제55조제1항제3호에 따른 건설공사 사업관리방식 검토기준에 따라 사업특성 및 건설주관부서 역량을 평가하여 건설인력활용 및 사업관리방식을 결정하여야 한다.<신설 2019. 8. 26.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="250193">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p250193">
+								<label for="ck250193" title="제7조 (건설사업추진계획서) 선택/해제">
+								<input id="ck250193" type="checkbox" name="boxName" value="250193" style="border:0;" title="제7조 (건설사업추진계획서) 선택/해제" onclick="thisCheckJo('250193');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p250193", "@250186@250193@");
+									thisAddClass("ck250193", "@250186@250193@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=266&SEQ_HISTORY=3865&SEQ_CONTENTS=250193', 'joHistory250193', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(250193);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (건설사업추진계획서)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①제4조제1항제1호의 건설사업추진계획서는 건설주관부서 또는 수요부서에서 작성하되, 건물유지관리에 필요한 운영계획(소요예산 포함)을 포함하여야 한다.<개정 2019. 8. 26.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="250194">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p250194">
+								<label for="ck250194" title="제8조 선택/해제">
+								<input id="ck250194" type="checkbox" name="boxName" value="250194" style="border:0;" title="제8조 선택/해제" onclick="thisCheckJo('250194');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p250194", "@250186@250194@");
+									thisAddClass("ck250194", "@250186@250194@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=266&SEQ_HISTORY=3865&SEQ_CONTENTS=250194', 'joHistory250194', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(250194);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">삭제<2019. 8. 26.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="10"></a>
+				<a name=""></a>
+				<div id="p250195" class="addenda" align="center">
+				<label for ="ck250195" title="부 칙 선택/해제">
+				<input id="ck250195" type="checkbox" value="250195" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('250195');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="250195">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1997년  7월  12일부터 시행한다. </span></div><div class="none"><span style="0">(폐쇄위원회) 캠퍼스마스타플랜 수립위원회는 이를 폐쇄한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="11"></a>
+				<a name=""></a>
+				<div id="p250196" class="addenda" align="center">
+				<label for ="ck250196" title="부 칙 <2000. 2. 1> 선택/해제">
+				<input id="ck250196" type="checkbox" value="250196" style="border: 0;" title="부 칙 <2000. 2. 1> 선택/해제" onclick="thisCheckJo('250196');"/>
+				</label>
+				<span class="addenda">부 칙 <2000. 2. 1></span></div>
+				<div id="250196">
+                	<div class="none"><span style="0">(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="12"></a>
+				<a name=""></a>
+				<div id="p250197" class="addenda" align="center">
+				<label for ="ck250197" title="부 칙 <2010.12.10> 선택/해제">
+				<input id="ck250197" type="checkbox" value="250197" style="border: 0;" title="부 칙 <2010.12.10> 선택/해제" onclick="thisCheckJo('250197');"/>
+				</label>
+				<span class="addenda">부 칙 <2010.12.10></span></div>
+				<div id="250197">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(다른 원규의 개정)</div><div class="none"><span style="0">원규관리요령 중 일부를 다음과 같이 개정한다. </span></div><div class="none"><span style="0">별표 제9호 </span></div><div class="none"><table cellpadding="0" cellspacing="0"><tbody><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">원규주무부서 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="102"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">규정  /  요령명 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 2px;border-bottom:solid #000000 1px;text-align:center;" width="99"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">지  침  명 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">건  설  팀 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:justify;" width="102"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0"> </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 1px;text-align:justify;" width="99"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">건설사업 운영지침 </span></p></td></tr><tr><td colspan="1" rowspan="1" style="border-left:solid #000000 2px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:center;" width="76"><p class="none level0" level="0" ordinal="" style="text-align:center;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">시  설  팀 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 1px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:justify;" width="102"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">영선공사요령 </span></p><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">전기안전관리규정 </span></p></td><td colspan="1" rowspan="1" style="border-left:solid #000000 1px;border-right:solid #000000 2px;border-top:solid #000000 1px;border-bottom:solid #000000 2px;text-align:justify;" width="99"><p class="none level0" level="0" ordinal="" style="text-align:justify;margin-right:10pt;margin-top:0pt;margin-bottom:0pt;line-height-none-none-none-none:160%;" type="none"><span style="0">대강당 및 노천극장 사용지침 </span></p></td></tr></tbody></table></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="15"></a>
+				<a name=""></a>
+				<div id="p250198" class="addenda" align="center">
+				<label for ="ck250198" title="부 칙 <2011.12.12> 선택/해제">
+				<input id="ck250198" type="checkbox" value="250198" style="border: 0;" title="부 칙 <2011.12.12> 선택/해제" onclick="thisCheckJo('250198');"/>
+				</label>
+				<span class="addenda">부 칙 <2011.12.12></span></div>
+				<div id="250198">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 받은 날로부터 시행한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="17"></a>
+				<a name=""></a>
+				<div id="p250199" class="addenda" align="center">
+				<label for ="ck250199" title="부 칙 <2019. 8. 26.> 선택/해제">
+				<input id="ck250199" type="checkbox" value="250199" style="border: 0;" title="부 칙 <2019. 8. 26.> 선택/해제" onclick="thisCheckJo('250199');"/>
+				</label>
+				<span class="addenda">부 칙 <2019. 8. 26.></span></div>
+				<div id="250199">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="18"></a>
+				<a name=""></a>
+				<div id="p250200" class="addenda" align="center">
+				<label for ="ck250200" title="부 칙 <2021. 1. 11.> 선택/해제">
+				<input id="ck250200" type="checkbox" value="250200" style="border: 0;" title="부 칙 <2021. 1. 11.> 선택/해제" onclick="thisCheckJo('250200');"/>
+				</label>
+				<span class="addenda">부 칙 <2021. 1. 11.></span></div>
+				<div id="250200">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="19"></a>
+				<a name=""></a>
+				<div id="p250201" class="addenda" align="center">
+				<label for ="ck250201" title="부 칙 <2026. 2. 20.> 선택/해제">
+				<input id="ck250201" type="checkbox" value="250201" style="border: 0;" title="부 칙 <2026. 2. 20.> 선택/해제" onclick="thisCheckJo('250201');"/>
+				</label>
+				<span class="addenda">부 칙 <2026. 2. 20.></span></div>
+				<div id="250201">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제1호] 전문위원회의 구성.hwp</span>
+						
+	                		<a href="javascript:fileDown('20122', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2026/3/upload_6391192123994150615_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제2호] 위촉장.hwp</span>
+						
+	                		<a href="javascript:fileDown('20124', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2026/3/upload_6391192123994150615_3.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제3호] 건물 외벽사인 설치기준.hwp</span>
+						
+	                		<a href="javascript:fileDown('20126', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X5','on'); return false;"  id="X5_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X5','off'); return false;" id="X5_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X5" style="display: none;">
+								<td><img src="/lmxdata/attach/2026/3/upload_6391192123994150615_6.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

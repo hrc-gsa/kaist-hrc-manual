@@ -1,0 +1,735 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=217&SEQ_HISTORY=1635&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="1635">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">민간출연기금 등에 의한 교원 임용지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="110893" style="border: 0;" title="원규명 선택" /><center>민간출연기금 등에 의한 교원 임용지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 교무팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="110894">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p110894">
+								<label for="ck110894" title="제1조 (목적) 선택/해제">
+								<input id="ck110894" type="checkbox" name="boxName" value="110894" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('110894');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p110894", "@110893@110894@");
+									thisAddClass("ck110894", "@110893@110894@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=217&SEQ_HISTORY=1635&SEQ_CONTENTS=110894', 'joHistory110894', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(110894);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 과학기술원이 민간기업체 등으로부터 출연받거나 별도로 조성한 교원충원기금을 재원으로 하여 임용되는 전임직 교원(이하 "기금교원"이라 한다) 제도의 운영에 관하여 필요한 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="110895">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p110895">
+								<label for="ck110895" title="제2조 (충원기금의 규모) 선택/해제">
+								<input id="ck110895" type="checkbox" name="boxName" value="110895" style="border:0;" title="제2조 (충원기금의 규모) 선택/해제" onclick="thisCheckJo('110895');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p110895", "@110893@110895@");
+									thisAddClass("ck110895", "@110893@110895@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=217&SEQ_HISTORY=1635&SEQ_CONTENTS=110895', 'joHistory110895', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(110895);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (충원기금의 규모)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">기금교원의 충원을 위한 기금규모는 1인당 10억원으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="110896">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p110896">
+								<label for="ck110896" title="제3조 (충원인원 결정절차) 선택/해제">
+								<input id="ck110896" type="checkbox" name="boxName" value="110896" style="border:0;" title="제3조 (충원인원 결정절차) 선택/해제" onclick="thisCheckJo('110896');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p110896", "@110893@110896@");
+									thisAddClass("ck110896", "@110893@110896@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=217&SEQ_HISTORY=1635&SEQ_CONTENTS=110896', 'joHistory110896', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(110896);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (충원인원 결정절차)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">교원충원기금을 확보한 학과 또는 단과대학에서 해당 단과대학장을 경유하여 기금교원의 충원 요구가 있을 경우에 총장은 기금 규모, 해당 분야 발전 및 인력수급 전망, 기존 교원수 등을 고려하여 정책ㆍ운영위원회 등 관계위원회의 심의를 거쳐 충원인원(T/O)을 결정한다. <개정 2003. 7.25, 2013.11.22> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="110897">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p110897">
+								<label for="ck110897" title="제4조 (임용방법) 선택/해제">
+								<input id="ck110897" type="checkbox" name="boxName" value="110897" style="border:0;" title="제4조 (임용방법) 선택/해제" onclick="thisCheckJo('110897');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p110897", "@110893@110897@");
+									thisAddClass("ck110897", "@110893@110897@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=217&SEQ_HISTORY=1635&SEQ_CONTENTS=110897', 'joHistory110897', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(110897);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (임용방법)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">기금교원은 본 예산에 의한 전임직 신규교원 초빙공고에 포함하여 신문공고 등을 통한 공개경쟁방식에 의하여 임용함을 원칙으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="110898">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p110898">
+								<label for="ck110898" title="제5조 (임용가능시기) 선택/해제">
+								<input id="ck110898" type="checkbox" name="boxName" value="110898" style="border:0;" title="제5조 (임용가능시기) 선택/해제" onclick="thisCheckJo('110898');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p110898", "@110893@110898@");
+									thisAddClass("ck110898", "@110893@110898@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=217&SEQ_HISTORY=1635&SEQ_CONTENTS=110898', 'joHistory110898', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(110898);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (임용가능시기)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">기금교원은 충원기금 적립후 최소 1년이 경과하고 과실금 사용이 가능한 시점부터 임용할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="110899">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p110899">
+								<label for="ck110899" title="제6조 (인사 및 급여기준 적용) 선택/해제">
+								<input id="ck110899" type="checkbox" name="boxName" value="110899" style="border:0;" title="제6조 (인사 및 급여기준 적용) 선택/해제" onclick="thisCheckJo('110899');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p110899", "@110893@110899@");
+									thisAddClass("ck110899", "@110893@110899@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=217&SEQ_HISTORY=1635&SEQ_CONTENTS=110899', 'joHistory110899', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(110899);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (인사 및 급여기준 적용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">신규임용, 승진, 재계약, 승급, 복무, 처우 등 제반 인사 및 급여기준은 본 예산에 의한 전임직 교원과 동일하게 적용한다. <개정 1998.12.10> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="110900">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p110900">
+								<label for="ck110900" title="제7조 (활용재원) 선택/해제">
+								<input id="ck110900" type="checkbox" name="boxName" value="110900" style="border:0;" title="제7조 (활용재원) 선택/해제" onclick="thisCheckJo('110900');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p110900", "@110893@110900@");
+									thisAddClass("ck110900", "@110893@110900@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=217&SEQ_HISTORY=1635&SEQ_CONTENTS=110900', 'joHistory110900', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(110900);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (활용재원)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①기금교원에 대한 각종 처우시 활용재원은 교원충원기금 과실금으로 한다. </span></div><div class="hang level1"><span style="0">②기금교원으로 임용된 뒤 이자율 변동, 인건비 상승 등으로 인하여 소요경비가 해당 기금의 과실금을 초과하게 되는 경우 활용 학과 또는 단과대학에서는 교원충원기금의 추가확보 등을 통하여 그 초과비용을 충당하여야 한다. <개정 1998.12.10., 2013.11.22> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="110901">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p110901">
+								<label for="ck110901" title="제8조 (기금출연기관과의 관계) 선택/해제">
+								<input id="ck110901" type="checkbox" name="boxName" value="110901" style="border:0;" title="제8조 (기금출연기관과의 관계) 선택/해제" onclick="thisCheckJo('110901');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p110901", "@110893@110901@");
+									thisAddClass("ck110901", "@110893@110901@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=217&SEQ_HISTORY=1635&SEQ_CONTENTS=110901', 'joHistory110901', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(110901);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (기금출연기관과의 관계)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">과학기술원은 기금교원의 임용 및 연구활동분야 등에 관하여 필요한 경우 기금출연기관과 협의할 수는 있으나 이에 구속되지 않는다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="110902">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p110902">
+								<label for="ck110902" title="제9조 (기타) 선택/해제">
+								<input id="ck110902" type="checkbox" name="boxName" value="110902" style="border:0;" title="제9조 (기타) 선택/해제" onclick="thisCheckJo('110902');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p110902", "@110893@110902@");
+									thisAddClass("ck110902", "@110893@110902@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=217&SEQ_HISTORY=1635&SEQ_CONTENTS=110902', 'joHistory110902', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(110902);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (기타)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침에 정하지 아니한 기금교원제도 운영에 관하여 필요한 사항은 과학기술원의 관계규정에 의하여 총장이 따로 정한다. <개정 1998.12.10, 2003. 7.25> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="10"></a>
+				<a name=""></a>
+				<div id="p110903" class="addenda" align="center">
+				<label for ="ck110903" title="부 칙 선택/해제">
+				<input id="ck110903" type="checkbox" value="110903" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('110903');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="110903">
+                	<div class="hang"><span style="0">①(시행일) 이 지침은 1998년 9월 1일부터 시행한다. </span></div><div class="hang"><span style="0">②(폐기기준) 이 지침 시행일로부터 "민간출연기금 등에 의한 교원 충원계획"은 이를 폐기한다. </span></div><div class="hang"><span style="0">③(경과조치) </span></div><div class="none"><span style="0">이 지침 제2조(충원기금의 규모)의 규정에도 불구하고 2000년 8월 31일까지는 기금교원의 충원을 위한 기금규모는 1인당 7억 5천만원으로 한다. </span></div><div class="none"><span style="0">이 지침 시행전에 "민간출연기금 등에 의한 교원충원계획"에 의하여 임용된 교원에 대하여는 종전 기준(교원충원기금 5억원/1인당 등)을 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="11"></a>
+				<a name=""></a>
+				<div id="p110904" class="addenda" align="center">
+				<label for ="ck110904" title="부 칙 선택/해제">
+				<input id="ck110904" type="checkbox" value="110904" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('110904');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="110904">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1998년 12월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="12"></a>
+				<a name=""></a>
+				<div id="p110905" class="addenda" align="center">
+				<label for ="ck110905" title="부 칙 <2003. 7.25> 선택/해제">
+				<input id="ck110905" type="checkbox" value="110905" style="border: 0;" title="부 칙 <2003. 7.25> 선택/해제" onclick="thisCheckJo('110905');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7.25></span></div>
+				<div id="110905">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="13"></a>
+				<a name=""></a>
+				<div id="p110906" class="addenda" align="center">
+				<label for ="ck110906" title="    부  칙 <2013.11.22> (교원인사위원회 규정) 선택/해제">
+				<input id="ck110906" type="checkbox" value="110906" style="border: 0;" title="    부  칙 <2013.11.22> (교원인사위원회 규정) 선택/해제" onclick="thisCheckJo('110906');"/>
+				</label>
+				<span class="addenda">    부  칙 <2013.11.22> (교원인사위원회 규정)</span></div>
+				<div id="110906">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">이 지침 시행 이전에 처리된 사항은 이 지침에 의한 것으로 본다. </span></div></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

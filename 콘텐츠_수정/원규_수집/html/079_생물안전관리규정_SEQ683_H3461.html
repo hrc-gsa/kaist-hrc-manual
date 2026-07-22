@@ -1,0 +1,1404 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=683&SEQ_HISTORY=3461&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3461">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">생물안전관리규정</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="204791" style="border: 0;" title="원규명 선택" /><center>생물안전관리규정</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 연구정책전략팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="204792" style="border: 0;" title="연혁 선택" />제정   2021. 9. 6.
+						</label>
+					</div>
+					<div class="history" style="display:none;">제정   2021. 9. 6.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="204793" style="border: 0;" title="연혁 선택" />개정  2022. 12. 2.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2022. 12. 2.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="1" name="1"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p204794">
+						<label for ="ck204794" title="제1장 총  칙 선택/해제">
+						<input id="ck204794" type="checkbox" value="204794" style="border: 0;" title="제1장 총  칙 선택/해제" onclick="thisCheckJo('204794');"/>
+						</label>
+					제1장 총  칙</div>			
+					<script type="text/javascript">
+						thisAddDapth("p204794", "@204791@204794@@");
+						thisAddClass("ck204794", "@204791@204794@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="204795">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204795">
+								<label for="ck204795" title="제1조(목적) 선택/해제">
+								<input id="ck204795" type="checkbox" name="boxName" value="204795" style="border:0;" title="제1조(목적) 선택/해제" onclick="thisCheckJo('204795');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204795", "@204791@204794@204795@");
+									thisAddClass("ck204795", "@204791@204794@204795@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=683&SEQ_HISTORY=3461&SEQ_CONTENTS=204795', 'joHistory204795', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204795);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조(목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정은 「유전자변형생물체(LMO)의 국가간 이동 등에 관한 법률(이하 ‘유전자변형생물체법'이라 한다)」, 「감염병의 예방 및 관리에 관한 법률」(이하 "감염병예방법"이라 한다.), 「화학무기·생물무기의 금지와 특정화학물질·생물작용제 등의 제조·수출입 규제 등에 관한 법률」(이하 "생화학무기법"이라 한다.), 「유전자변형생물체의 국가간 이동 등에 관한 통합고시」(이하"통합고시"라 한다.), 유전자재조합실험지침 등에 따라 한국과학기술원(이하"과학기술원"라 한다.) 생물안전위원회의 구성·운영 및 과학기술원 내 유전자변형생물체의 취급, 연구시설의 설치·운영 등 생물안전에 필요한 사항을 정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="204796">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204796">
+								<label for="ck204796" title="제2조(적용범위) 선택/해제">
+								<input id="ck204796" type="checkbox" name="boxName" value="204796" style="border:0;" title="제2조(적용범위) 선택/해제" onclick="thisCheckJo('204796');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204796", "@204791@204794@204796@");
+									thisAddClass("ck204796", "@204791@204794@204796@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=683&SEQ_HISTORY=3461&SEQ_CONTENTS=204796', 'joHistory204796', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204796);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조(적용범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①생물안전에 관한 제반 사항 및 위원회의 운영에 관하여 법령에 특별한 규정이 있는 경우를 제외하고는 이 규정이 정하는 바에 의한다. </span></div><div class="hang level1"><span style="0">② 이 규정은 과학기술원 내 모든 생물 관련 연구시설(실)과 연구활동 종사자의 생물안전 관리에 대하여 적용한다. </span></div><div class="hang level1"><span style="0">③ 이 규정의 세부사항은 「<a href="javascript:golink('3', '301', '','', '');">생물안전관리지침</a>」 등에서 별도로 정할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="204797">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204797">
+								<label for="ck204797" title="제3조(용어의 정의) 선택/해제">
+								<input id="ck204797" type="checkbox" name="boxName" value="204797" style="border:0;" title="제3조(용어의 정의) 선택/해제" onclick="thisCheckJo('204797');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204797", "@204791@204794@204797@");
+									thisAddClass("ck204797", "@204791@204794@204797@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=683&SEQ_HISTORY=3461&SEQ_CONTENTS=204797', 'joHistory204797', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204797);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조(용어의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정에서 사용하는 용어는 다음 각 호와 같이 정의한다. </span></div><div class="ho level2"><span style="0">1. "생물안전"이란 잠재적으로 인체 위해 가능성이 있는 생물체 또는 생물재해로부터 실험자 및 국민의 건강을 보호하기 위한 지식과 기술, 그리고 장비 및 시설을 적절히 사용하도록 하는 조치를 말한다. </span></div><div class="ho level2"><span style="0">2. "생물체"란 유전물질을 전달 또는 복제할 수 있는 생물학적 존재(생식능력이 없는 생물체, 바이러스 및 바이로이드를 포함한다)를 말한다. </span></div><div class="ho level2"><span style="0">3. "유전자변형생물체(living modified organism, LMO)"라 함은 유전자변형생물체법 제2조 제2호에 정의된 바와 같이 다음 각 목의 현대생명공학기술을 이용하여 새롭게 조합된 유전물질을 포함하고 있는 생물체를 말한다. </span></div><div class="mok level3"><span style="0">가. 인위적으로 유전자를 재조합하거나 유전자를 구성하는 핵산을 세포 또는 세포내 소기관으로 직접 주입하는 기술 </span></div><div class="mok level3"><span style="0">나. 분류학에 의한 과(科)의 범위를 넘는 세포융합기술 </span></div><div class="ho level2"><span style="0">4. "유전자재조합분자"란 어떤 세포 내에서 복제 가능한 DNA(벡터)와 이종의 DNA를 효소 등을 이용하여 시험관 안에서 결합시켜 제작한 DNA를 말한다. </span></div><div class="ho level2"><span style="0">5. "유전자재조합실험"이란 유전자재조합분자를 세포에 도입하여 이종의 DNA를 복제하는 실험과 유전자재조합분자가 도입된 세포를 이용하는 실험, 또는 벡터를 이용하지 않으면서 이종의 DNA를 직접 세포에 주입하여 복제하는 실험을 말한다. </span></div><div class="ho level2"><span style="0">6. "연구시설"이라 함은 생물체 또는 유전자변형생물체 개발과 실험을 위하여 생물체 또는 유전자변형생물체가 인체 및 외부환경에 미칠 수 있는 영향을 효과적으로 제어·조절할 수 있도록 마련된 시설, 장치 또는 여타 물리적 구조물을 말하며 신고 또는 승인 신청 시의 신청 단위가 된다. </span></div><div class="ho level2"><span style="0">7. "시험·연구용 유전자변형생물체"라 함은 시험·연구용으로 사용하기 위하여 연구시설에 이용되는 유전자변형생물체를 말한다. </span></div><div class="ho level2"><span style="0">8. "고위험병원체"라 함은 생물테러의 목적으로 이용되거나 사고 등에 의하여 외부에 유출될 경우 국민 건강에 심각한 위험을 초래할 수 있는 감염병병원체를 말하며, 고위험병원체의 종류는 감염병예방법 시행규칙에서 정하는 바에 따른다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="5" name="5"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p204798">
+						<label for ="ck204798" title="제2장 생물안전위원회의 구성 및 운영 선택/해제">
+						<input id="ck204798" type="checkbox" value="204798" style="border: 0;" title="제2장 생물안전위원회의 구성 및 운영 선택/해제" onclick="thisCheckJo('204798');"/>
+						</label>
+					제2장 생물안전위원회의 구성 및 운영</div>			
+					<script type="text/javascript">
+						thisAddDapth("p204798", "@204791@204798@@");
+						thisAddClass("ck204798", "@204791@204798@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="204799">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204799">
+								<label for="ck204799" title="제4조(생물안전위원회의 구성) 선택/해제">
+								<input id="ck204799" type="checkbox" name="boxName" value="204799" style="border:0;" title="제4조(생물안전위원회의 구성) 선택/해제" onclick="thisCheckJo('204799');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204799", "@204791@204798@204799@");
+									thisAddClass("ck204799", "@204791@204798@204799@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=683&SEQ_HISTORY=3461&SEQ_CONTENTS=204799', 'joHistory204799', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204799);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조(생물안전위원회의 구성)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 총장은 과학기술원에서 수행되는 유전자재조합실험의 안전성과 효율성을 확보함과 동시에 감염성 물질 및 기타 생물학적인 위해를 끼칠 수 있는 물질의 적절한 관리 및 감독을 하기 위한 검토ㆍ심의ㆍ자문기구인 생물안전위원회(이하 "위원회"라 한다)를 구성 및 운영한다. </span></div><div class="hang level1"><span style="0">② 위원회는 위원장을 포함한 5인 이상 15인 이하의 위원으로 구성한다. </span></div><div class="hang level1"><span style="0">③ 위원은 총장이 임명하되 다음 각 호에 해당하는 자를 반드시 각 1인 이상 포함하여야 한다. </span></div><div class="ho level2"><span style="0">1. 생명과학 분야를 전공한 교원 </span></div><div class="ho level2"><span style="0">2. 의사 면허가 있는 교원 </span></div><div class="ho level2"><span style="0">3. 생명과학 분야를 전공한 자로 본교와 이해관계가 없는 외부인사 </span></div><div class="hang level1"><span style="0">④ 위원장은 위원 중에서 호선한다. </span></div><div class="hang level1"><span style="0">⑤ 위원은 심의대상과 본인이 이해관계로 관련되어있는 심의에 참여하여서는 아니 된다. </span></div><div class="hang level1"><span style="0">⑥ 위원은 그 직무를 수행함에 있어 알게 된 비밀을 누설하거나 도용하여서는 아니 된다. </span></div><div class="hang level1"><span style="0">⑦ 위원회 산하에 소위원회를 구성할 수 있으며 그 운영에 관하여 필요한 사항은 총장이 따로 정한다. </span></div><div class="hang level1"><span style="0">⑧ 위원의 임기는 2년으로 하되 연임할 수 있으며, 위원의 사임이나 기타의 사유로 결원이 생긴 때에 임명된 보궐위원의 임기는 전임자의 잔임 기간으로 한다. </span></div><div class="hang level1"><span style="0">⑨ 위원회의 사무를 처리하기 위하여 간사를 임명한다. </span></div><div class="hang level1"><span style="0">⑩ 위원회 운영 및 기능 수행에 관련된 위원, 간사, 관계자 등에게는 예산의 범위 내에서 수당과 경비를 지급할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="204800">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204800">
+								<label for="ck204800" title="제5조(위원회의 기능) 선택/해제">
+								<input id="ck204800" type="checkbox" name="boxName" value="204800" style="border:0;" title="제5조(위원회의 기능) 선택/해제" onclick="thisCheckJo('204800');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204800", "@204791@204798@204800@");
+									thisAddClass("ck204800", "@204791@204798@204800@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=683&SEQ_HISTORY=3461&SEQ_CONTENTS=204800', 'joHistory204800', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204800);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조(위원회의 기능)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">위원회는 다음 각 호의 기능을 수행한다. </span></div><div class="ho level2"><span style="0">1. 유전자재조합실험 및 기타 생물학적 위해가 우려되는 모든 연구, 실험, 조사 및 교육계획에 대한 위해성ㆍ과학적 타당성 검토ㆍ심의 및 승인에 관한 사항 </span></div><div class="ho level2"><span style="0">2. 과학기술원내 <a href="javascript:golink('3', '683', '','', '');">생물안전관리규정</a> 및 <a href="javascript:golink('3', '301', '','', '');">생물안전관리지침</a>의 제ㆍ개정에 관한 사항 </span></div><div class="ho level2"><span style="0">3. 연구시설의 설치ㆍ운영에 대한 관리 및 감독 </span></div><div class="ho level2"><span style="0">4. 유전자재조합실험 및 기타 생물학적 위해가 우려되는 모든 실험에 대한 관리 및 감독 </span></div><div class="ho level2"><span style="0">5. 생물안전 교육·훈련 및 건강관리에 관한 사항 </span></div><div class="ho level2"><span style="0">6. 기타 법령에 근거가 있거나 생물안전을 확보하기 위하여 총장 또는 위원장이 회부한 사항 </span></div><div class="ho level2"><span style="0">7. 고위험병원체 실험에 대한 위해성평가 심사 및 승인에 관한 사항 <신설 2022. 12. 2.> </span></div><div class="ho level2"><span style="0">8. 고위험병원체를 불활성화하여 이용하려는 경우에 관한 사항 심의 <신설 2022. 12. 2.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="204801">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204801">
+								<label for="ck204801" title="제6조(위원회의 운영) 선택/해제">
+								<input id="ck204801" type="checkbox" name="boxName" value="204801" style="border:0;" title="제6조(위원회의 운영) 선택/해제" onclick="thisCheckJo('204801');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204801", "@204791@204798@204801@");
+									thisAddClass("ck204801", "@204791@204798@204801@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=683&SEQ_HISTORY=3461&SEQ_CONTENTS=204801', 'joHistory204801', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204801);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조(위원회의 운영)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 위원회는 위원장이 필요하다고 인정할 때 또는 총장이나 재적위원 3분의 1 이상의 소집요구가 있을 때 개최한다. </span></div><div class="hang level1"><span style="0">② 위원회 회의는 재적위원 과반수의 출석과 출석위원 과반수의 찬성으로 결정한다. 단, 가부동수인 경우에는 위원장이 결정한다. </span></div><div class="hang level1"><span style="0">③ 위원장은 심의안건이 경미하다고 인정할 때에는 서면으로 의결할 수 있다. 다만, 서면결의 결과는 차기 위원회에 보고하여야 한다. </span></div><div class="hang level1"><span style="0">④ 위원회는 업무수행을 위하여 필요한 경우에는 관계 전문가를 회의에 출석하게 하여 의견을 들을 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="9" name="9"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p204802">
+						<label for ="ck204802" title="제3장 역할 및 의무 선택/해제">
+						<input id="ck204802" type="checkbox" value="204802" style="border: 0;" title="제3장 역할 및 의무 선택/해제" onclick="thisCheckJo('204802');"/>
+						</label>
+					제3장 역할 및 의무</div>			
+					<script type="text/javascript">
+						thisAddDapth("p204802", "@204791@204802@@");
+						thisAddClass("ck204802", "@204791@204802@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="204803">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204803">
+								<label for="ck204803" title="제7조(위원장) 선택/해제">
+								<input id="ck204803" type="checkbox" name="boxName" value="204803" style="border:0;" title="제7조(위원장) 선택/해제" onclick="thisCheckJo('204803');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204803", "@204791@204802@204803@");
+									thisAddClass("ck204803", "@204791@204802@204803@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=683&SEQ_HISTORY=3461&SEQ_CONTENTS=204803', 'joHistory204803', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204803);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조(위원장)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 위원장은 위원회를 대표하고, 위원회 업무를 통할한다. </span></div><div class="hang level1"><span style="0">② 위원장이 부득이한 사유로 직무를 수행할 수 없는 경우에는 위원장이 지명하는 위원 또는 연장자 순으로 그 직무를 대행한다. </span></div><div class="hang level1"><span style="0">③ 위원장은 연구자가 위원회의 위원에게 영향을 미치지 못하도록 하며 연구자가 자신의 연구에 관한 위원회 의사결정과정에 관여하지 못하도록 조치하여야 한다. 다만, 필요시에는 해당 연구자로 하여금 위원회에 소명자료 제출이나 출석을 요구하여 진술의견을 참조할 수 있다. </span></div><div class="hang level1"><span style="0">④ 위원장은 기 승인된 연구계획이더라도 과학기술원 구성원의 안전 및 환경에 심각한 위해를 끼친다고 판단될 경우 위원회의 의결을 거쳐 승인을 취소할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="204804">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204804">
+								<label for="ck204804" title="제8조(생물안전관리책임자) 선택/해제">
+								<input id="ck204804" type="checkbox" name="boxName" value="204804" style="border:0;" title="제8조(생물안전관리책임자) 선택/해제" onclick="thisCheckJo('204804');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204804", "@204791@204802@204804@");
+									thisAddClass("ck204804", "@204791@204802@204804@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=683&SEQ_HISTORY=3461&SEQ_CONTENTS=204804', 'joHistory204804', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204804);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조(생물안전관리책임자)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 총장은 통합고시에서 정한 기준에 충족하는 과학기술원 구성원 중에서 과학기술원내 생물안전과 관련된 시설의 운영 및 관리를 담당할 생물안전관리책임자를 임명한다. </span></div><div class="hang level1"><span style="0">② 생물안전관리책임자는 다음 각 호의 사항을 수행한다. </span></div><div class="ho level2"><span style="0">1. 과학기술원 내 생물안전 준수사항 이행 감독에 관한 사항 </span></div><div class="ho level2"><span style="0">2. 과학기술원 내 생물안전 교육·훈련 이행에 관한 사항 </span></div><div class="ho level2"><span style="0">3. 연구(실)시설 생물안전 사고의 처리에 관한 사항 </span></div><div class="ho level2"><span style="0">4. 생물안전에 관한 국내·외 정보수집 및 제공에 관한 사항 </span></div><div class="ho level2"><span style="0">5. 기타 과학기술원내 생물안전 확보에 관한 사항 </span></div><div class="hang level1"><span style="0">③ 총장은 특정 대학, 연구시설 등을 전담할 수 있는 생물안전관리책임자를 추가로 임명할 수 있다. 단, 추가로 임명된 생물안전관리책임자의 수행 범위는 한정할 수 있다. </span></div><div class="hang level1"><span style="0">④ 생물안전관리책임자는 통합고시에 정한 기준에 따라 년1회 이상 교육·훈련을 받아야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="204805">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204805">
+								<label for="ck204805" title="제9조(의료관리자) 선택/해제">
+								<input id="ck204805" type="checkbox" name="boxName" value="204805" style="border:0;" title="제9조(의료관리자) 선택/해제" onclick="thisCheckJo('204805');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204805", "@204791@204802@204805@");
+									thisAddClass("ck204805", "@204791@204802@204805@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=683&SEQ_HISTORY=3461&SEQ_CONTENTS=204805', 'joHistory204805', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204805);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조(의료관리자)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 총장은 의사면허를 가진 위원 중에서 교내 생물안전과 관련된 의료에 대한 자문 및 생물안전사고 발생시 응급 조치를 수행할 의료관리자를 임명한다. </span></div><div class="hang level1"><span style="0">② 의료관리자는 다음 각 호의 사항을 수행한다. </span></div><div class="ho level2"><span style="0">1. 생물안전에 관련한 의료자문에 관한 사항 </span></div><div class="ho level2"><span style="0">2. 과학기술원내 생물안전 사고에 대한 응급처치 및 자문에 관한 사항 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="204806">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204806">
+								<label for="ck204806" title="제10조(생물안전관리자) 선택/해제">
+								<input id="ck204806" type="checkbox" name="boxName" value="204806" style="border:0;" title="제10조(생물안전관리자) 선택/해제" onclick="thisCheckJo('204806');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204806", "@204791@204802@204806@");
+									thisAddClass("ck204806", "@204791@204802@204806@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=683&SEQ_HISTORY=3461&SEQ_CONTENTS=204806', 'joHistory204806', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204806);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조(생물안전관리자)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 총장은 생물안전관리책임자를 보좌하는 생물안전관리자를 안전 관련 담당부서의 직원으로 임명할 수 있다. </span></div><div class="hang level1"><span style="0">② 생물안전관리자는 통합고시에 정한 기준을 충족해야 한다. </span></div><div class="hang level1"><span style="0">③ 생물안전관리자는 다음 각 호의 사항을 수행한다. </span></div><div class="ho level2"><span style="0">1. 과학기술원 내 생물안전 준수사항 이행 감독에 관한 사항 </span></div><div class="ho level2"><span style="0">2. 과학기술원 내 생물안전 교육·훈련 이행에 관한 사항 </span></div><div class="ho level2"><span style="0">3. 연구(실)시설 생물안전 사고의 처리에 관한 사항 </span></div><div class="ho level2"><span style="0">4. 생물안전에 관한 국내·외 정보수집 및 제공에 관한 사항 </span></div><div class="ho level2"><span style="0">5. 기타 과학기술원내 생물안전 확보에 관한 사항 </span></div><div class="hang level1"><span style="0">④ 총장은 특정 대학, 연구시설 등을 전담할 수 있는 생물안전관리자를 추가로 임명할 수 있다. 단, 추가로 임명된 생물안전관리자의 수행 범위는 한정할 수 있다. </span></div><div class="hang level1"><span style="0">⑤ 생물안전관리자는 통합고시에 정한 기준에 따라 년1회 이상 교육·훈련을 받아야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="204807">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204807">
+								<label for="ck204807" title="제11조(고위험병원체 전담관리자) 선택/해제">
+								<input id="ck204807" type="checkbox" name="boxName" value="204807" style="border:0;" title="제11조(고위험병원체 전담관리자) 선택/해제" onclick="thisCheckJo('204807');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204807", "@204791@204802@204807@");
+									thisAddClass("ck204807", "@204791@204802@204807@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=683&SEQ_HISTORY=3461&SEQ_CONTENTS=204807', 'joHistory204807', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204807);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조(고위험병원체 전담관리자)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 총장은 과학기술원내 고위험병원체의 취급이 필요한 경우 감염병예방법 시행규칙에서 정한 기준을 충족하는 고위험병원체 전담관리자를 임명할 수 있다. </span></div><div class="hang level1"><span style="0">② 고위험병원체 전담관리자는 다음 각 호의 사항을 수행한다. </span></div><div class="ho level2"><span style="0">1. 고위험병원체 안전관리 준수사항 이행 감독에 관한 사항 </span></div><div class="ho level2"><span style="0">2. 고위험병원체 사고조사 및 보고에 관한 사항 </span></div><div class="ho level2"><span style="0">3. 고위험병원체 법률 이행에 관한 사항 </span></div><div class="ho level2"><span style="0">4. 기타 고위험병원체 안전 확보에 관한 사항 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="204808">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204808">
+								<label for="ck204808" title="제12조(시험·연구책임자) 선택/해제">
+								<input id="ck204808" type="checkbox" name="boxName" value="204808" style="border:0;" title="제12조(시험·연구책임자) 선택/해제" onclick="thisCheckJo('204808');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204808", "@204791@204802@204808@");
+									thisAddClass("ck204808", "@204791@204802@204808@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=683&SEQ_HISTORY=3461&SEQ_CONTENTS=204808', 'joHistory204808', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204808);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조(시험·연구책임자)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 시험·연구책임자는 <a href="javascript:golink('3', '683', '','', '');">생물안전관리 규정</a> 및 지침을 숙지하고 생물안전사고의 발생을 방지하기 위한 관련 지식 및 기술을 갖추어야 하며 연구시설 내에서 다음 각 사항들을 수행한다. </span></div><div class="ho level2"><span style="0">1. 해당 생물실험의 위해성 평가 </span></div><div class="ho level2"><span style="0">2. 해당 생물실험의 관리·감독 </span></div><div class="ho level2"><span style="0">3. 시험·연구종사자에 대한 생물안전 교육·훈련 </span></div><div class="ho level2"><span style="0">4. 실험생물체 등의 취급관리에 관한 사항의 준수 </span></div><div class="ho level2"><span style="0">5. 실험생물체 등의 사용·폐기 등 관리에 대한 책임 </span></div><div class="ho level2"><span style="0">6. 생물안전사고 처리 및 보고, 사고보고서 작성 </span></div><div class="ho level2"><span style="0">7. 기타 해당 생물실험의 생물안전 확보에 관한 사항 </span></div><div class="hang level1"><span style="0">② 시험·연구책임자는 통합고시에 따라 년 2시간 이상 LMO 생물안전교육을 받아야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="204809">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204809">
+								<label for="ck204809" title="제13조(연구활동종사자) 선택/해제">
+								<input id="ck204809" type="checkbox" name="boxName" value="204809" style="border:0;" title="제13조(연구활동종사자) 선택/해제" onclick="thisCheckJo('204809');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204809", "@204791@204802@204809@");
+									thisAddClass("ck204809", "@204791@204802@204809@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=683&SEQ_HISTORY=3461&SEQ_CONTENTS=204809', 'joHistory204809', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204809);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조(연구활동종사자)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 연구활동종사자는 시험·연구책임자를 보좌하며 다음 각 호의 사항을 수행한다. </span></div><div class="ho level2"><span style="0">1. <a href="javascript:golink('3', '683', '','', '');">생물안전관리규정</a> 준수 </span></div><div class="ho level2"><span style="0">2. 자기 건강에 이상을 느낀 경우, 또는 중증 혹은 장기간의 병에 걸린 경우 시험·연구책임자 또는 총장에게 보고 </span></div><div class="ho level2"><span style="0">3. 실험실 안전 수칙 및 사고 발생 시 대처요령 등 준수 </span></div><div class="ho level2"><span style="0">4. 실험실안전 및 생물안전이 환경에 영향을 미칠 우려가 있을 경우 즉시 보고 및 조치 강구 </span></div><div class="ho level2"><span style="0">5. 사고나 상해 발생 시 즉시 보고 </span></div><div class="ho level2"><span style="0">6. 기타 해당 유전자재조합실험의 위해성에 따른 생물안전 준수사항의 이행 </span></div><div class="hang level1"><span style="0">② 연구활동종사자는 통합고시에 따라 년 2시간 이상 LMO 생물안전교육을 받아야 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="17" name="17"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p204810">
+						<label for ="ck204810" title="제4장 연구시설의 생물안전관리 선택/해제">
+						<input id="ck204810" type="checkbox" value="204810" style="border: 0;" title="제4장 연구시설의 생물안전관리 선택/해제" onclick="thisCheckJo('204810');"/>
+						</label>
+					제4장 연구시설의 생물안전관리</div>			
+					<script type="text/javascript">
+						thisAddDapth("p204810", "@204791@204810@@");
+						thisAddClass("ck204810", "@204791@204810@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000018" name="000018"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="204811">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204811">
+								<label for="ck204811" title="제14조(생물체의 위험군 분류) 선택/해제">
+								<input id="ck204811" type="checkbox" name="boxName" value="204811" style="border:0;" title="제14조(생물체의 위험군 분류) 선택/해제" onclick="thisCheckJo('204811');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204811", "@204791@204810@204811@");
+									thisAddClass("ck204811", "@204791@204810@204811@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=683&SEQ_HISTORY=3461&SEQ_CONTENTS=204811', 'joHistory204811', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204811);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조(생물체의 위험군 분류)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 생물체의 생물안전관리등급은 유전자재조합실험지침과 같이 인체에 미치는 위해 정도에 따라 다음의 4가지 위험군으로 분류하며, 위험군별 해당 생물체 목록은 유전자재조합실험지침을 따른다. </span></div><div class="ho level2"><span style="0">1. 제1위험군 : 건강한 성인에게는 질병을 일으키지 않는 것으로 알려진 생물체 </span></div><div class="ho level2"><span style="0">2. 제2위험군 : 사람에게 감염되었을 경우 증세가 심각하지 않고 예방 또는 치료가 비교적 용이한 질병을 일으킬 수 있는 생물체 </span></div><div class="ho level2"><span style="0">3. 제3위험군 : 사람에게 감염되었을 경우 증세가 심각하거나 치명적일 수도 있으나 예방 또는 치료가 가능한 질병을 일으킬 수 있는 생물체 </span></div><div class="ho level2"><span style="0">4. 제4위험군 : 사람에게 감염되었을 경우 증세가 매우 심각하거나 치명적이며 예방 또는 치료가 어려운 질병을 일으킬 수 있는 생물체 </span></div><div class="hang level1"><span style="0">② 필요한 경우 미생물의 특수성을 감안하여 위원회의 심의를 거쳐 시설 등급을 달리 분류할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000019" name="000019"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="204812">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204812">
+								<label for="ck204812" title="제15조(연구시설의 설치·운영 신고, 허가신청, 변경 등) 선택/해제">
+								<input id="ck204812" type="checkbox" name="boxName" value="204812" style="border:0;" title="제15조(연구시설의 설치·운영 신고, 허가신청, 변경 등) 선택/해제" onclick="thisCheckJo('204812');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204812", "@204791@204810@204812@");
+									thisAddClass("ck204812", "@204791@204810@204812@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=683&SEQ_HISTORY=3461&SEQ_CONTENTS=204812', 'joHistory204812', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204812);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조(연구시설의 설치·운영 신고, 허가신청, 변경 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 과학기술원에서 유전자변형생물체를 개발하거나 이를 이용하는 실험을 실시하는 연구시설을 설치·운영하려는 자는 연구시설의 안전관리등급 따라 중앙행정기관에 신고하거나 허가신청을 하여야 한다. </span></div><div class="hang level1"><span style="0">② 연구시설의 설치·운영 신고, 허가신청, 변경 등의 세부기준 및 절차는 따로 지침으로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000020" name="000020"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="204813">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204813">
+								<label for="ck204813" title="제16조(연구시설의 운영 생물안전 심의 및 평가) 선택/해제">
+								<input id="ck204813" type="checkbox" name="boxName" value="204813" style="border:0;" title="제16조(연구시설의 운영 생물안전 심의 및 평가) 선택/해제" onclick="thisCheckJo('204813');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204813", "@204791@204810@204813@");
+									thisAddClass("ck204813", "@204791@204810@204813@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=683&SEQ_HISTORY=3461&SEQ_CONTENTS=204813', 'joHistory204813', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204813);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조(연구시설의 운영 생물안전 심의 및 평가)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">위원회는 과학기술원에서 감염성 물질 및 기타 생물학적인 위해를 끼칠 수 있는 물질의 적절한 관리 및 감독을 하기 위하여 연구시설의 운영에 대한 평가를 하며, 평가 시행에 대한 세부 사항은 별도로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000021" name="000021"></a>
+				<a id="c017000000" name="c017000000"></a>
+				<div class="JO" id="204814">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204814">
+								<label for="ck204814" title="제17조(개발·실험 관련 신고, 승인신청 등) 선택/해제">
+								<input id="ck204814" type="checkbox" name="boxName" value="204814" style="border:0;" title="제17조(개발·실험 관련 신고, 승인신청 등) 선택/해제" onclick="thisCheckJo('204814');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204814", "@204791@204810@204814@");
+									thisAddClass("ck204814", "@204791@204810@204814@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=683&SEQ_HISTORY=3461&SEQ_CONTENTS=204814', 'joHistory204814', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204814);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제17조(개발·실험 관련 신고, 승인신청 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 과학기술원에서 시험·연구용으로 사용하기 위하여 유전자변형생물체를 수입하고자 하는 자는 중앙행정기관에 신고하거나 승인신청을 하여야 한다. </span></div><div class="hang level1"><span style="0">② 연구시설의 설치 운영에 대한 허가를 받거나 신고한 자가 시험·연구용 유전자변형생물체의 개발·실험을 하고자 하는 경우에는 일부 개발·실험을 제외하고, 개발·실험의 특성에 따라 기관신고를 하거나 위원회의 심의를 받아야 한다. 단, 특정 개발·실험의 경우 중앙행정기관의 승인을 얻어야 한다. </span></div><div class="hang level1"><span style="0">③ 면제대상 실험, 개발·실험 관련 신고, 승인신청 등의 세부기준 및 절차는 따로 지침으로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000022" name="000022"></a>
+				<a id="c018000000" name="c018000000"></a>
+				<div class="JO" id="204815">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204815">
+								<label for="ck204815" title="제18조(생물안전수칙 등) 선택/해제">
+								<input id="ck204815" type="checkbox" name="boxName" value="204815" style="border:0;" title="제18조(생물안전수칙 등) 선택/해제" onclick="thisCheckJo('204815');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204815", "@204791@204810@204815@");
+									thisAddClass("ck204815", "@204791@204810@204815@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=683&SEQ_HISTORY=3461&SEQ_CONTENTS=204815', 'joHistory204815', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204815);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제18조(생물안전수칙 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 시험·연구책임자와 연구활동종사자는 유전자변형생물체를 개발 또는 관련실험 시 유전자변형생물체 등의 위해성 및 개발·실험의 위험성을 평가하며, 관련 지침 등의 안전수칙을 준수해야 한다. </span></div><div class="hang level1"><span style="0">② 연구시설별 세부 생물안전수칙 등은 따로 지침 등으로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="23" name="23"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p204816">
+						<label for ="ck204816" title="제5장 기타 선택/해제">
+						<input id="ck204816" type="checkbox" value="204816" style="border: 0;" title="제5장 기타 선택/해제" onclick="thisCheckJo('204816');"/>
+						</label>
+					제5장 기타</div>			
+					<script type="text/javascript">
+						thisAddDapth("p204816", "@204791@204816@@");
+						thisAddClass("ck204816", "@204791@204816@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000024" name="000024"></a>
+				<a id="c019000000" name="c019000000"></a>
+				<div class="JO" id="204817">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204817">
+								<label for="ck204817" title="제19조(보고 및 검사, 연구시설 폐쇄) 선택/해제">
+								<input id="ck204817" type="checkbox" name="boxName" value="204817" style="border:0;" title="제19조(보고 및 검사, 연구시설 폐쇄) 선택/해제" onclick="thisCheckJo('204817');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204817", "@204791@204816@204817@");
+									thisAddClass("ck204817", "@204791@204816@204817@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=683&SEQ_HISTORY=3461&SEQ_CONTENTS=204817', 'joHistory204817', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204817);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제19조(보고 및 검사, 연구시설 폐쇄)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 총장은 연구시설의 안전관리를 위하여 시험·연구책임자로 하여금 보고를 하게 하거나 자료 또는 시료의 제출을 요구할 수 있으며, 과학기술원 내 전문가로 하여금 해당 연구시설에 출입하여 다음 각 호의 내용 관계 서류나 시설·장비 및 보관상태 등을 검사하게 할 수 있다. </span></div><div class="ho level2"><span style="0">1. 안전관리등급별 안전관리 준수사항의 이행여부 </span></div><div class="ho level2"><span style="0">2. 유전자변형생물체 연구시설 운영 관련 각종 대장의 기록 및 보관 여부 </span></div><div class="ho level2"><span style="0">3. 폐기물 처리 방법 등 기타 연구시설 안전관리 실태에 관련된 사항 </span></div><div class="ho level2"><span style="0">4. 기타 총장이 필요하여 정하는 사항 </span></div><div class="hang level1"><span style="0">② 총장은 연구시설에서 생물 안전에 심각한 우려가 있는 경우 해당 연구시설을 폐쇄할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000025" name="000025"></a>
+				<a id="c020000000" name="c020000000"></a>
+				<div class="JO" id="204818">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p204818">
+								<label for="ck204818" title="제20조(운영세칙) 선택/해제">
+								<input id="ck204818" type="checkbox" name="boxName" value="204818" style="border:0;" title="제20조(운영세칙) 선택/해제" onclick="thisCheckJo('204818');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p204818", "@204791@204816@204818@");
+									thisAddClass("ck204818", "@204791@204816@204818@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=683&SEQ_HISTORY=3461&SEQ_CONTENTS=204818', 'joHistory204818', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(204818);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제20조(운영세칙)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정에서 정한 사항 이외에 생물안전 필요한 사항은 위원회의 의결을 거쳐 총장이 따로 정한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="26"></a>
+				<a name=""></a>
+				<div id="p204819" class="addenda" align="center">
+				<label for ="ck204819" title="부 칙 <2021. 9. 6.> 선택/해제">
+				<input id="ck204819" type="checkbox" value="204819" style="border: 0;" title="부 칙 <2021. 9. 6.> 선택/해제" onclick="thisCheckJo('204819');"/>
+				</label>
+				<span class="addenda">부 칙 <2021. 9. 6.></span></div>
+				<div id="204819">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 규정은 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(다른 규정의 폐지)</div><div class="none"><span style="0">이 규정의 시행됨에 따라 <a href="javascript:golink('3', '84', '','', '');">생물안전위원회 규정</a>은 폐지한다. </span></div></div><div class="JO"><div class="article">제3조(경과조치)</div><div class="none"><span style="0">이 규정은 시행 당시 수행 중에 있는 연구에 대해서도 적용한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="30"></a>
+				<a name=""></a>
+				<div id="p204820" class="addenda" align="center">
+				<label for ="ck204820" title="부 칙 <2022. 12. 2.> (생물안전 3등급 연구시설 등에 관한 안전관리지침) 선택/해제">
+				<input id="ck204820" type="checkbox" value="204820" style="border: 0;" title="부 칙 <2022. 12. 2.> (생물안전 3등급 연구시설 등에 관한 안전관리지침) 선택/해제" onclick="thisCheckJo('204820');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 12. 2.> (생물안전 3등급 연구시설 등에 관한 안전관리지침)</span></div>
+				<div id="204820">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(다른 원규의 개정)</div><div class="hang"><span style="0">① <a href="javascript:golink('1', '683', 'c005000000', '', '');">생물안전관리규정 제5조</a>에 "7. 고위험병원체 실험에 대한 위해성평가 심사 및 승인에 관한 사항 </span></div><div class="ho"><span style="0">8. 고위험병원체를 불활성화하여 이용하려는 경우에 관한 사항 심의"을 신설한다. </span></div><div class="hang"><span style="0">② <a href="javascript:golink('1', '301', 'c002000000', '', '');">생물안전관리지침 제2조</a> 중 "적용된다."을 "적용하며, 3등급 연구시설 및 고위험병원체 취급시설에 관하여는 총장이 별도로 정하는 바에 따른다. 이 경우"으로 한다. </span></div></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

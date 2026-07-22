@@ -1,0 +1,587 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=694&SEQ_HISTORY=3342&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3342">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">KAIST 인공지능연구원 운영규정</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="192559" style="border: 0;" title="원규명 선택" /><center>KAIST 인공지능연구원 운영규정</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : KAIST 인공지능연구원
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="192560" style="border: 0;" title="연혁 선택" />제정   2022. 3. 24.
+						</label>
+					</div>
+					<div class="history" style="display:none;">제정   2022. 3. 24.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000001" name="000001"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="192561">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192561">
+								<label for="ck192561" title="제1조 (목적) 선택/해제">
+								<input id="ck192561" type="checkbox" name="boxName" value="192561" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('192561');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192561", "@192559@192561@");
+									thisAddClass("ck192561", "@192559@192561@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=694&SEQ_HISTORY=3342&SEQ_CONTENTS=192561', 'joHistory192561', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192561);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 규정은 한국과학기술원(이하 ‘KAIST'라 한다.) <a href="javascript:golink('1', '69', 'c008004000', '', '');">직제규정 제8조의 4</a>의 규정에 의하여 설치된 KAIST 인공지능연구원(이하 ‘연구원'이라 한다.) 운영과 연구원 산하 연구조직의 설치, 폐쇄, 운영에 관한 사항을 규정함을 목적으로 한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="192562">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192562">
+								<label for="ck192562" title="제2조 (임무) 선택/해제">
+								<input id="ck192562" type="checkbox" name="boxName" value="192562" style="border:0;" title="제2조 (임무) 선택/해제" onclick="thisCheckJo('192562');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192562", "@192559@192562@");
+									thisAddClass("ck192562", "@192559@192562@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=694&SEQ_HISTORY=3342&SEQ_CONTENTS=192562', 'joHistory192562', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192562);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (임무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">연구원은 KAIST의 인공지능 교육 및 연구역량을 집중하여 세계를 선도하는 인공지능 전문 인력 양성, 융합 연구, 인공지능 제도와 윤리 등 정책 연구를 수행한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="192563">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192563">
+								<label for="ck192563" title="제3조 (연구조직) 선택/해제">
+								<input id="ck192563" type="checkbox" name="boxName" value="192563" style="border:0;" title="제3조 (연구조직) 선택/해제" onclick="thisCheckJo('192563');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192563", "@192559@192563@");
+									thisAddClass("ck192563", "@192559@192563@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=694&SEQ_HISTORY=3342&SEQ_CONTENTS=192563', 'joHistory192563', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192563);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (연구조직)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 연구원은 산하에 연구소, 연구센터 등을 포함한 연구조직을 설치할 수 있다. </span></div><div class="hang level1"><span style="0">② 연구원 산하 연구조직 설치ㆍ폐쇄에 대한 세부사항은 총장이 별도로 정할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="192564">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192564">
+								<label for="ck192564" title="제4조 (KAIST 인공지능연구원장) 선택/해제">
+								<input id="ck192564" type="checkbox" name="boxName" value="192564" style="border:0;" title="제4조 (KAIST 인공지능연구원장) 선택/해제" onclick="thisCheckJo('192564');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192564", "@192559@192564@");
+									thisAddClass("ck192564", "@192559@192564@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=694&SEQ_HISTORY=3342&SEQ_CONTENTS=192564', 'joHistory192564', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192564);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (KAIST 인공지능연구원장)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 연구원에는 원장을 두며, 원내외 인사 중에서 총장이 임명한다. </span></div><div class="hang level1"><span style="0">② KAIST 인공지능연구원장(이하 ‘연구원장'이라 한다)은 이 규정 또는 총장이 위임한 범위 내에서 연구원을 대표하며 연구원의 사무를 총괄한다. </span></div><div class="hang level1"><span style="0">③ 연구원장은 연구원의 효율적 운영을 위해 다음 각 호의 사항에 대해 책임을 갖는다. </span></div><div class="ho level2"><span style="0">1. 연구원의 교육 및 연구 기본운영계획 수립·집행 </span></div><div class="ho level2"><span style="0">2. 연구원 산하 연구조직의 장 임명 추천 </span></div><div class="ho level2"><span style="0">3. 연구원의 연구자원 배분 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="192565">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192565">
+								<label for="ck192565" title="제5조 (운영자문위원회) 선택/해제">
+								<input id="ck192565" type="checkbox" name="boxName" value="192565" style="border:0;" title="제5조 (운영자문위원회) 선택/해제" onclick="thisCheckJo('192565');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192565", "@192559@192565@");
+									thisAddClass("ck192565", "@192559@192565@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=694&SEQ_HISTORY=3342&SEQ_CONTENTS=192565', 'joHistory192565', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192565);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (운영자문위원회)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 연구원 운영에 관한 중요사항을 심의하기 위하여 연구원 운영자문위원회(이하 ‘위원회'라 한다.)를 두며, 다음 각 호의 사항을 심의한다. </span></div><div class="ho level2"><span style="0">1. 연구원의 기본운영계획 </span></div><div class="ho level2"><span style="0">2. 연구원 산하 연구조직의 설치·폐쇄 </span></div><div class="ho level2"><span style="0">3. 소속 연구교원 및 연구원의 채용계획 </span></div><div class="ho level2"><span style="0">4. 기타 연구원 운영에 필요한 중요 사항 </span></div><div class="hang level1"><span style="0">② 위원회는 연구원장을 포함한 10인 내외의 인원으로 구성하고, 위원장은 연구원장으로 하며 당연직 위원으로 연구처장을 포함하되, 간사는 연구원 직원 중 위원장이 임명하는 자로 한다. </span></div><div class="hang level1"><span style="0">③ 위원회는 위원장이 필요하다고 인정할 때 소집하고, 재적위원 과반수의 출석으로 개의하며, 출석위원 과반수의 찬성으로 의결한다. </span></div><div class="hang level1"><span style="0">④ 연구원장은 연구원 운영에 필요한 사항을 효율적으로 심의하기 위해 분야별 위원회를 둘 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="192566">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192566">
+								<label for="ck192566" title="제6조 (참여 인력) 선택/해제">
+								<input id="ck192566" type="checkbox" name="boxName" value="192566" style="border:0;" title="제6조 (참여 인력) 선택/해제" onclick="thisCheckJo('192566');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192566", "@192559@192566@");
+									thisAddClass("ck192566", "@192559@192566@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=694&SEQ_HISTORY=3342&SEQ_CONTENTS=192566', 'joHistory192566', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192566);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (참여 인력)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 연구원 및 연구원 산하 연구조직에는 전임 및 비전임을 포함한 교원, 연구원, 직원을 둘 수 있다. </span></div><div class="hang level1"><span style="0">② 기존의 KAIST 전임직 교원은 <a href="javascript:golink('1', '212', 'c005000000', '', '');">겸임교수 운영지침 제5조</a>의 절차를 거쳐서 겸임교수의 자격으로 연구원에 참여할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="192567">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p192567">
+								<label for="ck192567" title="제7조 (제규정의 적용) 선택/해제">
+								<input id="ck192567" type="checkbox" name="boxName" value="192567" style="border:0;" title="제7조 (제규정의 적용) 선택/해제" onclick="thisCheckJo('192567');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p192567", "@192559@192567@");
+									thisAddClass("ck192567", "@192559@192567@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=694&SEQ_HISTORY=3342&SEQ_CONTENTS=192567', 'joHistory192567', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(192567);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (제규정의 적용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 연구원의 업무 수행에 관하여는 이 규정 및 각종 세부 규정이 정한 것을 제외하고는 KAIST의 관계 제규정을 적용한다. </span></div><div class="hang level1"><span style="0">② 연구원의 업무를 수행하기 위하여 필요한 경우에는 별도의 세부 규정 또는 요령을 둘 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="8"></a>
+				<a name=""></a>
+				<div id="p192568" class="addenda" align="center">
+				<label for ="ck192568" title="부  칙 <2022. 3. 24.> 선택/해제">
+				<input id="ck192568" type="checkbox" value="192568" style="border: 0;" title="부  칙 <2022. 3. 24.> 선택/해제" onclick="thisCheckJo('192568');"/>
+				</label>
+				<span class="addenda">부  칙 <2022. 3. 24.></span></div>
+				<div id="192568">
+                	<div class="none"><span style="0">이 규정은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

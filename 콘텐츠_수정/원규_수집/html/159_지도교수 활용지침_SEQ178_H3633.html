@@ -1,0 +1,1343 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=178&SEQ_HISTORY=3633&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3633">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">지도교수 활용지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="228024" style="border: 0;" title="원규명 선택" /><center>지도교수 활용지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 교학기획팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="228025">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p228025">
+								<label for="ck228025" title="제1조 (목적) 선택/해제">
+								<input id="ck228025" type="checkbox" name="boxName" value="228025" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('228025');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p228025", "@228024@228025@");
+									thisAddClass("ck228025", "@228024@228025@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=178&SEQ_HISTORY=3633&SEQ_CONTENTS=228025', 'joHistory228025', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(228025);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 석ㆍ박사과정 학생의 학위논문에 관한 효율적인 연구지도를 위하여 지도교수 및 공동지도교수의 활용에 관하여 필요한 사항을 규정함을 목적으로 한다. <개정 1997. 1. 1.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="228026">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p228026">
+								<label for="ck228026" title="제2조 (용어의 정의) 선택/해제">
+								<input id="ck228026" type="checkbox" name="boxName" value="228026" style="border:0;" title="제2조 (용어의 정의) 선택/해제" onclick="thisCheckJo('228026');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p228026", "@228024@228026@");
+									thisAddClass("ck228026", "@228024@228026@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=178&SEQ_HISTORY=3633&SEQ_CONTENTS=228026', 'joHistory228026', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(228026);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (용어의 정의)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①"지도교수"라 함은 학생의 학위논문에 관한 연구지도(이하 "학생지도"라 한다)를 하는 전임직 또는 비전임직 교원을 말한다. <개정 1997. 1. 1.> </span></div><div class="hang level1"><span style="0">②"공동지도교수"라 함은 학생의 학위논문에 일정한 분야의 연구지도를 위하여 필요하다고 인정하는 경우에 지도교수와 함께 공동으로 학생을 지도하는 전임직 또는 비전임직 교원을 말한다. <개정 1997. 1. 1.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="228027">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p228027">
+								<label for="ck228027" title="제3조 (자격) 선택/해제">
+								<input id="ck228027" type="checkbox" name="boxName" value="228027" style="border:0;" title="제3조 (자격) 선택/해제" onclick="thisCheckJo('228027');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p228027", "@228024@228027@");
+									thisAddClass("ck228027", "@228024@228027@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=178&SEQ_HISTORY=3633&SEQ_CONTENTS=228027', 'joHistory228027', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(228027);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (자격)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①전임직 교원은 소속 학사조직의 학생에 대한 지도교수 및 공동지도교수가 될 수 있으며, 제6조 2에 의해 타 학사조직의 지도교수로 변경하는 학생에 대해서도 지도교수 및 공동지도교수가 될 수 있다. <개정 1997. 1. 1., 2008. 8. 19., 2012. 6. 8., 2015. 9. 7., 2017. 3. 14., 2022. 12. 15., 2024. 3. 25.> </span></div><div class="hang level1"><span style="0">②비전임직 교원 중 초빙교수와 겸직교수는 학부장 또는 학과장(이하 "학과(부)장"이라 한다)이 인정하는 경우에 지도교수가 될 수 있으며, 이 경우 지도교수의 자격은 제1항과 같다. 다만, 외부기관에 근무하는 겸직교수가 지도교수로 위촉될 경우에는 학생이 소속한 학사조직의 전임직 교원이 공동지도교수가 될 수 있다. <개정 1984. 1. 23., 1997. 1. 1., 1997. 7. 25., 2008. 8. 19., 2012. 1. 3., 2017. 3. 14., 2024. 3. 25.> </span></div><div class="hang level1"><span style="0">③ <삭제 2008. 8. 19.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="228028">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p228028">
+								<label for="ck228028" title="제4조 (공동지도할 수 있는 경우) 선택/해제">
+								<input id="ck228028" type="checkbox" name="boxName" value="228028" style="border:0;" title="제4조 (공동지도할 수 있는 경우) 선택/해제" onclick="thisCheckJo('228028');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p228028", "@228024@228028@");
+									thisAddClass("ck228028", "@228024@228028@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=178&SEQ_HISTORY=3633&SEQ_CONTENTS=228028', 'joHistory228028', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(228028);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (공동지도할 수 있는 경우)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">학생지도는 1인의 지도교수가 담당함을 원칙으로 한다. 다만, 다음 각호의 1에 해당하는 경우에는 지도교수와 공동지도교수의 공동지도를 인정할 수 있다. </span></div><div class="ho level2"><span style="0">1. 학생의 학위논문에 관한 일정분야의 연구지도를 위하여 지도교수와 그 분야의 전문가인 타 교수와의 공동지도가 특별히 필요하다고 인정될 때 </span></div><div class="ho level2"><span style="0">2. 이미 학생을 지도하고 있는 지도교수에게 학칙 제18조 제2항의 규정에 의한 학생지도의 제한사유가 있을 경우 해당교수가 최소한 4개월 이상 국내에서 학생을 지도하였거나 또는 지도할 수 있다고 인정될 때. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="228029">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p228029">
+								<label for="ck228029" title="제5조 (지도교수 및 공동 지도교수의 활용) 선택/해제">
+								<input id="ck228029" type="checkbox" name="boxName" value="228029" style="border:0;" title="제5조 (지도교수 및 공동 지도교수의 활용) 선택/해제" onclick="thisCheckJo('228029');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p228029", "@228024@228029@");
+									thisAddClass("ck228029", "@228024@228029@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=178&SEQ_HISTORY=3633&SEQ_CONTENTS=228029', 'joHistory228029', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(228029);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (지도교수 및 공동 지도교수의 활용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①지도교수는 학과(부)장이 위촉한다.  <개정 1997. 1. 1., 1997. 7. 25., 2008. 8. 19., 2017. 3. 14.> </span></div><div class="hang level1"><span style="0">② 공동지도교수는 필요에 따라 지도교수의 추천으로 학과(부)장이 위촉하되 다음 사항을 참작하여야 한다. <개정 1997. 1. 1., 1997. 7. 25., 2017. 3. 14.> </span></div><div class="ho level2"><span style="0">1. 학생의 학위논문 연구과제와 공동지도교수의 전공분야와의 상호 관련성 </span></div><div class="ho level2"><span style="0">2. 관련 교원별 학생지도 현황 <개정 1997. 1. 1.> </span></div><div class="ho level2"><span style="0">3. 관련교원이 실질적으로 학생지도에 관여하는 정도 <개정 1997. 1. 1.> </span></div><div class="hang level1"><span style="0">③석사 및 전문석사과정 학생지도에 있어서 공동지도교수의 활용기간은 1년 이내로 한다. 다만, 필요에 따라 연장할 수 있다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c005002000" name="c005002000"></a>
+				<div class="JO" id="228030">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p228030">
+								<label for="ck228030" title="제5조의 2 (지도교수의 위촉 <개정 2004. 7. 6.>) 선택/해제">
+								<input id="ck228030" type="checkbox" name="boxName" value="228030" style="border:0;" title="제5조의 2 (지도교수의 위촉 <개정 2004. 7. 6.>) 선택/해제" onclick="thisCheckJo('228030');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p228030", "@228024@228030@");
+									thisAddClass("ck228030", "@228024@228030@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=178&SEQ_HISTORY=3633&SEQ_CONTENTS=228030', 'joHistory228030', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(228030);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조의 2 (지도교수의 위촉 <개정 2004. 7. 6.>)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">지도교수 위촉시점은 석사 및 전문석사과정은 입학 후 6개월 이내, 박사과정은 입학일로 한다. <신설 2000. 8. 23., 개정 2004. 7. 6., 2008. 8. 19.> </span></div><div class="ho level2"><span style="0">1. <삭제 2004. 7. 6.> </span></div><div class="ho level2"><span style="0">2. <삭제 2004. 7. 6.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="228031">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p228031">
+								<label for="ck228031" title="제6조 (학생지도의 제한 및 지도교수의 변경신청) 선택/해제">
+								<input id="ck228031" type="checkbox" name="boxName" value="228031" style="border:0;" title="제6조 (학생지도의 제한 및 지도교수의 변경신청) 선택/해제" onclick="thisCheckJo('228031');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p228031", "@228024@228031@");
+									thisAddClass("ck228031", "@228024@228031@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=178&SEQ_HISTORY=3633&SEQ_CONTENTS=228031', 'joHistory228031', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(228031);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (학생지도의 제한 및 지도교수의 변경신청)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①석사 및 전문석사과정 학생지도에 있어서 장기간의 휴직, 해외파견 등의 사유로 학생지도 기간을 통산하여 7개월 이상 국내에서 학생지도를 할 수 없다고 인정되는 교원은 지도교수가 될 수 없으며, 4개월 이상 학생지도를 할 수 없다고 인정되는 교원은 공동지도교수가 될 수 없다. 이 경우 이미 학생을 지도하고 있는 교원이 이에 해당될 경우에는 지도교수 또는 공동지도교수를 변경하여야 한다. <개정 1997. 1. 1., 2000. 8. 23., 2008. 8. 19.> </span></div><div class="hang level1"><span style="0">②석사 및 전문석사과정 학생지도에 있어서 지도교수가 전항의 사유로 학위청구논문 제출마감일로부터 역산하여 3개월 이상 국내에서 학생지도를 할 수 없을 때에는 공동지도교수를 위촉하게 하여야 한다. 이 경우 공동지도교수에 대하여는 학생지도의 제한에 관한 전항의 규정을 적용하지 아니한다. </span></div><div class="hang level1"><span style="0">③제1항 또는 기타 불가피한 사유로 학생이 지도교수의 변경을 희망하고, 학과(부)장(지도교수가 학과(부)장인 경우에는 단과대학장)이 그 타당성을 인정하는 경우에는 학생 본인이 지도교수변경원(별표 1)을 학과에 제출하여 지도교수를 변경할 수 있다. <개정 2022. 10. 25.> </span></div><div class="hang level1"><span style="0">④ 4촌 이내의 친족(「민법」 제767조에 따른 친족을 말한다.)은 원칙적으로 석사과정, 전문석사과정, 석사·박사학위통합과정, 박사과정의 지도교수가 될 수 없다. 단, 해당 전공 교수가 유일한 경우 등 부득이한 사유가 있을 때는 총장의 승인을 얻어 지도교수가 될 수 있다.<신설 2019. 2. 28.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c006002000" name="c006002000"></a>
+				<div class="JO" id="228032">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p228032">
+								<label for="ck228032" title="제6조의 2 (타 학사조직의 교원으로 지도교수 변경신청) 선택/해제">
+								<input id="ck228032" type="checkbox" name="boxName" value="228032" style="border:0;" title="제6조의 2 (타 학사조직의 교원으로 지도교수 변경신청) 선택/해제" onclick="thisCheckJo('228032');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p228032", "@228024@228032@");
+									thisAddClass("ck228032", "@228024@228032@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=178&SEQ_HISTORY=3633&SEQ_CONTENTS=228032', 'joHistory228032', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(228032);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조의 2 (타 학사조직의 교원으로 지도교수 변경신청)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①타 학사조직의 교원으로 지도교수를 변경하고자 할 경우에는 국비학생은 KAIST장학생으로 학생구분을 변경하여야 하고, 절차는 학생구분 변경지침을 따르며, 이 경우 학생구분 변경에 따른 수혜경비 상환금은 면제한다. </span></div><div class="hang level1"><span style="0">②타 학사조직의 교원으로 지도교수 변경은 변경 전 소속학과의 연도별 입학인원의 20% 범위내에서 허가할 수 있으며, 연도별 입학인원이 5명 미만인 경우 1명에 한한다. </span></div><div class=""><span style="0">[본조신설 2024. 3. 25.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="228033">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p228033">
+								<label for="ck228033" title="제7조 (지도 학생수) 선택/해제">
+								<input id="ck228033" type="checkbox" name="boxName" value="228033" style="border:0;" title="제7조 (지도 학생수) 선택/해제" onclick="thisCheckJo('228033');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p228033", "@228024@228033@");
+									thisAddClass("ck228033", "@228024@228033@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=178&SEQ_HISTORY=3633&SEQ_CONTENTS=228033', 'joHistory228033', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(228033);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 (지도 학생수)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">교원이 공동지도교수로서 지도할 수 있는 학생수는 전임직 교원인 경우에는 5인 이내, 비전임직 교원인 경우에는 3인 이내로 한다. <개정 1997. 1. 1.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000011" name="000011"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="228034">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p228034">
+								<label for="ck228034" title="제8조 (지도교수 및 공동지도교수의 임무) 선택/해제">
+								<input id="ck228034" type="checkbox" name="boxName" value="228034" style="border:0;" title="제8조 (지도교수 및 공동지도교수의 임무) 선택/해제" onclick="thisCheckJo('228034');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p228034", "@228024@228034@");
+									thisAddClass("ck228034", "@228024@228034@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=178&SEQ_HISTORY=3633&SEQ_CONTENTS=228034', 'joHistory228034', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(228034);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 (지도교수 및 공동지도교수의 임무)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①지도교수는 학위논문에 관한 연구지도에 있어서 주된 역할을 담당하며, 학위논문 심사, 학위논문연구비의 집행은 그의 주관과 책임으로 이를 수행한다. 다만, 지도교수가 외부기관에 근무하는 겸직교수일 경우에는 논문연구비의 집행 등 행정사항은 해당학과 소속의 학과장 또는 공동지도교수가 이를 담당한다. <개정 1997. 1. 1., 2008. 8. 19.> </span></div><div class="hang level1"><span style="0">②공동지도교수는 학생지도에 있어서 학위논문에 관한 연구지도를 수행하며 학위논문 심사에 참가할 수 있으며, 석사학위 논문심사의 경우 제6조 제1항의 사유로 부재중인 지도교수를 대신하여 심사위원장이 될 수 있다. 다만, 외국기관의 공동지도교수는 학위논문심사시 심사위원장이 인정하는 경우 서면으로 심사할 수 있다. <개정 1997. 1. 1., 2001. 5. 24.> </span></div><div class="hang level1"><span style="0">③제1항에도 불구하고 학칙 제5조 및 학사조직 시행요령 제21조에 따라 단과대학 산하에 설치되는 프로그램(급) 학사조직의 지도교수가 겸직교수일 경우에는 학위논문연구비 집행에 대한 행정사항은 따로 총장이 정한다. <신설 2023. 7. 18.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="228035">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p228035">
+								<label for="ck228035" title="제9조 (처우) 선택/해제">
+								<input id="ck228035" type="checkbox" name="boxName" value="228035" style="border:0;" title="제9조 (처우) 선택/해제" onclick="thisCheckJo('228035');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p228035", "@228024@228035@");
+									thisAddClass("ck228035", "@228024@228035@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=178&SEQ_HISTORY=3633&SEQ_CONTENTS=228035', 'joHistory228035', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(228035);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 (처우)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">공동지도교수중 전임직 교원에 대하여는 학생지도비 지급지침, 비전임직 교원에 대하여는 해당 지침에 의하여 처우한다. <개정 1997. 1. 1.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="228036">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p228036">
+								<label for="ck228036" title="제10조 (공동지도의 표시) 선택/해제">
+								<input id="ck228036" type="checkbox" name="boxName" value="228036" style="border:0;" title="제10조 (공동지도의 표시) 선택/해제" onclick="thisCheckJo('228036');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p228036", "@228024@228036@");
+									thisAddClass("ck228036", "@228024@228036@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=178&SEQ_HISTORY=3633&SEQ_CONTENTS=228036', 'joHistory228036', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(228036);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 (공동지도의 표시)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">학생을 공동으로 지도하는 경우 학위논문, 기타 필요한 서류에는 지도교수와 공동지도교수를 함께 기재하여 공동지도임을 표시한다. </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000014" name="000014"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="228037">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p228037">
+								<label for="ck228037" title="제11조 (지도학생수의 계산방법) 선택/해제">
+								<input id="ck228037" type="checkbox" name="boxName" value="228037" style="border:0;" title="제11조 (지도학생수의 계산방법) 선택/해제" onclick="thisCheckJo('228037');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p228037", "@228024@228037@");
+									thisAddClass("ck228037", "@228024@228037@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=178&SEQ_HISTORY=3633&SEQ_CONTENTS=228037', 'joHistory228037', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(228037);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조 (지도학생수의 계산방법)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">전임직 또는 비전임직 교원이 학생을 공동으로 지도하는 경우에 지도 학생수가 해당교원에 대한 처우 기준, 학생지도의 제한기준이 될 때에는 공동지도학생은 지도교수와 공동지도교수에게 이를 균분하여 지도 학생수를 계산한다. <개정 1997. 1. 1.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="15"></a>
+				<a name=""></a>
+				<div id="p228038" class="addenda" align="center">
+				<label for ="ck228038" title="부 칙 <1981. 9. 1.> 선택/해제">
+				<input id="ck228038" type="checkbox" value="228038" style="border: 0;" title="부 칙 <1981. 9. 1.> 선택/해제" onclick="thisCheckJo('228038');"/>
+				</label>
+				<span class="addenda">부 칙 <1981. 9. 1.></span></div>
+				<div id="228038">
+                	<div class="none"><span style="0">(시행일) 이 지침은 원장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="16"></a>
+				<a name=""></a>
+				<div id="p228039" class="addenda" align="center">
+				<label for ="ck228039" title="부 칙 선택/해제">
+				<input id="ck228039" type="checkbox" value="228039" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('228039');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="228039">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1984년 1월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="17"></a>
+				<a name=""></a>
+				<div id="p228040" class="addenda" align="center">
+				<label for ="ck228040" title="부 칙 선택/해제">
+				<input id="ck228040" type="checkbox" value="228040" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('228040');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="228040">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1997년 1월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="18"></a>
+				<a name=""></a>
+				<div id="p228041" class="addenda" align="center">
+				<label for ="ck228041" title="부 칙 선택/해제">
+				<input id="ck228041" type="checkbox" value="228041" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('228041');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="228041">
+                	<div class="none"><span style="0">(시행일) 이 지침은 1997년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="19"></a>
+				<a name=""></a>
+				<div id="p228042" class="addenda" align="center">
+				<label for ="ck228042" title="부 칙 선택/해제">
+				<input id="ck228042" type="checkbox" value="228042" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('228042');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="228042">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2000년 8월 23일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="20"></a>
+				<a name=""></a>
+				<div id="p228043" class="addenda" align="center">
+				<label for ="ck228043" title="부 칙 선택/해제">
+				<input id="ck228043" type="checkbox" value="228043" style="border: 0;" title="부 칙 선택/해제" onclick="thisCheckJo('228043');"/>
+				</label>
+				<span class="addenda">부 칙</span></div>
+				<div id="228043">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2001년 5월 24일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="21"></a>
+				<a name=""></a>
+				<div id="p228044" class="addenda" align="center">
+				<label for ="ck228044" title="부 칙 <2004. 7. 6.> 선택/해제">
+				<input id="ck228044" type="checkbox" value="228044" style="border: 0;" title="부 칙 <2004. 7. 6.> 선택/해제" onclick="thisCheckJo('228044');"/>
+				</label>
+				<span class="addenda">부 칙 <2004. 7. 6.></span></div>
+				<div id="228044">
+                	<div class="none"><span style="0">(시행일) 이 지침은 총장의 승인을 얻은 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="22"></a>
+				<a name=""></a>
+				<div id="p228045" class="addenda" align="center">
+				<label for ="ck228045" title="부 칙 <2008. 8. 19.> 선택/해제">
+				<input id="ck228045" type="checkbox" value="228045" style="border: 0;" title="부 칙 <2008. 8. 19.> 선택/해제" onclick="thisCheckJo('228045');"/>
+				</label>
+				<span class="addenda">부 칙 <2008. 8. 19.></span></div>
+				<div id="228045">
+                	<div class="none"><span style="0">(시행일) 이 지침은 2008년 9월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="23"></a>
+				<a name=""></a>
+				<div id="p228046" class="addenda" align="center">
+				<label for ="ck228046" title="부 칙(학칙) <2012. 1. 3.> 선택/해제">
+				<input id="ck228046" type="checkbox" value="228046" style="border: 0;" title="부 칙(학칙) <2012. 1. 3.> 선택/해제" onclick="thisCheckJo('228046');"/>
+				</label>
+				<span class="addenda">부 칙(학칙) <2012. 1. 3.></span></div>
+				<div id="228046">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 학칙은 교육과학기술부장관의 승인을 얻어 총장이 공포한 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(전문교수 폐지에 따른 경과조치)</div><div class="none"><span style="0">이 학칙 시행 당시 재직 중인 전문교수에 대하여는 임용기간 동안 한시적으로 종전의 학칙을 적용한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="26"></a>
+				<a name=""></a>
+				<div id="p228047" class="addenda" align="center">
+				<label for ="ck228047" title="부 칙 <2012. 6. 8.> 선택/해제">
+				<input id="ck228047" type="checkbox" value="228047" style="border: 0;" title="부 칙 <2012. 6. 8.> 선택/해제" onclick="thisCheckJo('228047');"/>
+				</label>
+				<span class="addenda">부 칙 <2012. 6. 8.></span></div>
+				<div id="228047">
+                	<div class="none"><span style="0">(시행일) 이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="27"></a>
+				<a name=""></a>
+				<div id="p228048" class="addenda" align="center">
+				<label for ="ck228048" title="부 칙 <2012. 12. 7.> 선택/해제">
+				<input id="ck228048" type="checkbox" value="228048" style="border: 0;" title="부 칙 <2012. 12. 7.> 선택/해제" onclick="thisCheckJo('228048');"/>
+				</label>
+				<span class="addenda">부 칙 <2012. 12. 7.></span></div>
+				<div id="228048">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 받은 날부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">이 지침 시행 이전에 처리된 사항은 이 지침에 의하여 처리된 것으로 본다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="30"></a>
+				<a name=""></a>
+				<div id="p228049" class="addenda" align="center">
+				<label for ="ck228049" title="부  칙 <2015. 9. 7.> 선택/해제">
+				<input id="ck228049" type="checkbox" value="228049" style="border: 0;" title="부  칙 <2015. 9. 7.> 선택/해제" onclick="thisCheckJo('228049');"/>
+				</label>
+				<span class="addenda">부  칙 <2015. 9. 7.></span></div>
+				<div id="228049">
+                	<div class="JO"><div class="article">제1조 (시행일)</div><div class="none"><span style="0">이 지침은 총장의 승인을 받은 날로부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조 (다른 원규의 개정)</div><div class="none"><span style="0">박사과정 운영지침 중 일부를 다음과 같이 개정한다. </span></div></div><div class="JO"><div class="article">제5조</div><div class="none"><span style="0">제1항을 다음과 같이 한다. </span></div><div class="none"><span style="0">지도교수의 자격에 관한 사항은 지도교수 활용지침 제3조에서 정한 바에 따른다. </span></div></div><div class="JO"><div class="article">제5조 제2항을 삭제한다.</div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="35"></a>
+				<a name=""></a>
+				<div id="p228050" class="addenda" align="center">
+				<label for ="ck228050" title="부  칙<2017. 3. 14.> 선택/해제">
+				<input id="ck228050" type="checkbox" value="228050" style="border: 0;" title="부  칙<2017. 3. 14.> 선택/해제" onclick="thisCheckJo('228050');"/>
+				</label>
+				<span class="addenda">부  칙<2017. 3. 14.></span></div>
+				<div id="228050">
+                	<div class="JO"><div class="article">제1조(시행일)</div><div class="none"><span style="0">이 지침은 2017학년도부터 시행한다. </span></div></div><div class="JO"><div class="article">제2조(경과조치)</div><div class="none"><span style="0">2016학년도 이전에 타 학사조직의 학생에 대한 지도교수가 된 전임직 교원에게는 해당 학생의 졸업 시 까지 제3조 제1항의 단서규정을 적용하지 아니한다. </span></div></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="38"></a>
+				<a name=""></a>
+				<div id="p228051" class="addenda" align="center">
+				<label for ="ck228051" title="부  칙<2019. 2. 28.> 선택/해제">
+				<input id="ck228051" type="checkbox" value="228051" style="border: 0;" title="부  칙<2019. 2. 28.> 선택/해제" onclick="thisCheckJo('228051');"/>
+				</label>
+				<span class="addenda">부  칙<2019. 2. 28.></span></div>
+				<div id="228051">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="39"></a>
+				<a name=""></a>
+				<div id="p228052" class="addenda" align="center">
+				<label for ="ck228052" title="부 칙<2022. 10. 25.> 선택/해제">
+				<input id="ck228052" type="checkbox" value="228052" style="border: 0;" title="부 칙<2022. 10. 25.> 선택/해제" onclick="thisCheckJo('228052');"/>
+				</label>
+				<span class="addenda">부 칙<2022. 10. 25.></span></div>
+				<div id="228052">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="40"></a>
+				<a name=""></a>
+				<div id="p228053" class="addenda" align="center">
+				<label for ="ck228053" title="부 칙 <2022. 12. 15.> 선택/해제">
+				<input id="ck228053" type="checkbox" value="228053" style="border: 0;" title="부 칙 <2022. 12. 15.> 선택/해제" onclick="thisCheckJo('228053');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 12. 15.></span></div>
+				<div id="228053">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="41"></a>
+				<a name=""></a>
+				<div id="p228054" class="addenda" align="center">
+				<label for ="ck228054" title="부 칙 <2023. 7. 18.> 선택/해제">
+				<input id="ck228054" type="checkbox" value="228054" style="border: 0;" title="부 칙 <2023. 7. 18.> 선택/해제" onclick="thisCheckJo('228054');"/>
+				</label>
+				<span class="addenda">부 칙 <2023. 7. 18.></span></div>
+				<div id="228054">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="42"></a>
+				<a name=""></a>
+				<div id="p228055" class="addenda" align="center">
+				<label for ="ck228055" title="부 칙 <2024. 3. 25.> 선택/해제">
+				<input id="ck228055" type="checkbox" value="228055" style="border: 0;" title="부 칙 <2024. 3. 25.> 선택/해제" onclick="thisCheckJo('228055');"/>
+				</label>
+				<span class="addenda">부 칙 <2024. 3. 25.></span></div>
+				<div id="228055">
+                	<div class="none"><span style="0">이 지침은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 1]지도교수변경원.hwp</span>
+						
+	                		<a href="javascript:fileDown('18572', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2024/10/upload_4801910756282771813_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

@@ -1,0 +1,3447 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3544">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">전 형 요 령(MP 08-5)</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="211911" style="border: 0;" title="원규명 선택" /><center>전 형 요 령(MP 08-5)</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 채용노무팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="211912" style="border: 0;" title="연혁 선택" />제정  1982. 7. 22.
+						</label>
+					</div>
+					<div class="history" style="display:none;">제정  1982. 7. 22.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="211913" style="border: 0;" title="연혁 선택" />개정 1983. 12. 20.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 1983. 12. 20.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="211914" style="border: 0;" title="연혁 선택" />개정  2003. 7. 25.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2003. 7. 25.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="211915" style="border: 0;" title="연혁 선택" />개정  2005. 1. 21.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2005. 1. 21.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="211916" style="border: 0;" title="연혁 선택" />개정 2010. 10. 11.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2010. 10. 11.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="211917" style="border: 0;" title="연혁 선택" />개정  2011. 7. 26.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2011. 7. 26.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="211918" style="border: 0;" title="연혁 선택" />개정 2016. 10. 11.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정 2016. 10. 11.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="211919" style="border: 0;" title="연혁 선택" />개정  2018. 1. 12.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2018. 1. 12.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="211920" style="border: 0;" title="연혁 선택" />개정   2018. 8. 6.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정   2018. 8. 6.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="211921" style="border: 0;" title="연혁 선택" />개정  2019. 8. 29.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2019. 8. 29.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="211922" style="border: 0;" title="연혁 선택" />개정   2020. 6. 2.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정   2020. 6. 2.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="211923" style="border: 0;" title="연혁 선택" />개정  2020. 8. 14.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2020. 8. 14.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="211924" style="border: 0;" title="연혁 선택" />개정  2022. 3. 24.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2022. 3. 24.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="211925" style="border: 0;" title="연혁 선택" />개정  2022. 7. 14.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2022. 7. 14.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="211926" style="border: 0;" title="연혁 선택" />개정  2022. 8. 16.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2022. 8. 16.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			<!-- 연혁 -->
+				
+					<div style="display:none;">
+						<label for="history" title="연혁 선택">
+						<input type="checkbox" id="history" checked="checked" value="211927" style="border: 0;" title="연혁 선택" />개정  2023. 7. 18.
+						</label>
+					</div>
+					<div class="history" style="display:none;">개정  2023. 7. 18.</div>
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="1" name="1"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p211928">
+						<label for ="ck211928" title="제 1 장   총    칙 선택/해제">
+						<input id="ck211928" type="checkbox" value="211928" style="border: 0;" title="제 1 장   총    칙 선택/해제" onclick="thisCheckJo('211928');"/>
+						</label>
+					제 1 장   총    칙</div>			
+					<script type="text/javascript">
+						thisAddDapth("p211928", "@211911@211928@@");
+						thisAddClass("ck211928", "@211911@211928@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="211929">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211929">
+								<label for="ck211929" title="제1조 (목적) 선택/해제">
+								<input id="ck211929" type="checkbox" name="boxName" value="211929" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('211929');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211929", "@211911@211928@211929@");
+									thisAddClass("ck211929", "@211911@211928@211929@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211929', 'joHistory211929', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211929);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 요령은 <a href="javascript:golink('1', '127', 'c006000000', '', '');">인사규정 제6조</a>의 교직원 중 직원의 채용방법에 관하여 규정함을 목적으로 한다. <개정 2005. 1. 21., 2019. 8. 29.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="211930">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211930">
+								<label for="ck211930" title="제2조 (적용범위) 선택/해제">
+								<input id="ck211930" type="checkbox" name="boxName" value="211930" style="border:0;" title="제2조 (적용범위) 선택/해제" onclick="thisCheckJo('211930');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211930", "@211911@211928@211930@");
+									thisAddClass("ck211930", "@211911@211928@211930@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211930', 'joHistory211930', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211930);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (적용범위)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">직원의 채용방법은 특별한 규정이 있는 경우를 제외하고는 이 요령에 따른다.<개정 2019. 8. 29.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="211931">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211931">
+								<label for="ck211931" title="제3조 (채용방법) 선택/해제">
+								<input id="ck211931" type="checkbox" name="boxName" value="211931" style="border:0;" title="제3조 (채용방법) 선택/해제" onclick="thisCheckJo('211931');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211931", "@211911@211928@211931@");
+									thisAddClass("ck211931", "@211911@211928@211931@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211931', 'joHistory211931', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211931);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (채용방법)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">직원의 ①채용방법은 공개경쟁채용을 원칙으로 하며, 연구직, 장애인 등 직무요건 또는 법에서 정한 의무 준수를 위해 필요한 경우 제한경쟁채용을 실시할 수 있다. <개정 2018. 8. 6., 2020. 6. 2., 2022. 3. 24., 2023. 7. 18.> </span></div><div class="hang level1"><span style="0">②제1항에도 불구하고 다음 각 호의 어느 하나에 해당하는 경우에는 예외로 할 수 있다. <신설 2023. 7. 18.> </span></div><div class="ho level2"><span style="0">1. 석학급 연구원을 임용하는 경우 </span></div><div class="ho level2"><span style="0">2. 연구책임자 등의 추천으로 연수연구원을 임용하는 경우 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c003002000" name="c003002000"></a>
+				<div class="JO" id="211932">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211932">
+								<label for="ck211932" title="제3조의2 (평가위원 및 공정채용 위원회) 선택/해제">
+								<input id="ck211932" type="checkbox" name="boxName" value="211932" style="border:0;" title="제3조의2 (평가위원 및 공정채용 위원회) 선택/해제" onclick="thisCheckJo('211932');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211932", "@211911@211928@211932@");
+									thisAddClass("ck211932", "@211911@211928@211932@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211932', 'joHistory211932', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211932);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조의2 (평가위원 및 공정채용 위원회)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①채용 계획에 의거, 각 전형별 평가위원을 구성하되, 서류전형 및 면접전형에 외부 관련전문가를 위원으로 참여시켜 전형과정의 공정성이 확보될 수 있도록 하여야 하며, 필요 시 기타전형에도 외부위원을 위촉할 수 있다. <개정 2018. 8. 6., 2019. 8. 29., 2020. 6. 2., 2020. 8. 14., 2022. 8. 16.> </span></div><div class="hang level1"><span style="0">②공정채용 위원회를 구성하여 채용 과정의 공정성을 제고하기 위한 제반 사항에 대해 심의할 수 있으며, 외부위원 1인 이상이 참여하도록 한다. <신설 2020. 8. 14.> </span></div><div class="hang level1"><span style="0">③직원의 채용방법은 공정하고, 투명하고, 객관적이어야 하며, 각 전형별 평가위원 및 공정채용 위원회 위원이 응시자와 직근 상급자, 친인척 및 기타 이해관계가 있을 경우 제척한다. <개정 2020. 8. 14.> </span></div><div class="none level0"><span style="0">[제목개정 2020. 8. 14.] </span></div><div class=""><span style="0">[본조 전면신설 2016. 10. 11.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c003003000" name="c003003000"></a>
+				<div class="JO" id="211933">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211933">
+								<label for="ck211933" title="제3조의3 (채용 계획 및 확정) 선택/해제">
+								<input id="ck211933" type="checkbox" name="boxName" value="211933" style="border:0;" title="제3조의3 (채용 계획 및 확정) 선택/해제" onclick="thisCheckJo('211933');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211933", "@211911@211928@211933@");
+									thisAddClass("ck211933", "@211911@211928@211933@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211933', 'joHistory211933', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211933);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조의3 (채용 계획 및 확정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①<a href="javascript:golink('1', '88', 'c002000000', '', '');">직원인사위원회 규정 제2조</a>제3항에 따라 채용인원, 분야, 일정, 방법, 전형별 합격배수, 채점기준 등을 포함하는 채용계획, 채용계획의 변경, 채용확정 등에 관한 사항은 직원인사위원회에서 심의ㆍ의결하며, 의결시 외부위원 1인 이상이 참석토록 한다. 다만, 별정직 채용의 경우 채용을 진행하는 부서장에 전결권한을 위임할 수 있다. <개정 2018. 8. 6., 2020. 8. 14., 2022. 7. 14., 2022. 8. 16..> </span></div><div class="hang level1"><span style="0">②채용계획과 채용공고의 내용을 일치하도록 하고 채용공고 후 내용을 임의로 변경할 수 없다. 단, 변경하고자 할 경우에는 직원인사위원회에서 심의ㆍ의결하도록 한다. <신설 2019. 8. 29., 개정 2020. 6. 2.> </span></div><div class=""><span style="0">[본조 전면신설 2016. 10. 11.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="211934">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211934">
+								<label for="ck211934" title="제3조의 4 (채용공고) 선택/해제">
+								<input id="ck211934" type="checkbox" name="boxName" value="211934" style="border:0;" title="제3조의 4 (채용공고) 선택/해제" onclick="thisCheckJo('211934');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211934", "@211911@211928@211934@");
+									thisAddClass("ck211934", "@211911@211928@211934@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211934', 'joHistory211934', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211934);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조의 4 (채용공고)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">채용공고는 14일 이상 한국과학기술원 홈페이지 및 고용노동부 고용정보시스템에 게시하며, 그 밖에 적절한 방법으로 채용공고를 실시할 수 있다. 단, 응시자가 없어 재공고를 실시하는 경우 공고기간은 10일 이상으로 한다. <개정 2018. 8. 6., 2022. 7. 14., 2023. 7. 18.> </span></div><div class=""><span style="0">[본조 전면신설 2016. 10. 11.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000008" name="000008"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="211935">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211935">
+								<label for="ck211935" title="제4조 (응시자격) 선택/해제">
+								<input id="ck211935" type="checkbox" name="boxName" value="211935" style="border:0;" title="제4조 (응시자격) 선택/해제" onclick="thisCheckJo('211935');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211935", "@211911@211928@211935@");
+									thisAddClass("ck211935", "@211911@211928@211935@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211935', 'joHistory211935', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211935);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (응시자격)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 직원모집에 응모코자 하는 자는 <a href="javascript:golink('3', '127', '','', '');">인사규정</a> 별표 제2호(제6조 제1항 관련)에 정한 채용자격 기준요건을 구비하고 <a href="javascript:golink('1', '127', 'c012000000', '', '');">인사규정 제12조</a>의 규정에 저촉되지 않는 자로서 병역의무를 필하였거나 면제된 자 및 이에 준하는 자에 한한다. <개정 2010. 10. 11.> </span></div><div class="hang level1"><span style="0">② <삭제 2010. 10. 11.> </span></div><div class="hang level1"><span style="0">③과학기술원이 특별히 필요하다고 인정할 때에는 제1항의 병역의무에 대하여 제한하지 아니할 수 있다.<개정 2003. 7. 25., 2010. 10. 11., 2019. 8. 29.> </span></div><div class="hang level1"><span style="0">④응시자의 공평한 기회·보장을 위해 성별, 신체조건, 용모, 학력, 연령 등에 대한 불합리한 제한을 두지 않는다. <신설 2019. 8. 29.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000009" name="000009"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="211936">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211936">
+								<label for="ck211936" title="제5조 (전형의 단계) 선택/해제">
+								<input id="ck211936" type="checkbox" name="boxName" value="211936" style="border:0;" title="제5조 (전형의 단계) 선택/해제" onclick="thisCheckJo('211936');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211936", "@211911@211928@211936@");
+									thisAddClass("ck211936", "@211911@211928@211936@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211936', 'joHistory211936', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211936);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (전형의 단계)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①전형의 절차는 제1차 시험(서류심사), 제2차 시험(필기), 제3차 시험(면접)으로 구분하여 실시한다. <개정 2005. 1. 21., 2018. 8. 6., 2019. 8. 29., 2020. 8. 14., 2022. 3. 24., 2022. 7. 14.> </span></div><div class="hang level1"><span style="0">②제1항에도 불구하고 다음 각 호에 해당하는 경우 일부 전형을 생략할 수 있다. <신설 2022. 7. 14.> </span></div><div class="ho level2"><span style="0">1. 응시인원이 제1차 시험(서류심사) 합격가능인원 이하인 경우 제1차 시험(서류심사)을 생략할 수 있다. </span></div><div class="ho level2"><span style="0">2. 연구직, 기술직, 경력직, 별정직, 시설지원직과 장애인 및 관련 법령에 따른 취업지원 대상자를 지원자격으로 하는 채용의 경우 제2차 시험(필기)을 생략할 수 있다. <개정 2023. 7. 18.> </span></div><div class="hang level1"><span style="0">③이전 전형에 합격되지 아니하면 다음 전형에 응시할 수 없다. <개정 2005. 1. 21., 2018. 8. 6., 2022. 7. 14.> </span></div><div class="hang level1"><span style="0">④연수연구원 채용공고 결과 응시인원이 채용예정인원 이하인 경우 채용심사위원회 심의로 전형 절차를 갈음할 수 있다. <신설 2022. 8. 16.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000010" name="000010"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="211937">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211937">
+								<label for="ck211937" title="제5조의 2(채용심사위원회) 선택/해제">
+								<input id="ck211937" type="checkbox" name="boxName" value="211937" style="border:0;" title="제5조의 2(채용심사위원회) 선택/해제" onclick="thisCheckJo('211937');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211937", "@211911@211928@211937@");
+									thisAddClass("ck211937", "@211911@211928@211937@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211937', 'joHistory211937', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211937);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조의 2(채용심사위원회)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①채용심사위원회는 응시자의 직무수행능력과 직업기초능력을 종합적으로 심사하여 응시자의 채용 적합성 여부에 대해 심의한다. </span></div><div class="hang level1"><span style="0">②채용심사위원회는 3인 이상의 심사위원으로 구성하되 외부위원을 1인 이상 포함한다. </span></div><div class="hang level1"><span style="0">③심사위원이 응시자와 직근 상급자, 친인척 및 기타 이해관계가 있을 경우 제척한다. </span></div><div class="hang level1"><span style="0">④채용심사위원회 세부 운영에 관한 사항은 별도로 정한다. </span></div><div class=""><span style="0">[본조 신설 2022. 8. 16.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="11" name="11"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p211938">
+						<label for ="ck211938" title="제 2 장   제1차 시험(서류심사) 및 제2차 시험(필기시험) 선택/해제">
+						<input id="ck211938" type="checkbox" value="211938" style="border: 0;" title="제 2 장   제1차 시험(서류심사) 및 제2차 시험(필기시험) 선택/해제" onclick="thisCheckJo('211938');"/>
+						</label>
+					제 2 장   제1차 시험(서류심사) 및 제2차 시험(필기시험)</div>			
+					<script type="text/javascript">
+						thisAddDapth("p211938", "@211911@211938@@");
+						thisAddClass("ck211938", "@211911@211938@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="11" name="11"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p211939">
+						<label for ="ck211939" title=" 선택/해제">
+						<input id="ck211939" type="checkbox" value="211939" style="border: 0;" title=" 선택/해제" onclick="thisCheckJo('211939');"/>
+						</label>
+					</div>			
+					<script type="text/javascript">
+						thisAddDapth("p211939", "@211911@211939@@");
+						thisAddClass("ck211939", "@211911@211939@@");
+					</script>
+				</div>
+				
+					<div class="JO"><div class="none"><span style="font-weight:bold;"><개정 2005. 1. 21., 2018. 8. 6.> </span></div></div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000012" name="000012"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="211940">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211940">
+								<label for="ck211940" title="제6조 (서류심사방법) 선택/해제">
+								<input id="ck211940" type="checkbox" name="boxName" value="211940" style="border:0;" title="제6조 (서류심사방법) 선택/해제" onclick="thisCheckJo('211940');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211940", "@211911@211939@211940@");
+									thisAddClass("ck211940", "@211911@211939@211940@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211940', 'joHistory211940', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211940);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (서류심사방법)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①서류심사는 제4조에 정한 응시자격, 당해 직무수행에 관련되는 자격요건 구비여부 및 응시자의 직무 수행 능력과 직업 기초 능력 등을 서면으로 심사하며 서류심사평가표는 별표 제1호와 같다. 다만 직종, 직급 등에 따라 세부 평가 항목, 방법 및 배점 등을 따로 정할 수 있다.  <개정 2005. 1. 21., 2018. 1. 12.> </span></div><div class="hang level1"><span style="0">②<삭 제> <2019. 8. 29.> </span></div><div class="hang level1"><span style="0">③서류심사평점은 제6조 제1항에 따라 각 서류평가위원이 평정한 점수의 평균점수로 한다. 다만, 필요한 경우 평가위원이 평정한 점수의 최고점수와 최저점수를 제외할 수 있으며 채용계획 및 공고에 해당 내용을 명시해야 한다. <신설 2018. 8. 6., 개정 2022. 3. 24.> </span></div><div class="hang level1"><span style="0">④서류심사 합격기준은 평균점수 기준 만점의 1/2이상 득점으로 하며, 서류심사 최하위 합격 점수를 획득한 응시자가 다수일 경우 모두 다음 단계의 시험 응시 기회를 부여한다. <신설 2018. 8. 6., 개정 2022. 3. 24., 2022. 7. 14.> </span></div><div class="hang level1"><span style="0">⑤서류심사의 합격배수 및 예비합격배수는 다음 각 호와 같이 한다. <신설 2022. 7. 14.> </span></div><div class="ho level2"><span style="0">1. 서류심사의 합격배수는 30배수로 하고 예비합격배수는 5배수로 한다. </span></div><div class="ho level2"><span style="0">2. 제2차 시험(필기)을 생략하는 채용의 경우 합격배수는 8배수로 하고 예비합격배수는 5배수로 한다. 다만, 별정직, 시설지원직 채용의 경우 합격배수는 3배수, 예비합격배수는 2배수로 할 수 있다. <개정 2023. 7. 18.> </span></div><div class="hang level1"><span style="0">⑥서류전형 시 외부의 관련 전문가를 평가위원으로 참여하도록 하며 내ㆍ외부 전체 위원은 총 3인 이상으로, 외부위원은 1인 이상으로 구성한다. <신설 2022. 8. 16.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000013" name="000013"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="211941">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211941">
+								<label for="ck211941" title="제6조의 2 (필기시험방법) 선택/해제">
+								<input id="ck211941" type="checkbox" name="boxName" value="211941" style="border:0;" title="제6조의 2 (필기시험방법) 선택/해제" onclick="thisCheckJo('211941');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211941", "@211911@211939@211941@");
+									thisAddClass("ck211941", "@211911@211939@211941@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211941', 'joHistory211941', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211941);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조의 2 (필기시험방법)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①필기시험 출제 분야 및 배점 등 세부사항은 채용분야를 고려하여 따로 정한다. <개정 2019. 8. 29.> </span></div><div class="hang level1"><span style="0">②시험문제 출제는 외부 전문기관 및 전문가에 의뢰하여야 한다. </span></div><div class="hang level1"><span style="0">③필기시험 합격기준은 만점의 1/2 이상 득점으로 하며, 필기시험 최하위 합격 점수를 획득한 응시자가 다수일 경우 모두 면접의 기회를 부여한다. <신설 2019. 8. 29.> </span></div><div class="hang level1"><span style="0">④필기시험의 합격배수는 8배수로 하고, 예비합격배수는 5배수로 한다. <신설 2022. 7. 14.> </span></div><div class=""><span style="0">[본조 신설 2018. 8. 6.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="14" name="14"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p211942">
+						<label for ="ck211942" title="제 3 장   <삭제 2005. 1. 21.> 선택/해제">
+						<input id="ck211942" type="checkbox" value="211942" style="border: 0;" title="제 3 장   <삭제 2005. 1. 21.> 선택/해제" onclick="thisCheckJo('211942');"/>
+						</label>
+					제 3 장   <삭제 2005. 1. 21.></div>			
+					<script type="text/javascript">
+						thisAddDapth("p211942", "@211911@211942@@");
+						thisAddClass("ck211942", "@211911@211942@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000015" name="000015"></a>
+				<a id="c007000000" name="c007000000"></a>
+				<div class="JO" id="211943">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211943">
+								<label for="ck211943" title="제7조 <삭제 2005. 1. 21.> 선택/해제">
+								<input id="ck211943" type="checkbox" name="boxName" value="211943" style="border:0;" title="제7조 <삭제 2005. 1. 21.> 선택/해제" onclick="thisCheckJo('211943');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211943", "@211911@211942@211943@");
+									thisAddClass("ck211943", "@211911@211942@211943@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211943', 'joHistory211943', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211943);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제7조 <삭제 2005. 1. 21.></td>
+							</tr>
+						</table>
+					</div>
+					
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000016" name="000016"></a>
+				<a id="c008000000" name="c008000000"></a>
+				<div class="JO" id="211944">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211944">
+								<label for="ck211944" title="제8조 <삭제 2005. 1. 21.> 선택/해제">
+								<input id="ck211944" type="checkbox" name="boxName" value="211944" style="border:0;" title="제8조 <삭제 2005. 1. 21.> 선택/해제" onclick="thisCheckJo('211944');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211944", "@211911@211942@211944@");
+									thisAddClass("ck211944", "@211911@211942@211944@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211944', 'joHistory211944', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211944);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제8조 <삭제 2005. 1. 21.></td>
+							</tr>
+						</table>
+					</div>
+					
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000017" name="000017"></a>
+				<a id="c009000000" name="c009000000"></a>
+				<div class="JO" id="211945">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211945">
+								<label for="ck211945" title="제9조 <삭제 2005. 1. 21.> 선택/해제">
+								<input id="ck211945" type="checkbox" name="boxName" value="211945" style="border:0;" title="제9조 <삭제 2005. 1. 21.> 선택/해제" onclick="thisCheckJo('211945');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211945", "@211911@211942@211945@");
+									thisAddClass("ck211945", "@211911@211942@211945@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211945', 'joHistory211945', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211945);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제9조 <삭제 2005. 1. 21.></td>
+							</tr>
+						</table>
+					</div>
+					
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000018" name="000018"></a>
+				<a id="c010000000" name="c010000000"></a>
+				<div class="JO" id="211946">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211946">
+								<label for="ck211946" title="제10조 <삭제 2005. 1. 21.> 선택/해제">
+								<input id="ck211946" type="checkbox" name="boxName" value="211946" style="border:0;" title="제10조 <삭제 2005. 1. 21.> 선택/해제" onclick="thisCheckJo('211946');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211946", "@211911@211942@211946@");
+									thisAddClass("ck211946", "@211911@211942@211946@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211946', 'joHistory211946', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211946);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제10조 <삭제 2005. 1. 21.></td>
+							</tr>
+						</table>
+					</div>
+					
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000019" name="000019"></a>
+				<a id="c011000000" name="c011000000"></a>
+				<div class="JO" id="211947">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211947">
+								<label for="ck211947" title="제11조 <삭제 2005. 1. 21.> 선택/해제">
+								<input id="ck211947" type="checkbox" name="boxName" value="211947" style="border:0;" title="제11조 <삭제 2005. 1. 21.> 선택/해제" onclick="thisCheckJo('211947');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211947", "@211911@211942@211947@");
+									thisAddClass("ck211947", "@211911@211942@211947@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211947', 'joHistory211947', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211947);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제11조 <삭제 2005. 1. 21.></td>
+							</tr>
+						</table>
+					</div>
+					
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000020" name="000020"></a>
+				<a id="c012000000" name="c012000000"></a>
+				<div class="JO" id="211948">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211948">
+								<label for="ck211948" title="제12조 <삭제 2005. 1. 21.> 선택/해제">
+								<input id="ck211948" type="checkbox" name="boxName" value="211948" style="border:0;" title="제12조 <삭제 2005. 1. 21.> 선택/해제" onclick="thisCheckJo('211948');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211948", "@211911@211942@211948@");
+									thisAddClass("ck211948", "@211911@211942@211948@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211948', 'joHistory211948', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211948);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제12조 <삭제 2005. 1. 21.></td>
+							</tr>
+						</table>
+					</div>
+					
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="21" name="21"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p211949">
+						<label for ="ck211949" title="제 4 장   제3차 시험(면접) <개정 2005. 1. 21., 2018. 8. 6.> 선택/해제">
+						<input id="ck211949" type="checkbox" value="211949" style="border: 0;" title="제 4 장   제3차 시험(면접) <개정 2005. 1. 21., 2018. 8. 6.> 선택/해제" onclick="thisCheckJo('211949');"/>
+						</label>
+					제 4 장   제3차 시험(면접) <개정 2005. 1. 21., 2018. 8. 6.></div>			
+					<script type="text/javascript">
+						thisAddDapth("p211949", "@211911@211949@@");
+						thisAddClass("ck211949", "@211911@211949@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000022" name="000022"></a>
+				<a id="c013000000" name="c013000000"></a>
+				<div class="JO" id="211950">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211950">
+								<label for="ck211950" title="제13조 (제3차 시험(면접) 선택/해제">
+								<input id="ck211950" type="checkbox" name="boxName" value="211950" style="border:0;" title="제13조 (제3차 시험(면접) 선택/해제" onclick="thisCheckJo('211950');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211950", "@211911@211949@211950@");
+									thisAddClass("ck211950", "@211911@211949@211950@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211950', 'joHistory211950', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211950);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제13조 (제3차 시험(면접)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">방법) 면접심사는 당해직무에 필요한 지식 및 능력과 직원으로서 필요한 인물적 적격성을 면접의 방법에 의하여 검정하며 개별면접, 집단면접 등을 단독 또는 병행할 수 있다.<개정 2019. 8. 29.> </span></div><div class="none level0"><span style="0">[제목개정 2019. 8. 29.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000023" name="000023"></a>
+				<a id="c014000000" name="c014000000"></a>
+				<div class="JO" id="211951">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211951">
+								<label for="ck211951" title="제14조 <삭제 2005. 1. 21.> 선택/해제">
+								<input id="ck211951" type="checkbox" name="boxName" value="211951" style="border:0;" title="제14조 <삭제 2005. 1. 21.> 선택/해제" onclick="thisCheckJo('211951');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211951", "@211911@211949@211951@");
+									thisAddClass("ck211951", "@211911@211949@211951@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211951', 'joHistory211951', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211951);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제14조 <삭제 2005. 1. 21.></td>
+							</tr>
+						</table>
+					</div>
+					
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000024" name="000024"></a>
+				<a id="c015000000" name="c015000000"></a>
+				<div class="JO" id="211952">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211952">
+								<label for="ck211952" title="제15조 (면접평정요소 및 배점) 선택/해제">
+								<input id="ck211952" type="checkbox" name="boxName" value="211952" style="border:0;" title="제15조 (면접평정요소 및 배점) 선택/해제" onclick="thisCheckJo('211952');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211952", "@211911@211949@211952@");
+									thisAddClass("ck211952", "@211911@211949@211952@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211952', 'joHistory211952', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211952);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제15조 (면접평정요소 및 배점)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①면접은 응시자의 직무 수행능력과 직업 기초 능력 등을 평정한다. <개정 2016. 10. 11., 2018. 1. 12.> </span></div><div class="hang level1"><span style="0">②면접 평정표는 별표 제2호와 같다. 다만 직종, 직급 등에 따라 세부 평가항목, 방법 및 배점 등을 따로 정할 수 있다. <개정 2005. 1. 21., 2018. 1. 12.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000025" name="000025"></a>
+				<a id="c016000000" name="c016000000"></a>
+				<div class="JO" id="211953">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211953">
+								<label for="ck211953" title="제16조 (면접위원) 선택/해제">
+								<input id="ck211953" type="checkbox" name="boxName" value="211953" style="border:0;" title="제16조 (면접위원) 선택/해제" onclick="thisCheckJo('211953');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211953", "@211911@211949@211953@");
+									thisAddClass("ck211953", "@211911@211949@211953@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211953', 'joHistory211953', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211953);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제16조 (면접위원)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①면접전형 시 외부의 관련 전문가를 평가위원으로 참여하도록 하며 내·외부 전체 위원은 총 3인 이상으로, 전체 위원의 1/2 이상은 외부위원으로 구성한다. 다만, 다음 각 호의 1에 해당하는 경우에는 1명 이상의 외부위원으로 구성한다. <개정 2020. 8. 14.> </span></div><div class="ho level2"><span style="0">1. 면접전형을 여러번 진행하는 경우, 마지막 면접전형을 제외한 앞 단계의 면접전형 <신설 2020. 8. 14.> </span></div><div class="ho level2"><span style="0">2. 계약기간 연장 계획이 없는 계약기간 1년 미만의 채용(육아·병역휴직 대체인력 채용은 2년) <신설 2020. 8. 14.> </span></div><div class="hang level1"><span style="0">②다음 각 호의 1 이상 해당하는 경우 외부위원으로 선정하지 않는다. <신설 2019. 8. 29.> </span></div><div class="ho level2"><span style="0">1. 비상임 이사, (퇴직 후 3년이 경과하지 않은)퇴직자 등 기관과 이해관계가 있는 자<신설 2019. 8. 29.> </span></div><div class="ho level2"><span style="0">2. 동일 채용 내에서 하나 이상의 전형에 외부위원으로 참여한 자<신설 2019. 8. 29.> </span></div><div class="ho level2"><span style="0">3. 직종ㆍ분야별 채용에 2회 연속 외부위원으로 참여한 자<신설 2019. 8. 29.> </span></div><div class="ho level2"><span style="0">4. 응시자와 이해관계가 있는 자<신설 2019. 8. 29.> </span></div><div class="ho level2"><span style="0">5. 기타 공정한 심사를 기대하기 어려운 자<신설 2019. 8. 29.> </span></div><div class="hang level1"><span style="0">③제1항 및 제2항 제2호에도 불구하고 연구를 수행하는 자와 연구를 직·간접적으로 지원하는 자를 채용하는 경우에는 외부위원을 전체위원의 1/3 이상으로 구성할 수 있고, 동일한 외부위원이 동일 채용 내 최대 2개 전형에 중복 참여할 수 있으며, 적용 대상에 대한 세부사항은 총장이 따로 정한다. <신설 2023. 7. 18.> </span></div><div class="none level0"><span style="0">[종전 제3항은 제4항으로 이동 2023. 7. 18.] </span></div><div class="hang level1"><span style="0">④면접위원이 응시자와 이해관계가 있을 시 해당 위원은 평가에서 반드시 제척한다. <신설 2020. 8. 14.> </span></div><div class="none level0"><span style="0">[제3항에서의 이동 2023. 7. 18.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000026" name="000026"></a>
+				<a id="c017000000" name="c017000000"></a>
+				<div class="JO" id="211954">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211954">
+								<label for="ck211954" title="제17조 (면접평점 및 합격기준) 선택/해제">
+								<input id="ck211954" type="checkbox" name="boxName" value="211954" style="border:0;" title="제17조 (면접평점 및 합격기준) 선택/해제" onclick="thisCheckJo('211954');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211954", "@211911@211949@211954@");
+									thisAddClass("ck211954", "@211911@211949@211954@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211954', 'joHistory211954', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211954);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제17조 (면접평점 및 합격기준)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①면접평점은 제15조에 따라 각 평가위원이 평정한 점수의 평균점수로 한다. 다만, 필요한 경우 평가위원이 평정한 점수의 최고점수와 최저점수를 제외할 수 있으며 채용계획 및 공고에 해당 내용을 명시해야 한다. <개정 2005. 1. 21., 2018. 8. 6., 2022. 3. 24.> </span></div><div class="hang level1"><span style="0">②면접시험 합격기준은 평균점수 기준 만점의 70% 이상 득점으로 한다. <개정 2005. 1. 21., 2018. 1. 12., 2022. 3. 24, 2022. 7. 14.> </span></div><div class="hang level1"><span style="0">③ <삭제 2005. 1. 21.> </span></div><div class="hang level1"><span style="0">④면접시험 최하위 합격 점수를 획득한 응시자가 다수일 경우 모두 다음 단계 면접 기회를 부여하며 최종면접시험의 동점자 처리는 제19조를 따른다.<신설 2019. 8. 29.> </span></div><div class="hang level1"><span style="0">⑤면접시험의 합격배수는 1배수로 하고 예비합격배수는 채용인원의 2배수 이상으로 한다. 단, 면접이 여러 단계로 구성될 경우 합격배수 및 예비합격배수는 면접 단계를 고려하여 조정할 수 있다. <신설 2022. 7. 14.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="27" name="27"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p211955">
+						<label for ="ck211955" title="제 5 장   채용의 확정 선택/해제">
+						<input id="ck211955" type="checkbox" value="211955" style="border: 0;" title="제 5 장   채용의 확정 선택/해제" onclick="thisCheckJo('211955');"/>
+						</label>
+					제 5 장   채용의 확정</div>			
+					<script type="text/javascript">
+						thisAddDapth("p211955", "@211911@211955@@");
+						thisAddClass("ck211955", "@211911@211955@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000028" name="000028"></a>
+				<a id="c018000000" name="c018000000"></a>
+				<div class="JO" id="211956">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211956">
+								<label for="ck211956" title="제18조 (채용후보자 등) 선택/해제">
+								<input id="ck211956" type="checkbox" name="boxName" value="211956" style="border:0;" title="제18조 (채용후보자 등) 선택/해제" onclick="thisCheckJo('211956');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211956", "@211911@211955@211956@");
+									thisAddClass("ck211956", "@211911@211955@211956@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211956', 'joHistory211956', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211956);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제18조 (채용후보자 등)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①채용후보자라 함은 최종 전형의 합격자를 말하며, 채용후보자의 임용포기 또는 결격사유 등으로 합격이 취소되는 경우에는 최종 전형의 차순위 예비합격자를 채용후보자로 할 수 있다. <개정 2020. 8. 14., 2022. 3. 24.> </span></div><div class="hang level1"><span style="0">②채용확정자라 함은 채용후보자 중 결격사유가 없는 자로서 직원인사위원회에서 채용을 확정한 자를 말한다 </span><span style="font-weight:bold;">. </span><span style="0"><신설 2020. 8. 14.> </span></div><div class="hang level1"><span style="0">③채용확정자의 채용취소, 임용불응, 퇴직 등에 따른 결원보충을 위하여 채용을 확정하는 직원인사위원회에서 최종 전형의 예비합격자를 채용예비후보자로 선정할 수 있으며, 기관의 필요 시 직원인사위원회 심의일로부터 최대 1년 이내에 직원인사위원회에서 채용예비후보자의 채용 확정을 위한 심의를 할 수 있다. <신설 2020. 8. 14., 개정 2022. 3. 24., 2023. 7. 18.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000029" name="000029"></a>
+				<a id="c019000000" name="c019000000"></a>
+				<div class="JO" id="211957">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211957">
+								<label for="ck211957" title="제19조 (동점자의 합격결정) 선택/해제">
+								<input id="ck211957" type="checkbox" name="boxName" value="211957" style="border:0;" title="제19조 (동점자의 합격결정) 선택/해제" onclick="thisCheckJo('211957');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211957", "@211911@211955@211957@");
+									thisAddClass("ck211957", "@211911@211955@211957@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211957', 'joHistory211957', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211957);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제19조 (동점자의 합격결정)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">제18조의 규정에 의한 채용후보자의 결정에 있어서 동점자가 있을 경우에는 다음 각 호의 순위에 따라 선 순위를 합격자로 결정한다. </span></div><div class="ho level2"><span style="0">1. 취업지원 대상자 <개정 2022. 3. 24.> </span></div><div class="ho level2"><span style="0">2. <삭제 2018. 1. 12.> </span></div><div class="ho level2"><span style="0">3. <삭제 2018. 1. 12.> </span></div><div class="ho level2"><span style="0">4. 삭제 <2022. 3. 24.> </span></div><div class="ho level2"><span style="0">5. 장애인 <개정 2022. 3. 24.> </span></div><div class="ho level2"><span style="0">6. 「지방대학 및 지역균형인재 육성에 관한 법률」에 따른 지역균형인재(이하 "지역인재"라 한다.) <개정 2022. 3. 24.> </span></div><div class="ho level2"><span style="0">7. 이전 전형 고득점자 <신설 2022. 3. 24.> </span></div><div class="ho level2"><span style="0">8. 최종전형의 평가위원 평점 중 최고점수와 최저점수를 제외한 평균점수 기준 고득점자 <신설 2022. 7. 14.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000030" name="000030"></a>
+				<a id="c020000000" name="c020000000"></a>
+				<div class="JO" id="211958">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211958">
+								<label for="ck211958" title="제20조 (임용) 선택/해제">
+								<input id="ck211958" type="checkbox" name="boxName" value="211958" style="border:0;" title="제20조 (임용) 선택/해제" onclick="thisCheckJo('211958');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211958", "@211911@211955@211958@");
+									thisAddClass("ck211958", "@211911@211955@211958@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211958', 'joHistory211958', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211958);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제20조 (임용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">채용확정자 중 구비서류가 완비되고 소정의 절차가 완료된 자에 대하여 임용한다. <개정 2020. 8. 14.> </span></div><div class="none level0"><span style="0">[제목개정 2020. 8. 14.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			<!-- 장 -->
+				<a id="31" name="31"></a>
+				<div class="JO">
+								
+					<div class="chapter" align="center" id="p211959">
+						<label for ="ck211959" title="제 6 장   보   칙 선택/해제">
+						<input id="ck211959" type="checkbox" value="211959" style="border: 0;" title="제 6 장   보   칙 선택/해제" onclick="thisCheckJo('211959');"/>
+						</label>
+					제 6 장   보   칙</div>			
+					<script type="text/javascript">
+						thisAddDapth("p211959", "@211911@211959@@");
+						thisAddClass("ck211959", "@211911@211959@@");
+					</script>
+				</div>
+				
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000032" name="000032"></a>
+				<a id="c021000000" name="c021000000"></a>
+				<div class="JO" id="211960">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211960">
+								<label for="ck211960" title="제21조 (전형결과의 통지) 선택/해제">
+								<input id="ck211960" type="checkbox" name="boxName" value="211960" style="border:0;" title="제21조 (전형결과의 통지) 선택/해제" onclick="thisCheckJo('211960');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211960", "@211911@211959@211960@");
+									thisAddClass("ck211960", "@211911@211959@211960@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211960', 'joHistory211960', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211960);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제21조 (전형결과의 통지)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">전형결과에 대하여 인사주무부서장은 게시 또는 개별통지의 방법으로 응시자에게 통지하여야 한다. <개정 2005. 1. 21.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000033" name="000033"></a>
+				<a id="c022000000" name="c022000000"></a>
+				<div class="JO" id="211961">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211961">
+								<label for="ck211961" title="제22조 (시험관리) 선택/해제">
+								<input id="ck211961" type="checkbox" name="boxName" value="211961" style="border:0;" title="제22조 (시험관리) 선택/해제" onclick="thisCheckJo('211961');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211961", "@211911@211959@211961@");
+									thisAddClass("ck211961", "@211911@211959@211961@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211961', 'joHistory211961', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211961);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제22조 (시험관리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①채용시험의 관리 및 전형에 참여한 자는 전형 중 지득한 사항을 타에 누설하여서는 안 된다. <개정 2005. 1. 21.> </span></div><div class="hang level1"><span style="0">②인사주무부서장은 시험운영에 대하여 비밀을 보장할 수 있도록 통제 관리하여야 한다. </span></div><div class="hang level1"><span style="0">③모든 전형에서의 채용관련 자료는 5년 이상 보관하여야 한다. <신설 2016. 10. 11.> </span></div><div class="hang level1"><span style="0">④모든 채용전형에서 응시자의 인적사항은 전형위원에게 공개하지 않으며, 응시자의 응시번호로만 진행한다. <신설 2018. 8. 6.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000034" name="000034"></a>
+				<a id="c023000000" name="c023000000"></a>
+				<div class="JO" id="211962">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211962">
+								<label for="ck211962" title="제23조 (수당) 선택/해제">
+								<input id="ck211962" type="checkbox" name="boxName" value="211962" style="border:0;" title="제23조 (수당) 선택/해제" onclick="thisCheckJo('211962');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211962", "@211911@211959@211962@");
+									thisAddClass("ck211962", "@211911@211959@211962@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211962', 'joHistory211962', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211962);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제23조 (수당)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">채용시험의 관리 및 전형에 참여한 자에게는 예산의 범위 내에서 수당을 지급할 수 있다. <개정 2005. 1. 21.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000035" name="000035"></a>
+				<a id="c024000000" name="c024000000"></a>
+				<div class="JO" id="211963">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211963">
+								<label for="ck211963" title="제24조 (부정행위자에 대한 조치) 선택/해제">
+								<input id="ck211963" type="checkbox" name="boxName" value="211963" style="border:0;" title="제24조 (부정행위자에 대한 조치) 선택/해제" onclick="thisCheckJo('211963');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211963", "@211911@211959@211963@");
+									thisAddClass("ck211963", "@211911@211959@211963@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211963', 'joHistory211963', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211963);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제24조 (부정행위자에 대한 조치)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①다음 각 호의 1에 해당하는 부정행위자는 응시자격을 박탈하거나 합격취소 또는 채용취소, 사법처리 등의 조치를 취할 수 있다.<개정 2019. 8. 29., 2022. 3. 24.> </span></div><div class="ho level2"><span style="0">1. 타 기관에서 부정한 방법으로 채용된 사실이 적발되어 채용이 취소된 자<신설 2019. 8. 29.> </span></div><div class="ho level2"><span style="0">2. 구비 서류에 허위사실을 기재하거나 서류를 위조한 자<신설 2019. 8. 29.> </span></div><div class="ho level2"><span style="0">3. 소정 서류를 완비하지 못하는 등 응시자격 부적격자<신설 2019. 8. 29.> </span></div><div class="ho level2"><span style="0">4. 부정한 방법에 의해 채용시험에 응시하는 등 부정행위자<신설 2019. 8. 29.> </span></div><div class="ho level2"><span style="0">5. 청탁·압력·뇌물 등을 통한 채용비리 당사자 또는 연루자<신설 2019. 8. 29.> </span></div><div class="hang level1"><span style="0">②제1항에 따른 채용취소자는 향후 5년간 모든 공공기관에 재입사가 불가능하다.<신설 2019. 8. 29.> </span></div><div class="hang level1"><span style="0">③본 조의 조치사항에 대해 채용공고에 반드시 게재한다.<신설 2019. 8. 29., 개정 2022. 3. 24.> </span></div><div class="hang level1"><span style="0">④제1항에 따른 조치를 할 경우, 임용 전에는 공정채용 위원회에서 심의·의결하며, 임용 후에는 직원인사위원회에서 심의·의결한다. <신설 2022. 3. 24.> </span></div><div class="none level0"><span style="0">[제목개정 2022. 3. 24.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000036" name="000036"></a>
+				<a id="c025000000" name="c025000000"></a>
+				<div class="JO" id="211964">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211964">
+								<label for="ck211964" title="제25조 (제출서류) 선택/해제">
+								<input id="ck211964" type="checkbox" name="boxName" value="211964" style="border:0;" title="제25조 (제출서류) 선택/해제" onclick="thisCheckJo('211964');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211964", "@211911@211959@211964@");
+									thisAddClass("ck211964", "@211911@211959@211964@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211964', 'joHistory211964', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211964);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제25조 (제출서류)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①채용시험에 응시코자 하는 자는 별표 제3호의 응시원서를 제출하여야 한다. 다만, 심사를 위해 필요한 항목을 추가로 수집할 수 있다. <개정 1983. 12. 20., 2005. 1. 21., 2018. 1. 12.> <단서 신설 2016. 10. 11.> </span></div><div class="hang level1"><span style="0">②전형별 제출서류 목록, 제출서류의 인정기준, 유효기간 및 진위 확인에 대해 직종, 직급별 채용공고를 따르며, 제18조의 채용확정자가 제출하는 서류는 <a href="javascript:golink('3', '127', '','', '');">인사규정</a>이 정하는 바에 따른다. <개정 1983. 12. 20., 2019. 8. 29., 2022. 3. 24.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000037" name="000037"></a>
+				<a id="c026000000" name="c026000000"></a>
+				<div class="JO" id="211965">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211965">
+								<label for="ck211965" title="제26조 (채용 공정성 관리) 선택/해제">
+								<input id="ck211965" type="checkbox" name="boxName" value="211965" style="border:0;" title="제26조 (채용 공정성 관리) 선택/해제" onclick="thisCheckJo('211965');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211965", "@211911@211959@211965@");
+									thisAddClass("ck211965", "@211911@211959@211965@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211965', 'joHistory211965', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211965);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제26조 (채용 공정성 관리)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①각 전형 단계마다 감사부서의 장이나 직원이 입회·참관할 수 있다. </span></div><div class="hang level1"><span style="0">②채용과 관련된 전형응시자의 제출서류는 인사부서에서 관리하되, 감사부서는 감사 권한의 범위 내에서 열람할 수 있다. </span></div><div class=""><span style="0">[본조 신설 2018. 8. 6.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000038" name="000038"></a>
+				<a id="c027000000" name="c027000000"></a>
+				<div class="JO" id="211966">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211966">
+								<label for="ck211966" title="제27조 (채용비리 피해자 구제) 선택/해제">
+								<input id="ck211966" type="checkbox" name="boxName" value="211966" style="border:0;" title="제27조 (채용비리 피해자 구제) 선택/해제" onclick="thisCheckJo('211966');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211966", "@211911@211959@211966@");
+									thisAddClass("ck211966", "@211911@211959@211966@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211966', 'joHistory211966', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211966);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제27조 (채용비리 피해자 구제)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">채용 단계별로 예비합격자 순번을 부여하고, 불합격자의 이의제기 절차 등을 운영함으로써 채용비리로 인한 피해자를 적극적으로 구제하여야 한다. <개정 2019. 8. 29.> </span></div><div class=""><span style="0">[본조 신설 2018. 8. 6.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000039" name="000039"></a>
+				<a id="c028000000" name="c028000000"></a>
+				<div class="JO" id="211967">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211967">
+								<label for="ck211967" title="제28조 (가점) 선택/해제">
+								<input id="ck211967" type="checkbox" name="boxName" value="211967" style="border:0;" title="제28조 (가점) 선택/해제" onclick="thisCheckJo('211967');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211967", "@211911@211959@211967@");
+									thisAddClass("ck211967", "@211911@211959@211967@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211967', 'joHistory211967', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211967);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제28조 (가점)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①취업지원 대상자에게 관련 법령에 따라 가점을 부여한다. <개정 2022. 7. 14.> </span></div><div class="hang level1"><span style="0">②장애인, 지역인재, 전문자격증 소지자, 석ㆍ박사학위 소지자 등에 채용 직종, 직급 등 필요에 따라 해당 시험 만점의 5% 이내에서 가점을 부여할 수 있으며, 응시자에게 가장 유리한 가점 항목만 적용한다. <신설 2022. 7. 14.> </span></div><div class="hang level1"><span style="0">③가점의 총점은 해당 시험 만점의 10%를 초과할 수 없으며, 가점에 대한 사항은 채용공고에 명시한다. <신설 2022. 7. 14.> </span></div><div class=""><span style="0">[본조 신설 2019. 8. 29.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000040" name="000040"></a>
+				<a id="c029000000" name="c029000000"></a>
+				<div class="JO" id="211968">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211968">
+								<label for="ck211968" title="제29조 (외부위탁) 선택/해제">
+								<input id="ck211968" type="checkbox" name="boxName" value="211968" style="border:0;" title="제29조 (외부위탁) 선택/해제" onclick="thisCheckJo('211968');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211968", "@211911@211959@211968@");
+									thisAddClass("ck211968", "@211911@211959@211968@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211968', 'joHistory211968', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211968);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제29조 (외부위탁)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①전형별 평가위원 섭외 및 시험문제 출제 등을 외부 전문기관 및 전문가에 의뢰할 경우 업력·규모·실적 등을 고려하여 계약이행을 갖춘 업체 및 전문가를 선정하며, 위탁업체 및 전문가가 정보유출방지방안을 준수하지 않고 보안유지를 위반할 시 계약해지와 더불어 민사상 책임을 부과하고 형사 고발 등의 조치를 해야 한다. </span></div><div class="hang level1"><span style="0">②위탁업체 또는 전문가가 합격자 결정에 영향을 주는 정도의 중대한 채용오류를 발생시킨 경우 주요 계약조건 위반을 이유로 향후 공공입찰 참여가 제한됨을 계약조건에 명시한다. </span></div><div class="hang level1"><span style="0">③위탁업체의 평가 및 관리감독을 통해 공정성을 제고한다. </span></div><div class=""><span style="0">[본조 신설 2019. 8. 29.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000041" name="000041"></a>
+				<a id="c030000000" name="c030000000"></a>
+				<div class="JO" id="211969">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211969">
+								<label for="ck211969" title="제30조 (제한경쟁채용) 선택/해제">
+								<input id="ck211969" type="checkbox" name="boxName" value="211969" style="border:0;" title="제30조 (제한경쟁채용) 선택/해제" onclick="thisCheckJo('211969');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211969", "@211911@211959@211969@");
+									thisAddClass("ck211969", "@211911@211959@211969@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211969', 'joHistory211969', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211969);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제30조 (제한경쟁채용)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">①특수분야 전문 직종 등의 경우 동일한 조건을 가진 다수인을 대상으로 제한경쟁채용을 실시할 수 있다.<개정 2020. 6. 2.> </span></div><div class="hang level1"><span style="0">②제한경쟁채용 시 총장 결정에 따라 채용방식, 절차, 기준 등을 정하지 않도록 하며 채용계획을 주무부처와 사전 협의한다. (동일 회계연도 내 여러 차례 동일 직급·직렬과 절차·기준에 따라 채용 시 일괄 협의 가능) 협의와 다른 채용건 발생 시 주무기관의 장에게 변경사항과 사유를 보고하도록 한다.<개정 2020. 6. 2.> </span></div><div class=""><span style="0">[본조 신설 2019. 8. 29.] </span></div><div class="none level0"><span style="0">[제목개정 2020. 6. 2.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000042" name="000042"></a>
+				<a id="c031000000" name="c031000000"></a>
+				<div class="JO" id="211970">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p211970">
+								<label for="ck211970" title="제31조 (친인척 합격자 공개) 선택/해제">
+								<input id="ck211970" type="checkbox" name="boxName" value="211970" style="border:0;" title="제31조 (친인척 합격자 공개) 선택/해제" onclick="thisCheckJo('211970');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p211970", "@211911@211959@211970@");
+									thisAddClass("ck211970", "@211911@211959@211970@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=132&SEQ_HISTORY=3544&SEQ_CONTENTS=211970', 'joHistory211970', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(211970);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제31조 (친인척 합격자 공개)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">재직 직원의 4촌 이내 친족(배우자, 4촌 이내의 혈족과 인척)이 신규채용 될 경우 친인척 채용인원 수를 홈페이지에 공개하도록 한다. </span></div><div class=""><span style="0">[본조 신설 2019. 8. 29.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="43"></a>
+				<a name=""></a>
+				<div id="p211971" class="addenda" align="center">
+				<label for ="ck211971" title="    부 칙 선택/해제">
+				<input id="ck211971" type="checkbox" value="211971" style="border: 0;" title="    부 칙 선택/해제" onclick="thisCheckJo('211971');"/>
+				</label>
+				<span class="addenda">    부 칙</span></div>
+				<div id="211971">
+                	<div class="none"><span style="0">이 요령은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="44"></a>
+				<a name=""></a>
+				<div id="p211972" class="addenda" align="center">
+				<label for ="ck211972" title="부 칙  선택/해제">
+				<input id="ck211972" type="checkbox" value="211972" style="border: 0;" title="부 칙  선택/해제" onclick="thisCheckJo('211972');"/>
+				</label>
+				<span class="addenda">부 칙 </span></div>
+				<div id="211972">
+                	<div class="none"><span style="0">(시행일) 이 요령은 원장이 승인한 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="45"></a>
+				<a name=""></a>
+				<div id="p211973" class="addenda" align="center">
+				<label for ="ck211973" title="부 칙 <1983. 12. 20.> 선택/해제">
+				<input id="ck211973" type="checkbox" value="211973" style="border: 0;" title="부 칙 <1983. 12. 20.> 선택/해제" onclick="thisCheckJo('211973');"/>
+				</label>
+				<span class="addenda">부 칙 <1983. 12. 20.></span></div>
+				<div id="211973">
+                	<div class="none"><span style="0">(시행일) 이 요령은 원장이 승인한 날로부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="46"></a>
+				<a name=""></a>
+				<div id="p211974" class="addenda" align="center">
+				<label for ="ck211974" title="부 칙 <2003. 7. 25.> 선택/해제">
+				<input id="ck211974" type="checkbox" value="211974" style="border: 0;" title="부 칙 <2003. 7. 25.> 선택/해제" onclick="thisCheckJo('211974');"/>
+				</label>
+				<span class="addenda">부 칙 <2003. 7. 25.></span></div>
+				<div id="211974">
+                	<div class="none"><span style="0">(시행일) 이 요령은 2003년 7월 25일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="47"></a>
+				<a name=""></a>
+				<div id="p211975" class="addenda" align="center">
+				<label for ="ck211975" title="    부 칙 <2005. 1. 21.> 선택/해제">
+				<input id="ck211975" type="checkbox" value="211975" style="border: 0;" title="    부 칙 <2005. 1. 21.> 선택/해제" onclick="thisCheckJo('211975');"/>
+				</label>
+				<span class="addenda">    부 칙 <2005. 1. 21.></span></div>
+				<div id="211975">
+                	<div class="hang"><span style="0">①(시행일) 이 요령은 총장의 승인을 얻은 날로부터 시행한다. </span></div><div class="hang"><span style="0">②(경과조치) 이 요령 시행 이전에 처리된 사항은 이 요령에 의하여 처리된 것으로 본다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="48"></a>
+				<a name=""></a>
+				<div id="p211976" class="addenda" align="center">
+				<label for ="ck211976" title="부 칙 <2010. 10. 11.> 선택/해제">
+				<input id="ck211976" type="checkbox" value="211976" style="border: 0;" title="부 칙 <2010. 10. 11.> 선택/해제" onclick="thisCheckJo('211976');"/>
+				</label>
+				<span class="addenda">부 칙 <2010. 10. 11.></span></div>
+				<div id="211976">
+                	<div class="none"><span style="0">이 요령은 총장의 승인을 얻은 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="49"></a>
+				<a name=""></a>
+				<div id="p211977" class="addenda" align="center">
+				<label for ="ck211977" title="부 칙 <2016. 10. 11.> 선택/해제">
+				<input id="ck211977" type="checkbox" value="211977" style="border: 0;" title="부 칙 <2016. 10. 11.> 선택/해제" onclick="thisCheckJo('211977');"/>
+				</label>
+				<span class="addenda">부 칙 <2016. 10. 11.></span></div>
+				<div id="211977">
+                	<div class="none"><span style="0">이 요령은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="50"></a>
+				<a name=""></a>
+				<div id="p211978" class="addenda" align="center">
+				<label for ="ck211978" title="부 칙 <2018. 1. 12.> 선택/해제">
+				<input id="ck211978" type="checkbox" value="211978" style="border: 0;" title="부 칙 <2018. 1. 12.> 선택/해제" onclick="thisCheckJo('211978');"/>
+				</label>
+				<span class="addenda">부 칙 <2018. 1. 12.></span></div>
+				<div id="211978">
+                	<div class="none"><span style="0">이 요령은 총장이 공포한 날부터 시행한다. 다만 2017년 10월 31일부터 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="51"></a>
+				<a name=""></a>
+				<div id="p211979" class="addenda" align="center">
+				<label for ="ck211979" title="부 칙 <2018. 8. 6.> 선택/해제">
+				<input id="ck211979" type="checkbox" value="211979" style="border: 0;" title="부 칙 <2018. 8. 6.> 선택/해제" onclick="thisCheckJo('211979');"/>
+				</label>
+				<span class="addenda">부 칙 <2018. 8. 6.></span></div>
+				<div id="211979">
+                	<div class="none"><span style="0">이 요령은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="52"></a>
+				<a name=""></a>
+				<div id="p211980" class="addenda" align="center">
+				<label for ="ck211980" title="부 칙 <2019. 8. 29.> 선택/해제">
+				<input id="ck211980" type="checkbox" value="211980" style="border: 0;" title="부 칙 <2019. 8. 29.> 선택/해제" onclick="thisCheckJo('211980');"/>
+				</label>
+				<span class="addenda">부 칙 <2019. 8. 29.></span></div>
+				<div id="211980">
+                	<div class="none"><span style="0">이 요령은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="53"></a>
+				<a name=""></a>
+				<div id="p211981" class="addenda" align="center">
+				<label for ="ck211981" title="부 칙 <2020. 6. 2.> 선택/해제">
+				<input id="ck211981" type="checkbox" value="211981" style="border: 0;" title="부 칙 <2020. 6. 2.> 선택/해제" onclick="thisCheckJo('211981');"/>
+				</label>
+				<span class="addenda">부 칙 <2020. 6. 2.></span></div>
+				<div id="211981">
+                	<div class="none"><span style="0">이 요령은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="54"></a>
+				<a name=""></a>
+				<div id="p211982" class="addenda" align="center">
+				<label for ="ck211982" title="부 칙 <2020. 8. 14.> 선택/해제">
+				<input id="ck211982" type="checkbox" value="211982" style="border: 0;" title="부 칙 <2020. 8. 14.> 선택/해제" onclick="thisCheckJo('211982');"/>
+				</label>
+				<span class="addenda">부 칙 <2020. 8. 14.></span></div>
+				<div id="211982">
+                	<div class="none"><span style="0">이 요령은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="55"></a>
+				<a name=""></a>
+				<div id="p211983" class="addenda" align="center">
+				<label for ="ck211983" title="부 칙 <2022. 3. 24.> 선택/해제">
+				<input id="ck211983" type="checkbox" value="211983" style="border: 0;" title="부 칙 <2022. 3. 24.> 선택/해제" onclick="thisCheckJo('211983');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 3. 24.></span></div>
+				<div id="211983">
+                	<div class="none"><span style="0">이 요령은 총장이 공포한 날부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="56"></a>
+				<a name=""></a>
+				<div id="p211984" class="addenda" align="center">
+				<label for ="ck211984" title="부 칙 <2022. 7. 14.> 선택/해제">
+				<input id="ck211984" type="checkbox" value="211984" style="border: 0;" title="부 칙 <2022. 7. 14.> 선택/해제" onclick="thisCheckJo('211984');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 7. 14.></span></div>
+				<div id="211984">
+                	<div class="none"><span style="0">제1조(시행일) 이 요령은 총장이 공포한 날부터 시행한다. </span></div><div class="none"><span style="0">제2조(적용례) 이 개정 요령은 시행일 이후 채용계획을 수립하는 채용부터 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="57"></a>
+				<a name=""></a>
+				<div id="p211985" class="addenda" align="center">
+				<label for ="ck211985" title="부 칙 <2022. 8. 16.> 선택/해제">
+				<input id="ck211985" type="checkbox" value="211985" style="border: 0;" title="부 칙 <2022. 8. 16.> 선택/해제" onclick="thisCheckJo('211985');"/>
+				</label>
+				<span class="addenda">부 칙 <2022. 8. 16.></span></div>
+				<div id="211985">
+                	<div class="none"><span style="0">제1조(시행일) 이 요령은 총장이 공포한 날부터 시행한다. </span></div><div class="none"><span style="0">제2조(적용례) 이 개정 요령은 시행일 이후 채용계획을 수립하는 채용부터 적용한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="58"></a>
+				<a name=""></a>
+				<div id="p211986" class="addenda" align="center">
+				<label for ="ck211986" title="부 칙 <2023. 7. 18.> 선택/해제">
+				<input id="ck211986" type="checkbox" value="211986" style="border: 0;" title="부 칙 <2023. 7. 18.> 선택/해제" onclick="thisCheckJo('211986');"/>
+				</label>
+				<span class="addenda">부 칙 <2023. 7. 18.></span></div>
+				<div id="211986">
+                	<div class="none"><span style="0">제1조(시행일) 이 요령은 총장이 공포한 날부터 시행한다. </span></div><div class="none"><span style="0">제2조(적용례) 이 개정 요령은 시행일 이후 시행하는 채용부터 적용한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+		<div class="article" style="font-size:10pt;">[별표/서식 파일]</div>
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제1호] 서류전형평가표 .hwp</span>
+						
+	                		<a href="javascript:fileDown('17456', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X1','on'); return false;"  id="X1_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X1','off'); return false;" id="X1_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X1" style="display: none;">
+								<td><img src="/lmxdata/attach/2023/7/upload_5055847292469609586_0.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제2호] 면접전형평가표 .hwp</span>
+						
+	                		<a href="javascript:fileDown('17458', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X3','on'); return false;"  id="X3_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X3','off'); return false;" id="X3_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X3" style="display: none;">
+								<td><img src="/lmxdata/attach/2023/7/upload_5055847292469609586_3.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제2-2호] 삭제 2005. 1. 21. .hwp</span>
+						
+	                		<a href="javascript:fileDown('17460', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X5','on'); return false;"  id="X5_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X5','off'); return false;" id="X5_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X5" style="display: none;">
+								<td><img src="/lmxdata/attach/2023/7/upload_5055847292469609586_6.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+			
+	       	
+	       	
+	       	
+	       	
+		
+			
+	       	
+	       	
+	       	
+	       	
+			<div class="article" style="padding-left:10px;">
+			<table border="0" cellspacing="0" cellpadding="0" summary="별지서식다운로드를 위한 테이블입니다.">
+				<caption>별지서식다운로드</caption>
+				
+				<tr>
+					<td>
+						<span class="attach_file">[별표 제3호] 한국과학기술원직원모집 응시원서 .hwp</span>
+						
+	                		<a href="javascript:fileDown('17462', 'attach');" style="margin: 5px;" title="다운받기"><img src="/images/service/sub/ico_down.png" alt="다운받기" /></a>
+	                	
+	                	
+                    	
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+		             			
+								<a href="#" onclick="showImg('X7','on'); return false;"  id="X7_on"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>		             
+								<a href="#" onclick="showImg('X7','off'); return false;" id="X7_off" style="display: none;"><img src="/images/service/sub/ico_view.png" alt="미리보기" /></a>
+		             		
+	             		
+	                    	
+				       		
+				       		
+				       		
+		             		
+	             		
+					</td>
+					
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+							<tr id="X7" style="display: none;">
+								<td><img src="/lmxdata/attach/2023/7/upload_5055847292469609586_9.gif" style="width: 100%;"/></td>
+							</tr>
+	             		
+            		
+			       	 	
+			       		
+			       		
+			       		
+	             		
+            		
+				</tr>
+				
+				</table>
+			</div>
+			
+		
+	
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>

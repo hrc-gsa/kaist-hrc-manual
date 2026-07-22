@@ -1,0 +1,541 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-TYPE" content="text/html; charset=UTF-8"/>
+
+<!-- 20181112 euripek nocache -->
+<META http-equiv="Expires" content="-1">
+<META http-equiv="Pragma" content="no-cache">
+<META http-equiv="Cache-Control" content="No-Cache">
+
+<link type="text/css" rel="stylesheet" href="/css/service/lawdetailcontent.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/common.css" />
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/searchKeyword.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bookMark.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<style>
+	.none table {width:95%;}
+	table td p{text-indent:0px !important;margin-left:0px !important;margin-right:0px !important;}
+	table td p .none{margin-left:0px !important;}
+</style>
+<script type="text/javascript">
+	$(document).ready(function() {
+		
+		//20181207 euripek 체크박스숨김기능 추가
+		hideCheckBox();
+		
+		if(trim(parent.$("#search_txtbox").val()) != "") {
+			parent.searchLawText();
+		};
+	});
+
+	function thisJoPrint(cseq){
+		showPopup('/lmxsrv/print/lawDetailPrintView.do?SEQ=194&SEQ_HISTORY=3805&SEQ_CONTENTS='+cseq, 'preview', 700, 304);
+	}
+	
+	function showImg(img , check){
+// 		alert(img +"//"+ check);
+		if(check == 'on'){
+			$("#"+img+check).hide(); 
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"off").show();
+			$("#"+img+"_off").show();
+			$("tr#"+img).show();
+		}else{
+			$("#"+img+check).hide();
+			$("#"+img+"_"+check).hide();
+			$("#"+img+"on").show();
+			$("#"+img+"_on").show();
+			$("tr#"+img).hide();			
+		}
+	}
+
+	function thisAddDapth(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		$("#"+pid).css("padding-left", ((con.length-3)*15)+"px");
+	}
+	
+	function thisAddClass(pid, cseqAddr){
+		var con = cseqAddr.split("@");
+		for(var i = 0; i < con.length; i++){
+			if(con[i].length > 0){
+				$("#"+pid).addClass("ck"+con[i]);
+			}
+		}
+	}
+	
+	function thisCheckJo(cseq) {
+		checkAll('#ck'+cseq, '.ck'+cseq);
+	}
+	
+	function checkAll(tage, target){ //("#ck"+cseq, ".ck"+cseq)
+		$(target).prop("checked", $(tage).is(":checked"));
+	}
+	
+	//전체 선택
+	function checkboxAll() {
+		if($("#allJoCheckBox").is(":checked")) {
+			$("input[type='checkbox'][id^='ck']").prop("checked", true);
+		}else {
+			$("input[type='checkbox'][id^='ck']").prop("checked", false);
+		}
+	}
+	
+	function lawContentsPrintChoice() {
+		var check = '';
+		for (var i = 0; i < $(".article input:checkbox").length; i++ ) {
+			if($(".article input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".article input:checkbox")[i].value;
+			}
+		}
+		
+		for (var i = 0; i < $(".addenda input:checkbox").length; i++ ) {
+			if($(".addenda input:checkbox")[i].checked == true) {
+				check = check + "@@" + $(".addenda input:checkbox")[i].value;
+			}
+		}
+		
+		if(check.length == 0) {
+			alert("조문이나 부칙을 선택해 주세요.");
+			return;
+		} else {
+			//parent.processing();
+			var  val = '';
+			for (var i = 0; i < $("input:checkbox").length; i++) 
+			{
+				if ($("input:checkbox")[i].checked == true) 
+				{
+					val = val + "@@" + $("input:checkbox")[i].value;
+				}
+			}
+			
+			showPopup('', 'printPopup', 700, 600);
+			
+			$("#cseqs").val(val);
+			$("#form").attr("action", "/lmxsrv/print/lawContentsPrintChoice.do");
+			$("#form").attr("target", "printPopup");
+			$("#form").submit();
+		}		
+	}
+	
+	function hideCheckBox() {
+		//20181207 euripek 체크박스숨김기능 추가
+		
+	}
+	
+	var historytitle = "off";
+	function showHistory() {
+		if(historytitle == "off") {
+			$(".history").show();
+			historytitle = "on";
+		} else {
+			$(".history").hide();
+			historytitle = "off";
+		}
+	}
+	
+</script>
+</head>
+<body>
+<div id="lawcontent">
+		<form id="form" action="/lmxsrv/print/lawContentsPrintChoice.do" method="post">
+		<input type="hidden" name="cseqs" id="cseqs"/> 
+		<input type="hidden" name="SEQ_HISTORY" value="3805">
+	
+		
+			<!-- 법령명 -->
+				<div align="center">
+					<label for="allJoCheckBox" title="전체 조문 선택/해제">
+					<input id="allJoCheckBox" type="checkbox" onclick="checkboxAll();" style="border:0;" value="" title="전체 조문 선택/해제"/>
+					</label>
+					<span class="lawname">학생 임신ㆍ출산ㆍ육아 지원 지침</span>
+					<div style="display:none;">
+						<label for="lawname" title="원규명 선택">
+						<input type="checkbox" id="lawname" checked="checked" value="241142" style="border: 0;" title="원규명 선택" /><center>학생 임신ㆍ출산ㆍ육아 지원 지침</center>
+						</label>
+					</div>
+					
+				</div>
+				
+					<div align="right">
+						소관부서 : 학생지원팀
+					</div>
+				
+				<div align="right">
+					연    혁&nbsp;
+					<a href="javascript:showHistory();">
+                    	<img src="/images/service/sub/btn_addenda_open.gif" style="vertical-align:middle;" title="내용보기/숨기기" alt="내용보기/숨기기" />
+                	</a>
+                	&nbsp;<span style="font-weight:normal;">내용보기</span>	
+				</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000002" name="000002"></a>
+				<a id="c001000000" name="c001000000"></a>
+				<div class="JO" id="241143">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241143">
+								<label for="ck241143" title="제1조 (목적) 선택/해제">
+								<input id="ck241143" type="checkbox" name="boxName" value="241143" style="border:0;" title="제1조 (목적) 선택/해제" onclick="thisCheckJo('241143');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241143", "@241142@241143@");
+									thisAddClass("ck241143", "@241142@241143@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=194&SEQ_HISTORY=3805&SEQ_CONTENTS=241143', 'joHistory241143', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241143);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제1조 (목적)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">이 지침은 학생의 임신·출산·육아와 관련된 제반 권리 및 지원에 관한 사항을 규정함을 목적으로 한다. <개정 2025. 8. 19.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000003" name="000003"></a>
+				<a id="c002000000" name="c002000000"></a>
+				<div class="JO" id="241144">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241144">
+								<label for="ck241144" title="제2조 (임산부의 보호) 선택/해제">
+								<input id="ck241144" type="checkbox" name="boxName" value="241144" style="border:0;" title="제2조 (임산부의 보호) 선택/해제" onclick="thisCheckJo('241144');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241144", "@241142@241144@");
+									thisAddClass("ck241144", "@241142@241144@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=194&SEQ_HISTORY=3805&SEQ_CONTENTS=241144', 'joHistory241144', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241144);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제2조 (임산부의 보호)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 임신한 학생은 태아의 안전에 중대한 위해를 가할 수 있는 활동의 제외를 신청할 수 있으며, 지도교수 등은 임산부의 건강과 태아의 안전을 우선으로 고려하여 제외 가부를 결정하여야 한다. <개정 2025. 8. 19.> </span></div><div class="hang level1"><span style="0">② 지도교수 등은 임신한 학생에게 1일 8시간 이상 소요되는 학업과 연구 활동을 지시하지 않도록 한다. <개정 2025. 8. 19.> </span></div><div class="hang level1"><span style="0">③ 지도교수 등은 임신한 학생이 학업과 연구 활동 중 병원 등에서 임산부 정기건강진단을 받고자 할 경우 이에 필요한 시간을 보장하여야 한다. <개정 2025. 8. 19.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000004" name="000004"></a>
+				<a id="c003000000" name="c003000000"></a>
+				<div class="JO" id="241145">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241145">
+								<label for="ck241145" title="제3조 (불이익 처분 금지) 선택/해제">
+								<input id="ck241145" type="checkbox" name="boxName" value="241145" style="border:0;" title="제3조 (불이익 처분 금지) 선택/해제" onclick="thisCheckJo('241145');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241145", "@241142@241145@");
+									thisAddClass("ck241145", "@241142@241145@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=194&SEQ_HISTORY=3805&SEQ_CONTENTS=241145', 'joHistory241145', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241145);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제3조 (불이익 처분 금지)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">지도교수 등은 학생의 의사에 반하여 임신, 출산, 육아 등을 사유로 다음 각 호에 해당하는 불이익을 처분하지 아니한다. <개정 2025. 8. 19.> </span></div><div class="ho level2"><span style="0">1. 참여 과제에서의 배제 </span></div><div class="ho level2"><span style="0">2. 수탁연구비의 감액 </span></div><div class="ho level2"><span style="0">3. 조교 업무에서의 배제 </span></div><div class="ho level2"><span style="0">4. 본인의 의사에 반하는 휴학 </span></div><div class="ho level2"><span style="0">5. 본인의 의사에 반하는 연구 업무의 재배정 </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000005" name="000005"></a>
+				<a id="c004000000" name="c004000000"></a>
+				<div class="JO" id="241146">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241146">
+								<label for="ck241146" title="제4조 (출산·육아 휴학 및 지원금 지급) 선택/해제">
+								<input id="ck241146" type="checkbox" name="boxName" value="241146" style="border:0;" title="제4조 (출산·육아 휴학 및 지원금 지급) 선택/해제" onclick="thisCheckJo('241146');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241146", "@241142@241146@");
+									thisAddClass("ck241146", "@241142@241146@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=194&SEQ_HISTORY=3805&SEQ_CONTENTS=241146', 'joHistory241146', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241146);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제4조 (출산·육아 휴학 및 지원금 지급)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 지도교수 등은 학생이 출산·육아로 인해 휴학하고자 하는 경우 이를 허용하여야 한다. <개정 2025. 8. 19.> </span></div><div class="hang level1"><span style="0">② 총장은 출산·육아를 목적으로 휴학하는 학생에게 예산범위 내에서 장학금 지급 기준에 따라 휴학 기간 중 매월 출산·육아 지원금을 지급할 수 있으며, 자녀 1인당 최대 1년까지로 한다. 다만, 외국인 학생과 대학원 일반 장학생은 제외한다. <개정 2025. 8. 19.> </span></div><div class="ho level2"><span style="0">1. 삭제 <2025. 8. 19.> </span></div><div class="ho level2"><span style="0">2. 삭제 <2025. 8. 19.> </span></div><div class="hang level1"><span style="0">③ 지도교수 등은 학생의 출산·육아로 인한 학업중단의 경우 복귀 후 종전과 동등한 수준의 학업과 연구를 지속할 수 있도록 하여야 한다. <개정 2025. 8. 19.> </span></div><div class="hang level1"><span style="0">④ 상위 과정에 진학한 경우 동일 자녀에 대해서는 중복하여 지원하지 아니한다. <신설 2025. 8. 19.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000006" name="000006"></a>
+				<a id="c005000000" name="c005000000"></a>
+				<div class="JO" id="241147">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241147">
+								<label for="ck241147" title="제5조 (육아시간) 선택/해제">
+								<input id="ck241147" type="checkbox" name="boxName" value="241147" style="border:0;" title="제5조 (육아시간) 선택/해제" onclick="thisCheckJo('241147');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241147", "@241142@241147@");
+									thisAddClass("ck241147", "@241142@241147@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=194&SEQ_HISTORY=3805&SEQ_CONTENTS=241147', 'joHistory241147', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241147);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제5조 (육아시간)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="hang level1"><span style="0">① 지도교수 등은 생후 12개월 미만의 유아를 둔 학생이 요청할 경우 1일 2회 이상(회당 30분 이상)의 수유 또는 유아 돌봄 시간을 보장하여야 한다. <개정 2025. 8. 19.> </span></div><div class="hang level1"><span style="0">② 지도교수 등은 미취학 아동을 둔 학생이 학업ㆍ연구와 육아를 병행할 수 있도록 시간 배정 등에서 최대한 배려하여야 한다. <개정 2025. 8. 19.> </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 조 -->
+				<a id="000007" name="000007"></a>
+				<a id="c006000000" name="c006000000"></a>
+				<div class="JO" id="241148">
+					<div class="article">
+						<table border="0" cellspacing="0" cellpadding="0" summary="조항 테이블입니다.">
+							<caption>조항</caption>
+							<tr>
+								<td>
+								<span id="p241148">
+								<label for="ck241148" title="제6조 (난임치료) 선택/해제">
+								<input id="ck241148" type="checkbox" name="boxName" value="241148" style="border:0;" title="제6조 (난임치료) 선택/해제" onclick="thisCheckJo('241148');"/>
+								</label></span>
+								<script type="text/javascript">
+									thisAddDapth("p241148", "@241142@241148@");
+									thisAddClass("ck241148", "@241142@241148@");
+								</script>		
+									<ul class="doc_btn">
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:showPopup('/lmxsrv/law/joHistory.do?SEQ=194&SEQ_HISTORY=3805&SEQ_CONTENTS=241148', 'joHistory241148', 1024, 768);"> <img src="/images/service/sub/ico_doc2.png" alt="조항 연혁" title="조항 연혁"/></a>
+										</li>
+										<li></li>
+										<li class="ml2">
+											<a href="javascript:thisJoPrint(241148);"> <img src="/images/service/sub/ico_doc4.png" alt="조항 인쇄" title="조항 인쇄"/></a>
+										</li>
+									</ul>
+								</td>
+								<td>&nbsp;제6조 (난임치료)</td>
+							</tr>
+						</table>
+					</div>
+					<div class="none level0"><span style="0">지도교수 등은 학생의 난임치료로 인한 반복적인 병원 방문, 건강 상태 난조 등을 이유로 불이익을 주지 아니하며, 난임치료를 받을 수 있도록 최대한 배려하여야 한다. </span></div><div class=""><span style="0">[본조신설 2025. 8. 19.] </span></div>
+				</div>
+	        
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="8"></a>
+				<a name=""></a>
+				<div id="p241149" class="addenda" align="center">
+				<label for ="ck241149" title="부 칙 <2015. 9. 7> 선택/해제">
+				<input id="ck241149" type="checkbox" value="241149" style="border: 0;" title="부 칙 <2015. 9. 7> 선택/해제" onclick="thisCheckJo('241149');"/>
+				</label>
+				<span class="addenda">부 칙 <2015. 9. 7></span></div>
+				<div id="241149">
+                	<div class="none"><span style="0">이 지침은 2015년 9월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+		
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<!-- 부칙 -->
+				<a name="9"></a>
+				<a name=""></a>
+				<div id="p241150" class="addenda" align="center">
+				<label for ="ck241150" title="부 칙 <2025. 8. 19.> 선택/해제">
+				<input id="ck241150" type="checkbox" value="241150" style="border: 0;" title="부 칙 <2025. 8. 19.> 선택/해제" onclick="thisCheckJo('241150');"/>
+				</label>
+				<span class="addenda">부 칙 <2025. 8. 19.></span></div>
+				<div id="241150">
+                	<div class="none"><span style="0">이 지침은 2025년 9월 1일부터 시행한다. </span></div>
+                </div>
+			
+		
+	
+			</form>
+	
+		
+</div>
+<form id="linkFrom" name="linkFrom">
+    <input type="hidden" id="OC" name="OC" value='kdhcliss'/>
+    <input type="hidden" id="ID" name="ID"/>
+	<input type="hidden" id="JO" name="JO"/>
+</form>
+</body>
+</html>
